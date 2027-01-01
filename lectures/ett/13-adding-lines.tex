@@ -1,7 +1,7 @@
 \section{Adding lines}\label{ch:adding}
 
 \begin{spine}{A flat spacetime lacks some lines. Can they be added, and in one way only?}
-\item The causality of a flat spacetime with particles is determined by its regular part, by continuity (Theorem \ref{thm:particles-closure}). So branched coverings respect the relations (Theorem \ref{thm:branched}). The points of the lines are ideal points of the regular part (Theorem \ref{thm:particles-ideal}).
+\item The causality of a flat spacetime with particles is determined by its regular part, by continuity (Theorem \ref{thm:particles-closure}). So branched coverings respect the relations (Theorem \ref{thm:branched}). If the spacetime is strongly causal, the points of the lines are ideal points of the regular part (Theorem \ref{thm:particles-ideal}).
 \item BTZ lines can be added at the \emph{beginning} of a flat spacetime (Definition \ref{def:btz-extension}, Theorem \ref{thm:btz-points}). There is one maximal BTZ-extension (Theorem \ref{thm:btz-max}).
 \item A maximal Cauchy extension, then a maximal BTZ-extension, then a maximal Cauchy extension: nothing more can be added (Theorem \ref{thm:three-steps}).
 \end{spine}
@@ -13,8 +13,8 @@
 A flat metric exists at the regular points only. What does it say of the lines? We use the continuity along a closed set of Section \ref{sec:continuity}.
 
 \begin{structural}
-\begin{theorem}[Particles]\label{thm:particles-closure}\lean{Causal.SingularClosure.isClosureAlong_sing, Causal.SingularClosure.eq_of_isClosureAlong_sing_of_lt, Causal.SingularClosure.avoidsChronally_model, Causal.SingularClosure.massive_le_away}
-Let $M$ be a flat spacetime with particles (Definition \ref{def:singular}), and let $S$ be the set of its singular points. The causality of $M$ is continuous along $S$. It is the only one, among the causalities which are causally arc-connected and have the push-up property, which is continuous along $S$ and has the same relations on the open sets of regular points.
+\begin{theorem}[Particles]\label{thm:particles-closure}\lean{Causal.SingularClosure.isClosureAlong_sing, Causal.SingularClosure.le_iff_of_isClosureAlong_sing}
+Let $M$ be a flat spacetime with particles (Definition \ref{def:singular}), and let $S$ be the set of its singular points. The causality of $M$ is continuous along $S$. It is the only causality on $M$ which is continuous along $S$ and has the same relations on the open sets of regular points.
 \end{theorem}
 \end{structural}
 
@@ -22,10 +22,10 @@ So if one asks for continuity along the lines, the causality of a flat spacetime
 
 \begin{proof} The uniqueness is Theorem \ref{thm:closure}. For the continuity, we use the proof of Theorem \ref{thm:singular-local} (4): each point of $S$ has small neighbourhoods $U$ which are read in a model as a causally convex open set $B$, with $\leq_U$ closed. So the limits from outside $S$ are relations of $U$. Conversely, let us show the following, where $L$ is the line.
 
-\emph{If $a,b\in B\wo L$ and $a\ll_Bb$, then $a\ll_{B\wo L}b$.} As $B$ is causally convex, a causal curve from $a$ to $b$ stays in $B$, and we only have to find a chronological one which avoids $L$. In $\mathbb E_0$, every causal curve from $a$ does, since the radius does not decrease. In $\mathbb E_\alpha$, let $a=(t,x)$ and $b=(t',x')$, with $d(x,x')<t'-t$. If a shortest path from $x$ to $x'$ avoids the apex, we follow it. If not,
+\emph{If $a,b\in B\wo L$ and $a\in\Int\Jm B(b)$, then $a\leq_{B\wo L}b$.} As $B$ is causally convex, a causal curve from $a$ to $b$ stays in $B$, and we only have to find one which avoids $L$. In $\mathbb E_0$, every causal curve from $a$ does, since the radius does not decrease. In $\mathbb E_\alpha$, let $a=(t,x)$ and $b=(t',x')$, with $d(x,x')<t'-t$. If a shortest path from $x$ to $x'$ avoids the apex, we follow it. If not,
 $d(x,x')=r+r'$. We go straight to a point at a small distance $\varepsilon$ from the apex, we turn around it on the circle of radius $\varepsilon$, and we go straight to $x'$. The length is less than $r+r'+\alpha\varepsilon$, which is less than $t'-t$ if $\varepsilon$ is small.
 
-Let now $a\leq_Ub$. There is $b'\notin S$ as close as we want to $b$ with $b\ll_Ub'$, because $b$ is a limit of points of $\Ip U(b)$ and $S$ has no interior. By push-up, $a$ is in the open set $\Ii U(b')$. So there is $a'\notin S$ in it, as close as we want to $a$. Then $a'\ll_Ub'$, and $a'\ll_{U\wo S}b'$ by the remark. Hence $(a,b)$ is a limit from outside $S$.
+Let now $a\leq_Ub$. There is $b'\notin S$ as close as we want to $b$ with $b\in\Int\Jm U(b')$: a point of $O^+_U(b)$, by Proposition \ref{prop:off-lines} (1), since $S$ has no interior. By push-up for the opposite causality, $a$ is in the open set $\Int\Jm U(b')$. So there is $a'\notin S$ in it, as close as we want to $a$. By the remark, $a'\leq_{U\wo S}b'$. Hence $(a,b)$ is a limit from outside $S$.
 \end{proof}
 
 \noindent\textbf{Branched coverings.} The Riemann surface of the square root is a covering of $\C\wo\{0\}$ to which one point is added. In the same way, one takes a covering of a spacetime outside some lines, and adds the lines. In polar coordinates, the map $(t,r,\theta)\mapsto(t,r,\theta)$, where $\theta$ is modulo $n\beta$ on the left and modulo $\beta$ on the right, sends $\mathbb E_{n\beta}$ to $\mathbb E_\beta$. Off the lines, it is a local isometry; on the line, it is not even
@@ -35,42 +35,53 @@ injective near a point. Such maps are studied in \cite{Bru2}, for all $(G,X)$-ma
 \begin{definition}[Branched map]\label{def:branched}
 Let $M$ and $N$ be flat spacetimes with particles. A \defn{branched map} from $M$ to $N$ is a continuous map $f:M\to N$ such that, for every $x\in M$, there are $\alpha\in[0,+\infty[$ and a chart $\varphi:O_\varphi\to\varphi(O_\varphi)\subset\mathbb E_\alpha$ of $M$ with $x\in O_\varphi$, such that the restriction of $f$ to the open set of the $y\in O_\varphi$ for which $\varphi(y)$ is not on the line $\{r=0\}$ of $\mathbb E_\alpha$ is a local isometry.
 \end{definition}
-\begin{theorem}[Branched maps]\label{thm:branched}\lean{Causal.BranchedOpen.strongMorphism_of_isAEMorphism, Causal.BranchedMorphisms.weakMorphism_of_isAEMorphism, Causal.Causality.weakMorphism_of_limit}
+\begin{theorem}[Branched maps]\label{thm:branched}\lean{Causal.BranchedOpen.strongMorphism_of_isAEMorphism, Causal.MarginSingular.lt_iff_margin_and_notMem}
 Let $M$ and $N$ be flat spacetimes with particles, and let $f:M\to N$ be a branched map (Definition \ref{def:branched}). Then, for every open set $U$ of $N$ and all $x,y\in f^{-1}(U)$,
-$$x\leq_{f^{-1}(U)}y\ \text{ implies }\ f(x)\leq_Uf(y),\mean{and}x\ll_{f^{-1}(U)}y\ \text{ implies }\ f(x)\ll_Uf(y).$$
+$$x\leq_{f^{-1}(U)}y\ \text{ implies }\ f(x)\leq_Uf(y),\mean{and}y\in O^+_{f^{-1}(U)}(x)\ \text{ implies }\ f(y)\in O^+_U(f(x)).$$
 \end{theorem}
 \end{structural}
+Here $O^+_U(x)$ is the interior of $\Jp U(x)$ without the BTZ lines (Proposition \ref{prop:off-lines}, for the spacetime $U$).
 \begin{proof} Let $x\in f^{-1}(U)$. If $f$ is a local isometry at $x$, it respects the relations in a small neighbourhood of $x$, by Proposition \ref{prop:singular-type}~(2). If not, let $L$ be the line of a chart around $x$ as in Definition \ref{def:branched}. Let $U'\subset U$ be an open neighbourhood of $f(x)$ with $\leq_{U'}$ closed in $U'\times U'$ (Theorem \ref{thm:singular-local}). By the proof of Theorem \ref{thm:particles-closure}, which holds for $L$ even if $\alpha=2\pi$, there is
-an open neighbourhood $W\subset f^{-1}(U')$ of $x$ in which each relation $a\leq_Wb$ is a limit of relations $a_n\leq_{W\wo L}b_n$. We cut the latter into small steps, where $f$ is a local isometry: so $f(a_n)\leq_{U'}f(b_n)$, and at the limit $f(a)\leq_{U'}f(b)$. Let $a\ll_Wb$. By \eqref{eq:through}, $a\leq_Wa'\ll_{W\wo L}b'\leq_Wb$ for some $a',b'$. Then $f(a)\leq_{U'}f(a')\ll_{U'}f(b')\leq_{U'}f(b)$, and we apply push-up in $N$.
+an open neighbourhood $W\subset f^{-1}(U')$ of $x$ in which each relation $a\leq_Wb$ is a limit of relations $a_n\leq_{W\wo L}b_n$. We cut the latter into small steps, where $f$ is a local isometry: so $f(a_n)\leq_{U'}f(b_n)$, and at the limit $f(a)\leq_{U'}f(b)$. Now we cut a relation of $V=f^{-1}(U)$ along the cover by these neighbourhoods. This is the first assertion.
 
-Now we cut a relation of $f^{-1}(U)$ along the cover by these neighbourhoods.
+Let $y\in O^+_V(x)$, that is, $x\in\Int\Jm V(y)$. By Proposition \ref{prop:off-lines} (1), $x$ is a limit of points of the open set $O^+_V(x)$. So this set has a point $a$ in $\Int\Jm V(y)$, such that $f$ is a local isometry at $a$. Let $O\subset V$ be an open neighbourhood of $a$ which $f$ sends isomorphically onto an open set. By the same proposition for $a$ in $O$, there is $b\in O$ with $a\in\Int\Jm O(b)$, so close to $a$ that $b\leq_Vy$. Then $f(x)\leq_Uf(a)$, $f(a)$ is in the interior of $\Jm{f(O)}(f(b))$, and $f(b)\leq_Uf(y)$. By push-up for the opposite causality, $f(x)\in\Int\Jm U(f(y))$.
 \end{proof}
 
-The Lean statement assumes only that $f$ is a local isometry at almost all points, in a precise sense, and it says also that $f$ is open. For the coverings of another model $(G,X)$, there is no theorem. One would have to choose the causality of each singular model, and Theorem \ref{thm:closure} says what this choice should satisfy. The proof above also uses that the relations of the source are limits of relations which avoid the points where $f$ is not a local isometry: in general, this is a hypothesis.
+The Lean statement assumes only that $f$ is a local isometry at almost all points, in a precise sense, and it says also that $f$ is open. So $x\prec y$ implies $f(x)\prec f(y)$, also for two points of a BTZ line. For the coverings of another model $(G,X)$, there is no theorem. One would have to choose the causality of each singular model, and Theorem \ref{thm:closure} says what this choice should satisfy. The proof above also uses that the relations of the source are limits of relations which avoid the points where $f$ is not a local isometry: in general, this is a hypothesis.
 
 \subsection{The lines are ideal points}\label{sec:ideal-lines}
 
-Another way to add a point is to say which events it acts on (Definition \ref{def:ideal}). The two ways speak of the same points.
+Another way to add a point is to say which events it acts on (Definition \ref{def:ideal}). The two ways speak of the same points. In Chapter~\ref{ch:completion} the spacetimes are strongly tarentin. A flat spacetime with particles is so off its BTZ lines only (Theorem \ref{thm:singular-local}), and we apply the chapter there. This loses nothing: a BTZ line is at the beginning, and $O^+(x)$, for $x$ on such a line, is an open set of the other points (Proposition \ref{prop:off-lines}).
 
 \begin{structural}
-\begin{theorem}[The points of the lines were already there]\label{thm:particles-ideal}\lean{Causal.SingularClosure.idealFutureEquiv_reg, Causal.SingularClosure.trace_reg_injective}
+\begin{definition}[Ideal points, with particles]\label{def:ideal-particles}
+Let $N$ be a flat spacetime with particles, and $N'$ the open set of its points which are not on a BTZ line; it is causally open and strongly tarentin. For $x\in N$, let $F(x)=O^+(x)$ (Definition \ref{def:margin}).
+\begin{assertions}
+\item An \emph{indecomposable future set} of $N$ is an indecomposable future set of $N'$ (Definition \ref{def:ideal}). We denote by $N^*$ the set of these sets.
+\item An \emph{ideal point} of $N$ is an $F\in N^*$ such that $F\neq F(x)$ for every $x\in N$.
+\end{assertions}
+\end{definition}
+\begin{theorem}[The points of the lines were already there]\label{thm:particles-ideal}\lean{Causal.SingularClosure.idealFutureEquiv_reg, Causal.SingularClosure.trace_reg_injective, Causal.Causality.isIndecomposableFuture_Iplus_iff, Causal.SFALocal.mem_Zplus, Causal.MarginSingular.lt_iff_margin_and_notMem}
 Let $N$ be a flat spacetime with particles, and $M$ the set of its regular points.
 \begin{assertions}
 \item The map $F\mapsto F\cap M$ is a bijection from $N^*$ onto $M^*$, and $F\subset F'$ if and only if $F\cap M\subset F'\cap M$.
-\item If $N$ is strongly causal, each of its points, regular, massive or on a BTZ line, is determined by $\Ip{}(x)\cap M$.
+\item For every $x\in N$, regular, massive or on a BTZ line, $F(x)\in N^*$. So $F(x)\cap M\in M^*$.
+\item If $N$ is strongly causal, each $x\in N$ is determined by $F(x)\cap M$. So if $x$ is singular, $F(x)\cap M$ is an ideal point of $M$.
 \end{assertions}
 \end{theorem}
 \end{structural}
-\begin{proof} (1) Let $x\ll y$ in $N$ be regular points. We cut a chronological curve from $x$ to $y$ into small steps. As $\ll$ is open and the singular points have no interior, we can move the ends of these steps off the lines. Each step is then a relation $\ll$ of $M$, as we saw in the proof of Theorem \ref{thm:particles-closure}. So we can apply Theorem \ref{thm:same-completion}.
+\begin{proof} (1) Let $x\ll y$ in $N'$ be regular points. We cut this relation into small steps (it is a chronology, Theorem \ref{thm:collapse} (3)). As $\ll$ is open and the singular points have no interior, we can move the ends of these steps off the lines. Each step is then a relation of $M$, as we saw in the proof of Theorem \ref{thm:particles-closure}; and as its ends can still be moved a little, it is a relation $\ll$ of $M$. So we can apply Theorem \ref{thm:same-completion} to $M\subset N'$.
 
-(2) By Proposition \ref{prop:distinguishing}, $x$ is determined by $\Ip{}(x)$, which is not empty (Theorem \ref{thm:singular-local}); and $\Ip{}(x)$ by its trace, by (1).
+(2) Recall that $y\in F(x)$ means $x\in\Int\Jm{}(y)$, and that $x$ is a limit of points of $F(x)$. Let $y,z\in F(x)$. The open set $\Int\Jm{}(y)\cap\Int\Jm{}(z)$ contains $x$, so it contains a point $u\in F(x)$, and $u\ll y$, $u\ll z$ in $N'$. With $z=y$, each point of $F(x)$ is after another one. Conversely, a point $y$ of $N'$ with $y\gg z$, $z\in F(x)$, is in $F(x)$, since $\Jm{}(z)\subset\Jm{}(y)$. So $F(x)$ is a future set of $N'$, and it is directed. It is indecomposable by Proposition \ref{prop:indecomposable} (1).
+
+(3) By (1), it suffices to show that $F(x)=F(y)$ implies $x=y$. The proof is that of Proposition \ref{prop:distinguishing}. Let $V$ be a causally convex neighbourhood of $x$, and $z\in V\cap F(x)$. Then $z\in F(y)$, and the points $w$ of $F(y)=F(x)$ which are close to $y$ satisfy $x\leq w\leq z$: they are in $V$. So $y\in\overline V$, and $V$ is as small as we want. For $m\in M$, $F(m)\cap M$ is the chronological future of $m$ in $M$. So if $x$ is singular, $F(x)\cap M$ is not one of these.
 \end{proof}
 
 \subsection{BTZ lines are added in the past}\label{sec:btz-ext}
 
 Let us take the line away from $\mathbb E_0$. What is left is an ordinary flat spacetime, globally hyperbolic (Exercise \ref{ex:regular-btz}). It has no Cauchy extension other than itself \cite{Bru}: the construction of Chapter~\ref{ch:maximal} does not give the line back. The flat spacetime made from a hyperbolic surface of finite area lacks such a line at each cusp \cite{Bru,Bru3}, and one wants to add it.
 
-\emph{They are at the beginning, not at the end.} By Proposition \ref{prop:btz-past}, a signal can leave a BTZ line, and none can reach it from outside: the chronological past of its points is empty. So if a spacetime is completed by BTZ lines, the new points are before the old ones.
+\emph{They are at the beginning, not at the end.} By Proposition \ref{prop:btz-past}, a signal can leave a BTZ line, and none can reach it from outside: the past of its points has no interior. So if a spacetime is completed by BTZ lines, the new points are before the old ones.
 
 \begin{structural}
 \begin{definition}[BTZ-extension]\label{def:btz-extension}
@@ -81,12 +92,12 @@ Let $M_0$ be a globally hyperbolic flat spacetime with particles.
 \end{assertions}
 We identify $M_0$ with $\iota(M_0)$, which is an open set of $M$. A map $f:M\to M'$, where $(M,\iota)$ and $(M',\iota')$ are BTZ-extensions of $M_0$, is \emph{the identity on $M_0$} if $f\circ\iota=\iota'$.
 \end{definition}
-\begin{theorem}[The points of a BTZ-extension]\label{thm:btz-points}\lean{Causal.SingularCBG.mem_range_of_le, Causal.SingularCBG.rel_iff_of_btz, Causal.SingularCBG.BTZExtension.mem_range_of_lt, Causal.SingularCBG.BTZExtension.fut_subset_iff, Causal.SingularCBG.BTZExtension.fut_injective, Causal.SingularCBG.BTZExtension.isIndecomposableFuture_fut, Causal.SingularCBG.BTZExtension.fut_ne_Iplus, Causal.SingularCBG.BTZExtension.exists_fut_eq_of_subset, Causal.SingularCBG.BTZExtension.idealFutureEquiv_btz}
+\begin{theorem}[The points of a BTZ-extension]\label{thm:btz-points}\lean{Causal.SingularCBG.mem_range_of_le, Causal.SingularCBG.rel_iff_of_btz, Causal.SingularCBG.BTZExtension.mem_range_of_lt, Causal.SingularCBG.BTZExtension.fut_subset_iff, Causal.SingularCBG.BTZExtension.fut_injective, Causal.SingularCBG.BTZExtension.isIndecomposableFuture_fut, Causal.SingularCBG.BTZExtension.fut_ne_Iplus, Causal.SingularCBG.BTZExtension.exists_fut_eq_of_subset, Causal.SingularCBG.BTZExtension.idealFutureEquiv_btz, Causal.MarginSingular.lt_iff_margin_and_notMem, Causal.SingularCBG.BTZExtension.fut_emb_of_manifold}
 Let $M$ be a BTZ-extension of $M_0$.
 \begin{assertions}
 \item If $x\in M_0$ and $x\leq y$ in $M$, then $y\in M_0$. The relations of $M$ between points of $M_0$ are those of $M_0$.
-\item For $x\in M$, let $F(x)=\Ip{}(x)$. This is an open set of $M_0$, and $x\leq y$ if and only if $F(y)\subset F(x)$. In particular $F(x)=F(y)$ implies $x=y$.
-\item The set $F(x)$ is an indecomposable future set of $M_0$, and it is an ideal point of $M_0$ if $x\notin M_0$. An indecomposable future set of $M_0$ which is contained in $F(x)$ is $F(y)$ for some $y\geq x$.
+\item For $x\in M$, the set $F(x)=O^+(x)$ of Definition \ref{def:ideal-particles} is an open set of $M_0$, and $x\leq y$ if and only if $F(y)\subset F(x)$. In particular $F(x)=F(y)$ implies $x=y$.
+\item The set $F(x)$ is an indecomposable future set of $M_0$, and it is an ideal point of $M_0$ if $x\notin M_0$. An indecomposable future set of $M_0$ which is contained in $F(x)$ is $F(y)$ for some $y\in M$ with $y\geq x$.
 \end{assertions}
 \end{theorem}
 \end{structural}
@@ -101,12 +112,15 @@ Let $M$ be a BTZ-extension of $M_0$.
 \end{tikzpicture}
 \end{lecfigure}
 
-\begin{proof} (1) Assume that $y\notin M_0$. Then $y$ is on a BTZ line, and so are all the points of a causal curve $c$ from $x$ to $y$ (Theorem \ref{thm:singular-local}~(5)). As $M_0$ is open, there is a first point $y'=c(s)\notin M_0$. Let $q\gg y'$. For $t<s$, we have $c(t)\leq y'\ll q$, so there is a chronological curve from $c(t)$ to $q$. Its points, after the first one, have a chronological past, so they are not on BTZ lines, and they are in $M_0$. So $c(t)$ and
-$q$ are related in $M_0$, and $c(t)$ stays in the interval of $M_0$ between $x$ and $q$, which is compact. The limit $y'$ of $c(t)$ is in it: a contradiction. If $x,y\in M_0$, a causal curve of $M$ from $x$ to $y$ is therefore in $M_0$. The same holds for $\ll$.
+\begin{proof} (1) Assume that $y\notin M_0$. Then $y$ is on a BTZ line, and so are all the points of a causal curve $c$ from $x$ to $y$ (Theorem \ref{thm:singular-local}~(5)). As $M_0$ is open, there is a first point $y'=c(s)\notin M_0$. Let $q\in O^+(y')$.
 
-(2) A point of $F(x)$ has a chronological past, so it is not on a BTZ line, and it is in $M_0$. If $x\leq y$, then $F(y)\subset F(x)$ by push-up. Conversely, $y$ is a limit of points of $F(y)$. If $F(y)\subset F(x)$, they are after $x$, and $x\leq y$ since $\Jp{}(x)$ is closed. The last assertion follows, since there is no time loop.
+\emph{For $t<s$, the points $c(t)$ and $q$ are related in $M_0$.} As $c(t)\leq y'$, we have $c(t)\in\Int\Jm{}(q)$ by push-up. So there is a point $w$ of this open set which is after $c(t)$ in $M_0$, and not on a BTZ line (Proposition \ref{prop:off-lines} (1), for $M_0$). By (2) of the same proposition, a causal curve from $w$ to $q$ does not meet the BTZ lines. So it is in $M_0$.
 
-(3) By (1), we can apply Theorem \ref{thm:same-completion} to $M_0\subset M$. As the future sets of $M$ are contained in $M_0$, the indecomposable ones are the same for $M$ and for $M_0$. So $F(x)$ is one, and if $F(x)=F(m)$ with $m\in M_0$, then $x=m$. The last assertion is Proposition \ref{prop:indecomposable} (3) in $M$.
+Thus $c(t)$ stays in the interval of $M_0$ between $x$ and $q$, which is compact. The limit $y'$ of $c(t)$ is in it: a contradiction. If $x,y\in M_0$, a causal curve of $M$ from $x$ to $y$ is therefore in $M_0$.
+
+(2) The set $F(x)$ is open and contains no point of a BTZ line (Proposition \ref{prop:off-lines} (1)), so it is an open set of $M_0$. By (1), for $x\in M_0$ it is the same set for $M$ and for $M_0$. If $x\leq y$, then $F(y)\subset F(x)$ by the same proposition. Conversely, $y$ is a limit of points of $F(y)$. If $F(y)\subset F(x)$, they are after $x$, and $x\leq y$ since $\Jp{}(x)$ is closed. The last assertion follows, since there is no time loop.
+
+(3) The points which are not on a BTZ line are the same for $M$ and for $M_0$, and so are the relations between them by (1). So $M$ and $M_0$ have the same indecomposable future sets, and $F(x)$ is one by Theorem \ref{thm:particles-ideal} (2). If $F(x)=F(m)$ with $m\in M_0$, then $x=m$. Let now $G\subset F(x)$ be an indecomposable future set. As in the proof of Proposition \ref{prop:indecomposable} (3), there is a decreasing sequence $(x_n)$ in $G$ such that each $w\in G$ satisfies $x_n\ll w$ for some $n$. It is bounded below by $x$ in $M$, which is complete (Theorem \ref{thm:hopf-rinow} (1)). So it converges to a point $y\geq x$, which is before all the $x_n$. If $w\in G$, then $y\leq x_n$ and $x_n\in\Int\Jm{}(w)$ for some $n$, so $w\in F(y)$ by push-up. If $w\in F(y)$, then $x_n\in\Int\Jm{}(w)$ for $n$ large, that is $x_n\ll w$, and $w\in G$. So $G=F(y)$.
 \end{proof}
 
 So a point of a BTZ-extension, new or old, is an open set of $M_0$, and we can compare the points of two extensions before we know that they are contained in a third one.
@@ -131,15 +145,17 @@ Let $M_0$ be a flat spacetime with particles, globally hyperbolic.
 \begin{lemma}\label{lem:future-limit}\lean{Causal.SingularCBG.BTZExtension.fut_eq_interior, Causal.SingularCBG.BTZExtension.fut_eq_of_tendsto}
 Let $M$ be a BTZ-extension of $M_0$, and $a_n\to x$ in $M$. Then $F(x)$ is the interior of $\bigcup_N\bigcap_{n\geq N}F(a_n)$.
 \end{lemma}
-\begin{proof} If $z\in F(x)$, the open set $\Ii{}(z)$ contains $x$, so $z\in F(a_n)$ for $n$ large. As $F(x)$ is open, one inclusion follows. Conversely, let $z$ be in the interior. It has a chronological past, so it is not on a BTZ line, and it is a limit of points $z'\ll z$. We choose $z'$ in the interior too. Then $a_n\ll z'$ for $n$ large, so $x\leq z'\ll z$, and $z\in F(x)$.
+\begin{proof} If $z\in F(x)$, the open set $\Int\Jm{}(z)$ contains $x$, so $z\in F(a_n)$ for $n$ large. As $F(x)$ is open, one inclusion follows. Conversely, let $z$ be in the interior. It is in some $F(a_n)$, so it is not on a BTZ line, and it is a limit of points $z'$ with $z'\in\Int\Jm{}(z)$. We choose $z'$ in the interior too. Then $a_n\leq z'$ for $n$ large, so $x\leq z'$ since $\leq$ is closed. By push-up $x\in\Int\Jm{}(z)$, and $z\in F(x)$.
 \end{proof}
 
-\begin{lemma}[A dense open set]\label{lem:dense}\lean{Causal.Causality.secondCountable_of_dense}
-Let $Z$ be a locally compact Hausdorff space with a causality, causally arc-connected, without time loop, with $\leq$ closed in $Z\times Z$, and such that each $z\in Z$ is a limit of points of $\Ip{}(z)$. If a dense open set $V$ of $Z$ has a countable basis, so has $Z$.
+\begin{lemma}[A dense open set]\label{lem:dense}\lean{Causal.Causality.secondCountable_of_dense, Causal.SFALocal.mem_Zplus, Causal.MarginSingular.lt_iff_margin_and_notMem}
+Let $Z$ be a space as in Definition \ref{def:singular}, except that it is not asked that it have a countable basis. Assume that it has no time loop, and that $\leq$ is closed in $Z\times Z$. If a dense open set $V$ of $Z$ has a countable basis, so has $Z$.
 \end{lemma}
-\begin{proof} Let $D\subset V$ be countable and dense in $Z$, and let $\mathscr K$ be a countable set of non-empty compact subsets of $V$, such that each non-empty open set of $Z$ contains one of them. We show that the open sets $\Ii{}(d)$, $d\in D$, and $Z\wo\Jm{}(K)$, $K\in\mathscr K$, generate the topology. Let $O$ be an open neighbourhood of $z\in Z$ with compact closure. Let $b\in\partial O$ with $b\leq z$. As $b\neq z$, $b$ is not in the closed set $\Jp{}(z)$. So $\Ip{}(b)\wo\Jp{}(z)$ is
-open and not empty, and contains some $K\in\mathscr K$. Let $k\in K$: we have $b\in\Ii{}(k)$, and $z\notin\Jm{}(K)$. By compactness, $\partial O\cap\Jm{}(z)$ is covered by finitely many sets $\Ii{}(k_i)$, $k_i\in K_i$. Let $R=\partial O\wo\bigcup_i\Ii{}(k_i)$. It is compact and does not meet $\Jm{}(z)$, so $z\notin\Jp{}(R)$, which is closed. Hence there is $d\in D\cap O$ with $z\ll d$ and $d\notin\Jp{}(R)$.
-Let $O'=\Ii{}(d)\wo\bigcup_i\Jm{}(K_i)$, which contains $z$. If $z'\in O'$ were not in $O$, a causal curve from $z'$ to $d$ would meet $\partial O$ at a point $b'$. As $b'\leq d$, we have $b'\notin R$, so $b'\ll k_i$ for some $i$, and $z'\in\Jm{}(K_i)$: a contradiction. So $O'\subset O$.
+\begin{proof} Theorem \ref{thm:singular-local} (1)--(5) and Proposition \ref{prop:off-lines} hold for $Z$, since their proofs do not use a countable basis. We use that each $z\in Z$ is in the closure of the open set $O^+(z)$, and that $z\in\Int\Jm{}(y)$ if $y\in O^+(z)$.
+
+Let $D\subset V$ be countable and dense in $Z$, and let $\mathscr K$ be a countable set of non-empty compact subsets of $V$, such that each non-empty open set of $Z$ contains one of them. We show that the open sets $\Int\Jm{}(d)$, $d\in D$, and $Z\wo\Jm{}(K)$, $K\in\mathscr K$, generate the topology. Let $O$ be an open neighbourhood of $z\in Z$ with compact closure. Let $b\in\partial O$ with $b\leq z$. As $b\neq z$, $b$ is not in the closed set $\Jp{}(z)$. So $O^+(b)\wo\Jp{}(z)$ is
+open and not empty, and contains some $K\in\mathscr K$. Let $k\in K$: we have $b\in\Int\Jm{}(k)$, and $z\notin\Jm{}(K)$. By compactness, $\partial O\cap\Jm{}(z)$ is covered by finitely many sets $\Int\Jm{}(k_i)$, $k_i\in K_i$. Let $R=\partial O\wo\bigcup_i\Int\Jm{}(k_i)$. It is compact and does not meet $\Jm{}(z)$, so $z\notin\Jp{}(R)$, which is closed. Hence there is $d\in D\cap O$ with $d\in O^+(z)$ and $d\notin\Jp{}(R)$.
+Let $O'=\Int\Jm{}(d)\wo\bigcup_i\Jm{}(K_i)$, which contains $z$. If $z'\in O'$ were not in $O$, a causal curve from $z'$ to $d$ would meet $\partial O$ at a point $b'$. As $b'\leq d$, we have $b'\notin R$, so $b'\in\Jm{}(k_i)$ for some $i$, and $z'\in\Jm{}(K_i)$: a contradiction. So $O'\subset O$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{thm:btz-max}] \emph{1. The common part of two extensions.} Let $E$ and $E'$ be two BTZ-extensions, and let $E\wedge E'$ be the set of the $x\in E$ such that $F(x)=F(\theta(x))$ for some $\theta(x)\in E'$, which is then unique. It contains $M_0$, on which $\theta$ is the identity. \emph{We claim that $E\wedge E'$ is open, and that $\theta$ is a local isometry.} Let $x\in E\wedge E'$, $x\notin M_0$, and $y=\theta(x)$.
@@ -162,12 +178,12 @@ Hausdorff: if a sequence of $E\cap E'$ has a limit $x$ in $E$ and a limit $y$ in
 The countable basis comes from the order, by Lemma \ref{lem:dense}: one cannot add too many lines to a spacetime. The points of $\widehat M$ can also be described without any extension.
 
 \begin{definition}[Fillable point]\label{def:fillable}
-Let $M_0$ be a connected, globally hyperbolic flat spacetime with particles. An ideal point $F$ of $M_0$ is \defn[fillable point]{fillable} if there are $\tau_0\in\R$, $\varepsilon>0$ and an isometry $\psi$ from
+Let $M_0$ be a connected, globally hyperbolic flat spacetime with particles. An ideal point $F$ of $M_0$ (Definition \ref{def:ideal-particles}) is \defn[fillable point]{fillable} if there are $\tau_0\in\R$, $\varepsilon>0$ and an isometry $\psi$ from
 $$B=\{(\tau,z)\in\mathbb E_0:\abs{\tau-\tau_0}<\varepsilon,\ 0<\abs z<\varepsilon\}$$
-onto an open set of $M_0$ such that, if $F_\sigma$ denotes, for $\abs{\sigma-\tau_0}<\varepsilon$, the chronological future in $M_0$ of the set of the $\psi(y)$ with $y\in B$ and $(\sigma,0)\ll y$ in $\mathbb E_0$, we have $F=F_{\tau_0}$, and $F_\sigma\neq F_{\sigma'}$ if $\sigma\neq\sigma'$.
+onto an open set of $M_0$ such that, if $F_\sigma$ denotes, for $\abs{\sigma-\tau_0}<\varepsilon$, the union of the sets $F(\psi(\tau,z))$ for the $(\tau,z)\in B$ with $\abs z<2(\tau-\sigma)$, we have $F=F_{\tau_0}$, and $F_\sigma\neq F_{\sigma'}$ if $\sigma\neq\sigma'$.
 \end{definition}
 
-\noindent So $M_0$ contains a tube of $\mathbb E_0$ without its line, and $F$ is what a point of the missing line would act on.
+\noindent So $M_0$ contains a tube of $\mathbb E_0$ without its line, and $F$ is what a point of the missing line would act on: the points $(\tau,z)$ of $B$ with $\abs z<2(\tau-\sigma)$ are those of $O^+(\sigma,0)$ (Proposition \ref{prop:btz-past}).
 
 \begin{proposition}[Which ideal points are on BTZ lines?]\label{prop:btz-ideal}\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \texttt{T-abs-ideal-points} of \texttt{lean-causal}, Theorem 3.2}
 Let $M_0$ be a connected, globally hyperbolic flat spacetime with particles, and let $\widehat M$ be its maximal BTZ-extension (Theorem \ref{thm:btz-max}), whose points are open sets of $M_0$. An ideal point $F$ of $M_0$ is a point of $\widehat M$ if and only if all the ideal points of $M_0$ contained in $F$ are fillable (Definition \ref{def:fillable}).
@@ -190,9 +206,9 @@ This was a conjecture in \cite{Bru}. The proof is an argument on the relations.
 \begin{proof} The first assertion is the definition of $M_3$. Let $N$ be a BTZ-extension of $M_3$. We have $M_1\subset M_2\subset M_3\subset N$, open sets of $N$. Let $P$ be the closed set of the points of $N$ on BTZ lines. If $x\leq y$ and $y\in P$, then $x\in P$. Let $S_1$ be a Cauchy surface of $M_1$, and $S_2$ a Cauchy surface of $M_2$ and of $M_3$. By Theorem \ref{thm:btz-points}, what is after a point of $M_1$ in $M_2$ is in $M_1$, and what is after a point of $M_3$ is in $M_3$.
 And $M_2$ is causally convex in $M_3$, by Lemma \ref{lem:convex}. In particular $\Jp{}(S_2)\subset M_3$. The idea is to enlarge $M_1$ and $M_2$ in $N$, by a part of $\Jm{}(S_2)$.
 
-\emph{(a) If $p\in N\wo M_3$, then $p\ll s$ for some $s\in S_2$. So $N=\Jp{}(S_2)\cup\Jm{}(S_2)$.} There is a chronological curve $c:[0,1]\to N$ with $c(0)=p$. For $t>0$, $c(t)$ has a chronological past, so it is in $M_3$. Let $\gamma$ be an inextensible causal curve of $M_3$ whose image contains $c(\,]0,1])$. It has no point $z$ before all the $c(t)$: otherwise $c(t)$, for $t$ small, would stay in a compact interval of $M_3$, and its limit $p$ would be in $M_3$. So each point of $\gamma$ is after some $c(t)$, hence $\gg p$. And $\gamma$ meets $S_2$.
+\emph{(a) If $p\in N\wo M_3$, then $p\in\Int\Jm{}(s)$ for some $s\in S_2$. So $N=\Jp{}(S_2)\cup\Jm{}(S_2)$.} In a chart into $\mathbb E_0$, there is a causal curve $c:[0,1]\to N$ with $c(0)=p$ and $c(t)\in O^+(p)$ for $t>0$: the ray $s\mapsto(\tau+s,s)$. For $t>0$, $c(t)\notin P$, so it is in $M_3$. Let $\gamma$ be an inextensible causal curve of $M_3$ whose image contains $c(\,]0,1])$. It has no point $z$ before all the $c(t)$: otherwise $c(t)$, for $t$ small, would stay in a compact interval of $M_3$, and its limit $p$ would be in $M_3$. So each point $z$ of $\gamma$ is after some $c(t)$, hence $p\in\Int\Jm{}(c(t))\subset\Int\Jm{}(z)$. And $\gamma$ meets $S_2$.
 
-\emph{(b) $\Jp{}(S_2)$ is closed in $N$.} In $M_3$, this is Theorem \ref{thm:cauchy-closed}. Let $x_n\to x\notin M_3$, with $s_n\in S_2$ and $s_n\leq x_n$. By (a), $x\ll s$ with $s\in S_2$, so $s_n\leq x_n\ll s$ for $n$ large. As $S_2$ is acausal, $s_n=s$ and $s\ll s$, which is excluded because $N$ has a time function.
+\emph{(b) $\Jp{}(S_2)$ is closed in $N$.} In $M_3$, this is Theorem \ref{thm:cauchy-closed}. Let $x_n\to x\notin M_3$, with $s_n\in S_2$ and $s_n\leq x_n$. By (a), $x\in\Int\Jm{}(s)$ with $s\in S_2$, so $s_n\leq x_n\leq s$ for $n$ large. As $S_2$ is acausal, $s_n=s$, and $x_n=s$ since $N$ has no time loop. So $x=s\in M_3$: a contradiction.
 
 \emph{(c) Let $\Omega=M_1\cup(\Jm{}(S_2)\wo P)$. Then $\Omega=M_1$.} We show that $\Omega$ is a Cauchy extension of $M_1$. By (a), $\Omega\subset M_3$. A point of $M_2\wo P$ is in $M_1$; in particular $S_2\wo P\subset M_1$.
 
@@ -210,7 +226,7 @@ $P$: they are in $\Omega$. As $c$ is inextensible in $\Omega$, it goes through $
 \subsection{Examples, and what they show}\label{sec:examples9}
 
 \begin{illustration}[Signals which avoid the line]{What Theorem \ref{thm:branched} says is not obvious.}\label{ex:avoiding}\lean{Causal.SingularClosure.not_isClosureAlong_offSing, Causal.BranchedMorphisms.coverN_facts}
-On $\mathbb E_\beta$, with $\beta=2\pi/n$ and $n\geq2$, let $x\leq'_Uy$ mean that $x=y$, or that $x\leq_{U\wo L}y$, where $L$ is the line; and let $x\ll'_Uy$ mean $x\ll_{U\wo L}y$. This is a causality, with the same relations as $\leq$ and $\ll$ off the line. But two points of the line are not related: it is not continuous along $L$. The map $\Mink2\to\mathbb E_\beta$, $(t,r,\theta)\mapsto(t,r,\theta)$, does not respect it, since the points of
+On $\mathbb E_\beta$, with $\beta=2\pi/n$ and $n\geq2$, let $x\leq'_Uy$ mean that $x=y$, or that $x\leq_{U\wo L}y$, where $L$ is the line. This is a causality, with the same relations as $\leq$ off the line. But two points of the line are not related: it is not continuous along $L$. The map $\Mink2\to\mathbb E_\beta$, $(t,r,\theta)\mapsto(t,r,\theta)$, does not respect it, since the points of
 $\{r=0\}$ are related in $\Mink2$.
 \end{illustration}
 
@@ -248,7 +264,7 @@ On $\mathbb E_0$ without its line, let $\sigma=\tau-\frac r2$ and $\rho=\frac1r$
 $$-2\,d\tau\,dr+dr^2+r^2d\theta^2=r^2\,(2\,d\sigma\,d\rho+d\theta^2),$$
 and along a causal curve $\sigma$ does not decrease and $\rho$ does not increase. So the \emph{inversion}
 $$(\sigma,\rho,\theta)\longmapsto(-\rho,-\sigma,\theta)$$
-is an automorphism of the causality of $\{\sigma<0\}$, which is the $M_1$ of Example \ref{ex:tube}. In this open set, the future of the point $(\tau,r)=(s,0)$ of the line, $s<0$, is $\{\sigma>s\}$. Its image is $\{r>-\frac1s\}$: this is an ideal point too, the beginning of the light rays $r=-\frac1s$. But the second point cannot be on a BTZ line added to this flat spacetime: near such a line, a chart into $\mathbb E_0$ respects the rotation around the line, so its radius is the product of $r$ by a constant, as in the proof of Proposition \ref{prop:isometries}. So $r$ would tend to $0$, and here $r$ tends to $-\frac1s$.
+is an automorphism of the causality of $\{\sigma<0\}$, which is the $M_1$ of Example \ref{ex:tube}. In this open set, the trace of $F(x)$, for the point $x=(s,0)$ of the line, $s<0$, is $\{\sigma>s\}$. Its image is $\{r>-\frac1s\}$: this is an ideal point too, the beginning of the light rays $r=-\frac1s$. But the second point cannot be on a BTZ line added to this flat spacetime: near such a line, a chart into $\mathbb E_0$ respects the rotation around the line, so its radius is the product of $r$ by a constant, as in the proof of Proposition \ref{prop:isometries}. So $r$ would tend to $0$, and here $r$ tends to $-\frac1s$.
 \end{illustration}
 
 \subsection{Exercises}\label{sec:exo9}
@@ -277,11 +293,12 @@ its line is $\mathbb E_0$ again: there is no angle at a BTZ line.
 
 \begin{forauthor} This page is not part of the notes. You asked for these constructions on 2026-12-30; the general ones are now in Part~I.
 \begin{itemize}
-\item \emph{What is a \enquote{good singularity}?} Definition \ref{def:closure} is the answer to what you asked on 2026-12-24: an easy criterion, which ensures that the causality of the regular part extends to the lines. The points of a closed set $S$ would be good singularities if the causality is continuous along $S$, and if $M$ is tarentin. All the particles are good. Misner's cone has the first property only, and the two properties are independent (Example \ref{ex:misner-two}). There are other good singularities: $\mathbb E_0$ with time reversed, for instance, whose BTZ line is at the \emph{end}. Causal arc-connectedness and push-up are hypotheses of the uniqueness theorem, and would not be in the definition. Is this the definition you want? (\question{OQ-218})
+\item \emph{What is a \enquote{good singularity}?} Definition \ref{def:closure} is the answer to what you asked on 2026-12-24: an easy criterion, which ensures that the causality of the regular part extends to the lines. The points of a closed set $S$ would be good singularities if the causality is continuous along $S$, and if $M$ is tarentin. All the particles are good. Misner's cone has the first property only, and the two properties are independent (Example \ref{ex:misner-two}). There are other good singularities: $\mathbb E_0$ with time reversed, for instance, whose BTZ line is at the \emph{end}. With one relation, the uniqueness theorem has no other hypothesis (Theorem \ref{thm:closure}). With the two relations of the paper, causal arc-connectedness and push-up are needed to determine $\ll$; they would not be in the definition. Is this the definition you want? (\question{OQ-218})
 \item \emph{Branched coverings.} Theorem \ref{thm:branched} is your ruling on the remark of the paper: for flat spacetimes with particles only. For a general model $(G,X)$ the remark is false as it was written (Example \ref{ex:avoiding}), because the causality of the singular models can be badly chosen.
 \item \emph{\enquote{Globally hyperbolic} in \cite{Bru}} means \enquote{has a Cauchy surface}. Here it means \enquote{no time loop, compact intervals}. With your definition, Theorems \ref{thm:btz-max} and \ref{thm:three-steps} are proved in Lean too, since the two are equivalent (Corollary \ref{cor:singular-converse}).
 \item \emph{What is new since your papers.} In Definition \ref{def:btz-extension}, the new points are points of BTZ lines, as in \cite{Bru3}. In \cite{Bru} they form a union of BTZ lines; if this means whole lines, the maximal extension is not unique (Exercise \ref{ex:half-line}). The maximal BTZ-extension exists for all angles together, and the proof uses no theorem on the ends of surfaces. Theorem \ref{thm:three-steps}, a conjecture of \cite{Bru}, is proved.
 \item \emph{Your remark that all these are one construction.} Theorems \ref{thm:same-completion} and \ref{thm:particles-ideal}, in Lean, say it for the points: branched coverings and BTZ-extensions both add indecomposable future sets of the regular part. Example \ref{ex:inversion} says it for the causality. Theorem \ref{thm:completion} gives relations to all the ideal points at once, and Proposition \ref{prop:btz-ideal} tells which of them are on BTZ lines. These two, and Example \ref{ex:two-born}, are proved by hand and read by a second reader: the proofs are in the file \texttt{NOTES.md} of the campaign \texttt{T-abs-ideal-points} (Theorems 2.5 and 3.2, Example 3.3). They are not in Lean, nor is Example \ref{ex:inversion}, whose proof is in the text.
+\item \emph{What changed on 2027-01-01.} The chronological future of a point is replaced by $K^+(x)$, the interior of its future without the BTZ lines; for your paper it is the same set. Ideal points are defined off the BTZ lines (Definition \ref{def:ideal-particles}), because Chapter~\ref{ch:completion} is now for strongly tarentin spacetimes. The new points and the theorems are the same.
 \item \emph{What stays open.} (a) Whether \enquote{$F$ is fillable} is enough in Proposition \ref{prop:btz-ideal} when there is no massive particle. (b) Branched coverings of a general model.
 \end{itemize}
 \end{forauthor}

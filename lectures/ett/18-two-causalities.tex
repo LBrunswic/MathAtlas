@@ -1,16 +1,51 @@
 \section{Equations on metrics: two causalities}\label{ch:two}
 
-\begin{spine}{The unknown is a metric, which has its light cones. The equation has its own causality. Which one do the theorems speak of?}
+\begin{spine}{The unknown is a metric, which has its light cones. Are they the cones of the equation?}
+\item A field of Lorentzian metrics always has a causality. That this is the causality of the equation has to be proved, and it may be false: metrics may follow the equation of heat (Example \ref{ex:heat-metrics}).
+\item It is true if the terms of highest order of the equation are the Laplacian of the unknown metric itself (Theorem \ref{thm:metric-waves}). The curvature has this form.
 \item The maximal Cauchy extension is that of the \emph{equation}: \enquote{Cauchy surface}, \enquote{globally hyperbolic} and \enquote{restart} are for its causality (Section \ref{sec:which}).
 \item What passes from a faster causality to a slower one: no time loop, a clock, a Cauchy surface, global hyperbolicity (Theorem \ref{thm:two}). Nothing passes in the other direction.
 \item For Einstein's equation in vacuum, and for the $f(R)$ theory, the two causalities are the same. For matter, and for the generalisations of Einstein's equation, they may differ (Section \ref{sec:cases}).
 \end{spine}
 
-\noindent This chapter serves the second reason of the introduction. It contains no new theorem on an equation: it says how the known ones fit in Part I. References: \cite{CBG,Sbi} for Einstein's equation; \cite{LM} for the $f(R)$ theory; \cite{Rea} for theories with several cones; \cite{ERS} for equations on a fixed space.
+\noindent This chapter serves the second reason of the introduction. References: \cite{CBG,Sbi} for Einstein's equation; \cite{LM} for the $f(R)$ theory; \cite{Rea} for theories with several cones; \cite{ERS} for equations on a fixed space.
+
+\subsection{The causality of a metric need not be that of its equation}\label{sec:metric-equation}
+
+Let $M$ be a manifold. A Lorentzian metric $g$ on $M$ with a time orientation has a causality $\mathscr C_g$, that of its light cones (Definition \ref{def:metric}). No equation is needed for this. If $g$ is moreover a solution of an equation, it is another question whether $\mathscr C_g$ dominates this equation at $g$ (Definition \ref{def:dominating}), that is, whether $g$ is determined by the past and by the future for $\mathscr C_g$. This is what we mean when we ask if $\mathscr C_g$ is the causality of the equation.
+
+\begin{illustration}[Metrics which follow the equation of heat]{Each solution has light cones, and a finite speed of light. The equation has an infinite speed.}\label{ex:heat-metrics}\lean{Causal.HeatMetrics.not_dominatesEquation_metricHeatEq, Causal.HeatMetrics.not_determinedByPast_minkowskiForm, Causal.HeatMetrics.minkowskiForm_isSolution}\admitted{two points are proved here, and not in Lean: that the solutions which the heat kernel gives stay Lorentzian, and that the half-lines along which $t$ is constant dominate this equation; for functions, the second one is in Lean (Example \ref{ex:heat-horizontal})}
+Let $n\geq1$. On the open sets of $\R\times\R^n$, with the coordinates $(x^0,\dots,x^n)=(t,x)$, consider the Lorentzian metrics $g=(g_{\mu\nu})$ of class $C^\infty$ such that
+$$\partial_tg_{\mu\nu}=\sum_{i=1}^n\partial_i^2g_{\mu\nu}\quad\text{for all }\mu,\nu .$$
+
+\emph{The solutions stay Lorentzian, and their light is not too fast.} Let $0<a\leq b$, and let $K$ be the set of the symmetric matrices $(m_{\mu\nu})$ with $m_{00}\leq-a$, $\sum_{i,j}m_{ij}y_iy_j\geq a\abs y^2$ for all $y\in\R^n$, and $\abs{m_{\mu\nu}}\leq b$ for all $\mu$ and $\nu$. This set is convex and closed, and its elements have the signature of a Lorentzian metric, because they are positive on a hyperplane and negative on a vector. So let the initial condition at the time $0$ be a continuous map from $\R^n$ to $K$. The solution which the heat kernel gives is of class $C^\infty$ on $]0,+\infty[\,\times\R^n$, and has this condition as its limit when $t\to0$. At each event it is a mean of initial values, so it has its values in $K$. A causal vector $(\tau,y)$ of such a metric satisfies $a\abs y^2\leq b\tau^2+2nb\abs\tau\abs y$, so $\abs y\leq L\abs\tau$, where $L$ depends only on $a$, $b$ and $n$. So, for the time orientation $\partial_t$, the speed of light is at most $L$, and each slice $\{t=c\}$, $c>0$, is a Cauchy surface of $]0,+\infty[\,\times\R^n$ for $\mathscr C_g$ (Theorem \ref{thm:slab} (2), with $\lambda=L$ and $\omega=1$).
+
+\emph{They are not determined by the light.} The heat kernel is positive. If we add to $g_{11}$, at the time $0$, a function which is non-negative, continuous, with compact support, and not zero, then $g_{11}$ changes at every event with $t>0$, however far it is. So the value of $g$ at $(t,x)$ depends on the whole initial condition, although the light which arrives at $(t,x)$ comes from points at distance at most $Lt$ from $x$. We can say it with Definition \ref{def:determined}. Let $\eta=-dt^2+\abs{dx}^2$, which is a solution, and let $h$ be a solution of class $C^\infty$ of the equation of heat on $\R^2$, equal to $0$ for $t\leq0$ and not equal to $0$ on any neighbourhood of $(0,0)$ (Example \ref{ex:heat-dominated}). Then $\eta+h(t,x^1)\,(dx^1)^2$ is a solution near $(0,0)$, which is equal to $\eta$ near each event with $t<0$, and is not equal to $\eta$ near $(0,0)$. So $\eta$ is not determined by the past, for its light cones or for any causality along which $t$ increases strictly. Other causalities dominate this equation: those of the half-lines along which $t$ is constant (Example \ref{ex:heat-horizontal}, for each component). None of them is the causality of the metrics.
+\end{illustration}
+
+So one has to look at the equation. In the next theorem its terms of highest order are $\sum g^{\alpha\beta}\partial_\alpha\partial_\beta$, where $g$ is the unknown metric: this is the Laplacian of $g$, up to terms of order $1$. \emph{The equation uses the metric to propagate the metric.}
+
+\begin{structural}
+\begin{theorem}[The light cones of the unknown]\label{thm:metric-waves}\lean{Lorentz.WaveSystem.dominates_of_contDiffOn_values, Lorentz.WaveSystem.dominates, Lorentz.WaveSystem.metric_dominates}
+Let $M$ be an open set of $\R^{1+n}$ and $m\geq1$. Let $G$ be a map of class $C^1$ from an open set $Z$ of $\R^m$ to the symmetric matrices $(G^{\alpha\beta})_{0\leq\alpha,\beta\leq n}$ of Lorentzian signature, and $F:M\times Z\times\mathscr L(\R^{1+n},\R^m)\to\R^m$ a map of class $C^1$, where $\mathscr L(\R^{1+n},\R^m)$ is the space of linear maps. For an open set $U$ of $M$, let $\mathrm{Sol}(U)$ be the set of the maps $u:U\to Z$ of class $C^2$ such that
+$$\sum_{\alpha,\beta}G^{\alpha\beta}(u)\,\partial_\alpha\partial_\beta u=F(x,u,du).$$
+Let $u\in\mathrm{Sol}(M)$, and let $g$ be the metric on $M$ whose inverse matrix at $x$ is $G(u(x))$. Assume that $g$ has a time orientation. Then the causality of $g$ dominates the equation at $u$ (Definition \ref{def:dominating}).
+\end{theorem}
+\end{structural}
+\begin{proof} Let $v$ be another solution near an event, and $w=v-u$. Then
+$$\sum_{\alpha,\beta}G^{\alpha\beta}(u)\,\partial_\alpha\partial_\beta w=F(x,v,dv)-F(x,u,du)-\sum_{\alpha,\beta}\bigl(G^{\alpha\beta}(v)-G^{\alpha\beta}(u)\bigr)\partial_\alpha\partial_\beta v .$$
+As $v$ is of class $C^2$, and $F$ and $G$ of class $C^1$, the norm of the right-hand side is at most $K(\norm w+\norm{dw})$ near this event. So the coefficients of $w$ are those of a linear wave equation for the metric $g$, which is of class $C^1$ because $G$ is of class $C^1$ and $u$ of class $C^2$, and there is no other term of order $2$: the components of $w$ are only coupled by terms of order at most $1$. This is what the proof of Theorem \ref{thm:linear-waves} uses, in Section \ref{sec:energy}: the energy is the sum of those of the components, and Lemma \ref{lem:energy} asks only for this inequality. The proof is the same if $G$ is a function of $x$, $u$ and $du$: as $u$ is of class $C^2$, $g$ is still of class $C^1$.
+\end{proof}
+
+\begin{illustration}[The curvature is a Laplacian]{Why gravity goes along the light cones.}\label{ex:ricci}\lean{Lorentz.WaveSystem.metric_dominates, Lorentz.WaveSystem.metricEquation_isSolution_iff}\admitted{the formula for the curvature is classical, and is not in Lean; what is in Lean is that the light cones of $g$ dominate the equation $\sum g^{\alpha\beta}\partial_\alpha\partial_\beta g_{\mu\nu}=F_{\mu\nu}(x,g,\partial g)$ at $g$}
+In coordinates $x^\mu$ such that $\Box_gx^\mu=0$ for all $\mu$, the Ricci curvature is
+$$\operatorname{Ric}(g)_{\mu\nu}=-\frac12\sum_{\alpha,\beta}g^{\alpha\beta}\,\partial_\alpha\partial_\beta g_{\mu\nu}+Q_{\mu\nu}(g,\partial g),$$
+where $Q_{\mu\nu}(g,\partial g)$ has no second derivative. So if an equation gives $\operatorname{Ric}(g)$ as a function of class $C^1$ of $x$, $g$ and $\partial g$, it has in these coordinates the form of Theorem \ref{thm:metric-waves}, where $u$ is $g$ and $G(u)$ its inverse. The hyperbolic structure comes from the operator of curvature, and its cones are those of the unknown. In the equation of heat of Example \ref{ex:heat-metrics}, the Laplacian was that of a fixed metric of $\R^n$, and it did not contain $\partial_t^2$.
+\end{illustration}
 
 \subsection{Which causality?}\label{sec:which}
 
-Let $M$ be a manifold with a solution $s$ of an equation, which contains a metric $g$ with a time orientation: $s$ may be $g$ alone, or $g$ with matter fields. There are two causalities on $M$.
+Let $M$ be a manifold with a solution $s$ of an equation, which contains a metric $g$ with a time orientation: $s$ may be $g$ alone, or $g$ with matter fields. There are two causalities to consider on $M$. They are the same if Theorem \ref{thm:metric-waves} applies to the equation of $s$; if not, they may be different.
 \begin{itemize}
 \item $\mathscr C_g$ is that of the light cones of $g$ (Definition \ref{def:metric}). It says where an observer can go.
 \item $\mathscr C_s$ is one for which $s$ is determined by the past and by the future. It says what has to be known in order to know the solution. For an equation on a fixed space, this is Definition \ref{def:determined}. An equation which determines $g$ only up to a change of coordinates, as Einstein's equation, never satisfies this definition: the image of $g$ by a diffeomorphism which is the identity just before $p$, and not near $p$, is another solution. For such an equation, the definition is applied after a choice of coordinates which makes it hyperbolic (Example \ref{ex:einstein}); without coordinates, it is replaced by the restart (Definition \ref{def:restart}), where the solutions are compared by isometries.
@@ -66,12 +101,12 @@ Reall finds this for theories of gravity whose equations are of second order. He
 
 \subsection{The known cases}\label{sec:cases}
 
-\begin{illustration}[Einstein's equation in vacuum]{One causality.}\label{ex:einstein}\lean{Lorentz.vacuum_exists_isUniversal}
-In well-chosen coordinates, the equation $\operatorname{Ric}(g)=0$ is a system of wave equations for the metric $g$ itself. So $\mathscr C_s=\mathscr C_g$, and Example \ref{ex:vacuum} gives the maximal Cauchy extension. For the coordinates themselves one is free. One may choose them by an equation which has other cones, as in \cite{KR}: these cones are those of the choice, and carry no signal.
+\begin{illustration}[Einstein's equation in vacuum]{One causality.}\label{ex:einstein}\lean{Lorentz.vacuum_exists_isUniversal}\admitted{the maximal extension is in Lean; that the equation is a system of wave equations in the coordinates of Example \ref{ex:ricci} is classical, and not in Lean}
+In the coordinates of Example \ref{ex:ricci}, the equation $\operatorname{Ric}(g)=0$ is a system of wave equations for the metric $g$ itself, and Theorem \ref{thm:metric-waves} applies. So $\mathscr C_s=\mathscr C_g$, and Example \ref{ex:vacuum} gives the maximal Cauchy extension. For the coordinates themselves one is free. One may choose them by an equation which has other cones, as in \cite{KR}: these cones are those of the choice, and carry no signal.
 \end{illustration}
 
 \begin{illustration}[The $f(R)$ theory]{Two metrics, and one causality.}\label{ex:fR}\admitted{the theorem quoted is \cite[Theorem 1.1]{LM}; that conformal metrics have the same causality is Definition \ref{def:metric}}
-In the $f(R)$ theory, the scalar curvature $R$ of the metric in Einstein's action is replaced by $f(R)$, where $f$ is a function with $f'>0$ and $f''>0$ near $0$. The equation is of fourth order in $g$. LeFloch and Ma study it with the metric $g^\dagger=f'(R)\,g$, for which it becomes a system of wave equations of second order, with $f'(R)$ as one more unknown. As $g^\dagger$ is a positive multiple of $g$, the two metrics have the same light cones: $\mathscr C_{g^\dagger}=\mathscr C_g$, and it is that of the equation. They prove that asymptotically flat initial data, with a scalar field as matter, have one maximal globally hyperbolic development. For the causality, one does not have to ask which of the two metrics is the physical one. For the matter one has to: the theorem is for matter coupled to $g$, and they say that with the coupling to $g^\dagger$ the initial value problem is ill-defined.
+In the $f(R)$ theory, the scalar curvature $R$ of the metric in Einstein's action is replaced by $f(R)$, where $f$ is a function with $f'>0$ and $f''>0$ near $0$. The equation is of fourth order in $g$. LeFloch and Ma study it with the metric $g^\dagger=f'(R)\,g$. In the coordinates of Example \ref{ex:ricci} for $g^\dagger$, it becomes a system of wave equations of second order, whose unknowns are $g^\dagger$, $f'(R)$ and the matter field. In each equation, the terms of highest order are the Laplacian of $g^\dagger$; so the light cones of $g^\dagger$ are those of the equation, for the reason of Theorem \ref{thm:metric-waves}. As $g^\dagger$ is a positive multiple of $g$, the two metrics have the same light cones: $\mathscr C_{g^\dagger}=\mathscr C_g$. They prove that asymptotically flat initial data, with a scalar field as matter, have one maximal globally hyperbolic development. For the causality, one does not have to ask which of the two metrics is the physical one. For the matter one has to: the theorem is for matter coupled to $g$, and they say that with the coupling to $g^\dagger$ the initial value problem is ill-defined.
 \end{illustration}
 
 \begin{illustration}[A fluid]{Slower than light.}\label{ex:fluid}\admitted{a description; no theorem}
@@ -91,6 +126,7 @@ A metric which is only continuous has a causality (Chapter~\ref{ch:constructions
 \textbf{equation} & \textbf{$\mathscr C_s$ and $\mathscr C_g$} & \textbf{the maximal Cauchy extension is globally hyperbolic for its light cones}\\[2pt]\hline\\[-8pt]
 Einstein in vacuum & the same & yes\\
 $f(R)$ & the same & yes\\
+heat, on metrics & $\mathscr C_s$: none with $t$ increasing & the question has no meaning\\
 a wave faster than light & $\mathscr C_g$ is slower & yes (Theorem \ref{thm:two})\\
 a fluid on a given spacetime & $\mathscr C_s$ is slower & not always (Example \ref{ex:slow})\\
 Lovelock, Horndeski & no comparison is known & not known
@@ -99,17 +135,17 @@ Lovelock, Horndeski & no comparison is known & not known
 
 \subsection{Exercises and solutions}\label{sec:exo-two}
 
-\begin{exercise}[Time functions of two causalities]\label{ex:two-clocks} Let $\mathscr C$ be slower than $\mathscr C'$ on $M$. Is a strict Cauchy time function for $\mathscr C'$ one for $\mathscr C$? And conversely? Why \enquote{strict}?
+\begin{exercise}[Time functions of two causalities]\label{ex:two-clocks} Let $\mathscr C$ be slower than $\mathscr C'$ on $M$. Is a Cauchy time function for $\mathscr C'$ one for $\mathscr C$? And conversely?
 \end{exercise}
 
-\solution{ex:two-clocks} Under the hypotheses of Lemma \ref{lem:nested-curves}, yes: it is strict for $\mathscr C$ by Theorem \ref{thm:two} (1), and an inextensible curve for $\mathscr C$ is one for $\mathscr C'$. If it is not strict, it may be constant between $x$ and $y$ with $x\ll y$ for $\mathscr C$, because \enquote{slower} says nothing of $\ll$. The converse is false. In Example \ref{ex:slow}, $D$ has a Cauchy time function for $\mathscr C_c$, by Corollary \ref{cor:geroch}. For the light it has none, since it is not globally hyperbolic, and Corollary \ref{cor:geroch} (2) applies to $\Mink1$ and its open sets.
+\solution{ex:two-clocks} Under the hypotheses of Lemma \ref{lem:nested-curves}, yes. To be continuous and open does not depend on the causality, a function which increases along $\leq'$ increases along $\leq$, and an inextensible curve for $\mathscr C$ is one for $\mathscr C'$. If it is strict for $\mathscr C'$, it is strict for $\mathscr C$. The converse is false. In Example \ref{ex:slow}, $D$ has a Cauchy time function for $\mathscr C_c$, by Corollary \ref{cor:geroch}. For the light it has none, since it is not globally hyperbolic, and Corollary \ref{cor:geroch} (2) applies to $\Mink1$ and its open sets.
 
 \subsection*{Notes for the author on Chapter~\ref{ch:two}}
 
 \begin{forauthor} This page is not part of the notes. You asked for it on 2026-12-31.
 \begin{itemize}
-\item \emph{What is proved.} Theorem \ref{thm:two} and Example \ref{ex:slow}. The cases of Section \ref{sec:cases} are quoted, or described.
-\item \emph{LeFloch and Ma.} In the $f(R)$ theory the two causalities coincide, because the two metrics are conformal. Their theorem is stated for $g$, and proved with $g^\dagger$. Did you think of another point in this paper, where the causalities would differ?
+\item \emph{Your answer of 2027-01-01} is now the beginning of the chapter: a field of metrics always has a causality; that it is the one of the equation is a theorem (Theorem \ref{thm:metric-waves}), and the equation of heat is the example where it is false.
+\item \emph{What is proved.} Theorems \ref{thm:metric-waves} and \ref{thm:two} and the domains of Example \ref{ex:slow}, in Lean; Example \ref{ex:heat-metrics} too, except that the solutions given by the heat kernel stay Lorentzian, which is proved here. The form of the curvature in the coordinates of Example \ref{ex:ricci} is quoted. The cases of Section \ref{sec:cases} are quoted, or described.
 \item \emph{What would be new:} a maximal extension for a theory with two causalities which one does not know how to compare, by Theorem \ref{thm:cbg} for $\mathscr C_s$. What is missing is the local uniqueness, which is analysis.
 \end{itemize}
 \end{forauthor}

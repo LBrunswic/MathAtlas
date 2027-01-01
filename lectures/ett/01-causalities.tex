@@ -1,7 +1,7 @@
 \section{Causalities}\label{ch:causalities}
 
 \begin{spine}{What do we have to know of the relation \enquote{$x$ can act on $y$}, so that causal arguments are possible, and can be checked on small open sets?}
-\item A \emph{causality} is two relations on each open set, with four axioms (Definition \ref{def:causality}). The fourth one, \emph{gluing}, says that a relation can be cut into small ones.
+\item A \emph{causality} is one relation on each open set, with three axioms (Definition \ref{def:causality}). The third one, \emph{gluing}, says that a relation can be cut into small ones.
 \item The causalities on the open sets of a space form a sheaf: they can be glued, in one way (Theorem \ref{thm:gluing}).
 \end{spine}
 
@@ -11,14 +11,12 @@
 
 \begin{structural}
 \begin{definition}[Causality]\label{def:causality}
-Let $M$ be a topological space. A \defn{causality} $\mathscr C$ on $M$ is a family $(\leq_U,\ll_U)$, indexed by the open sets $U$ of $M$, where $\leq_U$ and $\ll_U$ are two binary relations on the set $U$, such that, for every open set $U$ of $M$:
+Let $M$ be a topological space. A \defn{causality} $\mathscr C$ on $M$ is a family $(\leq_U)$, indexed by the open sets $U$ of $M$, where $\leq_U$ is a binary relation on the set $U$, such that, for every open set $U$ of $M$:
 \begin{itemize}
-\item \textbf{(order)} $\leq_U$ is reflexive and transitive, $\ll_U$ is transitive, and for all $x,y\in U$, if $x\ll_Uy$ then $x\leq_Uy$;
-\item \textbf{(openness)} for every $x\in U$, the sets $\{y\in U:x\ll_Uy\}$ and $\{y\in U:y\ll_Ux\}$ are open;
-\item \textbf{(monotonicity)} for every open set $V\subset U$ and all $x,y\in V$, if $x\leq_Vy$ then $x\leq_Uy$, and if $x\ll_Vy$ then $x\ll_Uy$;
+\item \textbf{(order)} $\leq_U$ is reflexive and transitive;
+\item \textbf{(monotonicity)} for every open set $V\subset U$ and all $x,y\in V$, if $x\leq_Vy$ then $x\leq_Uy$;
 \item \textbf{(gluing)} for every family $(O_i)_{i\in I}$ of open sets of $M$ with $U\subset\bigcup_{i\in I}O_i$, and all $x,y\in U$ with $x\leq_Uy$, there are an integer $N\geq1$, points $x_0,\dots,x_N$ of $U$ and indices $i_1,\dots,i_N\in I$ such that
-$$x_0=x,\qquad x_N=y\mean{and}x_{k-1}\leq_{U\cap O_{i_k}}x_k\quad\text{for }k=1,\dots,N;$$
-and the same holds with $\ll$ in place of $\leq$, in the hypothesis and in the conclusion.
+$$x_0=x,\qquad x_N=y\mean{and}x_{k-1}\leq_{U\cap O_{i_k}}x_k\quad\text{for }k=1,\dots,N.$$
 \end{itemize}
 \end{definition}
 \begin{definition}[Topological spacetime]\label{def:spacetime}
@@ -26,41 +24,36 @@ A \defn{topological spacetime} is a pair $(M,\mathscr C)$, where $M$ is a Hausdo
 \end{definition}
 \end{structural}
 
-The points of a spacetime are also called \emph{events}. We read $x\leq_Uy$ as \enquote{$x$ can act on $y$ inside $U$}, and $x\ll_Uy$ as \enquote{$x$ can act on $y$ inside $U$, slower than light}. There is one relation for each open set because a signal may have to leave $U$ to go from $x$ to $y$, although both are in $U$ (Example \ref{ex:mink}). The relation $\ll$ is
-not asked to be reflexive, and usually is not.
+The points of a spacetime are also called \emph{events}. We read $x\leq_Uy$ as \enquote{$x$ can act on $y$ inside $U$}. There is one relation for each open set because a signal may have to leave $U$ to go from $x$ to $y$, although both are in $U$ (Example \ref{ex:mink}). It is usual to take two relations as primitive, \enquote{can act on} and \enquote{can act on, slower than light}. Here the second one is not a part of the definition; it is an additional datum, as the time-like curves of a metric, and Section \ref{sec:induced} compares it with what the first one induces.
 
-\emph{The fourth axiom makes the theory local}: with the other axioms, it says that the relations of $U$ are exactly the chains of relations of the $U\cap O_i$, however fine the cover. One could ask for the first three axioms only (Exercise \ref{ex:transparent}). But all the constructions of this course are local, and locality is what makes it possible to check a hypothesis near each point.
+\emph{The third axiom makes the theory local}: with the other axioms, it says that the relations of $U$ are exactly the chains of relations of the $U\cap O_i$, however fine the cover. One could ask for the first two axioms only (Exercise \ref{ex:transparent}). But all the constructions of this course are local, and locality is what makes it possible to check a hypothesis near each point.
 
 In the gluing axiom, $x_0,\dots,x_N$ is a \emph{chain} from $x$ to $y$ for the relation \enquote{there is $i\in I$ with $z\leq_{U\cap O_i}z'$}. The $N$ relations between $x_{k-1}$ and $x_k$ are its \emph{steps}.
 
 \begin{structural}
 \begin{definition}[Futures and pasts]\label{def:future}
-Let $\mathscr C=(\leq_U,\ll_U)$ be a causality on $M$, let $U$ be an open set of $M$, and $A\subset U$. The \defn[future!causal]{causal future}, the \defn[future!chronological]{chronological future}, the \defn[past!causal]{causal past} and the \defn[past!chronological]{chronological past} of $A$ in $U$ are
-$$\begin{aligned}
-\Jp U(A)&=\{y\in U:\exists\,x\in A,\ x\leq_Uy\},&\qquad\Ip U(A)&=\{y\in U:\exists\,x\in A,\ x\ll_Uy\},\\
-\Jm U(A)&=\{y\in U:\exists\,x\in A,\ y\leq_Ux\},&\Ii U(A)&=\{y\in U:\exists\,x\in A,\ y\ll_Ux\}.
-\end{aligned}$$
-For $x\in U$ we write $\Jp U(x)$ for $\Jp U(\{x\})$, and in the same way for the three others. For $U=M$ we write $\leq$, $\ll$, $\Jp{}$, $\Ip{}$, $\Jm{}$, $\Ii{}$ for $\leq_M$, $\ll_M$, $\Jp M$, $\Ip M$, $\Jm M$, $\Ii M$.
+Let $\mathscr C=(\leq_U)$ be a causality on $M$, let $U$ be an open set of $M$, and $A\subset U$. The \defn[future]{future} and the \defn[past]{past} of $A$ in $U$ are
+$$\Jp U(A)=\{y\in U:\exists\,x\in A,\ x\leq_Uy\}\mean{and}\Jm U(A)=\{y\in U:\exists\,x\in A,\ y\leq_Ux\}.$$
+For $x\in U$ we write $\Jp U(x)$ for $\Jp U(\{x\})$ and $\Jm U(x)$ for $\Jm U(\{x\})$. For $U=M$ we write $\leq$, $\Jp{}$ and $\Jm{}$ for $\leq_M$, $\Jp M$ and $\Jm M$.
 \end{definition}
 \begin{definition}[Induced causality, opposite causality]\label{def:induced}
-Let $\mathscr C=(\leq_U,\ll_U)$ be a causality on $M$.
+Let $\mathscr C=(\leq_U)$ be a causality on $M$.
 \begin{assertions}
-\item Let $W$ be an open set of $M$. The causality \defn[causality!induced]{induced} by $\mathscr C$ on $W$ is the family $\mathscr C_{|W}=(\leq_V,\ll_V)$ indexed by the open sets $V$ of $W$, that is, by the open sets $V$ of $M$ with $V\subset W$.
-\item The \defn[causality!opposite]{opposite} causality of $\mathscr C$ is the family $(\leq^{op}_U,\ll^{op}_U)$ indexed by the open sets $U$ of $M$, where, for all $x,y\in U$, $x\leq^{op}_Uy$ if and only if $y\leq_Ux$, and $x\ll^{op}_Uy$ if and only if $y\ll_Ux$.
+\item Let $W$ be an open set of $M$. The causality \defn[causality!induced]{induced} by $\mathscr C$ on $W$ is the family $\mathscr C_{|W}=(\leq_V)$ indexed by the open sets $V$ of $W$, that is, by the open sets $V$ of $M$ with $V\subset W$.
+\item The \defn[causality!opposite]{opposite} causality of $\mathscr C$ is the family $(\leq^{op}_U)$ indexed by the open sets $U$ of $M$, where, for all $x,y\in U$, $x\leq^{op}_Uy$ if and only if $y\leq_Ux$.
 \end{assertions}
 \end{definition}
 \begin{definition}[Isomorphisms]\label{def:isomorphism}
-Let $(\leq_U,\ll_U)$ be a causality on $M$, and $(\leq'_{U'},\ll'_{U'})$ a causality on a topological space $M'$.
+Let $(\leq_U)$ be a causality on $M$, and $(\leq'_{U'})$ a causality on a topological space $M'$.
 \begin{assertions}
 \item An \defn[isomorphism of causalities]{isomorphism} from $M$ to $M'$ is a homeomorphism $f:M\to M'$ such that, for every open set $U$ of $M$ and all $x,y\in U$,
-$$x\leq_Uy\iff f(x)\leq'_{f(U)}f(y)\mean{and}x\ll_Uy\iff f(x)\ll'_{f(U)}f(y).$$
+$$x\leq_Uy\iff f(x)\leq'_{f(U)}f(y).$$
 \item A \defn[isomorphism of causalities!local]{local isomorphism} from $M$ to $M'$ is a map $f:M\to M'$ such that each point of $M$ has an open neighbourhood $V$ for which $f(V)$ is an open set of $M'$, and the map $V\to f(V)$, $x\mapsto f(x)$, is an isomorphism, for the causalities induced on $V$ and on $f(V)$.
 \end{assertions}
 \end{definition}
 \end{structural}
 
-The induced and the opposite families are causalities: each axiom for them is the same axiom for $\mathscr C$, on the open sets contained in $W$, or with the roles of $x$ and $y$ exchanged. An injective local isomorphism is an isomorphism onto its image, which is open: by the gluing axiom, the relations of an open set are the chains of relations of its small open sets. When we speak of a property of an open set $W$ of $M$, it is for the induced causality. The past for $\mathscr C$ is the future for the opposite causality: by \defn{time reversal}, a statement on the future gives one on the past, and we prove only one of the
-two. The set $\Ip U(A)$ is open, as the union of the sets $\Ip U(x)$, $x\in A$, and it is contained in $\Jp U(A)$.
+The induced and the opposite families are causalities: each axiom for them is the same axiom for $\mathscr C$, on the open sets contained in $W$, or with the roles of $x$ and $y$ exchanged. An injective local isomorphism is an isomorphism onto its image, which is open: by the gluing axiom, the relations of an open set are the chains of relations of its small open sets. When we speak of a property of an open set $W$ of $M$, it is for the induced causality. The past for $\mathscr C$ is the future for the opposite causality: by \defn{time reversal}, a statement on the future gives one on the past, and we prove only one of the two.
 
 \subsection{A first family: static spacetimes}\label{sec:static}
 
@@ -70,31 +63,24 @@ The causality of Minkowski space says that a signal has a speed at most $1$. Thi
 A metric space $X$ is \defn[metric space!geodesic]{geodesic} if, for all $x,x'\in X$, there is a map $\gamma:[0,1]\to X$ with $\gamma(0)=x$, $\gamma(1)=x'$ and $d(\gamma(u),\gamma(v))=\abs{u-v}\,d(x,x')$ for all $u,v\in[0,1]$.
 \end{definition}
 \begin{definition}[Static spacetime]\label{def:static}
-Let $X$ be a separable geodesic metric space, and let $\R\times X$ have the product topology. Its points are written $(t,x)$, the \emph{time} and the \emph{position}. For an open set $U$ of $\R\times X$, and $p=(t,x)$ and $q=(t',x')$ in $U$:
-\begin{assertions}
-\item $p\leq_Uq$ if $t\leq t'$ and if there is a $1$-Lipschitz map $\xi:[t,t']\to X$ with $\xi(t)=x$, $\xi(t')=x'$, and $(s,\xi(s))\in U$ for all $s\in[t,t']$;
-\item $p\ll_Uq$ if $t<t'$ and if there are $k\in[0,1[$ and a $k$-Lipschitz map $\xi:[t,t']\to X$ with the same three properties.
-\end{assertions}
-The space $\R\times X$ with the family $(\leq_U,\ll_U)$ is a \defn[spacetime!static]{static spacetime}. For $X=\R^n$, with the Euclidean distance, it is \defn{Minkowski space} $\Mink n$.
+Let $X$ be a separable geodesic metric space, and let $\R\times X$ have the product topology. Its points are written $(t,x)$, the \emph{time} and the \emph{position}. For an open set $U$ of $\R\times X$, and $p=(t,x)$ and $q=(t',x')$ in $U$, we write $p\leq_Uq$ if $t\leq t'$ and if there is a $1$-Lipschitz map $\xi:[t,t']\to X$ with $\xi(t)=x$, $\xi(t')=x'$, and $(s,\xi(s))\in U$ for all $s\in[t,t']$. The space $\R\times X$ with the family $(\leq_U)$ is a \defn[spacetime!static]{static spacetime}. For $X=\R^n$, with the Euclidean distance, it is \defn{Minkowski space} $\Mink n$.
 \end{definition}
 
-\begin{proposition}\label{prop:static}\lean{Causal.staticCausality, Causal.staticCausality.le_top_iff, Causal.staticCausality.lt_top_iff, Causal.minkowski}
+\begin{proposition}\label{prop:static}\lean{Causal.staticCausality, Causal.staticCausality.le_top_iff, Causal.minkowski}
 Let $X$ be a separable geodesic metric space.
 \begin{assertions}
-\item The relations $\leq_U$ and $\ll_U$ form a causality on $\R\times X$.
-\item On the whole space, $(t,x)\leq(t',x')$ if and only if $d(x,x')\leq t'-t$, and $(t,x)\ll(t',x')$ if and only if $d(x,x')<t'-t$.
+\item The relations $\leq_U$ form a causality on $\R\times X$.
+\item On the whole space, $(t,x)\leq(t',x')$ if and only if $d(x,x')\leq t'-t$.
 \end{assertions}
 \end{proposition}
-\begin{proof} (2) If $p\leq q$, the position is a $1$-Lipschitz function of the time, so it moves by at most $t'-t$; if $p\ll q$, by at most $k(t'-t)<t'-t$. Conversely, if $t<t'$, a shortest path run at constant speed from $x$ to $x'$ is a map with Lipschitz constant $d(x,x')/(t'-t)$. If $t=t'$, then $x=x'$.
+\begin{proof} (2) If $p\leq q$, the position is a $1$-Lipschitz function of the time, so it moves by at most $t'-t$. Conversely, if $t<t'$, a shortest path run at constant speed from $x$ to $x'$ is a map with Lipschitz constant $d(x,x')/(t'-t)$. If $t=t'$, then $x=x'$.
 
-(1) \emph{Order} and \emph{monotonicity} are clear: we put two graphs end to end, and the constant is the larger of the two.
+(1) \emph{Order} and \emph{monotonicity} are clear: we put two graphs end to end.
 
 \emph{Gluing.} Let $(O_i)_{i\in I}$ be a cover of $U$, and let $c:s\mapsto(s,\xi(s))$ go from $p$ to $q$ in $U$. The open sets $c^{-1}(O_i)$ cover the compact interval $[t,t']$. So there is a subdivision of $[t,t']$ such that $c$ sends each of its intervals into one of the $U\cap O_i$, and the images of its points form the chain.
-
-\emph{Openness.} Let $p\ll_Uq$, let $B(q,3\eta)\subset U$, for the distance $\max(\abs{s-s'},d)$, and let $m\in B(q,\eta)$ be a point of the graph strictly between $p$ and $q$. By (2) $m\ll q'$ for all $q'$ close to $q$. The shortest path which joins them stays in $B(q,3\eta)$ if $q'\in B(q,\eta)$. Hence $p\ll_Um\ll_Uq'$. The past is similar.
 \end{proof}
 
-\begin{illustration}[A wall]{Why there is one relation for each open set.}\label{ex:mink}\lean{Causal.minkowski, Causal.minkowski_le_top_iff, Causal.minkowski_lt_top_iff}
+\begin{illustration}[A wall]{Why there is one relation for each open set.}\label{ex:mink}\lean{Causal.minkowski, Causal.minkowski_le_top_iff}
 On $\Mink n$, $(t,x)\leq(t',x')$ means $\norm{x'-x}\leq t'-t$: the future of $p$ is a cone. If a wall is removed, as in the figure, $q$ is still in the cone of $p$, but no signal can go from $p$ to $q$ in the open set $U$ which is left. So $p\leq q$, and not $p\leq_Uq$.
 \begin{lecfigure}
 \begin{tikzpicture}[scale=0.85]
@@ -107,8 +93,10 @@ On $\Mink n$, $(t,x)\leq(t',x')$ means $\norm{x'-x}\leq t'-t$: the future of $p$
 \end{lecfigure}
 \end{illustration}
 
-\begin{illustration}[Two lines]{The smallest spacetimes.}\label{ex:lines}\lean{Causal.timelikeLine, Causal.lightlikeLine}
-On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U$. With $x\ll_Uy$ if moreover $x<y$, we obtain the \defn[line!time-like]{time-like line}: this is the static spacetime over a point. With $\ll_U$ empty, we obtain the \defn[line!light-like]{light-like line}: a ray of light, along which nothing goes slower than light. In both, gluing comes from the compactness of $[x,y]$.
+\begin{illustration}[The line]{The smallest spacetime. There is no time where there is no space.}\label{ex:lines}\lean{Causal.timelikeLine, Causal.lightlikeLine, Causal.timelikeLine_le_eq_lightlikeLine_le}
+On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U$. This is the static spacetime over a point; gluing comes from the compactness of $[x,y]$. We call it the \defn{line}.
+
+It is the history of a particle which stays at one place. It is also a ray of light in a static spacetime: the relations between its events are the same. Nothing in this spacetime distinguishes the two. To say that one of them is \enquote{slower than light}, one has to compare it with what goes on beside it, and beside it there is nothing. We do not take this for a defect of the definition. It agrees with an interpretation of time, as an exchange of information between events \emph{across space}. To measure the time which has passed, one builds an instrument, and it needs some space: two mirrors between which a particle goes back and forth, or an atom which passes between two energy levels by emitting and absorbing a photon. On the line there is an order, and no duration: many functions increase along it, and the relation prefers none of them.
 \end{illustration}
 
 \subsection{Gluing}\label{sec:gluing}
@@ -125,27 +113,23 @@ Let $M$ be a topological space. The presheaf $\mathcal C$ is a \defn[sheaf of ca
 \end{assertions}
 \end{theorem}
 \end{structural}
-\begin{proof} (1) Let $\leq$ and $\leq'$ be the first relations of $\mathscr C$ and $\mathscr C'$, and let $x\leq_Uy$, where $U\subset W$ is open. By the gluing axiom there is a chain from $x$ to $y$ with steps $z\leq_{U\cap O_i}z'$. Since $U\cap O_i\subset O_i$, these are also steps $z\leq'_{U\cap O_i}z'$, hence $z\leq'_Uz'$ by monotonicity, and $x\leq'_Uy$ by transitivity. The proof for $\ll$ is the same, and we exchange
-$\mathscr C$ and $\mathscr C'$.
+\begin{proof} (1) Let $\leq$ and $\leq'$ be the relations of $\mathscr C$ and $\mathscr C'$, and let $x\leq_Uy$, where $U\subset W$ is open. By the gluing axiom there is a chain from $x$ to $y$ with steps $z\leq_{U\cap O_i}z'$. Since $U\cap O_i\subset O_i$, these are also steps $z\leq'_{U\cap O_i}z'$, hence $z\leq'_Uz'$ by monotonicity, and $x\leq'_Uy$ by transitivity. We exchange $\mathscr C$ and $\mathscr C'$.
 
-(2) Let $\leq^i$, $\ll^i$ be the relations of $\mathscr C_i$. The gluing axiom leaves no choice: for $U\subset W$ open, we write $x\leq_Uy$ if there is a chain from $x$ to $y$ with steps $z\leq^i_{U\cap O_i}z'$, $i\in I$, and we define $\ll_U$ in the same way.
+(2) Let $\leq^i$ be the relations of $\mathscr C_i$. The gluing axiom leaves no choice: for $U\subset W$ open, we write $x\leq_Uy$ if there is a chain from $x$ to $y$ with steps $z\leq^i_{U\cap O_i}z'$, $i\in I$.
 
-\emph{Order, monotonicity.} Chains can be put end to end; each point of $U$ is in some $O_i$, which gives reflexivity. The other properties hold for the steps, hence for the chains.
+\emph{Order, monotonicity.} Chains can be put end to end; each point of $U$ is in some $O_i$, which gives reflexivity. Monotonicity holds for the steps, hence for the chains.
 
-\emph{Openness.} Let $x\ll_Uy$, and let $z\ll^i_{U\cap O_i}y$ be the last step of a chain. Then $x\ll_Uy'$ for all $y'$ in the open set $\{y':z\ll^i_{U\cap O_i}y'\}$, which contains $y$.
+\emph{The causality induced on $O_j$ is $\mathscr C_j$.} Let $U\subset O_j$. A relation $x\leq^j_Uy$ is a chain with one step. Conversely, a step $z\leq^i_{U\cap O_i}z'$ takes place in $O_i\cap O_j$, where $\mathscr C_i$ and $\mathscr C_j$ agree. So $z\leq^j_{U\cap O_i}z'$, hence $z\leq^j_Uz'$, and a chain from $x$ to $y$ gives $x\leq^j_Uy$.
 
-\emph{The causality induced on $O_j$ is $\mathscr C_j$.} Let $U\subset O_j$. A relation $x\leq^j_Uy$ is a chain with one step. Conversely, a step $z\leq^i_{U\cap O_i}z'$ takes place in $O_i\cap O_j$, where $\mathscr C_i$ and $\mathscr C_j$ agree. So $z\leq^j_{U\cap O_i}z'$, hence $z\leq^j_Uz'$, and a chain from $x$ to $y$ gives
-$x\leq^j_Uy$. The same holds for $\ll$.
-
-\emph{Gluing.} Let $(W_a)_{a\in A}$ be a cover of $U$. It suffices to cut one step $z\leq^i_{U\cap O_i}z'$. The gluing axiom for $\mathscr C_i$ and the cover of $U\cap O_i$ by the $W_a\cap O_i$ gives a chain with steps $w\leq^i_{U\cap O_i\cap W_a}w'$, and these are relations $w\leq_{U\cap W_a}w'$. The same holds for $\ll$.
+\emph{Gluing.} Let $(W_a)_{a\in A}$ be a cover of $U$. It suffices to cut one step $z\leq^i_{U\cap O_i}z'$. The gluing axiom for $\mathscr C_i$ and the cover of $U\cap O_i$ by the $W_a\cap O_i$ gives a chain with steps $w\leq^i_{U\cap O_i\cap W_a}w'$, and these are relations $w\leq_{U\cap W_a}w'$.
 \end{proof}
 
 \begin{illustration}[Galileo's spacetime]{What the gluing axiom forbids.}\label{ex:galileo}\lean{Causal.galileoCurve, Causal.galileoCurve_lt_iff_galileo_of_convex, Causal.galileo_not_glues}
 When speed is not bounded, an event acts on all later events. On $\R\times\R^n$, $n\geq1$, one may think of
 \begin{equation}\label{eq:galileo-wrong}
-(t,x)\ll_U(t',x')\ \text{ if } t<t' \text{ and if the two points are in the same connected component of }U,
+(t,x)\leq_U(t',x')\ \text{ if } t<t' \text{ and if the two points are in the same connected component of }U,
 \end{equation}
-and $p\leq_Uq$ if $p=q$ or $p\ll_Uq$. This is not a causality. For $n=1$, let us remove a bell from the plane, as in the figure, and let $q$ be above it: its top is at the time $1$, and its sides start at the time $0$. What is left is connected, so $p\ll_Uq$. But let us cover $U$ by $\{t>\frac14\}$ and $\{t<\frac12\}$, and let $p$ be at the time $\frac12$ under the bell. A chain from $p$ begins
+and $p\leq_Up$. This is not a causality. For $n=1$, let us remove a bell from the plane, as in the figure, and let $q$ be above it: its top is at the time $1$, and its sides start at the time $0$. What is left is connected, so $p\leq_Uq$. But let us cover $U$ by $\{t>\frac14\}$ and $\{t<\frac12\}$, and let $p$ be at the time $\frac12$ under the bell. A chain from $p$ begins
 in $\{t>\frac14\}$, where the component of $p$ is under the bell; so its next point is under the bell too, later than $\frac12$, and so on. The chain never gets out.
 \begin{lecfigure}
 \begin{tikzpicture}[scale=1.2]
@@ -157,22 +141,21 @@ in $\{t>\frac14\}$, where the component of $p$ is under the bell; so its next po
 \draw[-{Stealth},thick,red!70!black] (0.06,0.46) .. controls (0.3,-0.75) and (1.7,-0.75) .. (1.6,0.7) .. controls (1.55,1.3) and (0.9,1.65) .. (0.1,1.6);
 \end{tikzpicture}
 \end{lecfigure}
-The axiom also says what to write instead. We set $p\ll_Uq$ if there is a continuous map $c:[0,1]\to U$ with $c(0)=p$, $c(1)=q$ and $t\circ c$ strictly increasing, and $p\leq_Uq$ if $p=q$ or $p\ll_Uq$. This is a causality, \defn{Galileo's spacetime}. It is given by \eqref{eq:galileo-wrong} when $U$ is convex.
+The axiom also says what to write instead. We set $p\leq_Uq$ if $p=q$, or if there is a continuous map $c:[0,1]\to U$ with $c(0)=p$, $c(1)=q$ and $t\circ c$ strictly increasing. This is a causality, \defn{Galileo's spacetime}. It is given by \eqref{eq:galileo-wrong} when $U$ is convex.
 \end{illustration}
 
-Theorem \ref{thm:gluing} is about all the causalities of the open sets of $M$. A causality is itself a \enquote{sheaf of relations}, as in \cite{Bru0}, where this notion comes from. The relations of $V\subset U$ go to those of $U$, so the arrows are reversed, and the exact word is \emph{cosheaf}. Let $\mathbf C$ be the category whose objects are the triples $(X,\leq,\ll)$, where $X$ is a topological space, $\leq$ a reflexive and transitive
-relation on $X$, and $\ll$ a transitive relation on $X$ such that $x\ll y$ implies $x\leq y$, and that the sets $\{y:x\ll y\}$ and $\{y:y\ll x\}$ are open for every $x\in X$. Its morphisms are the continuous maps $f$ such that $x\leq y$ implies $f(x)\leq f(y)$ and $x\ll y$ implies $f(x)\ll f(y)$.
+Theorem \ref{thm:gluing} is about all the causalities of the open sets of $M$. A causality is itself a \enquote{sheaf of relations}, as in \cite{Bru0}, where this notion comes from. The relations of $V\subset U$ go to those of $U$, so the arrows are reversed, and the exact word is \emph{cosheaf}. Let $\mathbf C$ be the category whose objects are the pairs $(X,\leq)$, where $X$ is a topological space and $\leq$ a reflexive and transitive relation on $X$. Its morphisms are the continuous maps $f$ such that $x\leq y$ implies $f(x)\leq f(y)$.
 
-\begin{proposition}[A causality is a cosheaf]\label{prop:cosheaf}\lean{Causal.Precausality.exists_causality_iff_isColimit, Causal.Precausality.functor, Causal.Precausality.glues_iff_isSheaf_op, Causal.Precausality.glues_iff_morphismsGlue}
-Let $(\leq_U,\ll_U)$ be a family, indexed by the open sets $U$ of $M$, of pairs of binary relations on $U$, which satisfies the first three axioms of Definition \ref{def:causality}. Then $F(U)=(U,\leq_U,\ll_U)$ defines a functor $F$ from the open sets of $M$, with the inclusions as morphisms, to $\mathbf C$. The family is a causality if and only if, for every family $(O_i)_{i\in I}$ of open sets of $M$, with union $U$, $F(U)$, with the inclusions $F(O_i)\to F(U)$, is the colimit in $\mathbf C$ of the diagram formed of
+\begin{proposition}[A causality is a cosheaf]\label{prop:cosheaf}\lean{Causal.OrderFamily.exists_causality_iff_isColimit, Causal.OrderFamily.functor, Causal.OrderFamily.glues_iff_isSheaf_op, Causal.OrderFamily.glues_iff_morphismsGlue}
+Let $(\leq_U)$ be a family, indexed by the open sets $U$ of $M$, of binary relations on $U$, which satisfies the first two axioms of Definition \ref{def:causality}. Then $F(U)=(U,\leq_U)$ defines a functor $F$ from the open sets of $M$, with the inclusions as morphisms, to $\mathbf C$. The family is a causality if and only if, for every family $(O_i)_{i\in I}$ of open sets of $M$, with union $U$, $F(U)$, with the inclusions $F(O_i)\to F(U)$, is the colimit in $\mathbf C$ of the diagram formed of
 the objects $F(O_i)$ and $F(O_i\cap O_j)$, $i,j\in I$, and of the inclusions $F(O_i\cap O_j)\to F(O_i)$ and $F(O_i\cap O_j)\to F(O_j)$.
 \end{proposition}
-\begin{proof} Order and openness say that $F(U)$ is an object of $\mathbf C$, and monotonicity that the inclusions are morphisms. Let $(O_i)_{i\in I}$ have the union $U$. Let $f_i:O_i\to X$ be continuous maps, for an object $X$ of $\mathbf C$, with $f_i=f_j$ on $O_i\cap O_j$. They are the restrictions of one continuous map $f:U\to X$. So $F(U)$ is the colimit if and only if, for all such $X$ and $f$,
+\begin{proof} Order says that $F(U)$ is an object of $\mathbf C$, and monotonicity that the inclusions are morphisms. Let $(O_i)_{i\in I}$ have the union $U$. Let $f_i:O_i\to X$ be continuous maps, for an object $X$ of $\mathbf C$, with $f_i=f_j$ on $O_i\cap O_j$. They are the restrictions of one continuous map $f:U\to X$. So $F(U)$ is the colimit if and only if, for all such $X$ and $f$,
 \begin{equation}\label{eq:cosheaf}
 \text{if }f_{|O_i}:F(O_i)\to X\text{ is a morphism for all }i\in I,\text{ then }f:F(U)\to X\text{ is a morphism.}
 \end{equation}
-If the family is a causality, a relation $x\leq_Uy$ is given by a chain with steps $z\leq_{O_i}z'$, so $f(x)\leq f(y)$, and the same holds for $\ll$: this is \eqref{eq:cosheaf}. Conversely, assume \eqref{eq:cosheaf}. For $x,y\in U$, let $x\leq'y$ if there is a chain from $x$ to $y$ with steps $z\leq_{O_i}z'$, $i\in I$, and let $x\ll'y$ if there is one with steps $z\ll_{O_i}z'$. As in the proof of Theorem \ref{thm:gluing} (2), $(U,\leq',\ll')$ is an object of $\mathbf C$.
-We apply \eqref{eq:cosheaf} to it and to the identity of $U$: $x\leq_Uy$ implies $x\leq'y$, and $x\ll_Uy$ implies $x\ll'y$. This is the gluing axiom for a family with union $U$; if its union only contains $U$, we replace $O_i$ by $U\cap O_i$.
+If the family is a causality, a relation $x\leq_Uy$ is given by a chain with steps $z\leq_{O_i}z'$, so $f(x)\leq f(y)$: this is \eqref{eq:cosheaf}. Conversely, assume \eqref{eq:cosheaf}. For $x,y\in U$, let $x\leq'y$ if there is a chain from $x$ to $y$ with steps $z\leq_{O_i}z'$, $i\in I$. As in the proof of Theorem \ref{thm:gluing} (2), $(U,\leq')$ is an object of $\mathbf C$.
+We apply \eqref{eq:cosheaf} to it and to the identity of $U$: $x\leq_Uy$ implies $x\leq'y$. This is the gluing axiom for a family with union $U$; if its union only contains $U$, we replace $O_i$ by $U\cap O_i$.
 \end{proof}
 
 \subsection{Exercises}\label{sec:exo1}
@@ -183,9 +166,9 @@ We apply \eqref{eq:cosheaf} to it and to the identity of $U$: $x\leq_Uy$ implies
 \begin{exercise}\label{ex:discrete} Describe all the causalities on a discrete topological space.
 \end{exercise}
 
-\begin{exercise}[A point which has been forgotten]\label{ex:transparent} On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U\cup\{0\}$, and $x\ll_Uy$ mean moreover $x<y$, for $x,y\in U$.
+\begin{exercise}[A point which has been forgotten]\label{ex:transparent} On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U\cup\{0\}$, for $x,y\in U$.
 \begin{assertions}
-\item Show that the axioms of order, openness and monotonicity are satisfied, and the gluing axiom for $U=\R$.
+\item Show that the axioms of order and monotonicity are satisfied, and the gluing axiom for $U=\R$.
 \item Show that the gluing axiom is not satisfied for $U=\R\wo\{0\}$. Why is this axiom asked for every open set, and not only for $M$?
 \end{assertions}
 \end{exercise}
@@ -195,10 +178,9 @@ We apply \eqref{eq:cosheaf} to it and to the identity of $U$: $x\leq_Uy$ implies
 \solution{ex:hole} Before the time $1$, $\Jp V(p)$ is $\{\abs x\leq t<1\}$. At the time $1$, a causal curve from $p$ in $V$ can be at any position $s$ with $\frac12<\abs s\leq1$, and then all causal curves are allowed. So $(t,x)$ with $t\geq1$ is in $\Jp V(p)$ if and only if $\abs{x-s}\leq t-1$ for such an $s$, that is $\abs x\leq t$ and
 $\abs x+t>\frac32$. The point $(\frac32,0)$ is not in $\Jp V(p)$, and it is the limit of the points $(\frac32+\varepsilon,0)$, which are.
 
-\solution{ex:discrete} Let us cut a relation $x\leq_Uy$ along the cover of $U$ by its points: each step is $z\leq_{\{w\}}z'$, so $z=z'=w$, and $x=y$. In the same way, $x\ll_Uy$ implies $x=y$ and $x\ll_{\{x\}}x$. Let $S$ be the set of the points $x$ with $x\ll_{\{x\}}x$. By monotonicity, $x\ll_Uy$ if and only if $x=y\in S\cap U$. Conversely each subset $S$
-gives a causality.
+\solution{ex:discrete} Let us cut a relation $x\leq_Uy$ along the cover of $U$ by its points: each step is $z\leq_{\{w\}}z'$, so $z=z'=w$, and $x=y$. So there is only one causality, where $x\leq_Uy$ means $x=y$. An event without neighbours acts on no other event.
 
-\solution{ex:transparent} (1) Order and monotonicity are clear. If $x\ll_Uy$, the set of the $s\geq x$ with $[x,s]\subset U\cup\{0\}$ is an interval which contains a neighbourhood of $y$ in $[x,+\infty[$, since $y\in U$; this gives openness. For $U=\R$, the relations are those of the time-like line, and its steps are steps here.
+\solution{ex:transparent} (1) Order and monotonicity are clear. For $U=\R$, the relations are those of the line, and its steps are steps here.
 
 (2) We have $-1\leq_U1$. Let us cover $U$ by $]-\infty,0[$ and $]0,+\infty[$: a step does not change sign, so there is no chain from $-1$ to $1$. If gluing was asked for $M$ only, an open set of a spacetime would not always be a spacetime.
 
@@ -206,7 +188,8 @@ gives a causality.
 
 \begin{forauthor} This page is not part of the notes.
 \begin{itemize}
-\item \emph{Settled on 2026-12-30.} (a) Definition \ref{def:causality} is the form of record, so the list (a), (b), (c) of the paper is to be completed by the openness of $\ll$ and by gluing; and the paper says \enquote{cosheaf} (Proposition \ref{prop:cosheaf}). (b) A causality is local: the line with a transparent point, a test for causalities which are not, is not a topological spacetime (Exercise \ref{ex:transparent}). (c) Galileo's spacetime is given by the curves along which time increases (Example \ref{ex:galileo}).
-\item \emph{Asked on 2026-12-31.} The static spacetimes come first, over a Hilbert space too. $(G,X)$-manifolds, and the spacetimes with particles, are now in Part II: no definition, theorem or proof of Part I uses them. Particles are only announced, in a few sentences of Chapters~\ref{ch:clocks} and~\ref{ch:maximal}.
+\item \emph{One relation (your answer of 2027-01-01).} A causality is now the family $(\leq_U)$ alone, with three axioms. The relation $\ll$ comes back in Section \ref{sec:induced}: for a metric it is that of the time-like curves, and it is compared with the relations which $\leq$ induces. Your interpretation is in Example \ref{ex:lines}: the time-like line and the light-like line are one spacetime. The Lean library keeps two relations, and a family $(\leq_U)$ is there a causality whose second relation is empty: so nothing is proved again, and the paper is not changed.
+\item \emph{Settled on 2026-12-30.} A causality is local: the line with a transparent point is not a topological spacetime (Exercise \ref{ex:transparent}). Galileo's spacetime is given by the curves along which time increases (Example \ref{ex:galileo}). The paper says \enquote{cosheaf} (Proposition \ref{prop:cosheaf}).
+\item \emph{Asked on 2026-12-31.} The static spacetimes come first, over a Hilbert space too. $(G,X)$-manifolds, and the spacetimes with particles, are in Part II.
 \end{itemize}
 \end{forauthor}

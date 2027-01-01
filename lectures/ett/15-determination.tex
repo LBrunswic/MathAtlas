@@ -7,7 +7,7 @@
 \item A faster causality determines less, but it may be known in advance (Proposition \ref{prop:faster}).
 \end{spine}
 
-\noindent This chapter serves the first two reasons of the introduction. The causality of a hyperbolic equation is given by its solutions: it says which events have to be known to know another one. References: \cite{HE} for second order equations; \cite{JMR} for the influence curves of hyperbolic systems. In this chapter, $M$ is a topological spacetime, with the causality $\mathscr C=(\leq_U,\ll_U)$.
+\noindent This chapter serves the first two reasons of the introduction. The causality of a hyperbolic equation is given by its solutions: it says which events have to be known to know another one. References: \cite{HE} for second order equations; \cite{JMR} for the influence curves of hyperbolic systems. In this chapter, $M$ is a topological spacetime, with the causality $\mathscr C=(\leq_U)$.
 
 \subsection{Equations, and domains of dependence}\label{sec:equations}
 
@@ -69,7 +69,7 @@ By Lemma \ref{lem:minimal}, applied to the spacetime $M'$, there is $w\in P$ whi
 The same holds for $D^-(S)$, if $u$ is determined by the future. The proof looks for a first event at which the two solutions differ, as in Proposition \ref{prop:first}. For a wave, one usually looks for it with a time function; here the order is enough.
 
 \begin{proposition}[A faster causality]\label{prop:faster}\lean{Causal.Causality.DeterminedByPast.of_faster, Causal.Causality.futureDomain_subset_of_nested}
-Let $\mathscr C'=(\leq'_U,\ll'_U)$ be a causality on $M$ such that $x\leq_Uy$ implies $x\leq'_Uy$, for every open set $U$ of $M$ and all $x,y\in U$. A solution which is determined by the past for $\mathscr C$ is determined by the past for $\mathscr C'$. If moreover every causal curve which is inextensible before its beginning for $\mathscr C$ is so for $\mathscr C'$, then the domain $D^+(S)$ for $\mathscr C'$ is contained in the one for $\mathscr C$.
+Let $\mathscr C'=(\leq'_U)$ be a causality on $M$ such that $x\leq_Uy$ implies $x\leq'_Uy$, for every open set $U$ of $M$ and all $x,y\in U$. A solution which is determined by the past for $\mathscr C$ is determined by the past for $\mathscr C'$. If moreover every causal curve which is inextensible before its beginning for $\mathscr C$ is so for $\mathscr C'$, then the domain $D^+(S)$ for $\mathscr C'$ is contained in the one for $\mathscr C$.
 \end{proposition}
 \begin{proof} A point which is before $p$ for $\mathscr C$ is before $p$ for $\mathscr C'$: so the hypothesis on $v$ in Definition \ref{def:determined} is stronger for $\mathscr C'$, and the same sets $U$ are suitable. A causal curve for $\mathscr C$ is one for $\mathscr C'$, so the second assertion is the definition.
 \end{proof}
@@ -156,7 +156,19 @@ Let $M=\R^d$ with a causality, let $F$ be a two-form on $M$, and let the functio
 \begin{proof} Let $A'=A+d\chi$ near the events $y\neq p$ which are before $p$ in $U$. In a ball around $p$, the form $A'-A$ is closed, so $A'-A=d\psi$, by the lemma of Poincaré. Then $\chi-\psi$ is locally constant near these events, for $U$ in the ball. They are a connected set: so it is a constant $k$, and $\chi'=\psi+k$ is suitable. An equivalence from $A$ to $A$ is a locally constant function; on a ball it is constant, and it is $1$, that is, the function $0$, if it is so near one event of the ball.
 \end{proof}
 
-A constant closed cone field whose fibre $C$ is not empty has this property, since $p-C$ is convex; a half-line is enough. For the potential itself, no such cone field is suitable. For Maxwell's equation $d{*}dA=0$, the field is not given; the same proof holds if the field of each solution is determined by the past, and in $\R\times\R$ it is, because it is locally constant.
+A constant closed cone field whose fibre $C$ is not empty has this property, since $p-C$ is convex; a half-line is enough. For the potential itself, no such cone field is suitable. For Maxwell's equation $d{*}dA=0$, the field is not given, but the light cones determine it.
+
+\begin{proposition}[Maxwell's potential]\label{prop:maxwell}\lean{SymmetricHyperbolic.Maxwell.exists_gauge_of_subset_slice, SymmetricHyperbolic.Maxwell.exists_gauge_of_slice, SymmetricHyperbolic.Maxwell.maxwell_exists_gauge_of_slice, SymmetricHyperbolic.Maxwell.fieldDeterminedByPast, SymmetricHyperbolic.Maxwell.maxwell_fieldDeterminedByPast}
+Let $A$ and $A'$ be two one-forms of class $C^\infty$ on $\R\times\R^n$, with $d{*}dA=d{*}dA'$ for the metric $-dt^2+\sum_idx_i^2$. Let $S$ be a closed subset of a slice $\{t=t_0\}$, and $\chi_0$ a function of class $C^\infty$ on an open set which contains $S$, where $A'=A+d\chi_0$. We take the causality of the light cones.
+\begin{assertions}
+\item There is a function $\chi$ of class $C^\infty$ on an open set which contains $D^+(S)$, such that $A'=A+d\chi$ there, and such that every point of $S$ has a neighbourhood on which $\chi=\chi_0$.
+\item If $S=\{t=t_0\}$, there is such a function $\chi$ on $\R\times\R^n$.
+\end{assertions}
+\end{proposition}
+\begin{proof} The one-forms $A$ of class $C^\infty$ with $d{*}dA=J$, for the given $J$, are the solutions of an equation on which the functions $\chi$ act. We show that they are determined by the past up to gauge. Let $A'$ be a solution on a small open set $U$ around $p$, with $A'=A+d\chi$ near the events $y\neq p$ which are before $p$ in $U$. The form $G=dA'-dA$ satisfies $dG=0$ and $d{*}G=0$. So each of its components in the coordinates satisfies the wave equation $\Box w=0$, and it is zero near these events $y$. By Theorem \ref{thm:linear-waves}, at the solution $0$, we have $G=0$ near $p$, that is, $dA'=dA$. The end is the proof of Proposition \ref{prop:potential}. The set $S$ is not reached again, because $t$ increases on the causal curves; and, if $S=\{t=t_0\}$, it is a Cauchy surface. Then (1) is Theorem \ref{thm:gauge} (1). By symmetry we have the same for the opposite causality, and (2) is Theorem \ref{thm:gauge} (3).
+\end{proof}
+
+Here $J=d{*}dA$ is a source, and nothing is asked of it: only the difference of the two fields is used. In Lean, the field is treated by a symmetric system of the first order for its components, and not by the wave equation. This shows also that the light cones determine the field among all the two-forms $F$ of class $C^1$ with $dF=0$ and $d{*}F=J$.
 
 \begin{illustration}[Two slices]{The hypothesis \enquote{not reached again} is needed.}\label{ex:two-slices}\lean{Causal.PotentialGauge.not_exists_gauge_two_slices}
 On $\Mink1$, let $S=\{t=0\}\cup\{t=1\}$ and $A=A'=0$. Let $\chi_0=0$ near $\{t=0\}$ and $\chi_0=1$ near $\{t=1\}$. This is an equivalence from $A$ to $A'$ near $S$. An equivalence on a neighbourhood of $D^+(S)=\{t\geq0\}$ is locally constant, hence constant on this connected set: it cannot be equal to $\chi_0$ near $S$. The initial condition on the second slice repeats what the first one has already determined, with another choice of gauge.

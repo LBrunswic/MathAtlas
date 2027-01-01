@@ -3,7 +3,7 @@
 \begin{spine}{What are the simplest spacetimes with a particle, and which properties of Part I do they have?}
 \item A massive particle is the line of $\mathbb E_\alpha=\R\times C_\alpha$, where $C_\alpha$ is a \emph{cone} of angle $\alpha$. This is a static spacetime (Definition \ref{def:cones}).
 \item A particle which goes at the speed of light is the line of $\mathbb E_0$. It is given by its developing map (Definition \ref{def:btz}).
-\item All these models satisfy what the theorems of Part I ask. What $\mathbb E_0$ does not have is a chronological past at the points of its line: the causal past of such a point is a half-line (Proposition \ref{prop:btz-past}, Theorem \ref{thm:models}).
+\item All these models have the local properties which the theorem of Geroch and the theorem on the maximal extension ask for: they are tarentin and causally open (Theorem \ref{thm:models}). But $\mathbb E_0$ is not strongly tarentin: the past of a point of its line is a half-line, and has no interior (Proposition \ref{prop:btz-past}).
 \item Near a point of its line, a model has no isometries other than the rotations about the line and the translations along it (Proposition \ref{prop:isometries}).
 \end{spine}
 
@@ -34,7 +34,7 @@ where $\abs{\theta-\theta'}$ is the length of the shortest arc of $\R/\alpha\Z$ 
 \end{lecfigure}
 
 \noindent This is the length of the shortest path. If the angle between the two points is less than $\pi$, we unroll in the plane the sector between them, and the shortest path is the segment. If not, it goes through the apex, and its length is $r+r'$. So $C_\alpha$ is geodesic, and its closed balls are compact. For $\alpha=2\pi$ it is the
-plane, and $\mathbb E_{2\pi}=\Mink2$. The metric of $\mathbb E_\alpha$ off its line is $-dt^2+dr^2+r^2d\theta^2$. By Proposition \ref{prop:static-global} the line is met by every surface $\{t=a\}$, and a point of the line has a chronological past, like every other point.
+plane, and $\mathbb E_{2\pi}=\Mink2$. The metric of $\mathbb E_\alpha$ off its line is $-dt^2+dr^2+r^2d\theta^2$. By Proposition \ref{prop:static-global} the line is met by every surface $\{t=a\}$. By Proposition \ref{prop:static-local}, $\mathbb E_\alpha$ is causally open and strongly tarentin: a point of the line has a chronological past, like every other point.
 
 \subsection{Particles at the speed of light: the line of $\mathbb E_0$}\label{sec:btz}
 
@@ -65,8 +65,8 @@ The spacetime $\mathbb E_0$ is obtained from $\{b>0\}$ by identifying $\theta$ a
 \begin{definition}[The model with a BTZ line]\label{def:btz}
 Let $\mathbb E_0=\R\times\C$, with the product topology. We write its points $(\tau,z)$, and $r=\abs z$. An \emph{angle} of $(\tau,z)$ is a number $\theta\in\R$ with $z=\abs z\,e^{i\theta}$; if $z=0$, every real number is one.
 \begin{assertions}
-\item Let $p=(\tau,z)$ and $q=(\tau',z')$ be in $\mathbb E_0$. We write $p\preccurlyeq q$ if there are an angle $\theta$ of $p$ and an angle $\theta'$ of $q$ with $D(\tau,\abs z,\theta)\leq D(\tau',\abs{z'},\theta')$ in $\Mink2$, and $p\prec q$ if there are an angle $\theta$ of $p$ and an angle $\theta'$ of $q$ with $D(\tau,\abs z,\theta)\ll D(\tau',\abs{z'},\theta')$.
-\item Let $U$ be an open set of $\mathbb E_0$, and $p,q\in U$. We write $p\leq_Uq$ if there are real numbers $u\leq v$ and a continuous map $c:[u,v]\to U$ with $c(u)=p$ and $c(v)=q$, such that, for every $t\in[u,v]$, there is $\varepsilon>0$ with $c(s)\preccurlyeq c(s')$ for all $s,s'\in[u,v]$ with $t-\varepsilon<s<s'<t+\varepsilon$. We write $p\ll_Uq$ if there are $u<v$ and a map $c$ with the same properties, $\prec$ being in place of $\preccurlyeq$.
+\item Let $p=(\tau,z)$ and $q=(\tau',z')$ be in $\mathbb E_0$. We write $p\preccurlyeq q$ if there are an angle $\theta$ of $p$ and an angle $\theta'$ of $q$ with $D(\tau,\abs z,\theta)\leq D(\tau',\abs{z'},\theta')$ in $\Mink2$.
+\item Let $U$ be an open set of $\mathbb E_0$, and $p,q\in U$. We write $p\leq_Uq$ if there are real numbers $u\leq v$ and a continuous map $c:[u,v]\to U$ with $c(u)=p$ and $c(v)=q$, such that, for every $t\in[u,v]$, there is $\varepsilon>0$ with $c(s)\preccurlyeq c(s')$ for all $s,s'\in[u,v]$ with $t-\varepsilon<s<s'<t+\varepsilon$.
 \end{assertions}
 The line $\{r=0\}$ is called a \defn{BTZ line}, after Bañados, Teitelboim and Zanelli.
 \end{definition}
@@ -74,43 +74,49 @@ The line $\{r=0\}$ is called a \defn{BTZ line}, after Bañados, Teitelboim and Z
 
 Off the line, this is the causality of $\Mink2$ read by $D$, hence that of the metric. On the line, the metric has no continuous extension, and the definition says which curves are causal. Let us eliminate $D$.
 
-\begin{lemma}\label{lem:btz-cone}\lean{Causal.E0.le_iff_btzPaperDev, Causal.E0.lt_iff_btzPaperDev, Causal.E0.le_iff_closed, Causal.E0.lt_iff_closed, Causal.E0.Le.of_polar, Causal.E0.Lt.of_polar, Causal.E0.Le.trans, Causal.E0.Lt.trans_le, Causal.E0.Le.trans_lt, Causal.E0.le_top_iff, Causal.E0.lt_top_iff}
-Let $p=(\tau,re^{i\theta})$ and $q=(\tau',r'e^{i\theta'})$ in $\mathbb E_0$, with $\abs{\theta'-\theta}\leq\pi$, and $\delta=\theta'-\theta$.
+\begin{lemma}\label{lem:btz-cone}\lean{Causal.E0.le_iff_btzPaperDev, Causal.E0.lt_iff_btzPaperDev, Causal.E0.le_iff_closed, Causal.E0.lt_iff_closed, Causal.E0.Le.of_polar, Causal.E0.Lt.of_polar, Causal.E0.Le.trans, Causal.E0.Lt.trans_le, Causal.E0.Le.trans_lt, Causal.E0.le_top_iff, Causal.E0.lt_top_iff, Causal.E0.lt_iff_margin_and_notMem, Causal.E0.margin_axis_iff, Causal.MarginSingular.lt_iff_dual_margin}
+For $p=(\tau,re^{i\theta})$ and $q=(\tau',r'e^{i\theta'})$ in $\mathbb E_0$, with $\abs{\theta'-\theta}\leq\pi$, let
+$$\Phi(p,q)=(r'-r)\bigl(2(\tau'-\tau)-(r'-r)\bigr)-rr'(\theta'-\theta)^2.$$
+We write $p\vartriangleleft q$ if $r<r'$ and $\Phi(p,q)>0$.
 \begin{assertions}
-\item $p\preccurlyeq q$ if and only if $\tau\leq\tau'$, $r\leq r'$ and $rr'\delta^2\leq(r'-r)\bigl(2(\tau'-\tau)-(r'-r)\bigr)$. Moreover $p\prec q$ if and only if $r<r'$ and the last inequality is strict.
-\item The relation $\preccurlyeq$ is transitive. If $p\preccurlyeq q\prec m$ or $p\prec q\preccurlyeq m$, then $p\prec m$.
-\item On the whole space, $\leq$ is $\preccurlyeq$ and $\ll$ is $\prec$.
+\item We have $p\preccurlyeq q$ if and only if $\tau\leq\tau'$, $r\leq r'$ and $\Phi(p,q)\geq0$. We have $p\vartriangleleft q$ if and only if there are an angle $\theta$ of $p$ and an angle $\theta'$ of $q$ with $D(\tau,r,\theta)\ll D(\tau',r',\theta')$ in $\Mink2$.
+\item The relation $\preccurlyeq$ is transitive. If $p\preccurlyeq q\vartriangleleft m$ or $p\vartriangleleft q\preccurlyeq m$, then $p\vartriangleleft m$. On the whole space, $\leq$ is $\preccurlyeq$.
+\item We have $p\prec q$ (Definition \ref{def:margin}) if and only if $p\vartriangleleft q$, or $p$ and $q$ are both on the line and $\tau<\tau'$. And $p$ is in the interior of $\Jm{}(q)$ if and only if $p\vartriangleleft q$.
 \end{assertions}
 \end{lemma}
 \begin{proof} (1) Let $\delta$ be any determination of $\theta'-\theta$. Applying the isometry $P_{-\theta}$, we replace $D(p)$ and $D(q)$ by $(2\tau-r,r,0)$ and $(2\tau'-r'+r'\delta^2,r',-r'\delta)$. If $(A,B,Y)$ is their difference, $B=r'-r$ and
 $$AB-Y^2=(r'-r)\bigl(2(\tau'-\tau)-(r'-r)\bigr)-rr'\delta^2 .$$
 This gives the statement when $r<r'$: then $AB\geq Y^2$ implies $A\geq0$, and also $2(\tau'-\tau)\geq r'-r>0$. When $r=r'$, the condition $AB\geq Y^2$ means $r\delta=0$, and then $A=2(\tau'-\tau)$. The inequality is the weakest when $\abs\delta$ is the smallest, that is for $\abs\delta\leq\pi$.
 
-(2) A change of the angle of $q$ replaces $D(q)$ by $P_{2\pi k}D(q)$, $k\in\Z$. If $q$ is off the line, we may thus use the same $D(q)$ in the two relations, and the result is known in $\Mink2$. If $q$ is on the line, so is $p$ by (1), since $r$ cannot decrease; and for $p$ on the line, (1) says that $p\preccurlyeq m$ means $r(m)\leq2(\tau(m)-\tau(p))$,
-and $p\prec m$ means $0<r(m)<2(\tau(m)-\tau(p))$. If this holds for $q$, it holds for $p$, as $\tau(p)\leq\tau(q)$.
+(2) A change of the angle of $q$ replaces $D(q)$ by $P_{2\pi k}D(q)$, $k\in\Z$. If $q$ is off the line, we may thus use the same $D(q)$ in the two relations, and the result is known in $\Mink2$. If $q$ is on the line, so is $p$ by (1), since $r$ cannot decrease; and for $p$ on the line, (1) says that $p\preccurlyeq m$ means $r(m)\leq2(\tau(m)-\tau(p))$, and that $p\vartriangleleft m$ means $0<r(m)<2(\tau(m)-\tau(p))$. If this holds for $q$, it holds for $p$, as $\tau(p)\leq\tau(q)$.
 
-(3) By (2), if there is a curve from $p$ to $q$, then $p\preccurlyeq q$ or $p\prec q$. Conversely, the segment from $D(p)$ to $D(q)$ gives a curve of $\mathbb E_0$. It is continuous, also if it starts on $\Delta$: then $y/b$ is constant along it, so that $\theta$ is constant and $r$ tends to $0$.
+So if there is a curve from $p$ to $q$, then $p\preccurlyeq q$. Conversely, the segment from $D(p)$ to $D(q)$ gives a curve of $\mathbb E_0$. It is continuous, also if it starts on $\Delta$: then $y/b$ is constant along it, so that $\theta$ is constant and $r$ tends to $0$.
+
+(3) The function $\Phi$ is continuous, so the set of the pairs with $p\vartriangleleft q$ is open. Hence if $p\vartriangleleft q$, then $q\in\Int\Jp{}(p)$ and $p\in\Int\Jm{}(q)$. For $m=(\tau,re^{i\theta})$, where an angle $\theta$ is chosen, and $s\geq-r$, let
+\begin{equation}\label{eq:ray}
+m_s=(\tau+s,(r+s)e^{i\theta}).
+\end{equation}
+It tends to $m$ when $s\to0$. We have $\Phi(m,m_s)=s^2$ if $s>0$, so $m\vartriangleleft m_s$; and $m_{-s}\vartriangleleft m$ if $0<s\leq r$. Let $p\in\Int\Jm{}(q)$. For $s>0$ small, $p\vartriangleleft p_s\preccurlyeq q$, so $p\vartriangleleft q$. Let $q\in\Int\Jp{}(p)$. If $q$ is off the line, then for $s>0$ small $p\preccurlyeq q_{-s}\vartriangleleft q$, so $p\vartriangleleft q$. If $q$ is on the line, so is $p$, and $\Jp{}(p)=\{r\leq2(\tau-\tau(p))\}$. Its interior is $\{r<2(\tau-\tau(p))\}$, and contains $q$ if and only if $\tau(p)<\tau(q)$.
 \end{proof}
 
 Let us keep an estimate: if $p\preccurlyeq q$, then
 \begin{equation}\label{eq:speed}
 0\leq r'-r\leq2(\tau'-\tau)\mean{and}\abs{z'-z}\leq2(\tau'-\tau).
 \end{equation}
-Indeed $\abs{z'-z}^2=(r'-r)^2+4rr'\sin^2\frac\delta2\leq(r'-r)^2+rr'\delta^2\leq2(r'-r)(\tau'-\tau)$ by (1). So $\tau$ is a clock, for which the speed is bounded.
+Indeed let $\delta=\theta'-\theta$, for angles with $\abs\delta\leq\pi$. Then $\abs{z'-z}^2=(r'-r)^2+4rr'\sin^2\frac\delta2\leq(r'-r)^2+rr'\delta^2\leq2(r'-r)(\tau'-\tau)$, by Lemma \ref{lem:btz-cone} (1). So $\tau$ is a clock, for which the speed is bounded.
 
 \begin{structural}
-\begin{proposition}[The points of the BTZ line]\label{prop:btz-past}\lean{Causal.E0.Jplus_axis, Causal.E0.Iplus_axis, Causal.E0.Jminus_axis, Causal.E0.Iminus_axis, Causal.E0.Iplus_axis_eq_interior_diff, Causal.E0.Kminus_axis, Causal.E0.calculus_le}
+\begin{proposition}[The points of the BTZ line]\label{prop:btz-past}\lean{Causal.E0.Jminus_axis, Causal.E0.interior_Jminus_axis, Causal.E0.Jplus_axis, Causal.E0.interior_Jplus_axis, Causal.E0.margin_axis_iff, Causal.E0.margin_not_dual, Causal.E0.Iplus_axis, Causal.E0.Iplus_axis_eq_interior_diff, Causal.E0.calculus_le, Causal.MarginSingular.marginPast_dual_eq_Iplus}
 Let $p=(\tau_0,0)$ be a point of the line of $\mathbb E_0$.
 \begin{assertions}
-\item $\Jm{}(p)=\{(\tau,0):\tau\leq\tau_0\}$, and $\Ii U(p)=\varnothing$ for every open set $U$ which contains $p$.
-\item $\Jp{}(p)=\{r\leq2(\tau-\tau_0)\}$, and $\Ip{}(p)=\{0<r<2(\tau-\tau_0)\}$, which is the interior of $\Jp{}(p)$ without the line.
-\item What is reached continuously from the past of $p$ (Definition \ref{def:reach}) is $K^-(p)=\Jm{}(p)\wo\{p\}$.
+\item $\Jm{}(p)=\{(\tau,0):\tau\leq\tau_0\}$, and the interior of $\Jm U(p)$ is empty for every open set $U$ which contains $p$.
+\item $\Jp{}(p)=\{r\leq2(\tau-\tau_0)\}$, and its interior is $\{r<2(\tau-\tau_0)\}$. This contains the later points of the line: $p\prec p'$ for every $p'=(\tau',0)$ with $\tau'>\tau_0$.
+\item The openings (Definition \ref{def:margin}) are $O^-(p)=\Jm{}(p)\wo\{p\}$, and $O^+(p)=\{0<r<2(\tau-\tau_0)\}$, which is the interior of $\Jp{}(p)$ without the line.
 \item On $\mathbb E_0$, the radius $r$ does not decrease along a causal curve: no signal can come closer to the line.
 \end{assertions}
 \end{proposition}
 \end{structural}
-\begin{proof} \assertion{4} is \eqref{eq:speed}. The rest is Lemma \ref{lem:btz-cone} (1) and (3). If $q\preccurlyeq p$, then $r(q)\leq0$, and $\tau(q)\leq\tau_0$; if $q\prec p$, then $r(q)<0$, which is impossible. For (2), we put $r=0$ in the inequalities. For (3), let $u=(\tau,z)$ be close to $p$. By (2), $\Jm{}(u)$ contains the points $(\sigma,0)$ with $\sigma\leq\tau-\frac r2$, and $\tau-\frac r2$ is close to $\tau_0$. So each $(\sigma,0)$ with $\sigma<\tau_0$ is in $K^-(p)$. The point $p$ is not: it is not
-in the past of the points $(\tau_0-\frac1n,0)$.
+\begin{proof} \assertion{4} is \eqref{eq:speed}. (1) and (2) are Lemma \ref{lem:btz-cone} (1) and (3), where we put $r=0$ for one of the two points: if $q\preccurlyeq p$, then $r(q)\leq0$ and $\tau(q)\leq\tau_0$. And $\Jm U(p)$ is contained in $\Jm{}(p)$, which is in the line. (3) By definition, $O^-(p)$ is the set of the $q$ with $q\prec p$, and $O^+(p)$ that of the $q$ such that $p$ is in the interior of $\Jm{}(q)$, that is, $p\vartriangleleft q$.
 \end{proof}
 
 \begin{lecfigure}[In the plane $\{\theta\in\{0,\pi\}\}$: a point $p$ of the line, and a point $q$ off it. Light: the futures; dark: the pasts.]
@@ -138,64 +144,62 @@ in the past of the points $(\tau_0-\frac1n,0)$.
 \end{tikzpicture}
 \end{lecfigure}
 
-\noindent One of the two light rays from $q$ in this plane stays at the same distance from the line: it is the vertical one. The past of $q$ contains a half-line of the line, and turns around it; its future also turns around the line, but later, outside the picture (Exercise~\ref{ex:round}). The line itself is made of light: two of its points are related by $\leq$, and not by $\ll$. It is at the \emph{beginning} of $\mathbb E_0$: signals leave it, and none reaches it from outside. In Chapter~\ref{ch:adding}, such lines will be added to the past of a spacetime.
+\noindent One of the two light rays from $q$ in this plane stays at the same distance from the line: it is the vertical one. The past of $q$ contains a half-line of the line, and turns around it; its future also turns around the line, but later, outside the picture (Exercise~\ref{ex:round}). The line is at the \emph{beginning} of $\mathbb E_0$: signals leave it, and none reaches it from outside. In Chapter~\ref{ch:adding}, such lines will be added to the past of a spacetime. All this is as on the half-plane of Example \ref{ex:edge}, whose edge nothing reaches.
+
+\emph{The line is a ray of light, and its points open on the later ones.} Let $p$ and $p'$ be on the line, $p$ before $p'$. Light leaves the line in all the directions, so the events close to $p'$ are after $p$. But the events close to $p$, off the line, are not before $p'$. So $p\prec p'$, and for the opposite causality $p'$ does not open on $p$.
+
+\emph{Off the line, everything is as usual.} Let $x$ be a point of an open set $U$, off the line. In a small neighbourhood of $x$, the map $D$ identifies the relations with those of an open set of $\Mink2$. So $\{r>0\}$ is causally open and strongly tarentin, and $\ll$ is defined on it. By Lemma \ref{lem:btz-cone} (3), $p\ll q$ means there $p\vartriangleleft q$.
 
 \subsection{What the models satisfy}\label{sec:models}
 
 \begin{structural}
-\begin{theorem}[The models]\label{thm:models}\lean{Causal.minkowski_causallyArcConnected, Causal.minkowski_pushUp, Causal.minkowski_causallyPlain, Causal.minkowski_tarentin, Causal.minkowski_globallyHyperbolic, Causal.staticCausality.chronalNeighbours, Causal.staticCausality.isCauchySurface_slice, Causal.massive_causallyArcConnected, Causal.massive_pushUp, Causal.massive_causallyPlain, Causal.massive_tarentin, Causal.massive_globallyHyperbolic, Causal.massive_isCauchySurface_slice, Causal.staticCausality.noCausalEndpoint, Causal.MeasuresEAlpha.minkowski_exists_admissible_past_future, Causal.MeasuresEAlpha.exists_admissible_past_future, Causal.E0.causality, Causal.E0.causallyArcConnected, Causal.E0LM.e0_pushUp, Causal.E0.causallyPlain, Causal.E0.tarentin, Causal.E0LM.e0_locZplus, Causal.E0LM.e0_locZminus, Causal.E0.Iminus_axis, Causal.E0.globallyHyperbolic, Causal.SingularCauchySurfaces.isCauchySurface_tau, Causal.E0.Jplus_ne_singleton, Causal.E0.Jminus_ne_singleton, Causal.E0.mesure_admissible}
+\begin{theorem}[The models]\label{thm:models}\lean{Causal.minkowski_causallyArcConnected, Causal.minkowski_classical, Causal.staticCausality_classical, Causal.minkowski_globallyHyperbolic, Causal.staticCausality.isCauchySurface_slice, Causal.staticCausality.isClosed_setOf_le, Causal.staticCausality.stronglyCausalOpen, Causal.massive_causallyArcConnected, Causal.massive_classical, Causal.massive_globallyHyperbolic, Causal.massive_isCauchySurface_slice, Causal.staticCausality.noCausalEndpoint, Causal.MeasuresEAlpha.minkowski_exists_admissible_past_future, Causal.MeasuresEAlpha.exists_admissible_past_future, Causal.E0.causality, Causal.E0.causallyArcConnected, Causal.E0.causallyOpen, Causal.E0.tarentin, Causal.E0.interiorNeighboursAt_iff, Causal.E0.margin_facts, Causal.E0LM.e0_locZplus, Causal.E0.interior_Jminus_axis, Causal.E0.isoChartsCover, Causal.SingularLocallyClosed.exists_opens_closure_le, Causal.E0.globallyHyperbolic, Causal.SingularCauchySurfaces.isCauchySurface_tau, Causal.E0.Jplus_ne_singleton, Causal.E0.Jminus_ne_singleton, Causal.E0.mesure_admissible, Causal.Causality.AdmissiblePast.marginAdmissiblePast, Causal.Causality.AdmissibleFuture.marginAdmissibleFuture}
 The relations of Definitions \ref{def:static} and \ref{def:btz} are causalities on Minkowski space $\Mink n$, on the models $\mathbb E_\alpha$, $\alpha>0$, and on $\mathbb E_0$. They have the following properties; the letters are those of the proof below.
 \begin{center}\upshape\small
 \begin{tabular}{@{}llll@{}}
  & $\Mink n$, $\mathbb E_\alpha$ & $\mathbb E_0$ & proof\\[2pt]\hline\\[-9pt]
 \emph{local properties} & & &\\
-the relations are given by curves & yes & yes & \ref{prop:static-local}; (a)\\
-$x\in\overline{\Ip U(x)}$ for all open $U\ni x$ & yes & yes & (b)\\
-$x\in\overline{\Ii U(x)}$ for all open $U\ni x$ & yes & \textbf{off the line only} & (b), \ref{prop:btz-past}\\
-push-up property & yes & yes & \ref{prop:static-local}; (c)\\
-causally plain & yes & yes & \ref{prop:static-local}; (d)\\
-tarentin & yes & yes & \ref{prop:static-local}; (e)\\
-without end point (Def. \ref{def:nontrivial}) & yes & yes & (b)\\[3pt]
+causally arc-connected & yes & yes & \ref{prop:static-local}; (a)\\
+causally open & yes & yes & \ref{prop:static-local}; (b)\\
+tarentin & yes & yes & \ref{prop:static-local}; (c)\\
+strongly tarentin & yes & \textbf{off the line only} & \ref{prop:static-local}; (c)\\
+without end point (Def. \ref{def:nontrivial}) & yes & yes & \ref{prop:static-local}; (c)\\
+$\leq$ locally closed & yes & yes & \ref{prop:static-local}; (d)\\[3pt]
 \emph{global properties} & & &\\
-globally hyperbolic & yes & yes & \ref{prop:static-global}; (f)\\
-Cauchy surfaces & $\{t=a\}$ & $\{\tau=a\}$ & \ref{prop:static-global}; (g)\\
-admissible measure (Def. \ref{def:admissible}) & one for both sides & one for each side & \ref{prop:static-measure}; (h)
+globally hyperbolic & yes & yes & \ref{prop:static-global}; (e)\\
+Cauchy surfaces & $\{t=a\}$ & $\{\tau=a\}$ & \ref{prop:static-global}; (f)\\
+admissible measure (Def. \ref{def:admissible}) & one for both sides & one for each side & \ref{prop:static-measure}; (g)
 \end{tabular}
 \end{center}
+More precisely, let $U$ be an open set of $\mathbb E_0$, and $x\in U$. Then $x$ is in the closure of $\Int\Jp U(x)$; and it is in the closure of $\Int\Jm U(x)$ if and only if it is not on the line.
 \end{theorem}
 \end{structural}
-\noindent So the hypotheses of Geroch's theorem hold on $\mathbb E_0$. But a proof which approaches a point by its chronological past will not work on $\mathbb E_0$.
+\noindent So the hypotheses of Geroch's theorem hold on $\mathbb E_0$. But a proof which approaches a point by the interior of its past will not work on $\mathbb E_0$.
 
 \begin{proof} The first column is Propositions \ref{prop:static-local}, \ref{prop:static-global} and \ref{prop:static-measure}, for $X=\R^n$ and $X=C_\alpha$. Let us treat $\mathbb E_0$. Two remarks will be used. \emph{Off the line}, a small open set is identified by $D$ with an open set of $\Mink2$, with the same
-relations. \emph{On the line}, we use the \emph{boxes} $\{\abs{\tau-\tau_0}<\eta,\ r<\eta\}$: as $\tau$ and $r$ do not decrease along a causal curve, a causal curve between two points of a box $B$ stays in $B$. So $\leq_B$ is $\preccurlyeq$, and $\ll_B$ is $\prec$, by Lemma~\ref{lem:btz-cone}~(3).
+relations. \emph{On the line}, we use the \emph{boxes} $\{\abs{\tau-\tau_0}<\eta,\ r<\eta\}$: as $\tau$ and $r$ do not decrease along a causal curve, a causal curve between two points of a box $B$ stays in $B$. So $\leq_B$ is $\preccurlyeq$, by Lemma~\ref{lem:btz-cone}~(2).
 
-(a) Two curves can be put end to end by Lemma~\ref{lem:btz-cone}~(2), which gives the order. Monotonicity is clear, and gluing is obtained by a subdivision, as in Proposition~\ref{prop:static}. The relations are given by curves: if $V\subset U$ is an open neighbourhood of $c(t)$, the pieces of $c$ near $t$ are curves in $V$, so $c(s)\leq_Vc(s')$ for $s<s'$ close to $t$, and the same for $\ll$. \emph{Openness.} Let $c$ be a curve which gives $x\ll_Uy$. We have $r(y)>0$, as $r$ increases strictly. Let $V$ be a small open set around $y$, as in $\Mink2$, and
-$m\in V$ a point of $c$ before $y$; then $x\ll_Um\ll_Vy'$ for $y'$ close to $y$. For the past, this works if $r(x)>0$. If $r(x)=0$, let $B\subset U$ be a box around $x$, and $m\in B$ a point of $c$ after $x$. By Lemma~\ref{lem:btz-cone}~(1), $x\prec m$ is a strict inequality between continuous functions of $x$, since $\abs\delta\leq\pi$ and $r(x)\delta^2$ tends to $0$. So
-$x'\prec m$, that is $x'\ll_Bm$, for $x'$ close to $x$.
+(a) Two curves can be put end to end by Lemma~\ref{lem:btz-cone}~(2), which gives the order. Monotonicity is clear, and gluing is obtained by a subdivision, as in Proposition~\ref{prop:static}. The relations are given by curves: if $V\subset U$ is an open neighbourhood of $c(t)$, the pieces of $c$ near $t$ are curves in $V$, so $c(s)\leq_Vc(s')$ for $s<s'$ close to $t$.
 
-(b) For $x=(\tau,re^{i\theta})$, the curve $s\mapsto(\tau+s,(r+s)e^{i\theta})$ is chronological by Lemma~\ref{lem:btz-cone}~(1), for $s\geq0$, and also for $s\geq-r$. On the line, $\Ii U(x)=\varnothing$ by Proposition~\ref{prop:btz-past}, but the points $(\tau-\varepsilon,0)$ are before $x$.
+(b) The proof of Theorem \ref{thm:open-local} says that it suffices to find, in each neighbourhood of a point, an open neighbourhood $O$ of it such that $\Jp O(V)$ and $\Jm O(V)$ are open for every open set $V\subset O$. Off the line, we are in $\Mink2$. On the line, $O$ is a box, and $J^\pm_O(V)=J^\pm(V)\cap O$. So let us show that $\Jp{}(V)$ and $\Jm{}(V)$ are open for every open set $V$ of $\mathbb E_0$. Let $x\in V$, and $x_s$ as in \eqref{eq:ray}, for $s>0$ so small that $x_s\in V$.
 
-(c) Let $x\leq_Uy\ll_Uz$, and let $c:[u,v]\to U$ be a causal curve from $x$ to $y$. The set $T=\{s:c(s)\ll_Uz\}$ is open in $[u,v]$ by (a), and contains $v$. Let us show that it is $[u,v]$. Otherwise there is $s_0\notin T$ with $]s_0,v]\subset T$. Let $w_0=c(s_0)$, and $w=c(s)$ with $s>s_0$ close to $s_0$. The open set $\Ii U(z)$ contains $w$. It suffices to find in it,
-close to $w$, a point $w'$ with $w_0\ll_Uw'$, for then $w_0\ll_Uz$. If $w_0$ is off the line, we are in $\Mink2$, and $w'$ is obtained from $w$ by adding $\varepsilon$ to its time $t$. If $w_0=(\tau_0,0)$, let $w=(\tau,re^{i\theta})$; then $r\leq2(\tau-\tau_0)$, and $w'=(\tau+\varepsilon,r'e^{i\theta})$ with $r'=\max(r,\varepsilon)$ satisfies $0<r'<2(\tau+\varepsilon-\tau_0)$. In both cases $w_0\ll w'$ in a small
-open set of $U$.
+\emph{The past.} If $y\preccurlyeq x$, then $y\vartriangleleft x_s$, so $y$ is in the interior of $\Jm{}(x_s)$, which is contained in $\Jm{}(V)$.
 
-Let now $x\ll_Uy\leq_Uz$. Then $r(y)>0$, and a causal curve from $y$ to $z$ stays off the line. The same argument, towards the future, only meets points where we are in $\Mink2$.
+\emph{The future.} Let $x\preccurlyeq y$. If $x$ is off the line, then $x_{-s}\vartriangleleft y$ for $s$ small, and $y\in\Int\Jp{}(x_{-s})$. If $x=(\tau,0)$, let $x'=(\tau-s,0)$. We have $r(y)\leq2(\tau(y)-\tau)<2(\tau(y)-\tau+s)$, so $y\in\Int\Jp{}(x')$ by Proposition \ref{prop:btz-past} (2).
 
-(d) Let $y\in\Jp U(A)$. By (b) and (c), $y\in\overline{\Ip U(y)}\subset\overline{\Ip U(A)}$. Let $y\in\Int\Jm U(A)$. The line has no interior, so $y$ is a limit of points $y'\in\Jm U(A)$ which are off the line; by (b) and (c), $y'\in\overline{\Ii U(y')}\subset\overline{\Ii U(A)}$.
+(c) Let $x\in U$, where $U$ is open. If $x$ is off the line, we are in $\Mink2$, and $x$ is in the closures of $\Int\Jp U(x)$ and of $\Int\Jm U(x)$. If $x$ is on the line, it is the limit of the points $x_s$, $s>0$, which are in $\Int\Jp U(x)$ for $s$ small, by the boxes; and $\Int\Jm U(x)=\varnothing$ by Proposition~\ref{prop:btz-past}.
 
-(e) Let $x=(\tau,re^{i\theta})$, and $q=(\tau+\varepsilon,(r+\varepsilon)e^{i\theta})$. Let $p=(\tau-\varepsilon,(r-\varepsilon)e^{i\theta})$ if $r>0$, with $\varepsilon<r$, and $p=(\tau-\varepsilon,0)$ if $r=0$. By \eqref{eq:speed}, the interval $J(p,q)$ is small with $\varepsilon$. We have $x\ll q$ by (b), so $x$ is in the interior of $\Jm{}(q)$.
-It is in the interior of $\Jp{}(p)$: by (b) if $r>0$, by Proposition~\ref{prop:btz-past} if $r=0$.
+Let now $x=(\tau,re^{i\theta})$ and $\varepsilon>0$. Let $q=x_\varepsilon$; let $p=x_{-\varepsilon}$ if $r>0$, with $\varepsilon<r$, and $p=(\tau-\varepsilon,0)$ if $r=0$. Then $x\in\Int\Jm{}(q)$ and $x\in\Int\Jp{}(p)$ by Lemma \ref{lem:btz-cone} (3). By \eqref{eq:speed}, the interval $J(p,q)$ is small with $\varepsilon$. So $\mathbb E_0$ is tarentin, and without end point.
 
-(f) If $p\preccurlyeq q\preccurlyeq p$, then $\tau=\tau'$, and $z=z'$ by \eqref{eq:speed}. An interval is bounded by \eqref{eq:speed}. It is closed, because $rr'\delta^2$ is a continuous function of $(z,z')$ when $\abs\delta\leq\pi$, so that the conditions of Lemma~\ref{lem:btz-cone}~(1) are closed.
+(d) Off the line, we are in $\Mink2$. On the line, let $B$ be a box. By Lemma \ref{lem:btz-cone}~(1) and the continuity of $\Phi$, the relation $\preccurlyeq$ is closed, and $\leq_B$ is its restriction to $B$.
 
-(g) By \eqref{eq:speed}, along a causal curve $z$ is a $2$-Lipschitz function of $\tau$. The proof of Proposition~\ref{prop:static-global}~(2) applies.
+(e) If $p\preccurlyeq q\preccurlyeq p$, then $\tau=\tau'$, and $z=z'$ by \eqref{eq:speed}. An interval is bounded by \eqref{eq:speed}, and closed since $\preccurlyeq$ is closed.
 
-(h) A measure is admissible for the past if it is finite, if $\Jm{}(A)\wo K^-(A)$ is negligible for all $A$, and if $\Jm{}(q)\wo\Jm{}(p)$ is not when $p<q$. Where $x$ is a limit of $\Ii{}(x)$, we have $K^-(x)=\Ii{}(x)$ (Chapter~\ref{ch:clocks}).
+(f) By \eqref{eq:speed}, along a causal curve $z$ is a $2$-Lipschitz function of $\tau$. The proof of Proposition~\ref{prop:static-global}~(2) applies.
 
-\emph{The future in $\mathbb E_0$.} Let $\mu$ be the volume $d\tau\,dx\,dy$, $z=x+iy$, multiplied by a positive function which makes it finite. The proof is that of Proposition \ref{prop:static-measure}, the vertical lines being replaced by the chronological rays $s\mapsto(\tau+s,se^{i\theta})$.
+(g) \emph{The future.} Let $\mu$ be the volume $d\tau\,dx\,dy$, $z=x+iy$, multiplied by a positive function which makes it finite. The line is negligible. The rays $s\mapsto(\tau+s,se^{i\theta})$, $s>0$, fill the complement of the line, and on each of them a point is $\vartriangleleft$ the next ones. By Lemma \ref{lem:btz-cone} (3), $O^+(A)$ is the set of the $q$ with $a\vartriangleleft q$ for some $a\in A$; so it is open. If a point of a ray is in $\overline{O^+(A)}$, the next ones are in $O^+(A)$, by Lemma \ref{lem:btz-cone}~(2). So each ray meets $\overline{O^+(A)}\wo O^+(A)$ in one point at most, and this set is negligible by Fubini's theorem. It contains the points $y$ of $\Jp{}(A)\wo O^+(A)$ which are off the line: if $a\preccurlyeq y$ with $a\in A$, then $a\vartriangleleft y_s$ for $s>0$, and $y_s\to y$. This is condition (1) of Definition \ref{def:admissible}. Let $x\leq y$ with $x\neq y$. Then $x\notin\Jp{}(y)$, which is closed, and $x$ is a limit of points of $O^+(x)$. So $O^+(x)\wo\Jp{}(y)$ is open and not empty: this is condition (2).
 
-\emph{The past in $\mathbb E_0$.} Here the volume is not suitable: if $p<q$ are on the line, $\Jm{}(q)\wo\Jm{}(p)$ is a segment. Let us add to it the length of the line, also made finite. The second condition holds. For the first one, the points of $A$ off the line are treated as before, with the same rays as for the future, which start on the line; the past of a point of the line is in the line. So there is only the line to consider. Let $m(a)=\tau-\frac r2$ for $a=(\tau,re^{i\theta})$. A point $(\sigma,0)$ is in $\Jm{}(a)$ if and only if
-$\sigma\leq m(a)$, and it is in $K^-(a)$ if $\sigma<m(a)$, by Lemma~\ref{lem:btz-cone} if $a$ is off the line, by Proposition~\ref{prop:btz-past} if it is on it. So if $(\sigma,0)\in\Jm{}(A)\wo K^-(A)$, then $\sigma$ is the maximum of $m$ on $A$: there is one such point at most.
+\emph{The past.} The volume alone is not suitable: if $p$ and $q$ are on the line, $p$ before $q$, then $\Jm{}(q)\wo\Jm{}(p)$ is a segment. Let us add to it the length of the line, also made finite. Then condition (2) holds: for $x\leq y$ and $x\neq y$, the set $\Jm{}(y)\wo\Jm{}(x)$ contains a segment which ends at $y$ if $y$ is on the line, and a non-empty open set if not. For condition (1), the points off the line are treated as before, with the same rays. So there is only the line to consider. Let $m(a)=\tau-\frac r2$ for $a=(\tau,re^{i\theta})$. By Proposition~\ref{prop:btz-past}~(2), a point $(\sigma,0)$ is in $\Jm{}(a)$ if and only if $\sigma\leq m(a)$, and in $O^-(a)$ if and only if $\sigma<m(a)$. So if $(\sigma,0)\in\Jm{}(A)\wo O^-(A)$, then $\sigma$ is the maximum of $m$ on $A$: there is one such point at most.
 \end{proof}
 
 \subsection{The isometries near the line}\label{sec:isometries}
@@ -245,9 +249,8 @@ The angle of a massive particle can thus be read near any of its points, and so 
 Off its line, $\mathbb E_\alpha$ is an ordinary flat spacetime. It is not globally hyperbolic, and has no Cauchy surface. Indeed a particle which falls on the line disappears there, and this may happen at any time: before it has met a given surface, for instance. In the interval between $(-1,x)$ and $(1,x)$, for a position $x$ at a distance less than $1$ from the apex, some points of the line are missing, so it is not compact.
 \end{illustration}
 
-\begin{illustration}[No measure for both sides]{Why Chapter~\ref{ch:clocks} treats one side of time after the other.}\label{ex:one-sided}\lean{Causal.E0.mesure_unilaterale_sharp}
-On $\mathbb E_0$, there is a measure which is admissible for the past, and one which is admissible for the future. None is both. If $\mu$ is admissible for the past, each segment of the line has a positive measure, since it is the difference of the pasts of its ends. Let $p$ be on the line. Then $K^+(p)=\Ip{}(p)$ does not meet the line, and
-$\Jp{}(p)\wo K^+(p)$ contains a half-line of it: it is not negligible.
+\begin{illustration}[No measure for both sides]{Why Chapter~\ref{ch:clocks} treats one side of time after the other.}\label{ex:one-sided}\lean{Causal.MarginSingular.not_marginAdmissible_both, Causal.Causality.not_marginAdmissible_both, Causal.Causality.AdmissiblePast.marginAdmissiblePast, Causal.Causality.AdmissibleFuture.marginAdmissibleFuture, Causal.E0.mesure_admissible}
+On $\mathbb E_0$, there is a measure which is admissible for the past, and one which is admissible for the future. None is both, as for the edge of Example \ref{ex:two-sides}. Let $p$ and $p'$ be on the line, $p$ before $p'$. The segment $\Jm{}(p')\wo\Jm{}(p)$ is not negligible for a measure which is admissible for the past. But it is contained in $\Jp{}(p)\wo O^+(p)$, since $O^+(p)$ does not meet the line; so it is negligible for a measure which is admissible for the future.
 \end{illustration}
 
 \subsection{Exercises}\label{sec:exo7}
@@ -281,12 +284,12 @@ particle which moves in the direction of $x$, and that it tends to $P_{2\pi}$ wh
 \solution{ex:behind} It arrives at the time $d=d((r,0),(r',\frac\alpha2))$, by Proposition \ref{prop:static} (2). If $\alpha<2\pi$, the angle $\frac\alpha2$ is less than $\pi$, and $d^2=r^2+r'^2-2rr'\cos\frac\alpha2$. On each side of the apex there is a sector of angle $\frac\alpha2$ between the two positions, and a segment in it. If $\alpha>2\pi$, the shortest
 path goes through the apex when the angle $\abs\theta$ is at least $\pi$. These positions form a sector of angle $\alpha-2\pi$, the shadow of the particle, and $d=r+r'$.
 
-\solution{ex:round} Let the signal arrive at $(\tau,-(r+u))$, $u\geq0$. By Lemma \ref{lem:btz-cone} (1) with $\abs\delta=\pi$, this is possible if and only if $u>0$ and $2\tau\geq u+\pi^2\frac{r(r+u)}u=u+\frac{\pi^2r^2}u+\pi^2r$. The smallest value is $2\pi r+\pi^2r$, for $u=\pi r$. It arrives at the distance $(1+\pi)r$.
+\solution{ex:round} Let the signal arrive at $(\tau,-(r+u))$, $u\geq0$. By Lemma \ref{lem:btz-cone} (1) with $\abs{\theta'-\theta}=\pi$, this is possible if and only if $u>0$ and $2\tau\geq u+\pi^2\frac{r(r+u)}u=u+\frac{\pi^2r^2}u+\pi^2r$. The smallest value is $2\pi r+\pi^2r$, for $u=\pi r$. It arrives at the distance $(1+\pi)r$.
 
 \solution{ex:regular-btz} (1) By \eqref{eq:speed}, $r$ does not decrease along a causal curve. If $p$ is off the line, a causal curve from $p$ in $\mathbb E_0$ stays in $M$, so the intervals of $M$ are those of $\mathbb E_0$. For the cone, a causal curve can go to the line and come back. (2) The curve $s\mapsto(a+s,s)$, $s>0$, is causal by Lemma \ref{lem:btz-cone} (1). It is
 inextensible in $M$, since it tends to a point of the line when $s\to0$, and to infinity when $s\to+\infty$. It does not meet $\{\tau=a\}$.
 
-\solution{ex:reversal} In $\mathbb E_0$, no set $\Ip{}(x)$ is empty, and $\Ii{}(x)$ is empty for $x$ on the line. If time is reversed, it is the opposite. In a static spacetime, none is empty.
+\solution{ex:reversal} An isomorphism is a homeomorphism, so it preserves the interiors of the futures and of the pasts. In $\mathbb E_0$, no set $\Int\Jp{}(x)$ is empty, and $\Int\Jm{}(x)$ is empty for $x$ on the line. If time is reversed, it is the opposite. In a static spacetime, none is empty.
 
 \solution{ex:local-past} By Lemma \ref{lem:btz-cone}, a causal curve which ends on the line is contained in it, and $\tau$ does not decrease along it. So $\Jm U(p)$ is the set of the $(\tau,0)$ with $\tau\leq\tau_0$ such that the segment from $(\tau,0)$ to $p$ is in $U$: an interval of the line, which ends at $p$. It is closed in $U$, since the lower end of the interval, if there is one, is not in $U$.
 
@@ -298,8 +301,8 @@ With $\alpha\lambda=4\pi$ this tends to $2\pi(-2y,0,-b)$, and $P_\varphi=\exp(\v
 
 \begin{forauthor} This page is not part of the notes. Two rows of one question depend on you. (The metric of $\mathbb E_0$ printed in the paper, $-d\tau^2+dr^2+r^2d\theta^2$, would make its line time-like. You have ruled that it is a misprint; the metric here is the one that you gave, DEC-150.)
 \begin{itemize}
-\item \emph{The chronological future of a BTZ point.} The definition of the causality at a BTZ point $p$, in the paper, ends with the sentence that $\Ip{}(p)$ is $\Jp{}(p)$ without the line. This is not so: the light rays $\{r=2(\tau-\tau_0)\}$ from $p$ are in $\Jp{}(p)$, off the line, and not in $\Ip{}(p)$. What holds is Proposition \ref{prop:btz-past} (2): $\Ip{}(p)$ is
-the \emph{interior} of $\Jp{}(p)$ without the line. It also holds that, for $p<p'$ on the line, every point of $\Jp{}(p')$ off the line is in $\Ip{}(p)$. A corrected sentence says these two things. May it replace the printed one? (\question{OQ-199}, fifth row)
-\item \emph{Push-up in the models.} The paper says that a causal curve followed by a chronological one is chronological. The curve itself need not be: on $\mathbb E_0$, a piece of the line followed by a chronological curve is not. What holds is push-up: another curve, with the same ends and in the same open set, is chronological. A corrected remark says this. May it replace the printed one? (Another row of the same question)
+\item \emph{What changed on 2027-01-01.} The causality of $\mathbb E_0$ is defined by $\leq$ only. The line \enquote{chronological past} of the table is replaced by \enquote{strongly tarentin: off the line only}, and \enquote{push-up} and \enquote{causally plain} by \enquote{causally open}, which is true on the line too. Two points of the BTZ line are now related by $\prec$, although the chronological past of the later one is empty in your paper.
+\item \emph{The chronological future of a BTZ point.} The definition of the causality at a BTZ point $p$, in the paper, ends with the sentence that $I^+(p)$ is $J^+(p)$ without the line. This is not so: the light rays $\{r=2(\tau-\tau_0)\}$ from $p$ are in $J^+(p)$, off the line, and not in $I^+(p)$. What holds is that $I^+(p)$ is the \emph{interior} of $J^+(p)$ without the line; here this set is $K^+(p)$ (Proposition \ref{prop:btz-past} (3)). It also holds that, for $p$ before $p'$ on the line, every point of $J^+(p')$ off the line is in $I^+(p)$. A corrected sentence says these two things. May it replace the printed one? (\question{OQ-199}, fifth row)
+\item \emph{Push-up in the models.} The paper says that a causal curve followed by a chronological one is chronological. The curve itself need not be: on $\mathbb E_0$, a piece of the line followed by a chronological curve is not. What holds is push-up: another curve, with the same ends and in the same open set, is chronological. A corrected remark says this. In these notes there are no chronological curves, and push-up is Proposition \ref{prop:pushup}; the question is for the paper only. May the corrected remark replace the printed one? (Another row of the same question)
 \end{itemize}
 \end{forauthor}

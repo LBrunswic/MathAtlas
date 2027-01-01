@@ -17,15 +17,22 @@ The author on the proposal: « The plan fits. One thing is that examples of stru
 Minkowski or static (Hilbert space times R) can be defined fairly cheaply and give rise to many examples. The particle will have to wait for the Geometrical theory. » On « complicated points, easy restart »: « Exactly ».
 On LeFloch: his paper with Ma on f(R) gravity is the one.
 
+## One relation (the author, 2027-01-01; DEC-387, DEC-395)
+
+A causality is the relation ≤ alone. I^± of a metric stays that of its time-like curves, as in the literature: a chronology is an additional datum, which ≤ does not determine. What ≤ gives by itself are *openings* (interiors of J^±, K^±,
+and the same for ≤°, the largest causally open causality inside ≤). Four questions: (A) ≤ = ≤°? (B) the two sides of time give the same opening? (C) the chronology is the opening of ≤°? (D) K^± is the opening? Push-up is (A) and (C).
+Each proof names the notion it uses, and each counter-example is the failure of a collapse: the bubble of Chruściel and Grant (A), the edge and the BTZ lines (B), the bubbles which ≤ does not see (C), the non-negative functions (D).
+Audits: `audit/one-relation-{A,…,F}.json`.
+
 ### Part I. General theory (raw: `[theory]` in `lecture.toml`; done 2026-12-31)
 | ch. | file | structural points |
 |---|---|---|
 | 1. Causalities | `01-causalities` | `def:causality`, `def:spacetime`, `thm:gluing` (sheaf). Static spacetimes just after the axioms: `def:static`, `prop:static` |
-| 2. The local hierarchy | `02-local` | `def:curve`, `def:arc`, `thm:arc-local`; `def:pushup`, `thm:local`; `def:tarentin`, `def:nontrivial`, `thm:hyp-local`; `def:strongly-tarentin`, `prop:local-arrows` |
+| 2. The local hierarchy | `02-local` | `def:curve`, `def:arc`, `thm:arc-local`; openings: `def:margin`, `def:causally-open`, `thm:open-local`; `def:tarentin`, `def:nontrivial`, `thm:hyp-local`; Section « Causality-induced chronological relations »: `def:chronology`, `def:pushup`, `def:openings`, `prop:openings`, `thm:core`, `def:strongly-tarentin`, `thm:collapse`, `thm:pushup-collapse` |
 | 3. How a causality is made | `03-constructions` | `cor:transport`; `def:closure`, `thm:closure`; `def:conefield`, `thm:conefield-causality`, `thm:conefield-limits`; `def:metric`, `thm:lipschitz`; the table construction → local properties |
 | 4. The global hierarchy | `04-global` | `def:loop`, `def:convex`; `thm:extend`, `def:complete`, `thm:escape`; `def:cauchy`, `thm:cauchy`; `def:hyperbolic`, `thm:hopf-rinow`, `thm:gh-consequences`; `def:stable`, `thm:stable`; the figure of the arrows |
 | 5. Completion | `05-completion` | `def:ideal`, `thm:same-completion`. After Chapter 4 because it needs « complete » and « globally hyperbolic » |
-| 6. Clocks | `06-clocks` | `def:time-function`, `def:reach`, `def:admissible`, `thm:local-measures`, `thm:volume` |
+| 6. Clocks | `06-clocks` | `def:time-function`, `def:admissible`, `thm:local-measures`, `thm:volume` |
 | 7. Geroch | `07-geroch` | `def:cauchy-time`, `prop:levels`, `thm:geroch`, `cor:geroch`, `thm:cauchy-closed`, `thm:geroch-converse`, `cor:three-forms` |
 | 8. The splitting | `08-splitting` | `thm:splitting`; `def:conefield-hyperbolic`, `thm:conefield-stability`, `thm:smooth-clock`, `cor:smooth-splitting`, `cor:metric` |
 | 9. The maximal extension | `09-maximal` | `def:geometry`, `def:cauchy-extension`, `def:rigid`, `def:restart`, `thm:common-part`, `thm:pushout`, `thm:cbg` |
