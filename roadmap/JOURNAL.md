@@ -3621,3 +3621,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - the loop stops here (rule 6): no row of bbs or btz moves without the author. Questions: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224. The answers are prepared: lean-gx/campaign/T-bbs-all-answers (bbs); the if_ lists of the campaigns T-btz-isom-family, T-btz-egezero-causality, T-btz-egezero-curve-spear, T-btz-deformation-core, T-btz-surj-construct (btz).
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 67b0515e
+
+## 2027-01-01 14:24 · the author's answers of 2027-01-01 applied
+- OQ-179 YES, OQ-211 CAUCHY and YES, OQ-220, OQ-221, OQ-222, OQ-223 YES, OQ-224 A: DEC-388 to DEC-394. btz 45 → 52 of 53, the main theorem included; l.1166 stays cited. bbs 55 → 66 of 68, the classification theorem included. OQ-187 is closed by OQ-179, OQ-176 by delegation, OQ-193 as without object.
+- OQ-212 and OQ-216 were put to the author and not answered: open, the two rows of bbs that are left. The sheet is lean-gx/campaign/T-bbs-all-answers/QUESTIONS.md, the edits are ready.
+- two readers of the edits as applied (AUDIT-APPLIED-2027-01-01.json in T-bbs-all-answers and T-btz-deformation-core), minor; 166 passages brought up to date.
+- T-bbs-restate-open-retract: done (f153bed2).
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: gate-lectures and gate-tests red, both only by lectures/ett, the uncommitted rewrite of /ett-programme (Lean names of its private copy); nothing of this iteration.
+- commits: fc8ca15c, fe0e0eb9, f153bed2
