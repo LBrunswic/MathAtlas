@@ -1,0 +1,81 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-waves-log-lipschitz",
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (#print axioms on the nine main theorems). The six files typecheck with -DwarningAsError=true.",
+ "files": [
+  "scaffold/LorentzScaffold/LogLipschitzWaves.lean",
+  "scaffold/LorentzScaffold/LogLipschitzWaves/Transport.lean",
+  "scaffold/LorentzScaffold/LogLipschitzWaves/MollifyW11.lean",
+  "scaffold/LorentzScaffold/LogLipschitzWaves/Moduli.lean",
+  "scaffold/LorentzScaffold/LogLipschitzWaves/Dominates.lean",
+  "scaffold/LorentzScaffold/LogLipschitzWaves/Examples.lean"
+ ],
+ "labels": [],
+ "statements": [
+  {
+   "part": "1. the predicate on moduli",
+   "status": "closed, for concave moduli; see the note",
+   "decls": ["Lorentz.ExpSmall", "Lorentz.expSmall_id", "Lorentz.expSmall_logModulus", "Lorentz.IsConcaveModulus.osgood_of_expSmall", "Lorentz.chainModulus", "Lorentz.IsModulus.norm_sub_le_chainModulus", "Lorentz.ExpSmall.osgood_chainModulus"],
+   "note": "« The predicate implies Osgood » is proved for a concave modulus. For a modulus which is not concave it is false, by hand only (HAND.md, section 4; not in Lean). The domination theorem under the predicate does not need concavity: a function with the modulus C omega on a convex set has the modulus C chainModulus(omega), which is concave and satisfies Osgood's condition."
+  },
+  {
+   "part": "2. domination, under Osgood's condition",
+   "status": "closed, and stronger than the target",
+   "decls": ["Lorentz.Metric.IsLocallyOsgood", "Lorentz.RoughWaves.coneCausality_dominates_of_osgood", "Lorentz.RoughWaves.coneCausality_dominates_of_osgood_opens", "Lorentz.RoughWaves.coneCausality_dominates_of_expSmall", "Lorentz.RoughWaves.coneCausality_dominates_of_logLipschitz", "Lorentz.RoughWaves.coneCausality_dominates_of_isLocallyLipschitz", "Lorentz.RoughWaves.weakWaveEquation_uniqueAcross_of_osgood", "Lorentz.RoughWaves.WeakWaveAt.eventually_eq_zero_of_osgood", "Lorentz.RoughWaves.eventually_eq_zero_of_star_osgood"],
+   "hypotheses": [
+    {"paper": "liminf omega(e) exp(T omega(e)/e) = 0 for some T > 0", "here": "weakened", "note": "int_0 ds/omega = infinity is enough; the modulus and the constant may depend on the point"},
+    {"paper": "a surface as in RoughWaves", "here": "carried", "note": "Hausdorff, sigma-compact, C^infinity, asked by Causal.UniqueAcross.dominates"},
+    {"paper": "GermClass.all", "here": "carried", "note": "and every class R"}
+   ]
+  },
+  {
+   "part": "3. the contrast: R13 as an equivalence",
+   "status": "closed",
+   "decls": ["Lorentz.RoughWaves.osgood_iff_dominates"],
+   "note": "For a concave omega: Osgood iff for every metric on R^2 of modulus C omega and every time orientation the closed light cones dominate in GermClass.all. The direction « only if » uses exists_wave_not_dominated."
+  },
+  {
+   "part": "4. a modulus beyond the predicate",
+   "status": "closed",
+   "decls": ["Lorentz.logLogModulus", "Lorentz.isModulus_logLogModulus", "Lorentz.osgood_logLogModulus", "Lorentz.not_expSmall_logLogModulus", "Lorentz.RoughWaves.coneCausality_dominates_of_logLogModulus"],
+   "note": "s log(1/s) log log(1/s) satisfies Osgood and not the predicate, for any T; the cones dominate."
+  },
+  {
+   "part": "5. the instance",
+   "status": "closed",
+   "decls": ["Lorentz.RoughWaves.slowWave", "Lorentz.RoughWaves.slowWave_isSolution", "Lorentz.RoughWaves.slowWave_not_lipschitz", "Lorentz.RoughWaves.logTime_dominates"],
+   "note": "The metric of Lorentz.logTime; the solution e^{-x} Psi(u), Psi(u) ~ C/log(1/u) for u > 0 and 0 for u <= 0. Not constant, not Lipschitz near any point (0,x)."
+  }
+ ],
+ "findings": [
+  "The planner's hand proof is correct. « For some T » is enough because the height of the box is free; it absorbs the constant C of the metric. A restart at small times with one scale gives no more than this: s log(1/s) log log(1/s) fails for every T > 0.",
+  "A better argument reaches every modulus with Osgood's condition. Let the mollification scale depend on the time. In the L1 estimate the inequality E'(t) <= C (omega(d)/d) E(t) + C omega(d) m(t) holds at each time for every d, and d = E(t) gives E' <= C omega(E)(1 + m(t)); then Osgood's lemma. No flow, no signed measure, no Ambrosio-Bernard, no concavity.",
+  "So (i) => (ii) of R13 is in Lean, for the continuous solutions in W^{1,1}, and with exists_wave_not_dominated R13 is an equivalence. The target T-lor-waves-osgood, as its title is written, is done by these files: the master should check it and close it, or reduce it to the solutions which are not continuous.",
+  "No test function depends on epsilon or on a flow: the weak equation is used with the kernel of the mollifier only, as in RoughWaves.Mollify.",
+  "programme/pde/atlas.toml, R13: lean says « Not in Lean: (1) », and its argument (1) quotes Ambrosio and Bernard; both can be changed. The entry « Waves with coefficients of low regularity » says that every positive result for solutions which are not Lipschitz is missing in Lean; for n = 1 this is no longer so. The SCOPE of Lorentz/RoughWaves.lean says the first half of R13 is not there."
+ ],
+ "questions": [
+  "W^{1,1}: as in RoughWaves, the solutions are continuous maps with near each point a weak derivative in L1. The continuity of u is used at the end, for the uniform convergence of the mollified functions. Solutions which are not continuous are not maps modulo null sets in Causal.Equation (T-abs-equation-presheaf).",
+  "The lower limit is stated as: for each eta > 0 there are arbitrarily small e > 0 with omega(e) exp(T omega(e)/e) < eta. For a positive function this is liminf = 0; the equality with Filter.liminf is not proved."
+ ],
+ "extra_decls": [
+  "Lorentz.RoughWaves.abs_integral_mul_deriv_le",
+  "Lorentz.RoughWaves.exists_transport_small",
+  "Lorentz.RoughWaves.exists_mollified_integrable",
+  "Lorentz.RoughWaves.exists_contDiff_eq",
+  "Lorentz.RoughWaves.exists_frame",
+  "Lorentz.RoughWaves.exists_integral_comp",
+  "Lorentz.RoughWaves.contDiffAt_star_form",
+  "Lorentz.RoughWaves.isWeakDeriv_of_lines",
+  "Lorentz.osgood_of_expSmall_of_le",
+  "Lorentz.Metric.HasLocalModulus.isLocallyOsgood"
+ ],
+ "kb_proposals": [
+  "A transport with an Osgood velocity: estimate E = int chi sat(w) in L1 with sat(s) = s^2/(1+s^2), and take the scale of regularisation equal to E(t). The mean of f on [x, x+d] regularises enough; no bump function.",
+  "With `open scoped ContDiff` the letter omega is a notation: do not open it in a file where omega is a modulus; write ((top : ENat) : WithTop ENat) for infinity.",
+  "A modulus which is not concave costs nothing: a function on a convex set has the concave modulus chainModulus."
+ ],
+ "notes": "Not in Lean: that the predicate does not imply Osgood for a modulus which is not concave. logLogModulus is proved to be an IsModulus, not an IsConcaveModulus, so osgood_iff_dominates is not stated for it. Only the increments of the metric along the kernel of dphi_p are used in the proof, but the theorem asks the modulus in all directions. Not edited: atlas.toml, RoughWaves.lean, the roadmap."
+}

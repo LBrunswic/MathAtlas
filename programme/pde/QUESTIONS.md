@@ -88,14 +88,14 @@ Entropy and viscosity solutions are determined by the past, not by the future (e
 **checked_by: second reader.**
 
 ### R13. Dimension 1+1: Osgood's condition is sharp for the wave equation of a metric
-*Let ω be a concave modulus. These are equivalent: (i) ∫₀ ds/ω = ∞; (ii) for every continuous Lorentzian metric with a time orientation, of local modulus Cω, on an open set of R², the closed light cones dominate d\*du = 0 among the weak solutions in W^{1,1}_loc.*
+*Let ω be a concave modulus. These are equivalent: (i) ∫₀ ds/ω = ∞; (ii) for every continuous Lorentzian metric with a time orientation, of local modulus Cω, on an open set of R², the closed light cones dominate d\*du = 0 among the continuous weak solutions in W^{1,1}_loc.*
 
 Among the locally Lipschitz solutions no condition is needed: the closed light cones of every continuous metric dominate. So the class of the solutions decides too.
 
 What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) needs no concavity, and contains H¹_loc. The counterexample is in H¹ only if ∫₀ ds/ω² < ∞. No lower order term and no density.
 
-*Idea*: (i) ⇒ (ii): the equation is exactly two transports; their derivatives are signed measures, and Ambrosio and Bernard's theorem [AB, Theorem 1] applies after a cut-off along the null curves. The converse: f(x) = sgn(x)min(ω(|x|),1), null directions (1,f), (1,f−2), Φ(r) = ∫₀^r ds/min(ω,1), h(s) = e^{−1/s} for s > 0 and 0 for s ≤ 0: u = h(t − Φ(|x|)) is a solution, 0 for t ≤ 0 and not after, and |u_x| ≤ C/min(ω(|x|),1). Lipschitz solutions: mollify; the error along a null field is at most Lip(u) times the oscillation of the metric.
-**checked_by: second reader** for (i) ⇒ (ii). Lean for the rest: `Lorentz.RoughWaves.exists_wave_not_dominated`, `Lorentz.RoughWaves.exists_wave_not_dominated_sobolev`, `Lorentz.RoughWaves.coneCausality_dominates_lipschitz`.
+*Idea*: (i) ⇒ (ii): the equation is exactly two transports ∂_t w + f∂_x w = 0. For E(t) = ∫|w|dx, with a cut-off, and m(t) = ∫|∂_x w|dx, regularise f at the scale δ: E' ≤ C(ω(δ)/δ)E + Cω(δ)m for every δ > 0. The scale may depend on t: δ = E(t) gives E' ≤ Cω(E)(1 + m), and Osgood's lemma gives E = 0. No curve, and no theorem on measures; for the derivatives ∂_x w, uniqueness is known in every dimension [AB, Theorem 1], [CJMO, Theorem 3], and the second proof is near this one. The converse: f(x) = sgn(x)min(ω(|x|),1), null directions (1,f), (1,f−2), Φ(r) = ∫₀^r ds/min(ω,1), h(s) = e^{−1/s} for s > 0 and 0 for s ≤ 0: u = h(t − Φ(|x|)) is a solution, 0 for t ≤ 0 and not after, and |u_x| ≤ C/min(ω(|x|),1). Lipschitz solutions: mollify; the error along a null field is at most Lip(u) times the oscillation of the metric.
+**checked_by: lean**: `Lorentz.RoughWaves.coneCausality_dominates_of_osgood`, `Lorentz.RoughWaves.osgood_iff_dominates`, `Lorentz.RoughWaves.exists_wave_not_dominated`, `Lorentz.RoughWaves.exists_wave_not_dominated_sobolev`, `Lorentz.RoughWaves.coneCausality_dominates_lipschitz`.
 
 ### R14. Metrics independent of t
 *g continuous, independent of t, with ∂_t time-like. The light cones dominate □_g u = 0 for u ∈ H¹ (weak solutions).*
@@ -122,7 +122,7 @@ What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) n
 | case | answer | proof or source |
 |---|---|---|
 | ω(s) = s log(1/s), all n, lower order terms of [CM] | yes | [CM, Theorem 1.4, Remark 1.6], b_j, c_j ∈ C^α, 1/2 < α < 1 |
-| n = 1, wave equation of a metric, Osgood | yes | R13, (i) ⇒ (ii) |
+| n = 1, wave equation of a metric, Osgood, u continuous in W^{1,1} | yes | R13, Lean: `Lorentz.RoughWaves.coneCausality_dominates_of_osgood` |
 | n = 1, wave equation of a metric, only continuous, u locally Lipschitz | yes, without Osgood | R13, Lean: `Lorentz.RoughWaves.coneCausality_dominates_lipschitz` |
 | n = 1, ∂_j(a_jk ∂_k u) with det(a) not constant | open | does not split into two transports |
 | independent of t, ∂_t time-like, all n | yes, without Osgood | R14 |
@@ -132,7 +132,7 @@ What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) n
 | Osgood fails, ∫₀ ds/ω² < ∞, all n, H¹ | no | the same; n = 1 in Lean: `Lorentz.RoughWaves.exists_wave_not_dominated_sobolev` |
 
 *Order*: everything else; under Osgood the cones have no bubble (R5). *Analysis*: uniqueness across one space-like hypersurface.
-*First step*: n = 1 with det(a) = −ρ², ρ of modulus ω: two transports coupled by dρ, which is not a function. Then n = 2 with one rough space variable.
+*First step*: n = 1 with det(a) = −ρ², ρ of modulus ω: two transports coupled by dρ, which is not a function. The proof of R13 is an estimate in L¹ in x; for n ≥ 2 the wave equation has no such estimate, and the choice of a scale which depends on the time has to be tried in the norms of [CM]. Then n = 2 with one rough space variable.
 **checked_by: second reader** for the statement; the rows as in R13, R14.
 
 ### Q2. Is there a sideways causality for analytic semilinear waves?
@@ -148,7 +148,7 @@ The difference of two solutions satisfies a linear equation with a real smooth p
 
 *Order*: the null curves branch, there are bubbles. *Analysis*: signed densities in L² for a velocity in C^{0,b}, dimension 1. One point from which the curves leave gives a density 1/ω, which is not in L². So the example of R13 does not work.
 *First step*: a set of points of emission of positive dimension, which moves with time; or a proof that a solution in L² cannot be created.
-*Around it, in Lean*: no for ω(s) = s^b with b < 1/2 (`Lorentz.RoughWaves.tiltTime_rpow_sobolev`); yes for every continuous metric if u is locally Lipschitz (`Lorentz.RoughWaves.coneCausality_dominates_lipschitz`).
+*Around it, in Lean*: no for ω(s) = s^b with b < 1/2 (`Lorentz.RoughWaves.tiltTime_rpow_sobolev`); yes for every continuous metric if u is locally Lipschitz (`Lorentz.RoughWaves.coneCausality_dominates_lipschitz`); yes under Osgood's condition for every continuous u in W^{1,1} (`Lorentz.RoughWaves.coneCausality_dominates_of_osgood`).
 *Status*: not found; this precise range was not searched separately.
 **checked_by: author.**
 
@@ -203,7 +203,7 @@ For two transports, n = 1, there is none: the function of Riemann Σ (αβξη)^
 - **Do the sideways cones resist real potentials?** Called « a challenging open problem » in [LRR, p. 6], and an « open question » in [Ler]. A preprint gives a negative answer; its proof has not been checked by us: [LQZ, v1, Theorem 2.2], and [LQZ, v3, Proposition 4.1] in each Gevrey class s > 1. If it is right, analyticity in t is what matters, not reality. For potentials independent of t the answer is yes, by [LRR, Theorem 1.14].
 - **Does causality explain the envelope of an open set?** Yes, for the envelope of Strohmaier: R11. It contains the « timelike envelope » of [SW], which is made of homotopies only, in one step. The holes and the « doldrums » of [LRR] do no harm, since R11 describes both sides by the same local moves.
 - **Does a ball distinguish coupled and uncoupled waves?** No: for a convex S the domain of the hull is the intersection of the domains. The right question is on the influence of a point: R12.
-- **First steps under Osgood**: n = 1 is R13; coefficients independent of t, R14.
+- **First steps under Osgood**: n = 1 is R13, now in Lean with its converse (`Lorentz.RoughWaves.osgood_iff_dominates`); coefficients independent of t, R14.
 - **Transport for 1 − b < 2a**: R15 (Lean: `Causal.HolderTransport.dominatesEquation_weakTransport`).
 - **Is the dual of the hyperbolicity cone the slowest causality?** Yes: R3.
 - **Do the cones of a smooth solution of Burgers' equation control its entropy competitors?** No: u = 0 and a shock. Without a common bound on the values, no cone field with dt > 0 determines u = 0 by the past (Lean: `Causal.PdeNegative.not_determinedByPastAE_entropy_of_cone`). At a constant c, for states in [a,b], the smallest cone is given by the speeds [(a+c)/2, (b+c)/2].

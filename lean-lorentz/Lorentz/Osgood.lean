@@ -3,6 +3,7 @@ import Lorentz.Osgood.Chord
 import Lorentz.Osgood.PushUp
 import Lorentz.Osgood.Bubble
 import Lorentz.Osgood.Equivalence
+import Lorentz.Osgood.ExpSmall
 
 /-!
 # Osgood's condition and causal bubbles
@@ -18,6 +19,7 @@ Programme target `T-lor-osgood-bubble` (`programme/roadmap.toml`; layer 3, model
 | `Osgood.PushUp` | **Osgood along one timelike direction ⇒ push-up and causal plainness** (`coneCausality_pushUp_of_osgood`, `coneCausality_causallyPlain_of_osgood`) |
 | `Osgood.Bubble` | **`∫₀ ds/ω < ∞` ⇒ a metric on `ℝ²` with a causal bubble** (`OsgoodBubble.isCausalBubble`), for each modulus `ω`; it has the modulus `C ω` when `ω` is concave |
 | `Osgood.Equivalence` | **`osgood_tfae`**: for `ω` concave the two halves are an equivalence; instances |
+| `Osgood.ExpSmall` | a stronger condition, `liminf ω(ε) exp(T ω(ε)/ε) = 0`; `s log(1/s) log log(1/s)`, which satisfies Osgood's and not this one; the concave modulus `chainModulus ω` (T-lor-waves-log-lipschitz) |
 
 ## Hypothesis checklist
 

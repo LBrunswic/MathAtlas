@@ -1,0 +1,386 @@
+{
+ "target": "T-lor-waves-log-lipschitz",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "statements": [
+  {
+   "name": "coneCausality_dominates_of_osgood",
+   "faithful": true,
+   "notes": "Elaborated: M a C^infinity surface, Hausdorff, sigma-compact; tau a time orientation; the one hypothesis on g is IsLocallyOsgood; every GermClass R, all included; conclusion DominatesEquation, past and future. IsLocallyOsgood: for each point omega, C real (used through |C|), a neighbourhood in the preferred chart. IsModulus = continuous, nondecreasing on [0,inf[, 0 at 0, positive after: monotone is asked, concave is not. Osgood: 1/omega not integrable on ]0,1]. No hidden hypothesis."
+  },
+  {
+   "name": "coneCausality_dominates_of_osgood_opens",
+   "faithful": true,
+   "notes": "(i) => (ii) of R13 as R13 says it: an open set of R^2, a local modulus C omega, C depending on the point."
+  },
+  {
+   "name": "osgood_iff_dominates",
+   "faithful": true,
+   "notes": "Both directions, omega concave, all metrics on R^2 with a global modulus C omega, GermClass.all. « Only if » uses the past half of exists_wave_not_dominated. Concavity is used only there."
+  },
+  {
+   "name": "ExpSmall, IsConcaveModulus.osgood_of_expSmall, ExpSmall.osgood_chainModulus, norm_sub_le_chainModulus",
+   "faithful": true,
+   "notes": "The liminf is written with « frequently »: right for a positive function. The modulus and T: the constant C of the metric is absorbed. That ExpSmall does not imply Osgood without concavity: HAND.md section 4 read again, right, and disclosed as not in Lean."
+  },
+  {
+   "name": "logLogModulus",
+   "faithful": true,
+   "notes": "Osgood: yes, primitive log log log. ExpSmall: no, for each T. It is concave too (by hand: the derivative is (L-1) log L - 1, L = log(1/s), increasing in L, positive for L >= e); not proved and disclosed in the REPORT."
+  },
+  {
+   "name": "logTime_dominates",
+   "faithful": true,
+   "notes": "e^{-x} Psi(u), phi Psi' = Psi: dv is 0 on (phi,1), so *dv = dv. Weak solution in GermClass.all: yes. Not constant, not Lipschitz near each (0,x). The metric is not locally Lipschitz. So the hypotheses hold for an instance which the Lipschitz theorem does not cover."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake build LorentzScaffold.LogLipschitzWaves ok (3620 jobs); the six files with -DwarningAsError=true: no message; collectAxioms on all 133 constants of the six modules: propext, Classical.choice, Quot.sound only. No maxHeartbeats, no native_decide. maxSynthPendingDepth 3 in three files (kb 0010). Import together with all of Lorentz: no clash."
+ },
+ "scope": "git status: the dispatched files and the campaign directory only. lectures/ett and lean-causal are of other sessions; the change of programme/roadmap.toml is three statuses, planned to active.",
+ "proof": {
+  "why_it_is_right": "Let w = u - sigma w~, du = *dw~, w in W^{1,1}, with w_t + f w_x = 0 and f of modulus C omega in x, |f| <= F. The quantity is E(t) = int chi |w| dx (in Lean int chi sat(W) dx, W the smooth w of a mollified equation): it does not contain delta. delta is used only to bound int f (chi|w|)_x at one time t: f = f_delta + (f - f_delta), |f - f_delta| <= C omega(delta), |f_delta'| <= C omega(delta)/delta. So for almost every t and every delta > 0, E' <= C (omega(delta)/delta) E + C omega(delta) m, m = ||w_x(t)||_1 in L^1(dt). Since delta appears in no function which is differentiated, delta = E(t) is allowed, with no measurability or regularity of t -> delta. Then E' <= C omega(E)(1 + m). For w in W^{1,1}, E is absolutely continuous; in Lean it is C^1 because W is. The factor 1 + m in L^1 is a change of time in Osgood's lemma: int_{E(t)}^{E(t1)} ds/omega <= C int (1 + m). In Lean the error of the mollification is eta P with int int P bounded for all epsilon, and osgoodTime = int_0^r ds/(C omega + eta) absorbs it: osgoodTime(E) <= const + int int P, and osgoodTime(r0) -> infinity. No circle: eta is chosen from C, M, k, mu, X, r0, and epsilon after.",
+  "initial_value_cutoff_continuity": "E = 0 at the bottom: dphi_p = dt, so u = 0 for t < -kappa|x| near p for each kappa; there dw~ = 0 on a convex set, and w~ = 0 after normalisation. The cut-off chi = h(k - t - mu x^2) decreases along (1,v) for |v| <= F if 2 mu X F <= 1, is 0 at |x| = X if mu X^2 >= 2k, and the bottom needs only k > kappa X: kappa depends on F only, so it is chosen before the size of the box. Checked in Lean: kappa0 = kappa/(8a) is fixed before R. Continuity of u is not used by the estimate. In Lean it is used once, for U -> u uniformly, and because the solutions are maps; by hand it is not needed. Continuity of w is not used.",
+  "versus_ambrosio_bernard": "What is in Lean is less than Ambrosio-Bernard: dimension 1, densities in L^1(dt dx), w = a primitive. By hand the same argument gives their uniqueness for signed measures in dimension 1 (f bounded, mass in L^1(dt), modulus constant bounded in time): w(t,x) = mu_t(]-inf,x]) is in BV, w_t = -f mu; mollify w in x, the error is at most omega(eps)||mu_t||, and let eps tend to 0. In dimension 1 their one-sided condition (O) is the two-sided modulus. In dimension n, and for measures, nothing is claimed.",
+  "literature": "Read: [AB] arXiv:0807.1592 (proof by Smirnov's decomposition of currents); [CJMO] Clop, Jylha, Mateu, Orobitg, arXiv:1701.04603, Theorem 3: signed measures, every dimension, local Osgood modulus, mass in L^1(dt); the proof, after Seis, is by the transport cost c_delta(r) = int_0^r ds/(omega(s) + delta), delta a constant. In dimension 1, int |w| dx is the distance W_1 of the two parts of w_x, and osgoodTime is the same integral taken of the total distance. So the result on the transports is known twice, and the second proof is a near relative of this one. De Philippis and Franchi, arXiv:2607.28118 (L^p Osgood, Littlewood-Paley), first pages only. The choice delta = E(t) was not found in the parts read nor by five searches on arXiv; no WebSearch was available, so nothing may be claimed new beyond « not found ». That it is not surprising: the theorem was known, this is a short proof of a case of it."
+ },
+ "consistency": "Probe, compiled: for omega concave and not Osgood, the metric of exists_wave_not_dominated is not IsLocallyOsgood (an instance of the contrapositive). By hand: its f has f(x) - f(0) = min(omega(|x|),1), so any modulus omega' of it satisfies omega <= C omega' near 0, and 1/omega' is integrable. With b < 1, omega = s^b: the class W^{1,1} fails, as it must; the Lipschitz class does not, where no modulus is needed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves.lean and the five files",
+   "what": "The names say « log-Lipschitz »; the theorem is Osgood's. W11, Dominates and Moduli say little beside Lorentz/RoughWaves and Lorentz/Osgood/Modulus.",
+   "fix": "graduation.moves"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves/Dominates.lean:40",
+   "what": "Ambrosio-Bernard is named, [CJMO] is not, and its proof is near this one. HAND.md and REPORT say « a better argument »; they do not say new, and no text should.",
+   "fix": "section « What is known » in graduation.edits, and the source [CJMO] in SOURCES.md"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves/Transport.lean, MollifyW11.lean, Examples.lean",
+   "what": "No SCOPE section.",
+   "fix": "graduation.edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves/Moduli.lean:151,156,159,279,287; Dominates.lean:82",
+   "what": "Helpers with general names, public in the namespace Lorentz: chain_nonneg, bddBelow_chain, iInf_chain_nonneg, logLog_bounds, two_le_exp_one. RoughWaves.exists_frame has the short name of a declaration of C0ConeSandwich/Chart.lean (no clash).",
+   "fix": "private; exists_kernel_frame"
+  },
+  {
+   "severity": "minor",
+   "where": "programme/pde/atlas.toml R13 and wave-low-regularity; QUESTIONS.md R13, Q1, Q3, section 3; Lorentz/RoughWaves.lean SCOPE; README.md",
+   "what": "They say that (i) => (ii) is not in Lean. The statement of R13 says « weak solutions in W^{1,1}_loc »: Lean has the continuous ones.",
+   "fix": "graduation.edits: « continuous » in the statement, checked_by lean, a checked_note"
+  }
+ ],
+ "graduation": {
+  "apply": "moves, then delete, then edits in order; each edit is asserted to match `count` times. Tested on a copy of the hub: 41 edits applied; the five modules and the two roots Lorentz/Osgood.lean, Lorentz/RoughWaves.lean compile at the new paths with -DwarningAsError=true, axioms standard; tools/pde_atlas.py check green (96 names, 38 sources). No statement changes, so these edits need no second audit; a run of the gate is enough.",
+  "moves": [
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves/Moduli.lean",
+    "lean-lorentz/Lorentz/Osgood/ExpSmall.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves/Transport.lean",
+    "lean-lorentz/Lorentz/RoughWaves/OsgoodTransport.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves/MollifyW11.lean",
+    "lean-lorentz/Lorentz/RoughWaves/MollifyIntegrable.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves/Dominates.lean",
+    "lean-lorentz/Lorentz/RoughWaves/Osgood.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves/Examples.lean",
+    "lean-lorentz/Lorentz/RoughWaves/OsgoodExamples.lean"
+   ]
+  ],
+  "delete": [
+   "lean-lorentz/scaffold/LorentzScaffold/LogLipschitzWaves.lean"
+  ],
+  "edits": [
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves/Osgood.lean",
+    "replace": "import LorentzScaffold.LogLipschitzWaves.Transport\nimport LorentzScaffold.LogLipschitzWaves.MollifyW11\nimport LorentzScaffold.LogLipschitzWaves.Moduli\nimport Lorentz.RoughWaves.BelowOsgood",
+    "by": "import Lorentz.RoughWaves.OsgoodTransport\nimport Lorentz.RoughWaves.MollifyIntegrable\nimport Lorentz.RoughWaves.BelowOsgood\nimport Lorentz.Osgood.ExpSmall",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves/OsgoodExamples.lean",
+    "replace": "import LorentzScaffold.LogLipschitzWaves.Dominates",
+    "by": "import Lorentz.RoughWaves.Osgood",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves/Osgood.lean",
+    "replace": "Programme target `T-lor-waves-log-lipschitz` (`programme/roadmap.toml`), the first half",
+    "by": "Programme targets `T-lor-waves-osgood` and `T-lor-waves-log-lipschitz` (`programme/roadmap.toml`), the first half",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves/Osgood.lean",
+    "replace": "## Hypothesis checklist\n",
+    "by": "## What is known\n\nUniqueness for the continuity equation `∂_t μ + div(f μ) = 0`, `μ` a signed measure and `f` of Osgood modulus, in every dimension, is a theorem of Ambrosio and Bernard (arXiv:0807.1592, Theorem 1; by Smirnov's decomposition of\ncurrents), and of Clop, Jylhä, Mateu and Orobitg (arXiv:1701.04603, Theorem 3; by the cost of transport `∫₀^r ds/(ω(s) + δ)`). In dimension `1`, with `μ = ∂_x w`, it contains the step on the transports. The proof here is another\none, near the second: `∫ |w| dx` is a distance of transport, and `osgoodTime` is the same integral, taken of this distance and not of the displacements.\n\n## Hypothesis checklist\n",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves/Osgood.lean",
+    "replace": "theorem exists_frame ",
+    "by": "theorem exists_kernel_frame ",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves/Osgood.lean",
+    "replace": ":= exists_frame hlT",
+    "by": ":= exists_kernel_frame hlT",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Osgood/ExpSmall.lean",
+    "replace": "\ntheorem chain_nonneg ",
+    "by": "\nprivate theorem chain_nonneg ",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Osgood/ExpSmall.lean",
+    "replace": "\ntheorem bddBelow_chain ",
+    "by": "\nprivate theorem bddBelow_chain ",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Osgood/ExpSmall.lean",
+    "replace": "\ntheorem iInf_chain_nonneg ",
+    "by": "\nprivate theorem iInf_chain_nonneg ",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Osgood/ExpSmall.lean",
+    "replace": "\ntheorem logLog_bounds ",
+    "by": "\nprivate theorem logLog_bounds ",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Osgood/ExpSmall.lean",
+    "replace": "\ntheorem two_le_exp_one ",
+    "by": "\nprivate theorem two_le_exp_one ",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves/OsgoodTransport.lean",
+    "replace": "Provenance: mathlib",
+    "by": "## SCOPE (disclosed)\n\n* One space variable. `w` is of class `C¹`; the error `η P` is that of a mollified solution. The modulus is asked in `x` only.\n\nProvenance: mathlib",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves/MollifyIntegrable.lean",
+    "replace": "Provenance: mathlib",
+    "by": "## SCOPE (disclosed)\n\n* `u` is continuous on the closed ball; this is used for the bound on `|U - u|` only. For `u` Lipschitz and bounds which are uniform, see `RoughWaves.Mollify`.\n\nProvenance: mathlib",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves/OsgoodExamples.lean",
+    "replace": "Provenance: mathlib",
+    "by": "## SCOPE (disclosed)\n\n* One solution, for the metric of `Lorentz.OsgoodBubble`. The equivalent `C/log(1/u)` of `Ψ` is by hand; in Lean, `Ψ(u) ≥ c √u`.\n\nProvenance: mathlib",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves.lean",
+    "replace": "import Lorentz.RoughWaves.BelowOsgood\n",
+    "by": "import Lorentz.RoughWaves.BelowOsgood\nimport Lorentz.RoughWaves.OsgoodTransport\nimport Lorentz.RoughWaves.MollifyIntegrable\nimport Lorentz.RoughWaves.Osgood\nimport Lorentz.RoughWaves.OsgoodExamples\n",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves.lean",
+    "replace": "the class of the solutions decides\n",
+    "by": "the class of the solutions, and Osgood's condition\n",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves.lean",
+    "replace": "Programme targets `T-lor-waves-lipschitz` and `T-lor-waves-below-osgood`",
+    "by": "Programme targets `T-lor-waves-lipschitz`, `T-lor-waves-below-osgood`, `T-lor-waves-log-lipschitz` and `T-lor-waves-osgood`",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves.lean",
+    "replace": "| continuous, in `W^{1,1}_loc` | for each concave",
+    "by": "| continuous, in `W^{1,1}_loc` | any metric which has near each point a modulus `C ω` with `∫₀ ds/ω = ∞` | **yes**: `coneCausality_dominates_of_osgood` |\n| continuous, in `W^{1,1}_loc` | for each concave",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves.lean",
+    "replace": "\n| file | what |",
+    "by": "\nSo, for a concave `ω`, the cones of all the metrics of modulus `C ω` dominate in `W^{1,1}_loc` iff `∫₀ ds/ω = ∞`: `osgood_iff_dominates`. This is also the condition of push-up, `Lorentz.osgood_tfae`.\n\n| file | what |",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves.lean",
+    "replace": "| `ProfileWave`, `BelowOsgood` | the counterexample |\n",
+    "by": "| `ProfileWave`, `BelowOsgood` | the counterexample |\n| `OsgoodTransport`, `MollifyIntegrable`, `Osgood` | the domination under Osgood's condition, and the equivalence |\n| `OsgoodExamples` | a log-Lipschitz metric, and a solution which is not locally Lipschitz |\n",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/RoughWaves.lean",
+    "replace": "* Not here: under Osgood's condition the cones dominate in `W^{1,1}` (the first half of R13); dimension `1 + n`, `n ≥ 2` (question Q1 of `programme/pde/QUESTIONS.md`).",
+    "by": "* The solutions are continuous. Solutions of `W^{1,1}_loc` which are not continuous are not maps, and are not treated.\n* Not here: dimension `1 + n`, `n ≥ 2` (question Q1 of `programme/pde/QUESTIONS.md`); for a metric which does not satisfy Osgood's condition, the class `H¹_loc` when `∫₀ ds/ω² = ∞` (question Q3).",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Osgood.lean",
+    "replace": "import Lorentz.Osgood.Equivalence\n",
+    "by": "import Lorentz.Osgood.Equivalence\nimport Lorentz.Osgood.ExpSmall\n",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Osgood.lean",
+    "replace": "(`OsgoodBubble.isCausalBubble`), for each modulus `ω`; it has the modulus `C ω` when `ω` is concave |\n| `Osgood.Equivalence` | **`osgood_tfae`**: for `ω` concave the two halves are an equivalence; instances |\n",
+    "by": "(`OsgoodBubble.isCausalBubble`), for each modulus `ω`; it has the modulus `C ω` when `ω` is concave |\n| `Osgood.Equivalence` | **`osgood_tfae`**: for `ω` concave the two halves are an equivalence; instances |\n| `Osgood.ExpSmall` | a stronger condition, `liminf ω(ε) exp(T ω(ε)/ε) = 0`; `s log(1/s) log log(1/s)`, which satisfies Osgood's and not this one; the concave modulus `chainModulus ω` (T-lor-waves-log-lipschitz) |\n",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "replace": "(T-lor-waves-lipschitz, T-lor-waves-below-osgood, R13 of",
+    "by": "(T-lor-waves-lipschitz, T-lor-waves-below-osgood, T-lor-waves-log-lipschitz, T-lor-waves-osgood, R13 of",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "replace": "Not here: the cones dominate in `W^{1,1}` under Osgood's condition. `maxHeartbeats` in `Lipschitz` (SCOPE) |",
+    "by": "If near each point the metric has a modulus `Cω` with `∫₀ ds/ω = ∞`, `ω` and `C` depending on the point, the closed light cones dominate among the continuous solutions with a derivative in `L¹_loc` (`coneCausality_dominates_of_osgood`, `coneCausality_dominates_of_osgood_opens`), by an estimate in `L¹` whose scale is at each time the size of the solution (`exists_transport_small`), with no flow and no theorem on measures; so for a concave `ω` this holds for all the metrics of modulus `Cω` iff `∫₀ ds/ω = ∞` (`osgood_iff_dominates`); a log-Lipschitz metric with a solution which is not Lipschitz (`logTime_dominates`). Not here: solutions which are not continuous; dimension `1+n`, `n ≥ 2`. `maxHeartbeats` in `Lipschitz` (SCOPE) |",
+    "count": 1
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "replace": "the equivalence `osgood_tfae`; Hölder, log-Lipschitz and stationary instances; 2026-12-31 |",
+    "by": "the equivalence `osgood_tfae`; Hölder, log-Lipschitz and stationary instances; the condition `ExpSmall`, `liminf ω(ε) exp(Tω(ε)/ε) = 0`, which implies it for `ω` concave, and `logLogModulus`, which satisfies Osgood's only; 2027-01-01 |",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/atlas.toml",
+    "replace": "dominate d*du = 0 among the weak solutions in W^{1,1}_loc.'''",
+    "by": "dominate d*du = 0 among the continuous weak solutions in W^{1,1}_loc.'''",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/atlas.toml",
+    "replace": "(1) By R1 let u = 0 for φ < φ(p), dφ_p > 0 on the light cone; take t = φ − φ(p) as a coordinate. In a box *du = dw̃, and w_± = u ± w̃ satisfy dw_± = ±*dw_±: these are (∂_t + f_±∂_x)w_± = 0, with f_± smooth functions of the coefficients of g, so of modulus Cω. For t < 0, w_± is constant; choose the constant of w̃ so that it is 0.\nLet w = w₊, f = f₊, μ = ∂_x w. Then ∂_tμ + ∂_x(fμ) = 0 and μ = 0 for t < 0. Let a < b be two integral curves of f, one on each side of p. *The restriction μ' of μ to a < x < b satisfies the same equation*: take a cut-off χ(x − a(t)) with χ' ≤ δ/ω on [r₁,r₀] and 0 elsewhere, χ = 0 below r₁ and 1 above r₀. This is possible with r₀ → 0 and δ → 0, since the integral of 1/ω diverges at 0. The error is at most Cδ∫|μ|.\nExtend f by constants outside a compact interval, and start from a time < 0, where μ' = 0. By Ambrosio and Bernard [AB, Theorem 1, and the remark after it for masses which are only integrable in t], μ' = 0. So w depends on t only between a and b; then ∂_t w = −f∂_x w = 0, and w = 0. The same holds for w₋.\n",
+    "by": "(1) By R1 let u = 0 for φ < φ(p), dφ_p > 0 on the light cone; take linear coordinates (t,x) at p with dφ_p = dt. In a box *du = dw̃, and w_± = u ± w̃ satisfy dw_± = ±*dw_±: these are (∂_t + f_±∂_x)w_± = 0, with f_± smooth functions of the coefficients of g, so of modulus Cω, and |f_±| ≤ F. Where t < −κ|x|, u = 0 and w_± is constant; choose the constant of w̃ so that it is 0.\nLet w = w₊, f = f₊, and χ(t,x) = h(k − t − μx²) with h as in (2), on |t| ≤ k, |x| ≤ X, μX² = 2k, 2μXF = 1: χ is 0 for |x| = X, and it does not increase along (1,v) if |v| ≤ F. Let E(t) = ∫χ|w|dx and m(t) = ∫|∂_xw|dx, integrable. E is absolutely continuous, and 0 near t = −k. As w is in W^{1,1}, ∂_t|w| + f∂_x|w| = 0. For δ > 0 let f_δ(t,x) be the mean of f(t,.) on [x,x+δ]: |f − f_δ| ≤ Cω(δ), |∂_xf_δ| ≤ Cω(δ)/δ. Write f = f_δ + (f − f_δ) and integrate by parts: for almost every t, and *every* δ > 0, E' ≤ C(ω(δ)/δ)E + Cω(δ)m.\n*The scale may depend on t*: with δ = E(t), E' ≤ Cω(E)(1 + m). As m is integrable and the integral of 1/ω diverges at 0, E = 0 (Osgood's lemma for the time ∫(1 + m)). So w₊ = 0 near p; the same holds for w₋, and u = 0. No curve of f is used, and no continuity of u. In Lean, the same for mollified functions.\nWith one scale for all the times this gives the condition liminf ω(ε)exp(Tω(ε)/ε) = 0 for some T > 0, which s log(1/s) satisfies, and s log(1/s) log log(1/s) does not.\nFor μ = ∂_x w: ∂_tμ + ∂_x(fμ) = 0. Uniqueness for this equation, μ a signed measure, is known in every dimension: [AB, Theorem 1], [CJMO, Theorem 3]. In [CJMO] the proof uses the transport cost ∫_0^r ds/(ω(s) + δ); in dimension 1, ∫|w|dx is the distance of transport of cost r between the two parts of μ. The argument above, with w a primitive of μ which is mollified in x, gives this uniqueness in dimension 1.\n",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/atlas.toml",
+    "replace": "checked_by = '''second reader'''\nchecked_note = \"Lean: (2) and (3). (1), that is (i) => (ii): the second reader only.\"\n",
+    "by": "checked_by = \"lean\"\nchecked_note = \"Lean: (1), (2) and (3), for the continuous solutions. The second reader only: that (1) does not need the continuity of u; the last paragraph of (1), on measures.\"\n",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/atlas.toml",
+    "replace": "lean = '''(2): Lorentz.RoughWaves.exists_wave_not_dominated,",
+    "by": "lean = '''(1): Lorentz.RoughWaves.coneCausality_dominates_of_osgood, on every surface, the modulus may depend on the point; Lorentz.RoughWaves.coneCausality_dominates_of_osgood_opens; the estimate, Lorentz.RoughWaves.exists_transport_small. (i) <=> (ii), for the metrics on R^2: Lorentz.RoughWaves.osgood_iff_dominates. The condition with one scale: Lorentz.ExpSmall, Lorentz.not_expSmall_logLogModulus. (2): Lorentz.RoughWaves.exists_wave_not_dominated,",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/atlas.toml",
+    "replace": " The equation: Lorentz.RoughWaves.weakWaveEquation. Not in Lean: (1).",
+    "by": " The equation: Lorentz.RoughWaves.weakWaveEquation.",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/atlas.toml",
+    "replace": "Not in Lean: the flat variables, n > 1, and every positive result for solutions which are not Lipschitz'''",
+    "by": "under Osgood's condition, all the continuous solutions in W^{1,1}, Lorentz.RoughWaves.coneCausality_dominates_of_osgood, and the equivalence Lorentz.RoughWaves.osgood_iff_dominates. Not in Lean: the flat variables, and for n > 1 every positive result for solutions which are not of class C^2'''",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/atlas.toml",
+    "replace": "In dimension 1+1 the equation has the same one, in W^{1,1} (R13).",
+    "by": "In dimension 1+1 the wave equation of a metric has the same one, in W^{1,1} (R13, in Lean).",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/QUESTIONS.md",
+    "replace": "the closed light cones dominate d\\*du = 0 among the weak solutions in W^{1,1}_loc.*",
+    "by": "the closed light cones dominate d\\*du = 0 among the continuous weak solutions in W^{1,1}_loc.*",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/QUESTIONS.md",
+    "replace": "*Idea*: (i) ⇒ (ii): the equation is exactly two transports; their derivatives are signed measures, and Ambrosio and Bernard's theorem [AB, Theorem 1] applies after a cut-off along the null curves. The converse:",
+    "by": "*Idea*: (i) ⇒ (ii): the equation is exactly two transports ∂_t w + f∂_x w = 0. For E(t) = ∫|w|dx, with a cut-off, and m(t) = ∫|∂_x w|dx, regularise f at the scale δ: E' ≤ C(ω(δ)/δ)E + Cω(δ)m for every δ > 0. The scale may depend on t: δ = E(t) gives E' ≤ Cω(E)(1 + m), and Osgood's lemma gives E = 0. No curve, and no theorem on measures; for the derivatives ∂_x w, uniqueness is known in every dimension [AB, Theorem 1], [CJMO, Theorem 3], and the second proof is near this one. The converse:",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/QUESTIONS.md",
+    "replace": "**checked_by: second reader** for (i) ⇒ (ii). Lean for the rest: `Lorentz.RoughWaves.exists_wave_not_dominated`,",
+    "by": "**checked_by: lean**: `Lorentz.RoughWaves.coneCausality_dominates_of_osgood`, `Lorentz.RoughWaves.osgood_iff_dominates`, `Lorentz.RoughWaves.exists_wave_not_dominated`,",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/QUESTIONS.md",
+    "replace": "| n = 1, wave equation of a metric, Osgood | yes | R13, (i) ⇒ (ii) |",
+    "by": "| n = 1, wave equation of a metric, Osgood, u continuous in W^{1,1} | yes | R13, Lean: `Lorentz.RoughWaves.coneCausality_dominates_of_osgood` |",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/QUESTIONS.md",
+    "replace": "*First step*: n = 1 with det(a) = −ρ², ρ of modulus ω: two transports coupled by dρ, which is not a function.",
+    "by": "*First step*: n = 1 with det(a) = −ρ², ρ of modulus ω: two transports coupled by dρ, which is not a function. The proof of R13 is an estimate in L¹ in x; for n ≥ 2 the wave equation has no such estimate, and the choice of a scale which depends on the time has to be tried in the norms of [CM].",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/QUESTIONS.md",
+    "replace": "yes for every continuous metric if u is locally Lipschitz (`Lorentz.RoughWaves.coneCausality_dominates_lipschitz`).",
+    "by": "yes for every continuous metric if u is locally Lipschitz (`Lorentz.RoughWaves.coneCausality_dominates_lipschitz`); yes under Osgood's condition for every continuous u in W^{1,1} (`Lorentz.RoughWaves.coneCausality_dominates_of_osgood`).",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/QUESTIONS.md",
+    "replace": "- **First steps under Osgood**: n = 1 is R13; coefficients independent of t, R14.",
+    "by": "- **First steps under Osgood**: n = 1 is R13, now in Lean with its converse (`Lorentz.RoughWaves.osgood_iff_dominates`); coefficients independent of t, R14.",
+    "count": 1
+   },
+   {
+    "file": "programme/pde/SOURCES.md",
+    "replace": "**[LLT]** K. L. Liss,",
+    "by": "**[CJMO]** A. Clop, H. Jylhä, J. Mateu, J. Orobitg, *Well-posedness for the continuity equation for vector fields with suitable modulus of continuity*, arXiv:1701.04603 (opened 2027-01-01). https://arxiv.org/pdf/1701.04603\n- Theorem 3: b with a growth bounded by G, ∫^∞ ds/G = ∞, and locally in x a modulus ω with ∫_0 ds/ω = ∞: « for any ρ0 ∈ M(R^n) there exists a unique solution [...] ρ ∈ L¹(0, T; M(R^n)) ». Signed measures, every dimension.\n- Section 4: the proof, after Seis, by the optimal transport of the positive part to the negative part for the cost c_δ(r) = ∫_0^r ds/(ω(s) + δ). Near the proof of R13 (1); a scale which depends on the time is not in the parts read.\n\n**[LLT]** K. L. Liss,",
+    "count": 1
+   }
+  ],
+  "readme_rows": [
+   "| `Lorentz.RoughWaves.*` | `d*du = 0` in the weak sense for a metric which is only continuous, in dimension `1+1` (T-lor-waves-lipschitz, T-lor-waves-below-osgood, T-lor-waves-log-lipschitz, T-lor-waves-osgood, R13 of `programme/pde/atlas.toml`), for `lectures/ett/16-dominating.tex`: the equation `weakWaveEquation g R`, `R` a class of germs (`all`, `lipschitz`, `contDiff k`, `sobolev q`), which is `□_g u = 0` for `g` C¹ and `u` C² (`weakWaveEquation_eq_linearWaveEquation`); the closed light cones dominate among the locally Lipschitz solutions, with no modulus (`coneCausality_dominates_lipschitz`, by a maximum principle, `le_of_transport`, without the null curves); for each concave `ω` with `∫₀ ds/ω < ∞` a metric of modulus `Cω` and a continuous solution with a derivative in `L¹_loc` which begins at one event, so that no causality along which `t` increases dominates (`exists_wave_not_dominated`), in `H¹_loc` if `∫₀ ds/ω² < ∞` (`exists_wave_not_dominated_sobolev`). If near each point the metric has a modulus `Cω` with `∫₀ ds/ω = ∞`, `ω` and `C` depending on the point, the closed light cones dominate among the continuous solutions with a derivative in `L¹_loc` (`coneCausality_dominates_of_osgood`, `coneCausality_dominates_of_osgood_opens`), by an estimate in `L¹` whose scale is at each time the size of the solution (`exists_transport_small`), with no flow and no theorem on measures; so for a concave `ω` this holds for all the metrics of modulus `Cω` iff `∫₀ ds/ω = ∞` (`osgood_iff_dominates`); a log-Lipschitz metric with a solution which is not Lipschitz (`logTime_dominates`). Not here: solutions which are not continuous; dimension `1+n`, `n ≥ 2`. `maxHeartbeats` in `Lipschitz` (SCOPE) |",
+   "| `Lorentz.Osgood.*` | Osgood's condition and causal bubbles (T-lor-osgood-bubble), for `lectures/ett/03-constructions.tex`: a continuous metric whose modulus of continuity along one time-like direction satisfies `∫₀ ds/ω = ∞` has push-up and is causally plain (`coneCausality_pushUp_of_osgood`, `coneCausality_causallyPlain_of_osgood`); for `ω` concave which fails it, a metric on `ℝ²` of modulus `Cω` with a causal bubble (`OsgoodBubble`); the equivalence `osgood_tfae`; Hölder, log-Lipschitz and stationary instances; the condition `ExpSmall`, `liminf ω(ε) exp(Tω(ε)/ε) = 0`, which implies it for `ω` concave, and `logLogModulus`, which satisfies Osgood's only; 2027-01-01 |"
+  ],
+  "left": "MollifyIntegrable and Mollify share about sixty lines (the closed mollified form). The Lipschitz lemma could be deduced; not asked."
+ },
+ "roadmap": {
+  "T-lor-waves-log-lipschitz": "done. evidence: « Lorentz.RoughWaves.coneCausality_dominates_of_logLipschitz, coneCausality_dominates_of_expSmall (omega need not be concave), and more: coneCausality_dominates_of_osgood, for every modulus with Osgood's condition. Audited, AUDIT-1. »",
+  "T-lor-waves-osgood": "done, with the same commit. evidence: « Done by T-lor-waves-log-lipschitz. Domination among the continuous solutions in W^{1,1} under Osgood's condition: Lorentz.RoughWaves.coneCausality_dominates_of_osgood, on every surface, the modulus may depend on the point; on an open set of the plane, ..._of_osgood_opens. Sharp for a concave modulus: Lorentz.RoughWaves.osgood_iff_dominates. The theorem on signed measures which the plan asked for is not needed: an estimate in L^1 whose scale is at each time the size of the solution. Not in Lean, and not in the title: the solutions which are not continuous (they wait for T-abs-equation-presheaf); the theorem of Ambrosio and Bernard for measures. »"
+ },
+ "lecture": {
+  "file": "lectures/ett/16-dominating.tex",
+  "what": "Replaces the whole of Theorem thm:rough-waves, the paragraph after it and its proof, from \\begin{theorem}[Rough metrics in dimension $1+1$] to the next \\end{proof}. Written from the text now in the working tree of the other session. The items become (1) Osgood, (2) Lipschitz, (3) the counterexample; no other passage refers to the items. Nothing was edited. Tested on a copy: no new failure of tools/lecture.py (the failures already there are names of another target), and the notes compile without undefined references. The proof of (1) is the direct one, with |w|; the proof in Lean mollifies.",
+  "replace_from": "\\begin{theorem}[Rough metrics in dimension $1+1$]",
+  "replace_to": "\\end{proof}",
+  "text": "\\begin{theorem}[Rough metrics in dimension $1+1$]\\label{thm:rough-waves}\\lean{Lorentz.RoughWaves.weakWaveEquation, Lorentz.RoughWaves.weakWaveEquation_opens_iff, Lorentz.RoughWaves.weakWaveEquation_eq_linearWaveEquation, Lorentz.RoughWaves.coneCausality_dominates_of_osgood_opens, Lorentz.RoughWaves.osgood_iff_dominates, Lorentz.RoughWaves.coneCausality_dominates_lipschitz_opens, Lorentz.RoughWaves.exists_wave_not_dominated, Lorentz.RoughWaves.exists_wave_not_dominated_sobolev}\nLet $\\omega:[0,\\infty[\\,\\to[0,\\infty[$ be continuous and nondecreasing, with $\\omega(0)=0$ and $\\omega(s)>0$ for $s>0$. A Lorentzian metric $g$ on an open set $M$ of $\\R^2$ \\emph{has the modulus $\\omega$ on} $N\\subset M$ if there is $A>0$ with $\\abs{g_p(v,w)-g_q(v,w)}\\leq A\\,\\omega(\\abs{p-q})\\,\\abs v\\abs w$ for all $p,q\\in N$ and $v,w\\in\\R^2$.\n\\begin{assertions}\n\\item Assume that $\\int_0^1\\frac{ds}{\\omega(s)}=\\infty$. Let $g$ be a Lorentzian metric with a time orientation on an open set $M$ of $\\R^2$, which has the modulus $\\omega$ on a neighbourhood of each point of $M$. Its causality dominates the equation whose solutions are the weak solutions of $d{*}du=0$.\n\\item Let $g$ be a continuous Lorentzian metric with a time orientation on an open set of $\\R^2$. Its causality dominates the equation whose solutions are the locally Lipschitz weak solutions of $d{*}du=0$.\n\\item Assume that $\\omega$ is concave and that $\\int_0^1\\frac{ds}{\\omega(s)}<\\infty$. There are on $\\R^2$, with coordinates $(t,x)$, a Lorentzian metric $g$ with a time orientation, which has the modulus $\\omega$ on $\\R^2$, and a weak solution $u$ on $\\R^2$ which is $0$ on $\\{t\\leq0\\}$ and is not $0$ near the origin. The solution $0$ is not determined by the past, among the weak solutions, for the causality of $g$, nor for any causality such that $y\\leq0$ and $y\\neq0$ imply $t(y)<0$. If $\\int_0^1\\frac{ds}{\\omega(s)^2}<\\infty$, this holds among the weak solutions whose derivative is locally square-integrable.\n\\end{assertions}\n\\end{theorem}\n\nSo, for a concave $\\omega$, the light cones of all the metrics of modulus $\\omega$ dominate among the weak solutions if and only if $\\int_0^1\\frac{ds}{\\omega(s)}=\\infty$. This is the condition under which all these metrics are causally open (Theorem \\ref{thm:osgood}): here order and analysis have the same limit. The modulus $s\\log\\frac1s$ satisfies it, and $s^\\alpha$, $\\alpha<1$, does not. The class of the solutions decides too: for the metric of (3), the light cones dominate among the locally Lipschitz solutions, and no causality with $t$ increasing dominates among all the weak ones. Two light-like curves may leave the same event; this is no obstacle to (2), whose proof does not use them.\n\n\\begin{proof} Let $S$ be the field of endomorphisms of $M$ such that ${*}\\alpha=\\alpha\\circ S$ for the forms $\\alpha$. It is continuous, $S^2=1$ and $g(z,Sz)=0$. A function $u$ is a weak solution if and only if, near each point, $du\\circ S$ is closed in the sense of distributions.\n\nFor (1) and (2), by Theorem \\ref{thm:bridge} and by linearity, let $u$ be a weak solution near $p$, which is $0$ where $\\varphi<\\varphi(p)$, with $l=d\\varphi_p>0$ on $C_g(p)$. We show that $u=0$ near $p$; the other side is similar.\n\n\\emph{Two light-like fields.} Let $X$ be a constant vector, time-like and future at $p$. For $\\sigma=\\pm1$ let $V_\\sigma=X+\\sigma SX$. Then $\\sigma SV_\\sigma=V_\\sigma$, so $g(V_\\sigma,V_\\sigma)=0$, and $g(X,V_\\sigma)=g(X,X)<0$: near $p$, $V_\\sigma$ is continuous, light-like and future, and $l(V_\\sigma)>0$.\n\n(1) \\emph{Two transports.} We take linear coordinates $(t,x)$ with origin $p$ and $l=dt$, where $\\partial_x$ has norm $1$. Near $p$, $V_\\sigma$ is a positive multiple of $\\partial_t+f_\\sigma\\partial_x$. The function $f_\\sigma$ is a smooth function of the coefficients of $g$: so near $p$, with constants $A$ and $F$, $\\abs{f_\\sigma}\\leq F$ and $\\abs{f_\\sigma(t,x)-f_\\sigma(t,y)}\\leq A\\,\\omega(\\abs{x-y})$. On a small convex open set $B$ which contains $p$, the closed form $du\\circ S$ is $dw$, where $w$ and its derivatives are integrable. Let $w_\\sigma=u-\\sigma w$. Then $dw_\\sigma(V_\\sigma)=du(V_\\sigma)-\\sigma\\,du(SV_\\sigma)=0$, that is\n$$\\partial_tw_\\sigma+f_\\sigma\\,\\partial_xw_\\sigma=0.$$\nLet $\\kappa=\\frac1{8F}$. If $B$ is small, $u=0$ on $\\{(t,x)\\in B:t<-\\kappa\\abs x\\}$, by the definition of $d\\varphi_p$. This set is convex and $dw=0$ on it; we choose $w=0$ there.\n\n\\emph{A weight.} Let $h(s)=e^{-1/s}$ for $s>0$ and $h(s)=0$ for $s\\leq0$. For $r>0$ let $\\mu=\\frac1{2Fr}$, $k=\\frac{\\mu r^2}2=\\frac r{4F}$, $Q=[-k,k]\\times[-r,r]$ and $\\chi(t,x)=h(k-t-\\mu x^2)$. We take $r$ so small that $Q\\subset B$. On $Q$, $\\chi=0$ if $\\abs x=r$, and $\\partial_t\\chi+v\\,\\partial_x\\chi=-h'(k-t-\\mu x^2)(1+2\\mu xv)\\leq0$ if $\\abs v\\leq F$. If $\\abs x\\leq r$, $-k<-\\kappa\\abs x$: so $w_\\sigma=0$ near $\\{-k\\}\\times[-r,r]$.\n\n\\emph{An estimate whose scale depends on the time.} We fix $\\sigma$, and write $w$, $f$ for $w_\\sigma$, $f_\\sigma$. Let\n$$E(t)=\\int_{-r}^r\\chi\\abs w\\,dx,\\qquad m(t)=\\int_{-r}^r\\abs{\\partial_xw}\\,dx.$$\nThen $m$ is integrable on $[-k,k]$, and $E$ is absolutely continuous, and $0$ near $-k$. We have $\\partial_t\\abs w+f\\,\\partial_x\\abs w=0$, since the derivative of $\\abs w$ is $\\pm dw$ almost everywhere. We extend $f(t,\\cdot)$ by constants outside $[-r,r]$. For $\\delta>0$ let $f_\\delta(t,x)=\\frac1\\delta\\int_x^{x+\\delta}f(t,y)\\,dy$; then\n$$\\abs{f_\\delta}\\leq F,\\qquad\\abs{f-f_\\delta}\\leq A\\,\\omega(\\delta),\\qquad\\abs{\\partial_xf_\\delta}\\leq\\frac{A\\,\\omega(\\delta)}\\delta.$$\nFor almost every $t$ we write $f=f_\\delta+(f-f_\\delta)$ and integrate by parts:\n$$E'=\\int(\\partial_t\\chi+f_\\delta\\,\\partial_x\\chi)\\abs w\\,dx+\\int\\chi\\,\\partial_xf_\\delta\\,\\abs w\\,dx-\\int\\chi\\,(f-f_\\delta)\\,\\partial_x\\abs w\\,dx\\leq\\frac{A\\,\\omega(\\delta)}\\delta\\,E(t)+A\\,\\omega(\\delta)\\,m(t).$$\nThis holds at such a $t$ for \\emph{every} $\\delta>0$. If $E(t)>0$, we take $\\delta=E(t)$:\n$$E'(t)\\leq A\\,\\omega(E(t))\\,(1+m(t)).$$\nAssume that $E(t_1)>0$, and let $t_0<t_1$ be the last time before $t_1$ with $E(t_0)=0$. For $t_0<t<t_1$, $\\int_{E(t)}^{E(t_1)}\\frac{ds}{\\omega(s)}\\leq A\\int_t^{t_1}(1+m)$. When $t$ tends to $t_0$, the left side tends to $\\infty$, and the right side is bounded: a contradiction. So $E=0$, and $w_\\sigma=0$ where $\\chi>0$, which contains a neighbourhood of $p$. As $2u=w_1+w_{-1}$, $u=0$ near $p$.\n\n(2) We may assume that $u$ is Lipschitz.\n\n\\emph{Mollify.} Let $\\rho_\\varepsilon\\geq0$ be smooth, of integral $1$, zero off the ball of radius $\\varepsilon$. On a ball $B$ around $p$, let $u_\\varepsilon=u*\\rho_\\varepsilon$; the form $(du\\circ S)*\\rho_\\varepsilon$ is smooth and closed, so it is $dw_\\varepsilon$ for a function $w_\\varepsilon$. At a point $x$, for $V=V_\\sigma(x)=\\sigma S_xV$,\n$$d(u_\\varepsilon-\\sigma w_\\varepsilon)_x(V)=\\sigma\\int\\rho_\\varepsilon(x-y)\\,du_y\\bigl((S_x-S_y)V\\bigr)\\,dy.$$\nAs $du$ is bounded and $S$ is continuous, this tends to $0$ with $\\varepsilon$, uniformly in $x$. This is the only place where \\enquote{Lipschitz} is used.\n\n\\emph{A maximum principle.} There are $c,\\kappa>0$ such that $l(V_\\sigma)\\geq c+\\kappa\\abs{V_\\sigma}$ near $p$. For $k>0$ small, let $K$ be the set of the $x$ with $l(x-p)\\geq-k$ and $l(x-p)+\\kappa\\abs{x-p}\\leq\\frac k2$, a compact neighbourhood of $p$, and let $F$ be its bottom, where $l(x-p)=-k$. On $F$, $\\kappa\\abs{x-p}\\leq\\frac{3k}2$, so $l(x-p)\\leq-\\frac\\kappa2\\abs{x-p}-\\frac k4$: if $k$ is small, $u=0$ on a neighbourhood of $F$. So, for $\\varepsilon$ small, $u_\\varepsilon=0$ and $dw_\\varepsilon=0$ on $F$, which is convex, and we may choose $w_\\varepsilon=0$ on $F$. Let $f=\\pm(u_\\varepsilon-\\sigma w_\\varepsilon)$ and $\\lambda>0$. If $\\varepsilon$ is small, $\\abs{df(V_\\sigma)}<\\lambda c$ on $K$. From a point $x$ of $K$ which is not in $F$, one stays in $K$ when one goes a little in the direction $-V_\\sigma(x)$, and there $f-\\lambda l$ increases. So its maximum on $K$ is on $F$, and $f\\leq\\frac{3k}2\\lambda$ on $K$. As $2u_\\varepsilon$ is the sum of $u_\\varepsilon-w_\\varepsilon$ and $u_\\varepsilon+w_\\varepsilon$, $\\abs{u_\\varepsilon}\\leq\\frac{3k}2\\lambda$ on $K$. We let $\\varepsilon$, then $\\lambda$, tend to $0$: $u=0$ on $K$.\n\n(3) Let $m=\\min(\\omega,1)$, $f(x)=m(x)$ for $x\\geq0$ and $f(x)=-m(-x)$ for $x<0$, and\n$$g=-dt^2+\\bigl(dx-(f(x)-1)\\,dt\\bigr)^2,$$\nwhose light-like directions are $(1,f)$ and $(1,f-2)$; the future is the side where $t$ increases. As in the proof of Theorem \\ref{thm:osgood}, $\\abs{f(x)-f(y)}\\leq\\omega(\\abs{x-y})$ if $x$ and $y$ have the same sign; otherwise $\\abs x,\\abs y\\leq\\abs{x-y}$, and it is at most $2\\,\\omega(\\abs{x-y})$. So $g$ has the modulus $\\omega$ on $\\R^2$. Let $\\Phi(r)=\\int_0^r\\frac{ds}{m(s)}$, $h$ as in (1), and\n$$u(t,x)=h\\bigl(t-\\Phi(\\abs x)\\bigr).$$\nIt is continuous. Off $\\{x=0\\}$ it is of class $C^1$, with $du=h'\\bigl(t-\\Phi(\\abs x)\\bigr)\\bigl(dt-\\frac{dx}{f(x)}\\bigr)$, which is locally integrable. By an integration by parts on each line, off one point, it is the derivative of $u$ on $\\R^2$ in the sense of distributions. It is $0$ on $(1,f)$, and for such a form ${*}du=du$ or ${*}du=-du$, according to the orientation. So ${*}du$ is closed, and $u$ is a weak solution. It is $0$ for $t\\leq0$, and $u(t,0)=h(t)>0$ for $t>0$. If $y\\leq0$ and $y\\neq0$ imply $t(y)<0$, then $u=0$ near each such $y$, and $u$ is not $0$ near the origin: $0$ is not determined by the past. Along the causal curves of $g$, $t$ increases strictly. Finally $\\frac1{m^2}\\leq1+\\frac1{\\omega^2}$, and $\\frac1\\omega\\leq1+\\frac1{\\omega^2}$.\n\\end{proof}",
+  "notes_for_the_author": [
+   {
+    "replace": "that of the target \\texttt{T-lor-waves-lipschitz};",
+    "by": "those of the targets \\texttt{T-lor-waves-lipschitz} and \\texttt{T-lor-waves-log-lipschitz};"
+   },
+   {
+    "replace": "no search of the literature has been made. The energy",
+    "by": "no search of the literature has been made. In Theorem \\ref{thm:rough-waves} (1), the uniqueness for the two transports is known: Ambrosio and Bernard (arXiv:0807.1592), and Clop, Jylh\\\"a, Mateu and Orobitg (arXiv:1701.04603, by optimal transport), prove it for the signed measures $\\partial_xw_\\sigma$, in every dimension. The short proof given here, with a scale which depends on the time, we have not found written; the search was short. The energy"
+   }
+  ]
+ }
+}

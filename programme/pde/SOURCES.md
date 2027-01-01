@@ -21,6 +21,10 @@
 **[AB]** L. Ambrosio, P. Bernard, *Uniqueness of signed measures solving the continuity equation for Osgood vector fields*, arXiv:0807.1592. https://arxiv.org/pdf/0807.1592
 - Theorem 1: « If the vectorfield V satisfies (O) and (B), then there is uniqueness for (PDE) in the class of bounded signed measures. » It asks |μ_t|(R^d) ∈ L^∞(0,T); the text after it: « The same proof would give uniqueness in the larger class of measures µt satisfying |µt|(R^d) ∈ L¹(0, T) if conditions (O) and (B) are given in a stronger form with C ∈ L^∞(0, T) ».
 
+**[CJMO]** A. Clop, H. Jylhä, J. Mateu, J. Orobitg, *Well-posedness for the continuity equation for vector fields with suitable modulus of continuity*, arXiv:1701.04603 (opened 2027-01-01). https://arxiv.org/pdf/1701.04603
+- Theorem 3: b with a growth bounded by G, ∫^∞ ds/G = ∞, and locally in x a modulus ω with ∫_0 ds/ω = ∞: « for any ρ0 ∈ M(R^n) there exists a unique solution [...] ρ ∈ L¹(0, T; M(R^n)) ». Signed measures, every dimension.
+- Section 4: the proof, after Seis, by the optimal transport of the positive part to the negative part for the cost c_δ(r) = ∫_0^r ds/(ω(s) + δ). Near the proof of R13 (1); a scale which depends on the time is not in the parts read.
+
 **[LLT]** K. L. Liss, K. Luan, C. Tan, *Sharpness of the Osgood threshold for anomalous dissipation and non-uniqueness in passive scalar transport*, arXiv:2611.24784. https://arxiv.org/pdf/2611.24784
 - Theorem 2: « Let ω be a concave and non-Osgood modulus of continuity. There exists a divergencefree vector field u ∈ L^∞([0, 1]; C^ω(T²)) and f0 ∈ C^∞(T²) such that (5) admits at least two distinct distributional solutions in L^∞([0, 1]×T²) with initial condition f0. »
 
