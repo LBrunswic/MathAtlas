@@ -2291,3 +2291,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - texts for Chapter 16 kept in the two AUDIT-1.json (lecture_edits, chapter16), until the ett-course session says that the chapter is stable.
 - commits: 29cd1a93
 - under audit: T-lor-waves-log-lipschitz, which claims the whole theorem in dimension 1+1 (every Osgood modulus)
+
+## 2027-01-01 · T-lor-waves-log-lipschitz, T-lor-waves-osgood
+- closed together: R13 in full. For ω concave, the closed light cones of every metric on ℝ² of modulus Cω dominate the weak wave equation among the continuous solutions in W^{1,1} iff ∫₀ ds/ω = ∞. With T-lor-osgood-bubble, the same condition decides the bubbles.
+- the audit redid the proof by hand before reading it, and searched the literature: the uniqueness for signed measures is known (Ambrosio-Bernard; Clop, Jylhä, Mateu, Orobitg, arXiv 1701.04603, Theorem 3, whose proof is a close relative). Nothing is to be called new, except that this short form was not found written.
+- text for Chapter 16 (it replaces thm:rough-waves): AUDIT-1.json, field lecture, for the ett-course session.
+- commits: 4b539576
+- what is left on this line: solutions which are not continuous (T-abs-equation-presheaf, a ruling); lower order terms; n ≥ 2, open in the literature of 2004
