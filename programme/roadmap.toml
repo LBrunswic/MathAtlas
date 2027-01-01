@@ -7353,3 +7353,310 @@ evidence = "programme/pde/atlas.toml, entry heat; left open by T-loc-pde-negativ
 added = "2026-12-31"
 proposed_by = "Claude, in session with the author"
 commit = "0c4bc8e7"
+
+[[target]]
+id = "T-loc-euler-vortex"
+title = "Incompressible Euler in space dimension n ≥ 2 is dominated by no closed cone field with regular and non-empty fibres, lateral or not: a moving vortex stops on each hypersurface"
+stream = "localisation"
+kind = "localisation"
+model = "conefield"
+provides = []
+package = "lean-causal"
+status = "active"
+owner = "closer"
+priority = 1
+evidence = "Result R9, part (2), of programme/pde/atlas.toml (entry euler-incompressible, argument (2), second reader). In Lean: the cone fields with dt > 0 at one point (Causal.PdeNegative.not_determined_velocity_of_cone), the equation (velocityEquation n 0, VelocityAt: a pressure near each point), the criterion Causal.not_determinedByPast_of_eq_of_lt and its future form (Causal.Cone.DominatingConverse), expNegInvGlue. By hand: at p let sigma = tau dt + xi.dx be positive on the cone; this is an open condition, so one may take xi ≠ 0, and no case dt is needed. Take a velocity c with xi.c = -tau and a plane Π which contains xi. With y = x - c t - x₀, r the norm of the part of y in Π and J the rotation of Π, v = c + f(r²) J y, f smooth, 0 for r ≥ R and not 0 for r < R, is a solution: its pressure is the primitive (1/2) ∫₀^{r²} f², and its divergence is 0. With x₀ = x(p) + R xi/|xi| (and t(p) = 0), the cylinder r < R is in {sigma ≥ sigma(p)} and touches p. So v = c where sigma < sigma(p), and v is not c near p. Conclusions: at the constant solution c neither half of domination; so not DominatesEquation, for every such cone field; the same for the pair (u,q), with the pressure normalised to 0 outside the cylinder. n ≥ 2 is needed: for n = 1 the velocity is a function of t. Scope: at the constant solution c adapted to the cone, not at every solution."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-loc-heat-cones"
+title = "Heat in ℝ × ℝⁿ: a closed cone field with regular and non-empty fibres dominates the equation if and only if each of its cones contains a horizontal vector; no causality along which the time increases does"
+stream = "localisation"
+kind = "localisation"
+model = "conefield"
+provides = []
+package = "lean-causal"
+status = "active"
+owner = "closer"
+priority = 2
+evidence = "Entry heat of programme/pde/atlas.toml, and R2 for heat without Holmgren. In Lean for n = 1 and half-lines only: Causal.HeatHorizontal.abs_dx_le, analyticAt_of_bound, analyticAt_slice, rayCausality_dominates_heat_iff; Causal.exists_tychonoff, Causal.not_dominates_heat; the bridge Causal.dominates_iff_uniqueAcross; Causal.PdeNegative.exists_opens_lt. By hand. (1) For a unit vector e of ℝⁿ and g = ∂_e f, let r = s² - |x - x₀|², τ = t - t₀ + s², χ = r τ and P = χ² g² + (13 + 2n) s⁶ f². Then ∂_t P ≤ Δ P on [t₀ - s², t₀] × closed ball: the gradient term is absorbed by 8 |χ g ∇χ.∇g| ≤ 2 χ² |∇g|² + 8 g² |∇χ|², and 2 χ ∂_tχ + 6 |∇χ|² + 2 χ |Δχ| ≤ (26 + 4n) s⁶. So |∂_e f(p)| ≤ C_n M/s, and f(t,.) is analytic along each line of direction e, by the two lemmas of one variable which exist. The maximum principle has to be proved on a cylinder over a ball. (2) If each cone contains a horizontal vector, and v = u for φ < φ(p) with dφ > 0 on C(p), then dφ_p(0,e) ≠ 0 for some e. For z near p the line of z in the direction e meets {φ < φ(p)} in an open part inside the box, so v = u on it: uniqueness across, and the bridge. (3) If C(p) has no horizontal vector, dt has one sign on it by convexity, and the solution of Tychonoff in one variable of space refutes one half, at every solution. Corollary: the constant cones, hence R2 for heat. The statement with cones which depend on the point is stronger than the catalogue. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-waves-below-osgood"
+title = "Where Osgood's condition fails, the light cones of a continuous metric in dimension 1+1 may not dominate its wave equation: for each concave modulus ω with ∫₀ ds/ω finite, a metric of modulus ω and a continuous solution in W^{1,1} which begins at one event, for every causality along which the time increases"
+stream = "localisation"
+kind = "localisation"
+model = "C0"
+provides = []
+package = "lean-lorentz"
+status = "ready"
+owner = "closer"
+priority = 1
+evidence = "Result R13, second half, of programme/pde/atlas.toml (argument (2), second reader: « the counterexample is within reach »). In Lean: the order half only, Lorentz.osgood_tfae and Lorentz.OsgoodBubble (IsConcaveModulus, slideOf = Φ, modulusMetric_form_sub_le). The metric has to be new: the profile of OsgoodBubble is even in the space variable, this one is odd. By hand: f(x) = sgn(x) min(ω(|x|),1), of modulus 2ω; g with the null directions (1,f) and (1,f-2); Φ(r) = ∫₀^r ds/min(ω,1), h = expNegInvGlue, u(t,x) = h(t - Φ(|x|)). u is continuous, 0 for t ≤ 0, not 0 near 0, of class C¹ off {x = 0} with u_t + f u_x = 0, and |u_x| ≤ C/ω(|x|) is locally integrable. So du is a multiple of *du with a constant factor ±1, and d*du = 0 is the weak form of d(du) = 0: Fubini and an integration by parts on each line, off one point (intervalIntegral, off_countable). The equation as a concrete sheaf of maps, by localEquation: u is continuous, has near each point a weak derivative which is locally integrable, and ∫ g⁻¹(du,dψ) dvol = 0 for each test function ψ with support near this point. To prove: u is a solution; not determined by the past at 0 for every causality with y ≤_U p, y ≠ p ⟹ t(y) < t(p), in particular for the light cones; u is in H¹_loc if moreover ∫₀ ds/ω² is finite. No claim on the future. Give one instance, ω(s) = s^b, 0 < b < 1, with H¹ for b < 1/2. The definition of the weak equation is to be reused by T-lor-waves-lipschitz and T-lor-waves-log-lipschitz: put it in a file of its own, for a continuous metric on an open set of ℝ × ℝ."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-waves-lipschitz"
+title = "Dimension 1+1, metric only continuous: the closed light cones dominate d*du = 0 among the locally Lipschitz solutions, hence among those of class C¹, with no condition on the modulus of continuity"
+stream = "localisation"
+kind = "localisation"
+model = "C0"
+provides = []
+package = "lean-lorentz"
+status = "ready"
+owner = "closer"
+priority = 2
+evidence = "The part of R13 which needs neither Osgood nor measures; not in the catalogue. In Lean near it: Causal.dominatesEquation_halfLine_annihilated (transport, solutions C¹, continuous velocity), the bridge Causal.UniqueAcross.dominates, Lorentz.coneCausality_dominates_linearWaveEquation (metric C¹). By hand, with the equation in the weak sense, u locally Lipschitz. The difference of two solutions is a solution: let u = 0 for φ < φ(p), dφ > 0 on the light cone at p. (1) *du is bounded and weakly closed, so in a box *du = dw with w Lipschitz: mollify, take the primitives, pass to the limit by Ascoli. Normalise w = 0 for φ < φ(p), which is connected in a small box. (2) Let V₊, V₋ be continuous null vector fields; for w± = u ± w, V± w± = 0 almost everywhere, up to the sign convention of *. (3) w± is constant along each integral curve of V±, though they are not unique: for the mollified function, V.∇(w*ρ_ε) = ∫ (V(y) - V(y-z)).∇w(y-z) ρ_ε(z) dz is at most Lip(w) times the oscillation of V at the scale ε, so it tends to 0 uniformly. (4) By Peano an integral curve of V± arrives at each q near p from {φ < φ(p)}, since V± φ > 0. So w± = 0 near p, and u = 0. With T-lor-waves-below-osgood, this says that the class of solutions decides, and not only the metric: locally Lipschitz yes, W^{1,1} no. If step (1) is long, do the class C¹ first. Use the weak equation of T-lor-waves-below-osgood if it is there, with Lipschitz in place of W^{1,1}; if the two run together, the second one to graduate aligns its definition. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-maxwell-gauge"
+title = "The potential of Maxwell in ℝ × ℝⁿ is determined by an initial slice up to gauge, for every n: the light cones determine the field, and the hypothesis of Causal.PotentialGauge.maxwell_exists_gauge is removed"
+stream = "localisation"
+kind = "localisation"
+model = "minkowski"
+provides = []
+package = "lean-lorentz"
+status = "ready"
+owner = "closer"
+priority = 3
+evidence = "QUESTIONS.md, Q7, « first step ». In Lean: Causal.PotentialGauge.maxwell_exists_gauge and exists_gauge_of_isCauchySurface, with FieldDeterminedByPast as a hypothesis, proved for n = 1 only (maxwell_one_fieldDeterminedByPast); static_hypotheses for the cones |dx| ≤ dt; in lean-lorentz, SymmetricHyperbolic.lightCone_dominates_waveEquation. First step: the pin. lean-lorentz has Causal at 5790d9cf, which does not contain 221983a3; move it to a commit which does (HEAD 084e1213 will do), rebuild only Causal, before the other lean-lorentz targets of the wave start. By hand: for G = dA - dA', A and A' smooth, dG = 0 and the equations give that each component G(v,w), v and w constant, is a smooth solution of the wave equation (exchange of derivatives). If G = 0 near each y ≠ p before p, then G = 0 near p, by the domination at the solution 0 on a small open set. This is FieldDeterminedByPast, for the light cones and for every faster causality; the dual gives the future. The Maxwell equation in Lean is on ℝ × (Fin n → ℝ), with the norm sup: its cones |dx| ≤ dt contain the Euclidean ones, so they are faster, and a linear equivalence passes from EuclideanSpace. Conclusion: two solutions A, A' of d*dA = 0 on ℝ × ℝⁿ with A' = A + dχ₀ near {t = 0} satisfy A' = A + dχ everywhere, χ = χ₀ near the slice; and the form with D⁺(S), for the light cones. SymmetricHyperbolic.maxwell_eventuallyEq (uniqueness across a slice t = constant) is another way, but it has to be extended to all space-like hypersurfaces. n = 0 and n = 1 should be included if it costs nothing."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-tool-pde-atlas-check"
+title = "A check of the catalogue of equations: tools/pde_atlas.py check reads programme/pde/atlas.toml, QUESTIONS.md and SOURCES.md; ids, checked_by, Lean names and sources resolve"
+stream = "tactics"
+kind = "tooling"
+status = "active"
+owner = "tactician"
+priority = 4
+evidence = "programme/pde/atlas.toml (15 results, 25 equations) is read by no gate, and the next targets will change its fields lean and checked_by. Rules: ids unique, R1 to R15 the same in both files; checked_by is one of « author », « second reader », « lean »; the required keys of each table are present; an entry checked_by lean names a Lean declaration; each name Causal.*, Lorentz.*, SymmetricHyperbolic.* written in full in atlas.toml or QUESTIONS.md is a declaration of the two strict libraries, by binder.lean_names() and ladder.resolves (namespace-exact); each key [XX] is in SOURCES.md. Tokenise the names with care: « .1 » after a full stop, and a Greek letter after a name, are not part of it. Measured by the planner on 2027-01-01 with a rough script: all the full names resolve; one violation, the entry null-transport-bubble, whose checked_by is « lean, but for the distributions: second reader »: it becomes « second reader », with the detail in checked_note. Short names in a sentence (horizontal_dominates_heat) are not checked: write them in full. Fixture tools/fixtures/pde with one breakage per rule, entry in tools/selftest.py, test in tests/test_programme.py on the shipped files; no model is asked and no Lean is built."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-loc-coupling-hull"
+title = "Coupling fills the convex hull: two transports on ℝ × ℝ with speeds c₁ < c₂, coupled by constants (α,β) ≠ (0,0), have solutions which begin in an arbitrarily small disc and are not 0 near any given event between the two characteristics; without coupling they stay on the characteristics"
+stream = "localisation"
+kind = "localisation"
+model = "conefield"
+provides = []
+package = "lean-causal"
+status = "planned"
+owner = "closer"
+priority = 4
+evidence = "Result R12 in dimension 1+1, for transports in place of wave operators: « first step » of question Q9, and it includes αβ < 0. Nothing is missing to start: it waits for a place, the wave has six targets. In Lean nearby: SymmetricHyperbolic.SymmetricSystem.dominates_of_isCompl (the hull dominates). By hand: in the characteristic coordinates ξ, η the system is ∂_η u = αv, ∂_ξ v = βu, and one unknown satisfies ∂_ξ∂_η U = kU with k = αβ. Let R(ξ,η) = Σ (kξη)^j/(j!)², ψ ≥ 0 a smooth hump near 0, U(ξ,η) = ∫₀^∞∫₀^∞ R(a,b) ψ(ξ-a,η-b) da db. U is smooth, ∂_ξ∂_η U - kU = ψ, and U is 0 away from supp ψ + {ξ,η ≥ 0}. Near p with ξ,η > 0, U is close to R(p) ∫ψ for a small hump, and R is not 0 on a dense set. If β ≠ 0 take v = U, u = ∂_ξU/β: off supp ψ both equations hold; if β = 0, α ≠ 0, exchange. State it on {t > ε}, for solutions which are 0 near the slice off a small interval, and compare with the domains for the hull: the domain of an interval is exactly the one of the hull. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-loc-transport-holder"
+title = "Transport by a continuous velocity without divergence, of class C^{0,b} in x, solutions of class C^{0,a} in x: if 2a + b > 1, the half-line of (1,f) dominates"
+stream = "localisation"
+kind = "localisation"
+model = "conefield"
+provides = []
+package = "lean-causal"
+status = "planned"
+owner = "closer"
+priority = 5
+evidence = "Result R15 of programme/pde/atlas.toml (second reader). Nothing is missing to start, and it is one closer's work if u and f are continuous in (t,x) and the Hölder bounds are locally uniform; take this class, not « bounded in time ». In Lean: for a continuous velocity, solutions C¹ or constant along the curves (Causal.dominatesEquation_halfLine_annihilated, _invariants); nothing on weak solutions. By hand: w the difference; mollify in x; R_ε = (fw)_ε - f_ε w_ε = ∫ρ_ε(z)(f(x-z)-f(x))(w(x-z)-w(x))dz - (f-f_ε)(w-w_ε) is O(ε^{a+b}) and ∇w_ε is O(ε^{a-1}). Multiply ∂_t w_ε + div(f_ε w_ε) = -div R_ε by w_ε ψ: ∫ w²(∂_tψ + f.∇ψ) = 0 for ψ of class C¹ with compact support. If w = 0 for φ < φ(p) and dφ_p(1,f) > 0, take ψ = χ(φ + η|y-p|²), χ decreasing: w = 0 near p; then the bridge. The curves of f are not used, and w may not be constant along them."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-waves-log-lipschitz"
+title = "Dimension 1+1: for a log-Lipschitz metric the light cones dominate d*du = 0 among the continuous solutions in W^{1,1}; more generally if ω(ε) exp(T ω(ε)/ε) has the lower limit 0 at ε = 0 for some T > 0"
+stream = "localisation"
+kind = "localisation"
+model = "C0"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 3
+depends = ["T-lor-waves-below-osgood"]
+evidence = "Result R13, first half, for a smaller class of moduli and with no theorem on signed measures: the first step proposed in place of Ambrosio and Bernard. Waits for the weak equation of T-lor-waves-below-osgood. By hand: as in R13 (1), du = *dw with w in W^{1,1}, and Q = ∂_x w₊ satisfies ∂_tQ + ∂_x(fQ) = 0 weakly, with Q = 0 for t < 0, f of modulus ω in x. Let f_ε be the mollified velocity: |f - f_ε| ≤ ω(ε), Lip(f_ε) ≤ C ω(ε)/ε. For θ smooth with support near p, let ψ be the solution of ∂_tψ + f_ε ∂_xψ = 0 with ψ(T,.) = θ: its support stays in the box for T small (bounded speed, so no cut-off along the null curves), and |∂_xψ| ≤ |θ'| exp(T C ω(ε)/ε). So |∫θ Q(T)| ≤ ω(ε) exp(CTω(ε)/ε) ‖θ'‖ ∫∫|Q|, which tends to 0 along a sequence. So Q = 0, and w₊ depends on t only, then is 0. For ω(s) = C' s log(1/s), T C C' < 1 is enough. The general Osgood modulus, s log(1/s) log log(1/s) for instance, is not reached in this way. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-waves-osgood"
+title = "Dimension 1+1, Osgood's condition: the light cones dominate d*du = 0 among the continuous solutions in W^{1,1}, and the condition on a concave modulus is sharp"
+stream = "localisation"
+kind = "localisation"
+model = "C0"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 7
+depends = ["T-lor-waves-below-osgood", "T-lor-waves-log-lipschitz"]
+evidence = "Result R13 in full (argument (1), second reader). What is missing beyond T-lor-waves-log-lipschitz is the uniqueness of signed measure solutions of a continuity equation on the line under Osgood's condition (Ambrosio and Bernard, Theorem 1): a superposition principle, or an argument special to dimension 1 (for almost every c the boundary of {w > c} moves along the integral curves of f, and no such point can be born under Osgood's condition). To be split once T-lor-waves-log-lipschitz is done. Not one closer's work as it stands."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-abs-equation-presheaf"
+title = "An equation as a separated presheaf of sets: solutions modulo null sets, distributions, entropy solutions, in place of maps"
+stream = "abstract"
+kind = "abstract"
+uses = ["causally_arc_connected"]
+package = "lean-causal"
+status = "needs-ruling"
+owner = "closer"
+priority = 5
+question = "In the definition of an equation (def:equation), may the solutions on U be the elements of a set with restrictions, where two solutions which are equal near each point of U are equal (a separated presheaf), in place of maps on U? If yes: does this replace the definition (A), or is it added beside the one on maps (B)?"
+evidence = "Result R7 (second reader). What Lean has: Causal.Equation M B has Sol U, a set of maps U → B, with restriction and gluing. What the proofs use, as read by the planner: thm:determination compares germs only, so a presheaf of sets is enough; the bridge passes from « good points » to « v = u on an open set », so it needs « separated »; the gluing axiom is used by the instances, by the limits of curves and by the group of gauges, and not by these two theorems. Causal.PdeNegative.DeterminedByPastAE is today a second definition, written because the maps modulo null sets do not fit. What would change: about 35 files of the two libraries mention Equation, its Sol or localEquation (16 000 lines in all), among them Causal.Determination, .Dominating, .DeterminationGauge, .Cone.DominatingBridge, .Cone.DominatingConverse, .DominatingSlab, and Lorentz.Dominating, .WavesSlowest. Two ways. (A) Replace: Equation becomes the presheaf, and the maps an instance; each statement with « v z = u z near y » is rewritten with germs. (B) Beside: the presheaf form is added, the theorems are proved for it, and the present ones become corollaries with their names; no user changes. In the course, def:equation, def:determined and def:unique-across change in both cases, or a remark is added."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-abs-dominates-past"
+title = "« Dominates the past »: the past half of domination as a definition of its own, for the equations whose solutions are not determined by the future"
+stream = "abstract"
+kind = "abstract"
+uses = ["causally_arc_connected"]
+package = "lean-causal"
+status = "needs-ruling"
+owner = "closer"
+priority = 5
+question = "May « C dominates the past of the equation at u » be a definition of its own (u is determined by the past for C), with « dominates » for the past and the future together, as now? Or is « determined by the past » enough, and no word is added?"
+evidence = "Result R10 (second reader). What Lean has: Causal.Causality.DeterminedByPast C E u, at one solution; Dominates is this with DeterminedByFuture; the half theorems exist: thm:determination, DeterminedByPast.of_faster, determinedByPast_iff_uniqueAcrossUp, and the equivalences of T-lor-waves-slowest with each half alone. What does not exist: the word, the form « at every solution », the slab theorem with the future of the slice only. Who needs it: entropy solutions of Burgers, viscosity solutions, the porous medium, for which no causality with t increasing determines by the future (by hand); and the smallest cone for the past at a constant c, [(a+c)/2, (b+c)/2], which is a slowest causality for one half only. What it would change: def:dominating stays two-sided, or becomes the conjunction of two named halves; time reversal exchanges them. No proof changes."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-cauchy-trigonometric"
+title = "Linear waves, existence, 1: real trigonometric polynomials on a box: finite dimension, stable by derivatives, the orthogonal projection of L² commutes with the derivatives, and their union is dense"
+stream = "localisation"
+kind = "localisation"
+model = "smooth-lorentz"
+provides = []
+package = "lean-lorentz"
+status = "needs-ruling"
+owner = "closer"
+priority = 6
+question = "Do you want the programme on the local existence of linear waves with smooth variable coefficients, in eight targets (six to existence; eight to « the light cones are the slowest » for every smooth metric, in every dimension), before the other subjects? Quasilinear waves and the vacuum equations are not in it."
+evidence = "Step 1 of 8 of the chain on linear waves with variable coefficients; the author was asked on 2027-01-01, and no step starts before his answer (T-lor-cauchy-trigonometric). The route: the method of Galerkin for ∂_t²u = a_ij ∂_i∂_j u + 2b_i ∂_i∂_t u + c.∂u + du + f on a torus, with trigonometric polynomials. Why it is the shortest with mathlib at the pin: each approximation is a smooth function with values in a finite-dimensional space V_N, and a linear differential equation; the projection P_N is symmetric and commutes with the derivatives, so the energy estimates are integrations by parts of smooth periodic functions; no Sobolev space, no weak derivative, no mollifier, no semigroup. mathlib has the Fourier series in several variables (UnitAddTorus, mFourier, span_mFourier_closure_eq_top, orthonormal_mFourier), Ascoli, Gronwall; it has Sobolev spaces by the Fourier transform with the embedding in L¹ of the transform only, no Rellich, no Cauchy-Kovalevskaya, no Hille-Yosida. Routes refused: analytic approximation (Cauchy-Kovalevskaya is missing, its domain shrinks, and the same uniform estimates are needed); finite differences (a discrete Leibniz rule, then an interpolation); mollified equations (an ordinary equation in L², with its derivatives). Chain: 1 this; 2 T-lor-cauchy-compactness; 3 T-lor-cauchy-galerkin; 4 T-lor-cauchy-higher-energy; 5 T-lor-cauchy-torus; 6 T-lor-cauchy-local; then, for the slowest cones, 7 T-lor-waves-energy-transport and 8 T-lor-waves-slowest-general. Steps 1 to 5 need no metric."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-cauchy-compactness"
+title = "Linear waves, existence, 2: on a box, the sup of a smooth periodic function is bounded by the L² norms of its derivatives of order at most n; a sequence bounded in C^{k+1} on a compact convex set has a subsequence which converges in C^k"
+stream = "localisation"
+kind = "localisation"
+model = "smooth-lorentz"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 6
+depends = ["T-lor-cauchy-trigonometric"]
+evidence = "Step 2 of 8 of the chain on linear waves with variable coefficients; the author was asked on 2027-01-01, and no step starts before his answer (T-lor-cauchy-trigonometric). Elementary: |f| ≤ Σ over the subsets A of the coordinates of ∫|∂_A f|, by the fundamental theorem in one variable at a time, then Cauchy-Schwarz; Ascoli on each derivative, and the limit of the derivatives is the derivative of the limit (hasFDerivAt_of_tendstoUniformlyOn). In mathlib: SobolevInequality (for compact support, not periodic), Ascoli. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-cauchy-galerkin"
+title = "Linear waves, existence, 3: the projected equation has a smooth solution with values in V_N for all times, and its energy is bounded independently of N"
+stream = "localisation"
+kind = "localisation"
+model = "smooth-lorentz"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 6
+depends = ["T-lor-cauchy-trigonometric"]
+evidence = "Step 3 of 8 of the chain on linear waves with variable coefficients; the author was asked on 2027-01-01, and no step starts before his answer (T-lor-cauchy-trigonometric). A linear equation of order 2 in a space of finite dimension (Causal.Ode, Causal.OdeDependence). Energy E = ∫ (∂_tu)² + a_ij ∂_iu ∂_ju + u², a_ij symmetric and positive: as ∂_tu is in V_N, P_N disappears in ∫ ∂_tu P_N(...) = ∫ ∂_tu (...); ∫ 2 b_i ∂_tu ∂_i∂_tu = -∫ (∂_ib_i)(∂_tu)². So |E'| ≤ C(E + ∫f²), in both directions of time. The cross terms b_i cost one line, and spare a change of coordinates later. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-cauchy-higher-energy"
+title = "Linear waves, existence, 4: the same bound for all the derivatives in space, then in time, of the approximations"
+stream = "localisation"
+kind = "localisation"
+model = "smooth-lorentz"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 6
+depends = ["T-lor-cauchy-galerkin"]
+evidence = "Step 4 of 8 of the chain on linear waves with variable coefficients; the author was asked on 2027-01-01, and no step starts before his answer (T-lor-cauchy-trigonometric). D^αu_N is in V_N and solves the projected equation with the source [D^α, coefficients] u_N, in which each term has at most |α|+1 derivatives of u_N, one of them at most in time: so Σ_{|α|≤m} E(D^αu_N) satisfies Gronwall's inequality. The time derivatives of order at least 2 follow from the equation, since P_N is a contraction which commutes with the derivatives. The work is the Leibniz formula with multi-indices: iterate the operators ∂_i in place of multi-indices. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-cauchy-torus"
+title = "Linear waves, existence, 5: the Cauchy problem on a torus: for smooth periodic coefficients, source and initial data there is a smooth solution on the whole interval of time"
+stream = "localisation"
+kind = "localisation"
+model = "smooth-lorentz"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 6
+depends = ["T-lor-cauchy-compactness", "T-lor-cauchy-higher-energy"]
+evidence = "Step 5 of 8 of the chain on linear waves with variable coefficients; the author was asked on 2027-01-01, and no step starts before his answer (T-lor-cauchy-trigonometric). The approximations are bounded in every C^k on compact sets (steps 2 and 4); a diagonal subsequence converges. Against a trigonometric polynomial e, the equation projected on V_N with N large passes to the limit, and ∫(∂_t²u - ...)e = 0 for all e gives the equation by density. Uniqueness is the energy of step 3, and is in Lean locally. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-cauchy-local"
+title = "Linear waves, existence, 6: for a smooth Lorentzian metric, smooth X and a, each point has a neighbourhood with a space-like slice on which all smooth data with compact support give a smooth solution of □_g u + X(u) + au = h; its support is in the causal future and past of the data"
+stream = "localisation"
+kind = "localisation"
+model = "smooth-lorentz"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 6
+depends = ["T-lor-cauchy-torus"]
+evidence = "Step 6 of 8 of the chain on linear waves with variable coefficients; the author was asked on 2027-01-01, and no step starts before his answer (T-lor-cauchy-trigonometric). The first theorem of existence of the package beyond the plane (Lorentz.QuasilinearExistence.WaveLine, Lorentz.Goursat.exists_goursat): « existence beside domination ». In a chart where dt is time-like and ∂_t too, divide by the coefficient of ∂_t²; outside a small ball replace the coefficients by constant ones with a cut-off, a_ij stays positive by convexity; make them periodic. The equality with the given equation holds on a fixed neighbourhood, which does not depend on the data. The support: Lorentz.coneCausality_dominates_linearWaveEquation and thm:determination. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-waves-energy-transport"
+title = "Slowest cones, 7: a wave packet goes along its light ray: for each light-like vector z at p there are data near p, of small support, for which the centre of energy moves from p in the direction z, up to an error which is small with the time"
+stream = "localisation"
+kind = "localisation"
+model = "smooth-lorentz"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 7
+depends = ["T-lor-cauchy-local"]
+evidence = "Step 7 of 8 of the chain on linear waves with variable coefficients; the author was asked on 2027-01-01, and no step starts before his answer (T-lor-cauchy-trigonometric). This replaces the progressing wave of R4: no eikonal equation, no transport of amplitudes, no flat functions. Data u₀ = ψ(x) cos(λ ζ.x), u₁ = λ|ζ|_a ψ(x) sin(λ ζ.x) up to the terms b_i, |ζ|_a for the norm of a_ij at p: for λ large the flux of energy is z times the energy, up to O(1/λ). Energy and momentum ∫∂_tu ∂_iu change at most by O(E) per unit of time, as do the lower order terms, and the derivative of ∫x_i e is the flux, up to O(E) times the size. So at the time s the centre of energy is at x(p) + s z + O(s²) + O(size of the support) + O(1/λ). Only identities of order 1, for a solution of class C² which exists by step 6. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-waves-slowest-general"
+title = "Slowest cones, 8: for every smooth Lorentzian metric of dimension at least 2, and smooth X and a, a closed cone field along which time increases dominates the linear wave equation if and only if it contains the light cones"
+stream = "localisation"
+kind = "localisation"
+model = "smooth-lorentz"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 7
+depends = ["T-lor-waves-energy-transport"]
+evidence = "Step 8 of 8 of the chain on linear waves with variable coefficients; the author was asked on 2027-01-01, and no step starts before his answer (T-lor-cauchy-trigonometric). Removes the hypothesis HasNullSolutions of Lorentz.dominates_linearWaveEquation_iff_of_hasNullSolutions, by another proof than R4, steps 2 to 4. By hand: if a light-like z is not in C(p), there is a form q with q > 0 on C near p and q(z) < 0. If the causality of C dominated, a solution with data in a small ball around p would be 0 outside the future of this ball for C (thm:determination on a small neighbourhood), hence in {q ≥ q(p) - small}. But by step 7 the centre of energy at a small time s has q = q(p) + s q(z) + o(s): contradiction. Both halves, by time reversal. Domination passes to an open part since uniqueness across is local. This is R4 for all the classes C^k, 2 ≤ k ≤ ∞. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
+added = "2027-01-01"
+proposed_by = "programme-planner (focus on the lean)"
