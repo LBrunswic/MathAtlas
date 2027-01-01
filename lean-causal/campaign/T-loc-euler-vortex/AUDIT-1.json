@@ -1,0 +1,147 @@
+{
+ "target": "T-loc-euler-vortex",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [
+  {
+   "label": "the moving vortex",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "By hand: along the flow A'=-fB, B'=fA, S'=0, so the acceleration is -f^2(Aa+Bb); grad q = f^2(Aa+Bb), q = (1/2)int_1^S f^2 <= 0 inside, 0 outside: the sign is right, and it is that of the atlas. div v = f'(2Aa+2Bb).(Ab-Ba) + f(a.b-b.a) = 0. a, b orthonormal, hence n >= 2 (exists_orthogonal). l(z) < l(p) gives A < -1, so S > 1: the cylinder is on the side l > l(p) and touches p. C^infty on the whole space. The Lean says this."
+  },
+  {
+   "label": "not_dominatesEquation_euler, exists_const_not_determined, not_determined_of_notMem",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "One hypothesis beside n >= 2: one fibre is regular, perhaps empty; the others are arbitrary. At c with neither (1,c) nor -(1,c) in the cone: two separating forms, a positive combination l with l(1,c) = 0, l(0,.) != 0 (otherwise l = 0 and the fibre is empty; the empty fibre is treated apart). Both halves, each map equal to c near p, the velocity and the pair (c,0)."
+  },
+  {
+   "label": "dominatesEquation_euler_iff",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Full fibre = the whole tangent space; ClosedConeField allows each fibre to be regular or full. True, and not vacuous (ClosedConeField.top satisfies the right side, checked in a probe). But when all are full the past of p contains a punctured neighbourhood of p and domination is trivial by continuity: read it as « there is no useful one ». The lecture notes (def:conefield) ask for regular fibres everywhere, so there the result is « no closed cone field »."
+  },
+  {
+   "label": "dominates_const_iff, n = 2",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Redone by hand, true. v solution on V, v = c for phi < phi(p), dphi_p > 0 on C(p). dphi_p(1,c) != 0 because +-(1,c) is in C(p); dphi_p is no multiple of dt because neither sign of dt is positive on C(p). v(p) = c by continuity. The vorticity of v is transported by v itself, not by c: vorticity_eventually_zero uses the half-lines of (1,v), and the hypothesis is l(1, f p) != 0 and f p = c is proved first, by continuity. Then div = curl = 0 near p, holomorphy on one ball for all t near t(p), and v(t,.) = c near one point of the slice: v = c near p. Only if: the vortex, and the change of frame for dt > 0 or -dt > 0. Empty fibres fail both sides. It agrees with the criterion R2 for the equation linearised at c, whose characteristic covectors are sigma(1,c) = 0 and the multiples of dt."
+  },
+  {
+   "label": "sideways cones",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "(1,c) or -(1,c) in {(t,se): |t| <= s, s > 0} iff c = lambda e, |lambda| >= 1; (0,e) is in it. So yes at 2e, no at 0. Instance concrete."
+  },
+  {
+   "label": "n = 1",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "div u = 0 gives u = u(t) on convex slices; a point before p on its horizontal line determines. Every viscosity, every solution. So n >= 2 is needed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Four module builds, one at a time; each file also with -DwarningAsError=true; 24 principal declarations with #print axioms. The graduated files (imports renamed) compile too, on a copy."
+ },
+ "findings": [],
+ "suggestions": [
+  "Not needed for graduation: for a cone, « a vector with dt <= 0 and a vector with dt >= 0 » is the same as « a vector (0,e) » (sum of positive multiples; checked in Lean in the probe). A corollary in this form would be closer to T-loc-heat-cones.",
+  "dominatesEquation_of_full is general and could go to Causal.Cone later. not_determinedByPast_of_form is close to Causal.not_determinedByPast_of_eq_of_lt; it is for a u which is c only near p, so it is not a duplicate."
+ ],
+ "duplicates": "none with PdeNegative.Fluid (its equations, flat, not_determined_velocity_aux are reused; velocityEquation_const extends velocityEquation_zero) nor with HeatHorizontal; the namespace Causal.EulerVortex is new.",
+ "scope": "The closer's files and its campaign directory only. The changes in lean-lorentz, programme/roadmap.toml and HeatCones* belong to others.",
+ "graduation": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/Model/EulerVortex/Vortex.lean",
+   "to": "lean-causal/Causal/Model/EulerVortex/Vortex.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/Model/EulerVortex/Cones.lean",
+   "to": "lean-causal/Causal/Model/EulerVortex/Cones.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/Model/EulerVortex/Planar.lean",
+   "to": "lean-causal/Causal/Model/EulerVortex/Planar.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/Model/EulerVortex/Sideways.lean",
+   "to": "lean-causal/Causal/Model/EulerVortex/Sideways.lean"
+  }
+ ],
+ "graduation_note": "Replace « import CausalScaffold. » by « import Causal. ». Then the edits below (the gates of the lecture and of the catalogue need the names to be strict).",
+ "edits": [
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "statement = \"Smooth incompressible Euler is dominated by no closed cone field with non-empty fibres.\"\nchecked_by = \"second reader\"\nlean = \"for the cone fields with dt > 0 at one point: Causal.PdeNegative.not_determined_velocity_of_cone. The lateral ones: no; within reach, by a vortex.\"",
+   "by": "statement = \"For n >= 2, smooth incompressible Euler is dominated by no closed cone field: each of them fails at some constant solution. Not at every solution: for n = 2, a closed cone field dominates at the constant solution c if and only if each of its cones contains (1,c) or -(1,c), and neither dt nor -dt is positive on it.\"\nchecked_by = \"lean\"\nlean = \"Causal.EulerVortex.not_dominatesEquation_euler, Causal.EulerVortex.not_determined_of_notMem, Causal.EulerVortex.dominates_const_iff; an instance, Causal.EulerVortex.sideways_example. At every solution, for the cone fields with dt > 0 at one point: Causal.PdeNegative.not_determined_velocity_of_cone.\""
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "dominated_by = '''Smooth: no closed cone field with non-empty fibres. Bounded",
+   "by": "dominated_by = '''Smooth, at every solution: no closed cone field. Smooth, at a constant solution c, for n = 2: the closed cone fields whose cones contain (1,c) or -(1,c), and on which neither dt nor -dt is positive; for instance at c = 2e the sideways cones { s e + t d_t : |t| <= s, s > 0 }. Bounded"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "not_dominated_by = \"All the t-increasing causalities, at every smooth solution; all the closed cone fields, lateral ones included.\"",
+   "by": "not_dominated_by = \"All the t-increasing causalities, at every smooth solution; each closed cone field, lateral or not, at some constant solution: at each c such that, for some p, neither (1,c) nor -(1,c) is in the cone of p. At u = 0, all those whose cone at some point contains neither d_t nor -d_t.\""
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "y <=_U p and y != p give sigma(y) < sigma(p) (C is closed): so v = (c,0) near y, and not near p.\n(3) Weak",
+   "by": "y <=_U p and y != p give sigma(y) < sigma(p) (C is closed): so v = (c,0) near y, and not near p.\n(2') At a constant solution c, n = 2. If C(p) contains neither (1,c) nor -(1,c), some sigma positive on C(p), with xi != 0, is 0 at (1,c), and (2) applies at c. If dt or -dt is positive on C(p), (1) applies. Otherwise let v = c for phi < phi(p), with sigma = dphi_p positive on C(p): then sigma(1,c) != 0 and xi != 0. The vorticity of v is transported by v, and v(p) = c, so it is 0 near p. So for each t near t(p), v_1 - i v_2 is holomorphic in x_1 + i x_2; it is constant on an open part of a disc, so on the disc. This is the criterion R2 for the equation linearised at c, whose characteristic covectors are those with sigma(1,c) = 0 and the multiples of dt.\n(3) Weak"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "Within reach: (2), which needs only the radial vortex. Not here: (3).'''",
+   "by": "(2), n >= 2, one regular fibre being enough, for u and for (u,p): Causal.EulerVortex.not_dominatesEquation_euler, Causal.EulerVortex.not_determined_of_notMem; the solution, Causal.EulerVortex.exists_vortex. (2'), for u: Causal.EulerVortex.dominates_const_iff, Causal.EulerVortex.sideways_dominates_const_iff. For n = 1 the velocity depends on t only, and the sideways cones dominate: Causal.EulerVortex.sideways_dominatesEquation_one. Not here: (2') for n >= 3, (3).'''"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lesson = \"A closed set S determines nothing beyond itself through cones, even for smooth solutions: incompressibility removes every causality, and not only those in which time passes.\"",
+   "by": "lesson = \"No causality of cones is good for all the solutions, even smooth, and even if time does not pass along it. But domination depends on the solution: at a uniform wind c, n = 2, the cones which contain the direction (1,c) of the flow, or its opposite, and a direction of space, dominate. The vorticity follows the flow, the pressure acts at once in space, and such a cone sees both.\""
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lesson = \"The viscosity creates a causality which Euler's equation does not have, and it goes sideways. Compare with heat.\"",
+   "by": "lesson = \"The viscosity creates a causality which dominates at every solution, which Euler's equation does not have, and it goes sideways. Compare with heat.\""
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "### R9. Smooth incompressible Euler has no causality\nNo closed cone field with non-empty fibres dominates it, lateral or not. Two families of solutions are enough: a change to an accelerated frame, and moving vortices. The first one works at every smooth solution, for every causality with t increasing: Lean, `Causal.PdeNegative.not_dominates_euler`. Navier-Stokes is dominated by the horizontal half-lines. Entries `euler-incompressible`, `navier-stokes`. **checked_by: second reader.**",
+   "by": "### R9. Smooth incompressible Euler has no causality which is good at every solution\n*Let n ≥ 2. No closed cone field dominates it, lateral or not: each one fails at some constant solution. Let n = 2. A closed cone field dominates at the constant solution c if and only if each of its cones contains (1,c) or −(1,c), and neither dt nor −dt is positive on it.*\n\n*Idea*: two families of solutions, a change to an accelerated frame, and moving vortices. The first one works at every smooth solution, for every causality with t increasing. The second one works at c if neither (1,c) nor −(1,c) is in the cone of some point. Conversely the vorticity is transported, and a field of the plane with no divergence and no vorticity is holomorphic. So the sideways cones of e dominate at 2e, and not at 0. It is the criterion of R2 for the equation linearised at c.\n\nNavier-Stokes is dominated by the horizontal half-lines, at every solution (second reader). Entries `euler-incompressible`, `navier-stokes`.\n**checked_by: lean**: `Causal.EulerVortex.not_dominatesEquation_euler`, `Causal.EulerVortex.dominates_const_iff`, `Causal.EulerVortex.sideways_example`, `Causal.PdeNegative.not_dominates_euler`. *Left*: n ≥ 3 at c, where the vorticity satisfies a linear system along the flow; the solutions which are not constant."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "For $u=0$, we have $v=b'(t)e$: the whole space begins to move at the same time.\n",
+   "by": "For $u=0$, we have $v=b'(t)e$: the whole space begins to move at the same time. For the cone fields along which time does not increase, see Example \\ref{ex:vortex}.\n"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "\\subsection{The energy current}\\label{sec:energy}\n",
+   "by": "\\begin{illustration}[A vortex, and a uniform wind]{No closed cone field dominates the equation of Euler, even if time does not increase along it. Some of them dominate it at a uniform wind.}\\label{ex:vortex}\\lean{Causal.EulerVortex.not_dominatesEquation_euler, Causal.EulerVortex.navierStokesAt_vortex, Causal.EulerVortex.exists_vortex, Causal.EulerVortex.not_determined_of_notMem, Causal.EulerVortex.dominates_const_iff, Causal.EulerVortex.vorticity_transport, Causal.EulerVortex.sideways_dominates_const_iff, Causal.EulerVortex.sideways_dominatesEquation_one}\nConsider the equation of Euler of Example \\ref{ex:incompressible}, for $n\\geq2$. Each constant $c\\in\\R^n$ is a solution. Let $C$ be a closed cone field on $\\R\\times\\R^n$; its fibres may be empty.\n\n(a) \\emph{There is a constant solution $c$ at which the causality of $C$ does not dominate.} Let $p=(0,0)$. The linear forms which are positive on $C(p)$ form an open set, which is not empty, since $C(p)\\cup\\{0\\}$ is closed. So there is one, $l$, which is not a multiple of $dt$. Let $c\\in\\R^n$ with $l(1,c)=0$. We multiply $l$ by a positive number: then $l(t,x)=\\langle a,x-tc\\rangle$ with $\\abs a=1$. Let $b$ be a unit vector orthogonal to $a$, and $f:\\R\\to\\R$ of class $C^\\infty$, zero on $[1,+\\infty[$ and positive on $]-\\infty,1[$. Let\n$$A=\\langle a,x-tc\\rangle-1,\\quad B=\\langle b,x-tc\\rangle,\\quad S=A^2+B^2,$$\n$$v=c+f(S)(A\\,b-B\\,a),\\qquad q=\\frac12\\int_1^Sf(s)^2\\,ds.$$\nThis is a vortex around an axis which moves at the velocity $c$. Along a particle of the fluid, $A'=-f(S)B$, $B'=f(S)A$ and $S'=0$. So its acceleration is $-f(S)^2(A\\,a+B\\,b)=-\\nabla q$. Since $\\operatorname{div}v=0$, $v$ is a solution. If $l<0$, then $A<-1$, so $S>1$ and $v=c$. But $v$ is not equal to $c$ near $p$, since the cylinder $\\{S<1\\}$ touches $\\{l=0\\}$ at $p$. By the proof of Theorem \\ref{thm:bridge-converse}, $l(y)<l(p)$ if $y\\leq_Up$ and $y\\neq p$, for $U$ small. So $v=c$ near each such $y$, and $c$ is not determined by the past.\n\n(b) \\emph{At a given wind, some cone fields dominate.} Let $n=2$ and $c\\in\\R^2$. \\emph{The causality of $C$ dominates the equation at $c$ if and only if, for each $p$, the cone $C(p)$ contains $(1,c)$ or $-(1,c)$, and neither $dt$ nor $-dt$ is positive on $C(p)$.} If $C(p)$ contains neither $(1,c)$ nor $-(1,c)$, there are two linear forms which are positive on $C(p)$, one negative at $(1,c)$ and one positive at $(1,c)$. A combination $l$ of them, with positive coefficients, is zero at $(1,c)$ and positive on $C(p)$. If $C(p)$ is not empty, $l$ is not a multiple of $dt$; if it is empty, we choose such an $l$. Then (a) applies at $c$. If $dt$ or $-dt$ is positive on $C(p)$, we use the change of frame of Example \\ref{ex:incompressible}.\n\nConversely, let $v$ be a solution near $p$ with $v=c$ on $\\{\\varphi<\\varphi(p)\\}$, where $d\\varphi_p>0$ on $C(p)$. Then $d\\varphi_p(1,c)\\neq0$, and $d\\varphi_p$ is not a multiple of $dt$. The vorticity $w=\\partial_1v_2-\\partial_2v_1$ satisfies $\\partial_tw+v\\cdot\\nabla w=0$: it is constant along the particles. As $v(p)=c$, the particles which are near $p$ cross $\\{\\varphi=\\varphi(p)\\}$, and $w=0$ on one side. So $w=0$ near $p$. Since $\\operatorname{div}v=0$ too, $v_1-iv_2$ is a holomorphic function of $x_1+ix_2$ on a disc, for each $t$ near $t(p)$. It is constant on an open part of this disc, since $d\\varphi_p$ is not a multiple of $dt$. So $v=c$ near $p$. The case $\\varphi>\\varphi(p)$ is similar, and Theorem \\ref{thm:bridge} applies: no fibre of $C$ is empty.\n\nFor instance, let $e\\in\\R^2$ with $e\\neq0$, and $C(p)=\\{(t,se):\\abs t\\leq s,\\ s>0\\}$ for all $p$. \\emph{Its causality dominates at $c$ if and only if $c=\\lambda e$ with $\\abs\\lambda\\geq1$}: at the wind $2e$, and not at rest. For $n=1$ the velocity depends only on $t$, and this causality dominates the equation at every solution.\n\\end{illustration}\n\n\\subsection{The energy current}\\label{sec:energy}\n"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "for Theorem \\ref{thm:slowest-waves}, that of the target \\texttt{T-lor-waves-slowest}).",
+   "by": "for Theorem \\ref{thm:slowest-waves}, that of the target \\texttt{T-lor-waves-slowest}; for Example \\ref{ex:vortex}, the file \\texttt{AUDIT-1.json} of the target \\texttt{T-loc-euler-vortex})."
+  },
+  {
+   "file": "lean-causal/README.md",
+   "replace": "| `Causal.Model.HeatHorizontal.{Analytic,Dominates}` |",
+   "by": "| `Causal.Model.EulerVortex.{Vortex,Cones,Planar,Sideways}` | — | ETT programme, layer 3 (T-loc-euler-vortex): in space dimension `n ≥ 2`, a closed cone field on `ℝ × ℝⁿ` with one regular fibre does not dominate the incompressible Euler equation, for the velocity and for the pair with the pressure (`not_dominatesEquation_euler`), by a moving vortex (`navierStokesAt_vortex`, `exists_vortex`); it fails at each constant `c` with `±(1, c)` not in the cone of one point (`not_determined_of_notMem`); not at every solution: for `n = 2`, a closed cone field with regular fibres dominates at the constant `c` iff each cone contains `(1, c)` or `-(1, c)` and neither `dt` nor `-dt` is positive on it (`dominates_const_iff`, by the transport of the vorticity; `sideways_example`); for `n = 1` the sideways cones dominate (`sideways_dominatesEquation_one`); nothing marked; 2027-01-01 |\n| `Causal.Model.HeatHorizontal.{Analytic,Dominates}` |"
+  },
+  {
+   "file": "lean-causal/Causal/Model/PdeNegative/Fluid.lean",
+   "replace": "* Not here: the closed cone fields with `dt = 0` on some vector of the cone (the hand notes use a vortex for them, for Euler), the weak solutions, and the half-lines",
+   "by": "* Not here: the closed cone fields on which `dt` is not positive (for Euler, `Causal.Model.EulerVortex.Cones`), the weak solutions, and the half-lines"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "replace": "import Causal.Model.HeatHorizontal.Analytic\n",
+   "by": "import Causal.Model.EulerVortex.Vortex\nimport Causal.Model.EulerVortex.Cones\nimport Causal.Model.EulerVortex.Planar\nimport Causal.Model.EulerVortex.Sideways\nimport Causal.Model.HeatHorizontal.Analytic\n"
+  }
+ ]
+}

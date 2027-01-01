@@ -34,7 +34,8 @@ Target `T-loc-heat-horizontal` (`programme/roadmap.toml`); layer 3: a model. **N
 
 ## SCOPE (disclosed)
 
-* One space dimension. Among the constant cones, only the half-lines are treated.
+* One space dimension, and half-lines only. For `ℝ × F`, `F` Euclidean, and for the closed cone fields with regular fibres, constant or not:
+  `Causal.Model.HeatCones.Dominates`.
 * Nothing is said of the existence of a solution with given data near `T × {0}`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

@@ -42,7 +42,7 @@ Let `v` be the solution in the moving frame, `b` flat at `t(p)` and `0` before. 
   `u` such that **near each point** there is a pressure. If the pressure of `u` is on the whole of `ℝ × ℝⁿ`, so is the pressure of the new
   solution (`fluidEquation_boost`).
 * The pressure of the pair `(u, q)` is not normalised: a function of `t` can be added to it. This gives another proof for the pair, not for `u`.
-* Not here: the closed cone fields with `dt = 0` on some vector of the cone (the hand notes use a vortex for them, for Euler), the weak solutions, and the half-lines
+* Not here: the closed cone fields on which `dt` is not positive (for Euler, `Causal.Model.EulerVortex.Cones`), the weak solutions, and the half-lines
   in space, which are expected to dominate the equation of Navier-Stokes.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

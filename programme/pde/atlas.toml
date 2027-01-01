@@ -19,7 +19,7 @@ lean = '''Causal.dominates_iff_uniqueAcross, for closed cone fields with regular
 id = "R2"
 statement = "For P(D)u = 0 with constant coefficients, the causality of a constant closed cone dominates if and only if no real characteristic covector is positive on it."
 checked_by = "second reader"
-lean = "half: Causal.Equation.IsLinear.not_dominates_of_planeWave, for equations with the solutions f(sigma) r"
+lean = "half: Causal.Equation.IsLinear.not_dominates_of_planeWave, for equations with the solutions f(sigma) r. Both halves for heat, smooth solutions, every n >= 1: Causal.HeatCones.constPair_dominates_heat_iff"
 [[result]]
 id = "R3"
 statement = "For P hyperbolic, the dual of the hyperbolicity cone is the slowest dominating causality among those which are invariant by translation, closed, causally arc-connected, with t increasing."
@@ -75,9 +75,9 @@ checked_by = "second reader"
 lean = "no"
 [[result]]
 id = "R9"
-statement = "Smooth incompressible Euler is dominated by no closed cone field with non-empty fibres."
-checked_by = "second reader"
-lean = "for the cone fields with dt > 0 at one point: Causal.PdeNegative.not_determined_velocity_of_cone. The lateral ones: no; within reach, by a vortex."
+statement = "For n >= 2, smooth incompressible Euler is dominated by no closed cone field: each of them fails at some constant solution. Not at every solution: for n = 2, a closed cone field dominates at the constant solution c if and only if each of its cones contains (1,c) or -(1,c), and neither dt nor -dt is positive on it."
+checked_by = "lean"
+lean = "Causal.EulerVortex.not_dominatesEquation_euler, Causal.EulerVortex.not_determined_of_notMem, Causal.EulerVortex.dominates_const_iff; an instance, Causal.EulerVortex.sideways_example. At every solution, for the cone fields with dt > 0 at one point: Causal.PdeNegative.not_determined_velocity_of_cone."
 [[result]]
 id = "R10"
 statement = "Domination has two halves, and entropy or viscosity solutions have only the past one."
@@ -192,16 +192,18 @@ id = "heat"
 name = "Heat"
 equation = '''\partial_t u = \Delta u on \R\times\R^n'''
 solutions = "C^infinity"
-dominated_by = '''The half-line of each vector (0,e), e != 0: t is constant along it. By R2, a constant closed cone dominates iff it contains a vector with dt = 0.'''
-not_dominated_by = "Every causality which is t-increasing, cone or not; the opposite ones too."
+dominated_by = '''The half-line of each vector (0,e), e != 0: t is constant along it. A closed cone field, constant or not, dominates iff each of its cones contains a vector with dt = 0; then it dominates at every solution.'''
+not_dominated_by = "Every causality which is t-increasing, cone or not; the opposite ones too. A closed cone field with one cone without horizontal vector, at any solution."
 slowest = "known: in the class of the constant cones, the minimal ones are the half-lines (0,e); so there is no slowest one if n >= 2, and none if n = 1 because of e and -e."
 directions = "the direction is in space: « past » is « on the left »"
 proof = "here"
 argument = '''The characteristic covectors are the multiples of dt. If dt and -dt are not positive on C, there are z_1, z_2 in C with dt(z_1) <= 0 <= dt(z_2); a point of the segment has dt = 0, and it is not 0 because C is in an open half-space. Conversely if dt(z) = 0 for some z in C no multiple of dt is positive on C. So this is R2.
 Direct proof for the half-line of d_x: a smooth solution is analytic in x for fixed t. If w is 0 near (t_0, x_0 - s), then in a box, for each t near t_0, w(t,.) is 0 on an interval, so it is 0. No t-increasing causality: Tychonoff, in Lean.
+Cones which depend on the point: if (0,e) is in C(p) and d phi > 0 on C(p), then phi < phi(p) at p - s(0,e) for a small s > 0, so w is 0 near this point, and near p by analyticity along the lines of direction e: uniqueness across, and R1. If C(p) has no horizontal vector, dt has one sign on it, by convexity, and Tychonoff's solution refutes one half.
 Variable coefficients: for parabolic equations of second order the horizontal unique continuation is in [SS*].'''
-checked_by = "second reader"
-lean = '''Causal.not_dominates_heat, Causal.exists_tychonoff (the negative half). For n = 1, the half-line of e dominates iff e is horizontal: Causal.HeatHorizontal.rayCausality_dominates_heat_iff (positive half: horizontal_dominates_heat; analyticity in x, by Bernstein's estimate and the maximum principle: analyticAt_slice). What T x {0} determines, T closed: Causal.HeatHorizontal.heat_eventuallyEq_of_vertical. Not in Lean: n >= 2, and the constant cones which are not half-lines. By contrast it does not dominate d_t u = 0: Causal.PdeNegative.horizontal_not_dominates_vertical.'''
+checked_by = "lean"
+checked_note = "the field slowest, and the lesson on the cylinder for n >= 2: second reader, not in Lean. Variable coefficients: the source, not opened."
+lean = '''Every n >= 1, smooth solutions. A closed cone field with regular fibres dominates, at one solution or at all, iff each cone contains a horizontal vector: Causal.HeatCones.dominates_iff_horizontal, Causal.HeatCones.dominatesEquation_iff_horizontal; constant cones, regular or full: Causal.HeatCones.constPair_dominates_heat_iff; half-lines: Causal.HeatCones.rayCausality_dominates_heatEq_iff. No causality along which t increases, or decreases: Causal.HeatCones.not_dominates_of_increasing, Causal.HeatCones.not_dominates_of_decreasing (Tychonoff: Causal.exists_tychonoff). Analyticity along the horizontal lines, by Bernstein's estimate and the maximum principle: Causal.HeatCones.analyticAt_line. What T x {0} determines, T closed, n = 1: Causal.HeatHorizontal.heat_eventuallyEq_of_vertical. By contrast it does not dominate d_t u = 0: Causal.PdeNegative.horizontal_not_dominates_vertical.'''
 lesson = "The sentence « some equations are dominated by nothing useful » is not right for heat: the lateral causality is useful (a small cylinder [0,T] x ball determines the whole slab). What does not exist is a causality in which time passes."
 
 [[pde]]
@@ -276,17 +278,18 @@ id = "euler-incompressible"
 name = "Incompressible Euler"
 equation = '''\partial_t u + u.\nabla u + \nabla p = 0, div u = 0 on \R\times\R^n, n >= 2'''
 solutions = "(u,p) smooth; then (u,p) bounded, in the sense of distributions"
-dominated_by = '''Smooth: no closed cone field with non-empty fibres. Bounded weak solutions, at u = 0: no causality for which, for some p, small balls tending to p avoid the past of p.'''
-not_dominated_by = "All the t-increasing causalities, at every smooth solution; all the closed cone fields, lateral ones included."
+dominated_by = '''Smooth, at every solution: no closed cone field. Smooth, at a constant solution c, for n = 2: the closed cone fields whose cones contain (1,c) or -(1,c), and on which neither dt nor -dt is positive; for instance at c = 2e the sideways cones { s e + t d_t : |t| <= s, s > 0 }. Bounded weak solutions, at u = 0: no causality for which, for some p, small balls tending to p avoid the past of p.'''
+not_dominated_by = "All the t-increasing causalities, at every smooth solution; each closed cone field, lateral or not, at some constant solution: at each c such that, for some p, neither (1,c) nor -(1,c) is in the cone of p. At u = 0, all those whose cone at some point contains neither d_t nor -d_t."
 slowest = "none"
 directions = "none"
 proof = "here"
 argument = '''(1) t-increasing. Let b(t) be smooth, 0 for t <= 0 and not after, e a unit vector. If (u,p) is a smooth solution, so is (u(t, x - b(t)e) + b'(t)e, p(t, x - b(t)e) - b''(t) e.x). For u = 0 this is a(t)e, -a'(t) e.x with a = b'. It is equal to (u,p) for t <= 0. It is not equal near p = (0,x_0) if b = exp(-1/t): otherwise |b'(t)| = |u(t,x) - u(t,x-b(t)e)| <= L b(t), with L a local Lipschitz constant of u, and b'/b = 1/t^2 is not bounded.
 (2) Closed cone fields. Let C be one, p a point, sigma a covector positive on C(p). If sigma = tau dt with tau != 0, use (1), or its reversal. Otherwise sigma = tau dt + xi.dx with xi != 0. Choose a velocity c with xi.c = -tau, and a plane which contains xi. The steady vortex f(r)(-y_2, y_1), f(r) a smooth function of r^2, 0 for r >= R, has the pressure - int_r^infinity s f(s)^2 ds, which is 0 for r >= R; it does not depend on the other coordinates. Moved at the velocity c, with c added, it is a solution v equal to the constant solution (c,0) outside a cylinder B whose generators are along (1,c) and along the other coordinates. Place B in { sigma >= sigma(p) }, tangent to { sigma = sigma(p) } at p, with f != 0 near r = R. For U small, y <=_U p and y != p give sigma(y) < sigma(p) (C is closed): so v = (c,0) near y, and not near p.
+(2') At a constant solution c, n = 2. If C(p) contains neither (1,c) nor -(1,c), some sigma positive on C(p), with xi != 0, is 0 at (1,c), and (2) applies at c. If dt or -dt is positive on C(p), (1) applies. Otherwise let v = c for phi < phi(p), with sigma = dphi_p positive on C(p): then sigma(1,c) != 0 and xi != 0. The vorticity of v is transported by v, and v(p) = c, so it is 0 near p. So for each t near t(p), v_1 - i v_2 is holomorphic in x_1 + i x_2; it is constant on an open part of a disc, so on the disc. This is the criterion R2 for the equation linearised at c, whose characteristic covectors are those with sigma(1,c) = 0 and the multiples of dt.
 (3) Weak solutions: [DLS, Theorem 4.1]: for every bounded open set W there is a solution with |v| = 1 almost everywhere in W and 0 outside. Let the past of p in each U miss closed balls B_k which tend to p. Take one solution on one ball, and put on each B_k its translated and scaled copy v(l x, l t): the bounds are the same, the supports are disjoint, so the sum is a bounded solution. It is 0 near each y != p of the past, and not near p. (A causality whose pasts contain punctured neighbourhoods dominates trivially.)'''
 checked_by = "second reader"
-lean = '''(1), at every smooth solution, n >= 1, for every causality with t increasing: Causal.PdeNegative.not_dominates_euler; for the pair (u,p), Causal.PdeNegative.not_dominates_fluid; a closed cone field with dt > 0 at one point, both halves: Causal.PdeNegative.not_determined_velocity_of_cone. Within reach: (2), which needs only the radial vortex. Not here: (3).'''
-lesson = "A closed set S determines nothing beyond itself through cones, even for smooth solutions: incompressibility removes every causality, and not only those in which time passes."
+lean = '''(1), at every smooth solution, n >= 1, for every causality with t increasing: Causal.PdeNegative.not_dominates_euler; for the pair (u,p), Causal.PdeNegative.not_dominates_fluid; a closed cone field with dt > 0 at one point, both halves: Causal.PdeNegative.not_determined_velocity_of_cone. (2), n >= 2, one regular fibre being enough, for u and for (u,p): Causal.EulerVortex.not_dominatesEquation_euler, Causal.EulerVortex.not_determined_of_notMem; the solution, Causal.EulerVortex.exists_vortex. (2'), for u: Causal.EulerVortex.dominates_const_iff, Causal.EulerVortex.sideways_dominates_const_iff. For n = 1 the velocity depends on t only, and the sideways cones dominate: Causal.EulerVortex.sideways_dominatesEquation_one. Not here: (2') for n >= 3, (3).'''
+lesson = "No causality of cones is good for all the solutions, even smooth, and even if time does not pass along it. But domination depends on the solution: at a uniform wind c, n = 2, the cones which contain the direction (1,c) of the flow, or its opposite, and a direction of space, dominate. The vorticity follows the flow, the pressure acts at once in space, and such a cone sees both."
 
 [[pde]]
 id = "navier-stokes"
@@ -302,7 +305,7 @@ argument = '''Failure: the argument (1) of « euler-incompressible »; the Lapla
 Positive: a smooth local solution is analytic in x for fixed t ([Ax, Theorem 2.1], which recalls Kahane's Theorem 1.2). Let w = v - u be 0 near (t_0, x_0 - s e). In a box, for t near t_0, w(t,.) is analytic and 0 on an open set, so 0. Then the difference of the pressures has gradient 0, and it is 0 on an open set for each such t: so it is 0.'''
 checked_by = "second reader"
 lean = '''the negative half, at every smooth solution, n >= 1: Causal.PdeNegative.not_dominates_navierStokes, Causal.PdeNegative.not_dominates_fluid. The positive half needs Kahane's theorem.'''
-lesson = "The viscosity creates a causality which Euler's equation does not have, and it goes sideways. Compare with heat."
+lesson = "The viscosity creates a causality which dominates at every solution, which Euler's equation does not have, and it goes sideways. Compare with heat."
 
 [[pde]]
 id = "euler-compressible"

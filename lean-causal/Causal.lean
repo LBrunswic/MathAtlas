@@ -688,8 +688,16 @@ import Causal.Model.PdeNegative.Potential
 import Causal.Model.PdeNegative.Burgers
 import Causal.Model.PdeNegative.BurgersEntropy
 import Causal.Model.PdeNegative.Horizontal
+import Causal.Model.EulerVortex.Vortex
+import Causal.Model.EulerVortex.Cones
+import Causal.Model.EulerVortex.Planar
+import Causal.Model.EulerVortex.Sideways
 import Causal.Model.HeatHorizontal.Analytic
 import Causal.Model.HeatHorizontal.Dominates
+import Causal.Model.HeatCones.Instances
+import Causal.Model.HeatCones.Dominates
+import Causal.Model.HeatCones.Analytic
+import Causal.Model.HeatCones.Equation
 import Causal.StablyCausalDual
 import Causal.Model.StablyCausal
 import Causal.Cone.TimelikeLimits.Causality

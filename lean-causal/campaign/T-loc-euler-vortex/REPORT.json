@@ -1,0 +1,153 @@
+{
+ "package": "T-loc-euler-vortex",
+ "target": "T-loc-euler-vortex",
+ "files": [
+  "scaffold/CausalScaffold/Model/EulerVortex/Vortex.lean",
+  "scaffold/CausalScaffold/Model/EulerVortex/Cones.lean",
+  "scaffold/CausalScaffold/Model/EulerVortex/Planar.lean",
+  "scaffold/CausalScaffold/Model/EulerVortex/Sideways.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (checked on 8 principal theorems); the four files compile with -DwarningAsError=true. Layer 3.",
+ "labels": [
+  {
+   "label": "the moving vortex is a solution",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.EulerVortex.velocity",
+    "Causal.EulerVortex.pressure",
+    "Causal.EulerVortex.navierStokesAt_vortex",
+    "Causal.EulerVortex.vortex_eq_of_lt",
+    "Causal.EulerVortex.velocity_not_eventuallyEq",
+    "Causal.EulerVortex.exists_vortex"
+   ],
+   "hypotheses": [
+    {
+     "paper": "radius R, center x(p) + R xi/|xi|, t(p) = 0",
+     "here": "weakened",
+     "note": "R = 1 (enough); any p, no normalisation of t(p)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Hand proof checked: the sign is right. The acceleration along the flow is -f^2 (position in the plane), so the gradient of the pressure is +f^2 (position), and the pressure (1/2) int_1^{r^2} f^2 is <= 0 inside and 0 outside. The cylinder is tangent to {sigma = sigma(p)} at p, on the side sigma > sigma(p)."
+   ],
+   "questions": []
+  },
+  {
+   "label": "R9, part (2): no closed cone field with one regular fibre dominates Euler, n >= 2",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.EulerVortex.not_dominatesEquation_euler",
+    "Causal.EulerVortex.exists_const_not_determined",
+    "Causal.EulerVortex.not_determined_of_form",
+    "Causal.EulerVortex.not_determined_of_notMem",
+    "Causal.EulerVortex.exists_velocity_notMem",
+    "Causal.EulerVortex.dominatesEquation_euler_iff",
+    "Causal.EulerVortex.dominatesEquation_of_full"
+   ],
+   "hypotheses": [
+    {
+     "paper": "fibres regular and not empty",
+     "here": "weakened",
+     "note": "one fibre is regular, perhaps empty; the other fibres are arbitrary. Sharp: a cone field dominates Euler iff all its fibres are full"
+    },
+    {
+     "paper": "xi != 0 chosen by openness",
+     "here": "weakened",
+     "note": "no openness: a form which is positive on the cone and 0 at (1,c) has xi != 0 if the fibre is not empty"
+    },
+    {
+     "paper": "at the constant solution c adapted to the cone",
+     "here": "weakened",
+     "note": "at every constant c such that neither (1,c) nor -(1,c) is in the cone of p, and at every map which is c near p; both halves; for the velocity, and for the pair (u,q) with q = 0"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "at every solution? No: what fails",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.EulerVortex.dominates_const_iff",
+    "Causal.EulerVortex.mem_of_dominates_const",
+    "Causal.EulerVortex.eventuallyEq_const_of_lt",
+    "Causal.EulerVortex.vorticity_transport",
+    "Causal.EulerVortex.vorticity_eventually_zero",
+    "Causal.EulerVortex.eq_const_of_irrotational"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "« At every solution » is FALSE, and not only out of reach. For n = 2, a closed cone field with regular fibres dominates Euler at the constant solution c iff at each point the cone contains (1,c) or -(1,c), and neither dt nor -dt is positive on it. Example: the sideways cones of e dominate at 2e. Reason: the vorticity is transported, so it is 0 near p if the hypersurface is crossed by the flow; then div = curl = 0 and unique continuation in x. So the second sentence of the row T-loc-euler-vortex (title) is right for DominatesEquation, and must not be read at each solution.",
+    "programme/pde/atlas.toml, entry euler-incompressible: dominated_by « Smooth: no closed cone field » is right for the equation, but the lesson « A closed set S determines nothing beyond itself through cones, even for smooth solutions: incompressibility removes every causality » is false at some solutions: at a constant solution c some cone fields dominate (n = 2), and then the theorem on the domains applies. not_dominated_by = « all the closed cone fields, lateral ones included » should say « not at every solution ». Proposed correction of the lesson: no causality dominates at all the solutions; at a constant solution those which contain the direction of the flow and are not t-increasing do (n = 2)."
+   ],
+   "questions": []
+  },
+  {
+   "label": "instance: the sideways cones",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.EulerVortex.sidewaysPair",
+    "Causal.EulerVortex.sideways_not_determined",
+    "Causal.EulerVortex.sideways_not_dominatesEquation",
+    "Causal.EulerVortex.sideways_dominates_const_iff",
+    "Causal.EulerVortex.sideways_example"
+   ],
+   "hypotheses": [
+    {
+     "paper": "e a unit vector",
+     "here": "weakened",
+     "note": "e != 0"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "the remark n = 1",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.EulerVortex.velocity_one_eq",
+    "Causal.EulerVortex.determinedByPast_velocity_one",
+    "Causal.EulerVortex.sideways_dominatesEquation_one"
+   ],
+   "hypotheses": [
+    {
+     "paper": "the velocity is a function of t",
+     "here": "weakened",
+     "note": "so the sideways cones dominate the equations of Euler and of Navier-Stokes, for every viscosity: n >= 2 is needed"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "extra_decls": [
+  "Causal.EulerVortex.dominatesEquation_of_full",
+  "Causal.EulerVortex.exists_form_of_notMem",
+  "Causal.EulerVortex.not_determinedByPast_of_form",
+  "Causal.EulerVortex.not_determinedByFuture_of_form",
+  "Causal.EulerVortex.exists_orthogonal"
+ ],
+ "kb_proposals": [
+  "To show that an equation is not dominated at a constant solution, take the combination of two forms of exists_form_neg which is 0 at the direction of the flow: no compact base and no openness argument.",
+  "Domination of transport by a continuous velocity (dominatesEquation_halfLine_annihilated) on V : Opens, with eventuallyEq_of_determinedByPast, gives uniqueness across a hypersurface for the vorticity of a solution, with no flow and no ODE."
+ ],
+ "notes": "Not treated: the domination at a constant solution for n >= 3 (stretching term of order 0, harmonic unique continuation), and for the pair (u,q); the solutions which are not constant near p, unless dt > 0 on the cone (not_determined_velocity_of_cone). Import order: Vortex, Cones, Planar, Sideways. Planar imports Causal.TransportContinuous and mathlib's Complex.CauchyIntegral, Complex.Conformal. dominatesEquation_of_full is general (any equation with continuous solutions) and could go to Causal.Cone."
+}

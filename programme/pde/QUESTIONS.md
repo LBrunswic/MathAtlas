@@ -20,7 +20,7 @@ Hence dominating cones are the duals of convex cones of « good » covectors. Co
 *C a constant closed cone, not empty. It dominates P(D)u = 0 (smooth solutions, or distributions) if and only if no real characteristic covector is positive on C.*
 
 *If*: Holmgren [LL, Theorem 1.6] and R1. *Only if*: for σ characteristic there is a smooth solution of support {σ ≥ 0} (Hörmander, Theorem 8.6.7, quoted in [Kal]); for P homogeneous it is f(σ). If σ > 0 on C it is 0 near each y ≠ 0 before 0, and not near 0.
-**checked_by: second reader.** Lean for equations with plane waves: `Causal.Equation.IsLinear.not_dominates_of_planeWave`.
+**checked_by: second reader.** Lean, « only if », for equations with plane waves: `Causal.Equation.IsLinear.not_dominates_of_planeWave`. Lean, both halves, for heat in ℝ × ℝⁿ and smooth solutions: `Causal.HeatCones.constPair_dominates_heat_iff`; there the cone may depend on the point: `Causal.HeatCones.dominates_iff_horizontal`.
 
 ### R3. A hyperbolic operator has a slowest causality
 *P hyperbolic in the direction dt, Γ the component of dt in {P_m ≠ 0}, Γ\* its dual. Γ\* dominates. Each causality which dominates, along which t increases, invariant by translation, causally arc-connected and with ≤ closed, is faster than that of Γ\*.*
@@ -59,8 +59,13 @@ C_lim may be strictly slower than J: [CG, Example 1.11]. A bubble alone does not
 ### R8. The segment and the double cone
 In Minkowski space the domains of the sideways causalities of {(t,0) : |t| ≤ T} cover {|t| + |x| ≤ T}, and the segment determines nothing more. This is the classical form of the timelike tube theorem [SW]; [LRR, Example 1.17]. Proof: entry `wave-constant`. **checked_by: second reader.**
 
-### R9. Smooth incompressible Euler has no causality
-No closed cone field with non-empty fibres dominates it, lateral or not. Two families of solutions are enough: a change to an accelerated frame, and moving vortices. The first one works at every smooth solution, for every causality with t increasing: Lean, `Causal.PdeNegative.not_dominates_euler`. Navier-Stokes is dominated by the horizontal half-lines. Entries `euler-incompressible`, `navier-stokes`. **checked_by: second reader.**
+### R9. Smooth incompressible Euler has no causality which is good at every solution
+*Let n ≥ 2. No closed cone field dominates it, lateral or not: each one fails at some constant solution. Let n = 2. A closed cone field dominates at the constant solution c if and only if each of its cones contains (1,c) or −(1,c), and neither dt nor −dt is positive on it.*
+
+*Idea*: two families of solutions, a change to an accelerated frame, and moving vortices. The first one works at every smooth solution, for every causality with t increasing. The second one works at c if neither (1,c) nor −(1,c) is in the cone of some point. Conversely the vorticity is transported, and a field of the plane with no divergence and no vorticity is holomorphic. So the sideways cones of e dominate at 2e, and not at 0. It is the criterion of R2 for the equation linearised at c.
+
+Navier-Stokes is dominated by the horizontal half-lines, at every solution (second reader). Entries `euler-incompressible`, `navier-stokes`.
+**checked_by: lean**: `Causal.EulerVortex.not_dominatesEquation_euler`, `Causal.EulerVortex.dominates_const_iff`, `Causal.EulerVortex.sideways_example`, `Causal.PdeNegative.not_dominates_euler`. *Left*: n ≥ 3 at c, where the vorticity satisfies a linear system along the flow; the solutions which are not constant.
 
 ### R10. Two halves
 Entropy and viscosity solutions are determined by the past, not by the future (entries `burgers`, `hamilton-jacobi`). `thm:determination` uses one half. *Proposed*: « dominates the past ». **checked_by: second reader.**
@@ -194,4 +199,4 @@ n ≥ 4, where the fundamental solutions are not positive; and whether an except
 - **Transport for 1 − b < 2a**: R15.
 - **Is the dual of the hyperbolicity cone the slowest causality?** Yes: R3.
 - **Do the cones of a smooth solution of Burgers' equation control its entropy competitors?** No: u = 0 and a shock. Without a common bound on the values, no cone field with dt > 0 determines u = 0 by the past (Lean: `Causal.PdeNegative.not_determinedByPastAE_entropy_of_cone`). At a constant c, for states in [a,b], the smallest cone is given by the speeds [(a+c)/2, (b+c)/2].
-- **Is heat dominated by nothing useful?** No: the horizontal half-lines dominate it (Lean, one space dimension: `Causal.HeatHorizontal.rayCausality_dominates_heat_iff`).
+- **Is heat dominated by nothing useful?** No: the horizontal half-lines dominate it, and a closed cone field dominates it iff each of its cones contains a horizontal vector (Lean, in ℝ × ℝⁿ: `Causal.HeatCones.dominates_iff_horizontal`).
