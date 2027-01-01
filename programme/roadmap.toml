@@ -7394,7 +7394,7 @@ kind = "localisation"
 model = "C0"
 provides = []
 package = "lean-lorentz"
-status = "ready"
+status = "active"
 owner = "closer"
 priority = 1
 evidence = "Result R13, second half, of programme/pde/atlas.toml (argument (2), second reader: « the counterexample is within reach »). In Lean: the order half only, Lorentz.osgood_tfae and Lorentz.OsgoodBubble (IsConcaveModulus, slideOf = Φ, modulusMetric_form_sub_le). The metric has to be new: the profile of OsgoodBubble is even in the space variable, this one is odd. By hand: f(x) = sgn(x) min(ω(|x|),1), of modulus 2ω; g with the null directions (1,f) and (1,f-2); Φ(r) = ∫₀^r ds/min(ω,1), h = expNegInvGlue, u(t,x) = h(t - Φ(|x|)). u is continuous, 0 for t ≤ 0, not 0 near 0, of class C¹ off {x = 0} with u_t + f u_x = 0, and |u_x| ≤ C/ω(|x|) is locally integrable. So du is a multiple of *du with a constant factor ±1, and d*du = 0 is the weak form of d(du) = 0: Fubini and an integration by parts on each line, off one point (intervalIntegral, off_countable). The equation as a concrete sheaf of maps, by localEquation: u is continuous, has near each point a weak derivative which is locally integrable, and ∫ g⁻¹(du,dψ) dvol = 0 for each test function ψ with support near this point. To prove: u is a solution; not determined by the past at 0 for every causality with y ≤_U p, y ≠ p ⟹ t(y) < t(p), in particular for the light cones; u is in H¹_loc if moreover ∫₀ ds/ω² is finite. No claim on the future. Give one instance, ω(s) = s^b, 0 < b < 1, with H¹ for b < 1/2. The definition of the weak equation is to be reused by T-lor-waves-lipschitz and T-lor-waves-log-lipschitz: put it in a file of its own, for a continuous metric on an open set of ℝ × ℝ."
@@ -7409,7 +7409,7 @@ kind = "localisation"
 model = "C0"
 provides = []
 package = "lean-lorentz"
-status = "ready"
+status = "active"
 owner = "closer"
 priority = 2
 evidence = "The part of R13 which needs neither Osgood nor measures; not in the catalogue. In Lean near it: Causal.dominatesEquation_halfLine_annihilated (transport, solutions C¹, continuous velocity), the bridge Causal.UniqueAcross.dominates, Lorentz.coneCausality_dominates_linearWaveEquation (metric C¹). By hand, with the equation in the weak sense, u locally Lipschitz. The difference of two solutions is a solution: let u = 0 for φ < φ(p), dφ > 0 on the light cone at p. (1) *du is bounded and weakly closed, so in a box *du = dw with w Lipschitz: mollify, take the primitives, pass to the limit by Ascoli. Normalise w = 0 for φ < φ(p), which is connected in a small box. (2) Let V₊, V₋ be continuous null vector fields; for w± = u ± w, V± w± = 0 almost everywhere, up to the sign convention of *. (3) w± is constant along each integral curve of V±, though they are not unique: for the mollified function, V.∇(w*ρ_ε) = ∫ (V(y) - V(y-z)).∇w(y-z) ρ_ε(z) dz is at most Lip(w) times the oscillation of V at the scale ε, so it tends to 0 uniformly. (4) By Peano an integral curve of V± arrives at each q near p from {φ < φ(p)}, since V± φ > 0. So w± = 0 near p, and u = 0. With T-lor-waves-below-osgood, this says that the class of solutions decides, and not only the metric: locally Lipschitz yes, W^{1,1} no. If step (1) is long, do the class C¹ first. Use the weak equation of T-lor-waves-below-osgood if it is there, with Lipschitz in place of W^{1,1}; if the two run together, the second one to graduate aligns its definition. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
@@ -7424,12 +7424,13 @@ kind = "localisation"
 model = "minkowski"
 provides = []
 package = "lean-lorentz"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 3
 evidence = "QUESTIONS.md, Q7, « first step ». In Lean: Causal.PotentialGauge.maxwell_exists_gauge and exists_gauge_of_isCauchySurface, with FieldDeterminedByPast as a hypothesis, proved for n = 1 only (maxwell_one_fieldDeterminedByPast); static_hypotheses for the cones |dx| ≤ dt; in lean-lorentz, SymmetricHyperbolic.lightCone_dominates_waveEquation. First step: the pin. lean-lorentz has Causal at 5790d9cf, which does not contain 221983a3; move it to a commit which does (HEAD 084e1213 will do), rebuild only Causal, before the other lean-lorentz targets of the wave start. By hand: for G = dA - dA', A and A' smooth, dG = 0 and the equations give that each component G(v,w), v and w constant, is a smooth solution of the wave equation (exchange of derivatives). If G = 0 near each y ≠ p before p, then G = 0 near p, by the domination at the solution 0 on a small open set. This is FieldDeterminedByPast, for the light cones and for every faster causality; the dual gives the future. The Maxwell equation in Lean is on ℝ × (Fin n → ℝ), with the norm sup: its cones |dx| ≤ dt contain the Euclidean ones, so they are faster, and a linear equivalence passes from EuclideanSpace. Conclusion: two solutions A, A' of d*dA = 0 on ℝ × ℝⁿ with A' = A + dχ₀ near {t = 0} satisfy A' = A + dχ everywhere, χ = χ₀ near the slice; and the form with D⁺(S), for the light cones. SymmetricHyperbolic.maxwell_eventuallyEq (uniqueness across a slice t = constant) is another way, but it has to be extended to all space-like hypersurfaces. n = 0 and n = 1 should be included if it costs nothing."
 added = "2027-01-01"
 proposed_by = "programme-planner (focus on the lean)"
+commit = "f7f46969"
 
 [[target]]
 id = "T-tool-pde-atlas-check"
@@ -7663,3 +7664,18 @@ depends = ["T-lor-waves-energy-transport"]
 evidence = "Step 8 of 8 of the chain on linear waves with variable coefficients; the author was asked on 2027-01-01, and no step starts before his answer (T-lor-cauchy-trigonometric). Removes the hypothesis HasNullSolutions of Lorentz.dominates_linearWaveEquation_iff_of_hasNullSolutions, by another proof than R4, steps 2 to 4. By hand: if a light-like z is not in C(p), there is a form q with q > 0 on C near p and q(z) < 0. If the causality of C dominated, a solution with data in a small ball around p would be 0 outside the future of this ball for C (thm:determination on a small neighbourhood), hence in {q ≥ q(p) - small}. But by step 7 the centre of energy at a small time s has q = q(p) + s q(z) + o(s): contradiction. Both halves, by time reversal. Domination passes to an open part since uniqueness across is local. This is R4 for all the classes C^k, 2 ≤ k ≤ ∞. The hand proof is the planner's (2027-01-01); nobody has read it a second time: check it before writing Lean."
 added = "2027-01-01"
 proposed_by = "programme-planner (focus on the lean)"
+
+[[target]]
+id = "T-lor-metric-own-causality"
+title = "The causality of the metric is the causality of the equation: for a system g^{αβ}(u) ∂_α∂_β u = F(x, u, du) with the same second order part for all the components, the causality of the light cones of g(u) dominates the equation at u; in particular when the unknown is the metric itself"
+stream = "localisation"
+kind = "localisation"
+model = "quasilinear"
+provides = []
+package = "lean-lorentz"
+status = "active"
+owner = "closer"
+priority = 1
+evidence = "DEC-387 (registers/DECISIONS.md, 2027-01-01): that the causality of a field of Lorentzian metrics is the causality of the equation is a theorem, and not a definition. Asked for chapter 18 by the session which holds the lectures. By hand: w = v - u satisfies |g^{αβ}(u) ∂_α∂_β w| ≤ K(|w| + |dw|) near p, and the energy lemma applies, as for linearWaveEquation (Lorentz.Dominating). The scalar equation is in Lorentz.QuasilinearLocal and WaveUniqueness, as local uniqueness and not as a domination. The counter-case, a flow of heat on metrics, is for lean-causal."
+added = "2027-01-01"
+proposed_by = "the ett-course session, for DEC-387"

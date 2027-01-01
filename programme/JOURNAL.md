@@ -2265,3 +2265,9 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - T-tool-pde-atlas-check: tools/pde_atlas.py, run by make check through its test.
 - pushed before: 084e1213. commits: dfd67d3c
 - next: T-lor-waves-below-osgood and T-lor-waves-lipschitz (one weak equation for both), T-lor-maxwell-gauge
+
+## 2027-01-01 · T-lor-maxwell-gauge
+- closed: the gauge theorem has no condition left for Maxwell, in every dimension and with any source. Audit minor (docstrings, applied).
+- the lectures and lean-causal are held by the ett-course session (DEC-387: the notes are rebuilt on ≤ alone); the edit for Chapter 15 is campaign/T-lor-maxwell-gauge/lecture-edits.json, sent to it.
+- T-lor-metric-own-causality added and started, asked by that session for Chapter 18.
+- commits: f7f46969
