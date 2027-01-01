@@ -695,6 +695,17 @@ import Causal.Model.EulerVortex.Sideways
 import Causal.Model.HeatHorizontal.Analytic
 import Causal.Model.HeatHorizontal.Dominates
 import Causal.Model.HeatCones.Instances
+import Causal.Model.CouplingHull.Series
+import Causal.Model.CouplingHull.Solution
+import Causal.Model.CouplingHull.Dominates
+import Causal.Model.CouplingHull.Influence
+import Causal.Model.CouplingHull.Domain
+import Causal.TransportHolder.Mollify
+import Causal.TransportHolder.Commutator
+import Causal.TransportHolder.Equation
+import Causal.TransportHolder.Dominates
+import Causal.TransportHolder.Compare
+import Causal.Model.TransportHolder
 import Causal.Model.HeatCones.Dominates
 import Causal.Model.HeatCones.Analytic
 import Causal.Model.HeatCones.Equation

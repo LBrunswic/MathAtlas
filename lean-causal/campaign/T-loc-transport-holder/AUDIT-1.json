@@ -1,0 +1,131 @@
+{
+ "target": "T-loc-transport-holder",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(1) the equation",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Sign of c, sign of the divergence, test functions C^inf with compact support, class C^{0,a} in x locally uniformly and continuity in (t,x) read from the elaborated types; a localEquation, so a sheaf; mem_weakTransport_iff needs f continuous and c measurable and locally bounded. Haar measure on E: instance found for EuclideanSpace R (Fin n)."
+  },
+  {
+   "label": "(2) the key step",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "int w^2 dpsi(1,f) = int (2c+g) w^2 psi derived again by hand, same signs. 2a+b > 1 is used only for eps^a * eps^(a-1) * eps^b; in t only uniform continuity is used, by delta(eps) <= eps."
+  },
+  {
+   "label": "(3) uniqueness across and domination",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Both halves (phi and -phi), Dominates = DeterminedByPast and DeterminedByFuture, causality of halfLinePair of Causal.TransportContinuous. Weaker hypotheses than R15 (c, g allowed). Instance with g = 1, c = -1, f(t,x) = x on R x R, checked in Lean in a probe, every a > 0."
+  },
+  {
+   "label": "(4) remarks",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "mem_invariants_of_one_lt_add: a+b > 1, div f = 0, c = 0, every solution x' = f between two events of U. mem_annihilated_iff_mem_weakTransport: 0 <= a <= 1. Consistency with dominatesEquation_halfLine_invariants checked in a probe."
+  },
+  {
+   "label": "(5) the instance",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "div v = 0, v.grad T = 1, exponents 1/2, continuity at 0 and u(t,0) = t derived by hand, and all of them are proved in Lean (weak equations on the whole space, the line x = 0 included)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warningAsError": "each of the 6 files passes lake env lean -DwarningAsError=true"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/TransportHolder/Equation.lean:21",
+   "what": "The module docstring names `mem_weakTransport_zero_iff`, which does not exist.",
+   "fix": "`weakTransport_zero_isSolution_iff`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/TransportHolder.lean:15",
+   "what": "The module docstring names `sol_holder`, which does not exist.",
+   "fix": "`time_holder`, `locHolder_sol`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/TransportHolder/Compare.lean:1, lean-causal/scaffold/CausalScaffold/Model/TransportHolder.lean:1, lean-causal/scaffold/CausalScaffold/TransportHolder/Equation.lean:1",
+   "what": "No `## SCOPE (disclosed)` (kb 0006); only Dominates.lean has the checklist and SCOPE.",
+   "fix": "Compare: « div f = 0 and c = 0 only; nothing on a + b > 1 with another divergence, nor on u Lipschitz with f only continuous ». Model: « constancy along the curves fails at a = b = 1/2, so for every a, b <= 1/2; the other points of a + b = 1 are not treated ». Equation: « the solutions are maps continuous in (t,x), not classes of maps »."
+  },
+  {
+   "severity": "minor",
+   "where": "programme/pde/atlas.toml, transport-continuous",
+   "what": "Not an error of the target: the paragraph « Lower regularity » does not say that Lean has it only for div f = 0.",
+   "fix": "in atlas_edits"
+  }
+ ],
+ "remarks": [
+  "R15 asks u bounded in time with values in C^{0,a}, Lean asks u continuous in (t,x). By hand, for a > 0 the first gives the second after a change on a null set: u_eps is Lipschitz in t with constant O(1/eps), |u-u_eps| = O(eps^a). So Lean covers R15 as QUESTIONS.md states it (f continuous).",
+  "Q4 is not concerned: in the example 2a+b = 3/2."
+ ],
+ "graduation": {
+  "paths": {
+   "lean-causal/scaffold/CausalScaffold/TransportHolder/Mollify.lean": "lean-causal/Causal/TransportHolder/Mollify.lean",
+   "lean-causal/scaffold/CausalScaffold/TransportHolder/Commutator.lean": "lean-causal/Causal/TransportHolder/Commutator.lean",
+   "lean-causal/scaffold/CausalScaffold/TransportHolder/Equation.lean": "lean-causal/Causal/TransportHolder/Equation.lean",
+   "lean-causal/scaffold/CausalScaffold/TransportHolder/Dominates.lean": "lean-causal/Causal/TransportHolder/Dominates.lean",
+   "lean-causal/scaffold/CausalScaffold/TransportHolder/Compare.lean": "lean-causal/Causal/TransportHolder/Compare.lean",
+   "lean-causal/scaffold/CausalScaffold/Model/TransportHolder.lean": "lean-causal/Causal/Model/TransportHolder.lean"
+  },
+  "rename": "CausalScaffold. -> Causal. in the imports and in the docstrings (Dominates, Compare)",
+  "imports": [
+   "import Causal.TransportHolder.Mollify",
+   "import Causal.TransportHolder.Commutator",
+   "import Causal.TransportHolder.Equation",
+   "import Causal.TransportHolder.Dominates",
+   "import Causal.TransportHolder.Compare",
+   "import Causal.Model.TransportHolder"
+  ],
+  "name_clashes": "none: no other use of Causal.HolderTransport. Mollification also in Lorentz.RoughWaves (accepted by the dispatch).",
+  "readme_row": "| `Causal.TransportHolder.{Mollify,Commutator,Equation,Dominates,Compare}`, `Causal.Model.TransportHolder` | — | ETT programme, layer 3 (T-loc-transport-holder): `∂ₜu + div(f u) + c u = 0` in the weak sense on an open set of `ℝ × E`, `f` and `u` continuous and locally Hölder in `x` of exponents `b` and `a` (`weakTransport`); if `2a + b > 1` and `div f` and `c` are locally bounded, the half-lines of `(1, f)` dominate (`dominatesEquation_weakTransport`), by the commutator of Constantin, E and Titi; if `a + b > 1` and `div f = 0`, `c = 0`, the solutions are constant along the curves (`mem_invariants_of_one_lt_add`); for `a = b = 1/2` they need not be, and the half-lines still dominate (`sol_notMem_invariants`, `dominates_sol`); nothing marked; 2027-01-01 |"
+ },
+ "atlas_edits": {
+  "tested": "on a copy of the tree with the six files graduated: pde_atlas.py check passes, 99 Lean names",
+  "apply_after": "graduation (the names must be strict)",
+  "edits": [
+   {
+    "file": "programme/pde/atlas.toml",
+    "old": "The threshold 2a + b = 1 is that of Obukhov and Corrsin [CCS].\n'''\nchecked_by = \"second reader\"\nlean = \"no\"\n",
+    "new": "The threshold 2a + b = 1 is that of Obukhov and Corrsin [CCS].\nConstancy along the curves does fail: on R x R^2, r = |x|, let f = r^(-7/2) (2x_1^4 + x_1^2 x_2^2 + x_2^4, -x_1^3 x_2 - 3 x_1 x_2^3) and u = t - x_1 r^(-1/2). Then div f = 0, a = b = 1/2, u is a solution, x = 0 is a curve of f, and u(t,0) = t.\nFor a > 0, a solution bounded in time with values in C^{0,a} is continuous in (t,x), after a change on a null set: u_ε is Lipschitz in t with a constant O(1/ε), and |u - u_ε| = O(ε^a).\n'''\nchecked_by = \"lean\"\nchecked_note = \"Lean: f and u continuous in (t,x), with Hoelder bounds locally uniform in (t,x). The second reader only: the remark on w bounded and f in W^{1,1}. By hand, in an audit: the continuity in t.\"\nlean = '''Causal.HolderTransport.dominatesEquation_weakTransport_of_divFree; with a term cu and div f = g, c and g measurable and locally bounded: Causal.HolderTransport.dominatesEquation_weakTransport. The equation: Causal.HolderTransport.weakTransport, Causal.HolderTransport.weakTransport_zero_isSolution_iff. The equation of w^2: Causal.HolderTransport.IsWeakTransport.exists_sq. The example: Causal.HolderTransport.dominates_sol, Causal.HolderTransport.sol_notMem_invariants.'''\n"
+   },
+   {
+    "file": "programme/pde/atlas.toml",
+    "old": "(the commutator is at most Lip(u) times the oscillation of f).\nFailure:",
+    "new": "(the commutator is at most Lip(u) times the oscillation of f). For a = b = 1/2, so a + b = 1, it is false, even with div f = 0: the example of R15.\nFailure:"
+   },
+   {
+    "file": "programme/pde/atlas.toml",
+    "old": "Causal.halfLinePair_le_iff. Not in Lean: the solutions in the sense of distributions, and the example of failure.",
+    "new": "Causal.halfLinePair_le_iff. For div f = 0, in the weak sense: if a + b > 1, the solutions in the sense of distributions are constant along the curves, Causal.HolderTransport.mem_invariants_of_one_lt_add; the weak equation and the C^1 one have the same C^1 solutions, Causal.HolderTransport.mem_annihilated_iff_mem_weakTransport. Not in Lean: a + b > 1 when div f is not 0, u Lipschitz with f only continuous, and the example of failure."
+   },
+   {
+    "file": "programme/pde/QUESTIONS.md",
+    "old": "The threshold is that of Obukhov and Corrsin [CCS].\n**checked_by: second reader.**\n",
+    "new": "The threshold is that of Obukhov and Corrsin [CCS].\n*Constancy does fail*, with a = b = 1/2 and div f = 0: an explicit f on ℝ × ℝ², homogeneous of degree 1/2, and u = t − x₁|x|^(−1/2); the curve x = 0 is one of f, and u(t,0) = t.\n**checked_by: lean**, for f and u continuous in (t,x): `Causal.HolderTransport.dominatesEquation_weakTransport_of_divFree`; the example: `Causal.HolderTransport.sol_notMem_invariants`. The case of W^{1,1}: second reader.\n"
+   },
+   {
+    "file": "programme/pde/QUESTIONS.md",
+    "old": "- **Transport for 1 − b < 2a**: R15.",
+    "new": "- **Transport for 1 − b < 2a**: R15 (Lean: `Causal.HolderTransport.dominatesEquation_weakTransport`)."
+   }
+  ]
+ },
+ "chapter16": {
+  "insert": "after the \\end{illustration} of ex:transport-continuous",
+  "against": "git show HEAD:lectures/ett/16-dominating.tex",
+  "tested": "lecture.py check passes on the copy, and notes.tex compiles",
+  "tex": "\\begin{illustration}[Transport, weak solutions]{A causality may dominate an equation though the solutions are not constant along its curves.}\\label{ex:transport-holder}\\lean{Causal.HolderTransport.weakTransport, Causal.HolderTransport.mem_weakTransport_iff, Causal.HolderTransport.dominatesEquation_weakTransport_of_divFree, Causal.HolderTransport.IsWeakTransport.exists_sq, Causal.HolderTransport.mem_invariants_of_one_lt_add, Causal.HolderTransport.isSolution_sol, Causal.HolderTransport.dominates_sol, Causal.HolderTransport.sol_notMem_invariants}\nLet $M$ and $g$ be as in Example \\ref{ex:transport-continuous}, and let $\\alpha,\\beta\\in\\,]0,1]$. We assume that $\\int g\\cdot\\nabla_x\\psi=0$ for each $\\psi$ of class $C^\\infty$ with compact support in $M$, and that, locally, $\\abs{g(t,x)-g(t,y)}\\leq C\\abs{x-y}^\\beta$. Let $\\mathrm{Sol}(U)$ be the set of the continuous functions $u:U\\to\\R$ such that, locally, $\\abs{u(t,x)-u(t,y)}\\leq C\\abs{x-y}^\\alpha$, and $\\int u\\,(\\partial_t\\psi+g\\cdot\\nabla_x\\psi)=0$ for each $\\psi$ of class $C^\\infty$ with compact support in $U$. \\emph{If $2\\alpha+\\beta>1$, the causality of the half-lines of $(1,g)$ dominates this equation.}\n\nLet $w$ be the difference of two solutions. We take the convolution of $w$, $g$ and $wg$ with a kernel of width $\\varepsilon$ in $x$, and of width $\\delta\\leq\\varepsilon$ in $t$, so small that the variation of $w$ and $g$ in $t$ is at most $\\varepsilon^\\alpha$ and $\\varepsilon^\\beta$. Let $R_\\varepsilon=(wg)_\\varepsilon-w_\\varepsilon g_\\varepsilon$. It is the mean value of the products of the variations of $w$ and $g$, minus the product of their mean values, so $R_\\varepsilon=O(\\varepsilon^{\\alpha+\\beta})$, and $\\nabla_xw_\\varepsilon=O(\\varepsilon^{\\alpha-1})$. As $\\partial_tw_\\varepsilon+\\mathrm{div}(w_\\varepsilon g_\\varepsilon)=-\\mathrm{div}R_\\varepsilon$ and $\\mathrm{div}\\,g_\\varepsilon=0$, we have, for $\\psi$ of class $C^1$ with a small compact support,\n\\[\\int w_\\varepsilon^2\\,(\\partial_t\\psi+g_\\varepsilon\\cdot\\nabla_x\\psi)=-2\\int R_\\varepsilon\\cdot\\nabla_x(\\psi w_\\varepsilon)=O(\\varepsilon^{2\\alpha+\\beta-1}+\\varepsilon^{\\alpha+\\beta}).\\]\nSo $\\int w^2(\\partial_t\\psi+g\\cdot\\nabla_x\\psi)=0$. Now let $w=0$ on $\\{\\varphi<\\varphi(p)\\}$, with $d\\varphi_p(1,g(p))>0$. Let $\\Phi(q)=\\varphi(q)-\\varphi(p)+\\eta\\abs{q-p}^2$, with $\\eta>0$ small, and $\\psi=\\chi(\\Phi)$ near $p$, where $\\chi$ is of class $C^1$, zero on $[s,+\\infty[$, with $\\chi'<0$ on $]-\\infty,s[$. If $s>0$ is small, the set where $w\\neq0$ and $\\Phi\\leq s$ is in a small ball around $p$, on which $d\\Phi(1,g)>0$; so we can cut $\\psi$ off outside this ball, and $\\int w^2\\chi'(\\Phi)\\,d\\Phi(1,g)=0$. Then $w=0$ where $\\Phi<s$, hence near $p$. With $-\\varphi$ we have the other side, and Theorem \\ref{thm:bridge} applies.\n\nIf $\\alpha+\\beta>1$, the solutions are constant along the solutions of $x'=g(t,x)$, by the same convolution. This is false for $\\alpha=\\beta=\\frac12$. On $\\R\\times\\R^2$, with $r=\\sqrt{x^2+y^2}$, let\n\\[g=r^{-7/2}\\,(2x^4+x^2y^2+y^4,\\,-x^3y-3xy^3),\\qquad u=t-x\\,r^{-1/2},\\]\nwith $g=0$ and $u=t$ for $r=0$. Both are homogeneous of degree $\\frac12$ in $(x,y)$, up to the term $t$. For $r>0$, $g=(\\partial_yH,-\\partial_xH)$ with $H=r^{-3/2}(2x^2y+\\frac23y^3)$, so $\\mathrm{div}\\,g=0$, and $g\\cdot\\nabla(x\\,r^{-1/2})=1$. As $g$ and $u$ are continuous and a line has codimension $2$, the equation holds on $\\R^3$. So $u$ is a solution, and the half-lines dominate at $u$. But $s\\mapsto(s,0,0)$ is one of their causal curves, and $u(s,0,0)=s$.\n\\end{illustration}\n"
+ }
+}

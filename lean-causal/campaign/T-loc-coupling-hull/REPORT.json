@@ -1,0 +1,207 @@
+{
+ "package": "T-loc-coupling-hull",
+ "target": "T-loc-coupling-hull",
+ "files": [
+  "scaffold/CausalScaffold/Model/CouplingHull/Series.lean",
+  "scaffold/CausalScaffold/Model/CouplingHull/Solution.lean",
+  "scaffold/CausalScaffold/Model/CouplingHull/Dominates.lean",
+  "scaffold/CausalScaffold/Model/CouplingHull/Influence.lean",
+  "scaffold/CausalScaffold/Model/CouplingHull/Domain.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (checked on 12 principal theorems); the five files compile with -DwarningAsError=true. Layer 3; Series uses mathlib only.",
+ "labels": [
+  {
+   "label": "the series R(xi,eta) = sum (k xi eta)^j/(j!)^2",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CouplingHull.ser",
+    "Causal.CouplingHull.hasDerivAt_ser",
+    "Causal.CouplingHull.ser_ode",
+    "Causal.CouplingHull.contDiff_ser",
+    "Causal.CouplingHull.analyticAt_ser",
+    "Causal.CouplingHull.riemann_pde",
+    "Causal.CouplingHull.dense_riemann_ne_zero",
+    "Causal.CouplingHull.frequently_ser_ne_zero"
+   ],
+   "hypotheses": [
+    {
+     "paper": "k = alpha beta",
+     "here": "weakened",
+     "note": "any real k, negative or 0"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "the equation and its solutions in closed form",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CouplingHull.CoupledAt",
+    "Causal.CouplingHull.equation",
+    "Causal.CouplingHull.equation_isSolution_iff",
+    "Causal.CouplingHull.equation_linear",
+    "Causal.CouplingHull.fderiv_wFun",
+    "Causal.CouplingHull.fderiv_vFun",
+    "Causal.CouplingHull.sol₁_isSolution",
+    "Causal.CouplingHull.sol₂_isSolution",
+    "Causal.CouplingHull.sol₁_slice",
+    "Causal.CouplingHull.sol₂_slice"
+   ],
+   "hypotheses": [
+    {
+     "paper": "C^infinity or C^k",
+     "here": "carried",
+     "note": "the class C^n is a parameter, n <= infinity; the explicit solutions are C^infinity"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "(1) coupling fills the hull",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CouplingHull.coupling_fills_hull",
+    "Causal.CouplingHull.exists_solution_ne_zero",
+    "Causal.CouplingHull.influence",
+    "Causal.CouplingHull.influence_of_coupled",
+    "Causal.CouplingHull.determined_iff_of_coupled"
+   ],
+   "hypotheses": [
+    {
+     "paper": "solution on {t > eps}, or with a source cut off",
+     "here": "stronger",
+     "note": "on the whole plane, without source, 0 near each (0,y) with |y| >= eps"
+    },
+    {
+     "paper": "not zero near p",
+     "here": "stronger",
+     "note": "not zero AT p"
+    },
+    {
+     "paper": "p strictly between the characteristics",
+     "here": "carried",
+     "note": "t > 0 in coupling_fills_hull; any sign of t, and p on the characteristics too, in influence_of_coupled"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "'Domain of influence of the origin' is read with initial conditions on the line t = 0: p is in it iff for each eps some solution on the whole plane is 0 near each (0,x), |x| >= eps, and is not 0 near p. So it is a double cone, past and future; its part t >= 0 is the hull (zero_mem_feet_iff). The other reading (a source in a small disc) is not stated in Lean."
+   ]
+  },
+  {
+   "label": "(2) what a dominating cone field contains, and what 'fills the hull' says",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CouplingHull.Edge",
+    "Causal.CouplingHull.edge_all",
+    "Causal.CouplingHull.hullCone_subset_of_determinedByPast",
+    "Causal.CouplingHull.dominates_iff",
+    "Causal.CouplingHull.dominates_iff_mem",
+    "Causal.CouplingHull.dominates_iff_uncoupled",
+    "Causal.CouplingHull.influence_eq_hull_iff",
+    "Causal.CouplingHull.determined_iff_mem_domain",
+    "Causal.CouplingHull.determined_iff_mem_domain_of_ordConnected",
+    "Causal.CouplingHull.hull_domain",
+    "Causal.CouplingHull.two_points_example"
+   ],
+   "hypotheses": [
+    {
+     "paper": "dominates at 0",
+     "here": "weakened",
+     "note": "at any one solution; for the inclusion, determined by the past only"
+    },
+    {
+     "paper": "t increases along the cone field",
+     "here": "weakened",
+     "note": "for the inclusion, at the point p only"
+    },
+    {
+     "paper": "(alpha,beta) != (0,0)",
+     "here": "weakened",
+     "note": "not used for the domination"
+    },
+    {
+     "paper": "S any set of {t = 0} (R12)",
+     "here": "strengthened",
+     "note": "S closed, in the equivalences on what the initial condition determines"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The slowest causality does not see the coupling: a closed cone field along which t increases, constant or not, dominates iff each of its cones contains (1,c1) and (1,c2), for all alpha, beta, 0 included (dominates_iff_uncoupled). So 'coupling fills the hull' must not be stated as a property of the slowest causality. The right statements: the influence of the origin is the hull iff there is a coupling (influence_eq_hull_iff), and for closed S the initial condition on S determines exactly the domain of the hull (determined_iff_mem_domain), which without coupling holds for intervals and fails for S = {-1,1} (two_points_example).",
+    "programme/pde/atlas.toml, entry several-cones, says that no smaller CONSTANT cone with t increasing dominates: in dimension 1+1, for the transports, this holds for the cone fields which are not constant, cone by cone.",
+    "Q9 (an exceptional alpha beta < 0): for the two transports in dimension 1+1 there is none. This says nothing on the two wave operators of R12, for which the exceptional set is not treated."
+   ],
+   "questions": []
+  },
+  {
+   "label": "(3) without coupling",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CouplingHull.uncoupled_eq",
+    "Causal.CouplingHull.influence_of_uncoupled",
+    "Causal.CouplingHull.determined_iff_of_uncoupled"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "(4) the hull dominates",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CouplingHull.eq_zero_of_tri",
+    "Causal.CouplingHull.eventually_zero_of_past",
+    "Causal.CouplingHull.hull_dominates",
+    "Causal.CouplingHull.hull_isCauchySurface_slice",
+    "Causal.CouplingHull.dominates_example"
+   ],
+   "hypotheses": [
+    {
+     "paper": "c1 < c2",
+     "here": "weakened",
+     "note": "c1 <= c2"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "extra_decls": [
+  "Causal.CouplingHull.hasFDerivAt_integral",
+  "Causal.CouplingHull.contDiff_integral",
+  "Causal.CouplingHull.fderiv_integral_eq",
+  "Causal.CouplingHull.one_side",
+  "Causal.CouplingHull.hullCone_subset",
+  "Causal.CouplingHull.abs_le_of_transport",
+  "Causal.CouplingHull.hull_le_iff",
+  "Causal.CouplingHull.feet_eq_image"
+ ],
+ "kb_proposals": [
+  "An explicit solution of a hyperbolic system with two speeds as ONE integral over theta in [0,1] on the whole plane: under the integral the derivative is a term without derivative plus d/dtheta of a product; no source, no cut-off, and the value at p is an analytic weight times the initial condition.",
+  "Smoothness of a parametric integral over [0,1]: contDiff_succ_iff_fderiv_apply and an induction over scalar functions; it is not in mathlib fabf563a.",
+  "To show that a domain of dependence is not larger, use the domination backwards: a dominated equation with enough solutions (Dominates.eventuallyEq_of_mem_union)."
+ ],
+ "notes": "The planner's hand proof was redone and is right; the Lean follows a different one (HAND.md), without source. To graduate: Domain imports Causal.DominatingSlab.Normed and Causal.PastInextensibleMeetsCauchy; Solution imports Causal.Model.DominatingConverse. hull_dominates is proved here directly, without the energy lemma of lean-lorentz (SymmetricSystem.dominates_of_isCompl)."
+}

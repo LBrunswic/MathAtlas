@@ -1,0 +1,157 @@
+{
+ "target": "T-loc-coupling-hull",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "the equation",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "CoupledAt is (d_t+c1 d_x)u = alpha v, (d_t+c2 d_x)v = beta u, w of class C^n near p; checked by unfolding equation 1 into ContDiff and the partial derivatives. A localEquation, so a sheaf. n in N or infinity, 1 <= n."
+  },
+  {
+   "label": "solutions",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Derived by hand first: (d_t+c1 d_x)W = V and (d_t+c2 d_x)V = alpha beta W, V = h and W = 0 at t = 0; the same as fderiv_wFun, fderiv_vFun, sol1, sol2."
+  },
+  {
+   "label": "coupling_fills_hull",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Whole plane, class C^infinity, 0 near each (0,y) with |y| >= eps, not 0 AT p, for every p with t > 0 strictly between the characteristics; alpha beta < 0 and alpha or beta = 0 included. Stronger than the target. For t < 0 and on the characteristics: exists_solution_ne_zero (probe compiled)."
+  },
+  {
+   "label": "influence_eq_hull_iff",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "influence = the p such that for every eps some solution on the plane is 0 near each (0,x), |x| >= eps, and is not 0 near p. It is the double cone {0 in feet p}, boundary and both time directions included, iff (alpha,beta) != (0,0); without coupling, the two lines. The time reading is disclosed."
+  },
+  {
+   "label": "dominates_iff_mem, dominates_iff_uncoupled, hull_dominates",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Any closed cone field with t increasing, constant or not, empty fibres allowed; at one solution (or all). True with alpha = beta = 0. hull_dominates needs c1 <= c2 only. Not vacuous: dominates_example gives one cone field which dominates and one which does not."
+  },
+  {
+   "label": "hull_domain, determined_iff_mem_domain",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "D+ u D- are the strict library's, on the whole plane. « Determine » = a solution on the whole plane which is 0 on {0} x S is 0 at p, which by linearity is the equality of two solutions at p. S closed is needed: for S = R minus {0} the event (0,0) is determined and its foot is not in S (probe compiled)."
+  },
+  {
+   "label": "two_points_example",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "S = {-1,1}, speeds -1 and 1, event (1,0): feet [-1,1]. Determined for (0,0), not for (1,-1), not in the domain. Right."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "five module builds one at a time, and each file with -DwarningAsError=true; collectAxioms on the 139 constants of Causal.CouplingHull; the 50 declarations of the REPORT exist. The five files with the edits below also compile at their strict paths (in a copy in /tmp). No duplicate notion, no name clash."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/CouplingHull/Domain.lean: SCOPE",
+   "what": "« The initial condition on S determines the solution » is read on solutions on the whole plane which are 0 on {0} x S, the equation being linear: not said. That S has to be closed, and why, is not said either.",
+   "fix": "docstring edit 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/CouplingHull/Dominates.lean: docstring of Edge.not_determinedByPast",
+   "what": "It describes sigma = 1 only (« from left to right », « on the right of (1,c) »); the theorem has both signs.",
+   "fix": "docstring edit 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/CouplingHull/Solution.lean: docstring of CoupledAt.of_top",
+   "what": "The sentence does not say what the lemma says.",
+   "fix": "docstring edit 3"
+  }
+ ],
+ "graduation": {
+  "paths": {
+   "lean-causal/scaffold/CausalScaffold/Model/CouplingHull/Series.lean": "lean-causal/Causal/Model/CouplingHull/Series.lean",
+   "lean-causal/scaffold/CausalScaffold/Model/CouplingHull/Solution.lean": "lean-causal/Causal/Model/CouplingHull/Solution.lean",
+   "lean-causal/scaffold/CausalScaffold/Model/CouplingHull/Dominates.lean": "lean-causal/Causal/Model/CouplingHull/Dominates.lean",
+   "lean-causal/scaffold/CausalScaffold/Model/CouplingHull/Influence.lean": "lean-causal/Causal/Model/CouplingHull/Influence.lean",
+   "lean-causal/scaffold/CausalScaffold/Model/CouplingHull/Domain.lean": "lean-causal/Causal/Model/CouplingHull/Domain.lean"
+  },
+  "rename": [
+   {
+    "file": "lean-causal/Causal/Model/CouplingHull/{Solution,Dominates,Influence,Domain}.lean",
+    "replace": "CausalScaffold.Model.CouplingHull",
+    "by": "Causal.Model.CouplingHull",
+    "note": "all occurrences: the import lines, and two in the docstring of Dominates"
+   }
+  ],
+  "docstring_edits": [
+   {
+    "file": "lean-causal/Causal/Model/CouplingHull/Domain.lean",
+    "replace": "* The initial conditions are equal on `S`, and not on a neighbourhood of `S`.",
+    "by": "* « The initial condition on `S` determines the solution at `p` » is: each solution on the whole plane which is `0` on `{0} × S` is `0` at `p`. The equation is linear\n  (`equation_linear`), so this is the equality at `p` of two solutions which are equal on `{0} × S`, and not on a neighbourhood of it.\n* `S` has to be closed: a continuous solution is determined by its values on `S` at the events `(0, x)`, `x ∈ closure S`, too."
+   },
+   {
+    "file": "lean-causal/Causal/Model/CouplingHull/Dominates.lean",
+    "replace": "/-- If a solution crosses the line of slope `c` from left to right near `p`, no cone field with all its vectors on the right of `(1, c)` at `p` determines\na solution by the past. -/",
+    "by": "/-- If through each event there is a solution which is `0` on one side of the line of speed `c` (the left for `σ = 1`, the right for `σ = -1`) and not near the event, no cone\nfield whose vectors at `p` are all strictly on the other side of `(1, c)` determines a solution by the past. -/"
+   },
+   {
+    "file": "lean-causal/Causal/Model/CouplingHull/Solution.lean",
+    "replace": "/-- With `C^∞` functions, the classes `C^n` have the solutions of class `C^∞`. -/",
+    "by": "/-- What satisfies the system in the class `C^∞` satisfies it in each class `C^n`. -/"
+   }
+  ],
+  "readme_row": "| `Causal.Model.CouplingHull.{Series,Solution,Dominates,Influence,Domain}` | — | ETT programme, layer 3 (T-loc-coupling-hull): two transports on `ℝ × ℝ` with the speeds `c₁ < c₂`, coupled by constants `α`, `β` (`CouplingHull.equation`), with solutions in closed form (`sol₁_isSolution`, `sol₂_isSolution`); a closed cone field along which `t` increases dominates iff each of its cones contains `(1,c₁)` and `(1,c₂)`, with or without coupling (`dominates_iff_mem`, `dominates_iff_uncoupled`); the influence of the origin is the convex hull iff `(α,β) ≠ (0,0)`, `αβ < 0` included (`coupling_fills_hull`, `influence_eq_hull_iff`); with a coupling, the initial condition on a closed `S` determines exactly the domain of the hull (`hull_domain`, `determined_iff_mem_domain`), and without coupling more, for `S = {-1,1}` (`two_points_example`); 2027-01-01 |",
+  "readme_where": "lean-causal/README.md, after the row Causal.Model.HeatCones"
+ },
+ "pde_edits": [
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "*For data on a set S of {t = 0}*, without coupling, the pair is determined on D₁ ∩ D₂. If S is convex this is the domain D of the hull. For some S which are not convex it is larger.\n'''\nchecked_by = '''second reader'''\nlean = \"no\"",
+   "by": "*For data on a set S of {t = 0}*, without coupling, the pair is determined on D₁ ∩ D₂. If S is closed and convex this is the domain D of the hull. For some S which are not convex it is larger.\n*Two transports in place of the waves, n = 1*: (∂_t + c₁∂_x)u = αv, (∂_t + c₂∂_x)v = βu, c₁ < c₂. There is no exceptional value of αβ. For h smooth, c_θ = c₁ + θ(c₂−c₁), R(s) = Σ s^j/(j!)² and W(t,x) = ∫₀¹ t R(αβ t²θ(1−θ)) h(x − t c_θ) dθ, the pair (αW, (∂_t + c₁∂_x)W) is a solution with the initial condition (0,h). The weight is analytic in θ and is 1 at θ = 0, so its zeros are isolated, and a hump h gives W(p) ≠ 0.\n'''\nchecked_by = '''second reader'''\nlean = '''Not for the wave operators. For two transports on R x R, all (α,β) ≠ (0,0), αβ < 0 included: the influence of the origin is the hull iff there is a coupling, Causal.CouplingHull.influence_eq_hull_iff; a solution not 0 at a given event, Causal.CouplingHull.coupling_fills_hull; for S closed, the initial condition on S determines exactly the domain of the hull, Causal.CouplingHull.determined_iff_mem_domain, and for an interval without coupling too, Causal.CouplingHull.determined_iff_mem_domain_of_ordConnected; it is larger for S = {-1,1}, Causal.CouplingHull.two_points_example.'''"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "With a coupling of order 0, the influence of the origin fills the hull (R12, n <= 3).",
+   "by": "With a coupling of order 0, the influence of the origin fills the hull (R12: waves, n <= 3, but for countably many values of the product of the constants; two transports, n = 1, always). The slowest causality does not see the coupling: a cone is convex, and it has to contain the cones of both equations."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "not_dominated_by = \"Any smaller constant cone with t increasing (constant coefficients).\"",
+   "by": "not_dominated_by = \"Any smaller constant cone with t increasing (constant coefficients). For two transports, n = 1: every closed cone field with t increasing, constant or not, one cone of which does not contain the two half-lines.\""
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lean = \"within reach: the hull for constant cones (Example ex:hull), and the domination by the energy lemma for direct sums (SymmHypAt.prod)\"",
+   "by": "lean = '''The domination, for symmetric systems: SymmetricHyperbolic.SymmetricSystem.dominates_of_isCompl. Two transports on R x R with the speeds c1 < c2 and any coupling of order 0: a closed cone field with t increasing dominates iff each of its cones contains (1,c1) and (1,c2), Causal.CouplingHull.dominates_iff_mem, the same ones with and without coupling, Causal.CouplingHull.dominates_iff_uncoupled; what the coupling changes, Causal.CouplingHull.influence_eq_hull_iff and Causal.CouplingHull.determined_iff_mem_domain. Within reach: the hull for constant cones in every dimension (Example ex:hull).'''"
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "*For data on a set S of {t = 0}*, without coupling, the pair is determined on D₁ ∩ D₂. If S is convex this is the domain of the hull. For some S which are not convex it is larger.",
+   "by": "*For data on a set S of {t = 0}*, without coupling, the pair is determined on D₁ ∩ D₂. If S is closed and convex this is the domain of the hull. For some S which are not convex it is larger.\n\n*Lean, for two transports in place of the waves, n = 1*: the influence of the origin is the hull iff (α,β) ≠ (0,0), with no exceptional αβ (`Causal.CouplingHull.influence_eq_hull_iff`); with a coupling, the initial condition on S closed determines exactly the domain of the hull (`Causal.CouplingHull.determined_iff_mem_domain`). The slowest causality does not see the coupling (`Causal.CouplingHull.dominates_iff_uncoupled`)."
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "*First step*: n = 1, αβ < 0: the support of the fundamental solution of an explicit operator of order 4. **checked_by: author.**",
+   "by": "For two transports, n = 1, there is none: the function of Riemann Σ (αβξη)^j/(j!)² is analytic and is 1 at 0, so it is not 0 on a dense set (Lean: `Causal.CouplingHull.dense_riemann_ne_zero`, `Causal.CouplingHull.coupling_fills_hull`).\n*First step*: two waves, n = 1, αβ < 0: the support of the fundamental solution of an explicit operator of order 4. **checked_by: author.**"
+  }
+ ],
+ "pde_edits_note": "All against HEAD 0ad7c67f. To apply after the graduation: pde_atlas.py resolves strict names only. On a copy with the files at their strict paths: 99 Lean names, all resolve.",
+ "lecture_edits": [
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "We shall find this hull again in Section \\ref{sec:several}.",
+   "by": "We shall find this hull again in Section \\ref{sec:several}.\n\n\\begin{illustration}[Two transports which act on each other]{The slowest causality does not see the coupling; the influence of an event does.}\\label{ex:two-transports}\\lean{Causal.CouplingHull.equation_isSolution_iff, Causal.CouplingHull.dominates_iff_mem, Causal.CouplingHull.dominates_iff_uncoupled, Causal.CouplingHull.sol₂_isSolution, Causal.CouplingHull.sol₁_isSolution, Causal.CouplingHull.influence_eq_hull_iff, Causal.CouplingHull.influence_of_uncoupled, Causal.CouplingHull.determined_iff_of_coupled, Causal.CouplingHull.determined_iff_of_uncoupled, Causal.CouplingHull.hull_domain, Causal.CouplingHull.two_points_example}\nLet $c_1<c_2$, $\\alpha$ and $\\beta$ be real numbers. On $\\R\\times\\R$, let $\\mathrm{Sol}(U)$ be the set of the pairs $(u,v)$ of functions of class $C^\\infty$ on $U$ such that\n$$\\partial_tu+c_1\\,\\partial_xu=\\alpha v\\mean{and}\\partial_tv+c_2\\,\\partial_xv=\\beta u.$$\nLet $\\Gamma=\\{(t,x):t>0,\\ c_1t\\leq x\\leq c_2t\\}$: this is the convex hull of the half-lines of $(1,c_1)$ and $(1,c_2)$. For $p=(t,x)$, let $I(p)$ be the closed interval with the end points $x-c_1t$ and $x-c_2t$.\n\n\\emph{Domination.} A closed cone field $C$ such that $dt>0$ on $C$ dominates the equation at a solution if and only if, for every $p$, $C(p)$ contains $(1,c_1)$ and $(1,c_2)$, that is, $\\Gamma\\subset C(p)$. This is so \\emph{for all $\\alpha$ and $\\beta$, even if they are $0$}. Indeed, the constant cone field $\\Gamma$ dominates: for two solutions which are equal on the base of a triangle with sides of speeds $c_1$ and $c_2$, one integrates along the two characteristics, which stay in the triangle, and Gronwall's lemma gives the equality at the vertex. Conversely, if $C(p)$ does not contain $(1,c_i)$, it is strictly on one side of it, since it is convex. A solution which is $0$ on the corresponding side of the line of speed $c_i$ through $p$, and not near $p$, shows that $C$ does not dominate, as in the proof of Theorem \\ref{thm:bridge-converse}.\n\n\\emph{Solutions.} Let $h:\\R\\to\\R$ be of class $C^\\infty$, $c_\\theta=c_1+\\theta(c_2-c_1)$, $R(s)=\\sum_{j\\geq0}\\frac{s^j}{(j!)^2}$, and\n$$W(t,x)=\\int_0^1t\\,R\\bigl(\\alpha\\beta\\,t^2\\theta(1-\\theta)\\bigr)\\,h(x-tc_\\theta)\\,d\\theta,\\qquad V=\\partial_tW+c_1\\,\\partial_xW.$$\nUnder the integral, one integrates by parts in $\\theta$, and finds $\\partial_tV+c_2\\,\\partial_xV=\\alpha\\beta\\,W$. So $(\\alpha W,V)$ is a solution, equal to $(0,h)$ for $t=0$. By symmetry there is a solution $(V^*,\\beta W)$, equal to $(h,0)$ for $t=0$. Both are $0$ at $p$ if $h=0$ on $I(p)$. The weight $R(\\alpha\\beta\\,t^2\\theta(1-\\theta))$ is an analytic function of $\\theta$, equal to $1$ for $\\theta=0$. So its zeros are isolated, \\emph{even if $\\alpha\\beta<0$}. If $t\\neq0$ and if an open set $O$ meets $I(p)$, there is then a function $h\\geq0$ with support in $O$ such that $W(p)\\neq0$.\n\n\\emph{Influence.} Let $F$ be the set of the events $p$ such that, for every $\\varepsilon>0$, some solution on $\\R\\times\\R$ is $0$ near each $(0,y)$ with $\\abs y\\geq\\varepsilon$, and is not $0$ near $p$. If $(\\alpha,\\beta)\\neq(0,0)$, then $F=\\{p:0\\in I(p)\\}$, and its part $\\{t\\geq0\\}$ is $\\Gamma\\cup\\{0\\}$: the coupling fills the hull. If $\\alpha=\\beta=0$, then $u(t,x)=u(0,x-c_1t)$ and $v(t,x)=v(0,x-c_2t)$, and $F$ is the union of the two lines $\\{x=c_1t\\}$ and $\\{x=c_2t\\}$.\n\n\\emph{What is determined.} Let $S\\subset\\R$ be closed. For the causality of $\\Gamma$, $D^+(\\{0\\}\\times S)\\cup D^-(\\{0\\}\\times S)$ is the set of the $p$ such that $I(p)\\subset S$. If $(\\alpha,\\beta)\\neq(0,0)$, it is exactly the set of the $p$ at which two solutions on $\\R\\times\\R$ which are equal on $\\{0\\}\\times S$ are always equal. If $\\alpha=\\beta=0$, one only needs the two end points of $I(p)$ in $S$. For an interval $S$ this is the same. For $c_1=-1$, $c_2=1$ and $S=\\{-1,1\\}$, it is not: the event $(1,0)$ is determined without coupling, and not with $\\alpha=1$ and $\\beta=-1$.\n\\end{illustration}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "for Example \\ref{ex:vortex}, the file \\texttt{AUDIT-1.json} of the target \\texttt{T-loc-euler-vortex})",
+   "by": "for Example \\ref{ex:vortex}, the file \\texttt{AUDIT-1.json} of the target \\texttt{T-loc-euler-vortex}; for Example \\ref{ex:two-transports}, that of the target \\texttt{T-loc-coupling-hull})"
+  }
+ ],
+ "lecture_edits_note": "Against the COMMITTED 16-dominating.tex (0ad7c67f), to adapt to the version in progress. In the copy, tools/lecture.py check passes and notes.pdf builds."
+}

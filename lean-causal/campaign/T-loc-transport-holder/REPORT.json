@@ -1,0 +1,159 @@
+{
+ "package": "T-loc-transport-holder",
+ "target": "T-loc-transport-holder",
+ "files": [
+  "scaffold/CausalScaffold/TransportHolder/Mollify.lean",
+  "scaffold/CausalScaffold/TransportHolder/Commutator.lean",
+  "scaffold/CausalScaffold/TransportHolder/Equation.lean",
+  "scaffold/CausalScaffold/TransportHolder/Dominates.lean",
+  "scaffold/CausalScaffold/TransportHolder/Compare.lean",
+  "scaffold/CausalScaffold/Model/TransportHolder.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "(1) the equation",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.HolderTransport.LocHolder",
+    "Causal.HolderTransport.LocBdd",
+    "Causal.HolderTransport.HasWeakDiv",
+    "Causal.HolderTransport.IsWeakTransport",
+    "Causal.HolderTransport.weakTransport",
+    "Causal.HolderTransport.mem_weakTransport_iff",
+    "Causal.HolderTransport.weakTransport_isSolution_iff",
+    "Causal.HolderTransport.weakTransport_zero_isSolution_iff"
+   ],
+   "hypotheses": [
+    {
+     "paper": "E Euclidean",
+     "here": "weakened",
+     "note": "E a normed space of finite dimension with a Haar measure; only d psi appears, no metric"
+    },
+    {
+     "paper": "d_t u + div(f u) = 0",
+     "here": "weakened",
+     "note": "a term c u, c measurable and locally bounded; the target is c = 0"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "Hoelder « locally uniformly in x » is read: near each point (t,x) there are a neighbourhood N and A with |u(t,x)-u(t,x')| <= A|x-x'|^a for two points of N with the same t. The solutions are maps which are continuous in (t,x), not classes of maps."
+   ]
+  },
+  {
+   "label": "(2) the key step",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.HolderTransport.exists_isKernel",
+    "Causal.HolderTransport.norm_commutator_le",
+    "Causal.HolderTransport.integral_sq_moll",
+    "Causal.HolderTransport.integral_sq_fderiv",
+    "Causal.HolderTransport.IsWeakTransport.exists_sq"
+   ],
+   "hypotheses": [
+    {
+     "paper": "int w^2 (d_t psi + f.grad psi) = 0, psi of class C^1",
+     "here": "weakened",
+     "note": "with div f = g and the term c: int w^2 dpsi(1,f) = int (2c+g) w^2 psi"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "(3) uniqueness across and domination",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.HolderTransport.IsWeakTransport.eventually_eq_zero",
+    "Causal.HolderTransport.dominatesEquation_weakTransport",
+    "Causal.HolderTransport.dominatesEquation_weakTransport_of_divFree"
+   ],
+   "hypotheses": [
+    {
+     "paper": "f without divergence",
+     "here": "weakened",
+     "note": "div f = g in the weak sense, g measurable and locally bounded"
+    },
+    {
+     "paper": "exponents",
+     "here": "weakened",
+     "note": "a, b >= 0 and 2a+b > 1; b = 0 is f only continuous, and then a > 1/2"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "(4) remarks",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.HolderTransport.integral_eq_of_contDiff_one",
+    "Causal.HolderTransport.isWeakTransport_iff_of_contDiffAt",
+    "Causal.HolderTransport.mem_annihilated_iff_mem_weakTransport",
+    "Causal.HolderTransport.IsWeakTransport.exists_approx",
+    "Causal.HolderTransport.mem_invariants_of_one_lt_add"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "If a + b > 1 (and div f = 0) a weak solution is constant along each solution of x' = f: the remark of programme/pde/atlas.toml, entry transport-continuous, is now in Lean. The domination then follows also from Causal.dominatesEquation_halfLine_invariants."
+   ],
+   "questions": []
+  },
+  {
+   "label": "(5) the instance",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.HolderTransport.velocity",
+    "Causal.HolderTransport.velocity_eq",
+    "Causal.HolderTransport.sol",
+    "Causal.HolderTransport.velocity_holder",
+    "Causal.HolderTransport.locHolder_sol",
+    "Causal.HolderTransport.hasWeakDiv_velocity",
+    "Causal.HolderTransport.isWeakTransport_sol",
+    "Causal.HolderTransport.not_lipschitzOnWith_velocity",
+    "Causal.HolderTransport.not_differentiableAt_sol",
+    "Causal.HolderTransport.dominatesEquation_velocity",
+    "Causal.HolderTransport.dominates_sol",
+    "Causal.HolderTransport.sol_notMem_invariants"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "At a + b = 1 a weak solution may be NOT constant along a curve of f, for a velocity without divergence: a = b = 1/2, sol_notMem_invariants. So R15 (« w may not be constant along the curves of f ») is not only a caution, the condition a + b > 1 in the entry transport-continuous is sharp at a = b = 1/2, and R15 is not a consequence of the theorem on functions constant along the curves. The example is new to the atlas."
+   ],
+   "questions": []
+  }
+ ],
+ "extra_decls": [
+  "Causal.HolderTransport.exists_holder_of_homogeneous",
+  "Causal.HolderTransport.integral_curl_eq_zero",
+  "Causal.HolderTransport.integral_fderiv_moll",
+  "Causal.HolderTransport.IsTest.exists_sum",
+  "Causal.HolderTransport.integral_eq_of_local",
+  "Causal.HolderTransport.LocHolder.of_le",
+  "Causal.HolderTransport.LocHolder.exists_cutoff",
+  "Causal.HolderTransport.contDiffAt_of_contMDiffAt_opens",
+  "Causal.HolderTransport.dAt_opens"
+ ],
+ "kb_proposals": [
+  "Mollify a function which is Hoelder in x only with a kernel of two widths in (t,x), delta(eps) from the uniform continuity: everything is smooth and the derivative in t is never estimated.",
+  "A weak divergence equation for X passes to k*X by Fubini on the test function (integral_fderiv_moll), without computing a divergence: test with chi = psi W directly."
+ ],
+ "notes": "No label is marked: there is no ledger. Mollification choice: in (t,x), two widths (HAND.md section 1). Three remarks of the dispatch: a+b>1 implies 2a+b>1 and more is true there; u need not be constant along the curves; a locally bounded divergence is enough. The case 2a+b = 1 is not treated. Six modules; the directory can graduate as Causal/TransportHolder/*.lean and Causal/Model/TransportHolder.lean, with the imports CausalScaffold.* renamed."
+}

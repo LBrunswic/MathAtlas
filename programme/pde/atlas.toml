@@ -116,10 +116,11 @@ Let E_i be the forward fundamental solutions. As P_i has no term of order 1 or 0
 2. If αβ ≥ 0 all the terms have the same sign: the support is Γ.
 3. For a test function ψ ≥ 0, ψ ≠ 0, with support in int Γ, the pairing is an entire function of αβ (the terms are bounded by B^k/(4k)! up to a constant), not 0 at αβ = 0. Take a countable family of ψ.
 
-*For data on a set S of {t = 0}*, without coupling, the pair is determined on D₁ ∩ D₂. If S is convex this is the domain D of the hull. For some S which are not convex it is larger.
+*For data on a set S of {t = 0}*, without coupling, the pair is determined on D₁ ∩ D₂. If S is closed and convex this is the domain D of the hull. For some S which are not convex it is larger.
+*Two transports in place of the waves, n = 1*: (∂_t + c₁∂_x)u = αv, (∂_t + c₂∂_x)v = βu, c₁ < c₂. There is no exceptional value of αβ. For h smooth, c_θ = c₁ + θ(c₂−c₁), R(s) = Σ s^j/(j!)² and W(t,x) = ∫₀¹ t R(αβ t²θ(1−θ)) h(x − t c_θ) dθ, the pair (αW, (∂_t + c₁∂_x)W) is a solution with the initial condition (0,h). The weight is analytic in θ and is 1 at θ = 0, so its zeros are isolated, and a hump h gives W(p) ≠ 0.
 '''
 checked_by = '''second reader'''
-lean = "no"
+lean = '''Not for the wave operators. For two transports on R x R, all (α,β) ≠ (0,0), αβ < 0 included: the influence of the origin is the hull iff there is a coupling, Causal.CouplingHull.influence_eq_hull_iff; a solution not 0 at a given event, Causal.CouplingHull.coupling_fills_hull; for S closed, the initial condition on S determines exactly the domain of the hull, Causal.CouplingHull.determined_iff_mem_domain, and for an interval without coupling too, Causal.CouplingHull.determined_iff_mem_domain_of_ordConnected; it is larger for S = {-1,1}, Causal.CouplingHull.two_points_example.'''
 [[result]]
 id = "R13"
 statement = '''For a concave modulus omega, these are equivalent: (i) int_0 ds/omega = infinity; (ii) for every continuous Lorentzian metric with a time orientation, of local modulus C.omega, on an open set of R^2, the closed light cones dominate d*du = 0 among the weak solutions in W^{1,1}_loc.'''
@@ -148,9 +149,12 @@ statement = "Transport by a continuous divergence-free velocity of class C^{0,b}
 argument = '''
 Let w be the difference of two solutions. Mollify in x. The commutator (fw)_ε − f_ε w_ε is O(ε^{a+b}), and ∇w_ε is O(ε^{a−1}): so ∂_t(w²) + div(fw²) = 0. Let w = 0 for φ < φ(p), dφ_p(1,f) > 0. Test with χ(φ + η|y−p|²), η > 0 small, χ' < 0 where it is not 0: w = 0 near p. Apply R1. The flow is not used, and w may not be constant along the curves of f.
 For w only bounded, the renormalisation of DiPerna and Lions gives the same if f is continuous and W^{1,1} in x. The threshold 2a + b = 1 is that of Obukhov and Corrsin [CCS].
+Constancy along the curves does fail: on R x R^2, r = |x|, let f = r^(-7/2) (2x_1^4 + x_1^2 x_2^2 + x_2^4, -x_1^3 x_2 - 3 x_1 x_2^3) and u = t - x_1 r^(-1/2). Then div f = 0, a = b = 1/2, u is a solution, x = 0 is a curve of f, and u(t,0) = t.
+For a > 0, a solution bounded in time with values in C^{0,a} is continuous in (t,x), after a change on a null set: u_ε is Lipschitz in t with a constant O(1/ε), and |u - u_ε| = O(ε^a).
 '''
-checked_by = "second reader"
-lean = "no"
+checked_by = "lean"
+checked_note = "Lean: f and u continuous in (t,x), with Hoelder bounds locally uniform in (t,x). The second reader only: the remark on w bounded and f in W^{1,1}. By hand, in an audit: the continuity in t."
+lean = '''Causal.HolderTransport.dominatesEquation_weakTransport_of_divFree; with a term cu and div f = g, c and g measurable and locally bounded: Causal.HolderTransport.dominatesEquation_weakTransport. The equation: Causal.HolderTransport.weakTransport, Causal.HolderTransport.weakTransport_zero_isSolution_iff. The equation of w^2: Causal.HolderTransport.IsWeakTransport.exists_sq. The example: Causal.HolderTransport.dominates_sol, Causal.HolderTransport.sol_notMem_invariants.'''
 
 [[pde]]
 id = "wave-constant"
@@ -356,12 +360,12 @@ slowest = '''open in general. If (1,f) is causal for a continuous metric, C_lim 
 directions = "past and future"
 proof = "here"
 argument = '''The cone field is closed because f is continuous. A C^1 solution is constant along each Peano curve (chain rule). Let w = v - u be 0 near each y != p of the past of p in a small box U. Peano curves which end near p exist down to { t = t(p) - s }, and by Ascoli they converge to Peano curves which end at p: so for q near p, they reach the slice near the compact section of the past of p, where w = 0. As w is constant along them, w(q) = 0.
-Lower regularity. A solution u in the sense of distributions, of class C^{0,a} in x, with f of class C^{0,b} in x and a + b > 1, is in this class: mollify in x; the commutator f.grad(u_e) - (f.grad u)_e is O(e^{a+b-1}) uniformly, so u_e varies by o(1) along each Peano curve. The same holds for u Lipschitz and f only continuous (the commutator is at most Lip(u) times the oscillation of f).
+Lower regularity. A solution u in the sense of distributions, of class C^{0,a} in x, with f of class C^{0,b} in x and a + b > 1, is in this class: mollify in x; the commutator f.grad(u_e) - (f.grad u)_e is O(e^{a+b-1}) uniformly, so u_e varies by o(1) along each Peano curve. The same holds for u Lipschitz and f only continuous (the commutator is at most Lip(u) times the oscillation of f). For a = b = 1/2, so a + b = 1, it is false, even with div f = 0: the example of R15.
 Failure: g smooth, 0 on [0,infinity[, not 0 on ]-infinity,0[. Let u = 0 for x <= 0 and u = g(x^{1-b}/(1-b) - t) for x > 0. For x > 0 it is a classical solution, u_x is integrable near 0, and the jump at x = 0 is multiplied by f(0) = 0: so d_t u + f D_x u = 0 as measures. And u = 0 for t <= 0, and not after, near (0,0).
 Beyond a + b > 1: for div f = 0 the condition 2a + b > 1 is enough, without constancy along the curves (R15).
 With a term F(x,u) which is Lipschitz in u, one uses Gronwall's lemma along the curves.'''
 checked_by = "second reader"
-lean = '''Causal.ConePair.dominatesEquation_invariants: each closed cone field with regular and non-empty fibres dominates the maps constant along its causal curves, on a manifold, without continuity of the maps. Causal.dominatesEquation_halfLine_annihilated: the half-lines of (1,f), f continuous, for the C^1 solutions; the causal curves are the solutions of x' = f: Causal.halfLinePair_le_iff. Not in Lean: the solutions in the sense of distributions, and the example of failure.'''
+lean = '''Causal.ConePair.dominatesEquation_invariants: each closed cone field with regular and non-empty fibres dominates the maps constant along its causal curves, on a manifold, without continuity of the maps. Causal.dominatesEquation_halfLine_annihilated: the half-lines of (1,f), f continuous, for the C^1 solutions; the causal curves are the solutions of x' = f: Causal.halfLinePair_le_iff. For div f = 0, in the weak sense: if a + b > 1, the solutions in the sense of distributions are constant along the curves, Causal.HolderTransport.mem_invariants_of_one_lt_add; the weak equation and the C^1 one have the same C^1 solutions, Causal.HolderTransport.mem_annihilated_iff_mem_weakTransport. Not in Lean: a + b > 1 when div f is not 0, u Lipschitz with f only continuous, and the example of failure.'''
 lesson = "The definition of the causality by closed cones gives exactly what C^1 solutions need, beyond the energy criterion: nothing has to be unique but the solution. And the answer depends on the class of solutions, not only on f."
 
 [[pde]]
@@ -504,16 +508,16 @@ name = "Several cones: crystal optics, elasticity, Horndeski"
 equation = '''systems whose characteristic polynomial has several sheets, e.g. P = P_1P_2 with two quadratic factors'''
 solutions = "C^1 or smooth"
 dominated_by = "The convex hull of the union of the cones."
-not_dominated_by = "Any smaller constant cone with t increasing (constant coefficients)."
+not_dominated_by = "Any smaller constant cone with t increasing (constant coefficients). For two transports, n = 1: every closed cone field with t increasing, constant or not, one cone of which does not contain the two half-lines."
 slowest = "known (R3): the convex hull, even when the two equations are not coupled"
 directions = "past and future"
 proof = "here"
 argument = '''Gamma(P_1P_2) = Gamma(P_1) meet Gamma(P_2), and the dual of an intersection of open convex cones which meet is the closed convex cone generated by the duals. R3 gives the slowest one.
 Without coupling the hull is needed by the order and not by the physics: u and v are determined on D_1 and on D_2, so the pair is determined on D_1 meet D_2. If S is a convex part of { t = 0 } this is the domain of the hull: x - tK_1 and x - tK_2 are in S iff x - t conv(K_1 u K_2) is. For some S which are not convex it is larger: for instance a small neighbourhood of (x - tK_1) u (x - tK_2), when the hull is larger than the union.
-With a coupling of order 0, the influence of the origin fills the hull (R12, n <= 3).
+With a coupling of order 0, the influence of the origin fills the hull (R12: waves, n <= 3, but for countably many values of the product of the constants; two transports, n = 1, always). The slowest causality does not see the coupling: a cone is convex, and it has to contain the cones of both equations.
 Reall: « in this case C_p is the convex hull of W_p », and for two crossing cones « the convex hull of the union of these two cones » [Rea, Section 4.6]. In crystal optics the flat pieces of the hull correspond to conical refraction (same section).'''
 checked_by = '''second reader'''
-lean = "within reach: the hull for constant cones (Example ex:hull), and the domination by the energy lemma for direct sums (SymmHypAt.prod)"
+lean = '''The domination, for symmetric systems: SymmetricHyperbolic.SymmetricSystem.dominates_of_isCompl. Two transports on R x R with the speeds c1 < c2 and any coupling of order 0: a closed cone field with t increasing dominates iff each of its cones contains (1,c1) and (1,c2), Causal.CouplingHull.dominates_iff_mem, the same ones with and without coupling, Causal.CouplingHull.dominates_iff_uncoupled; what the coupling changes, Causal.CouplingHull.influence_eq_hull_iff and Causal.CouplingHull.determined_iff_mem_domain. Within reach: the hull for constant cones in every dimension (Example ex:hull).'''
 lesson = '''The hull is the slowest causality even without coupling. Without coupling it may lose something, for data on a set which is not convex; with a coupling the hull is what the origin influences.'''
 
 [[pde]]

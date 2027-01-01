@@ -82,7 +82,9 @@ Entropy and viscosity solutions are determined by the past, not by the future (e
 
 *Idea*: the fundamental solutions are positive measures, so the support of E₁\*E₂ is the sum of the supports, which is Γ; the dependence on αβ is entire.
 
-*For data on a set S of {t = 0}*, without coupling, the pair is determined on D₁ ∩ D₂. If S is convex this is the domain of the hull. For some S which are not convex it is larger.
+*For data on a set S of {t = 0}*, without coupling, the pair is determined on D₁ ∩ D₂. If S is closed and convex this is the domain of the hull. For some S which are not convex it is larger.
+
+*Lean, for two transports in place of the waves, n = 1*: the influence of the origin is the hull iff (α,β) ≠ (0,0), with no exceptional αβ (`Causal.CouplingHull.influence_eq_hull_iff`); with a coupling, the initial condition on S closed determines exactly the domain of the hull (`Causal.CouplingHull.determined_iff_mem_domain`). The slowest causality does not see the coupling (`Causal.CouplingHull.dominates_iff_uncoupled`).
 **checked_by: second reader.**
 
 ### R13. Dimension 1+1: Osgood's condition is sharp for the wave equation of a metric
@@ -105,7 +107,8 @@ What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) n
 *f continuous, div f = 0, f bounded in time with values in C^{0,b}, u bounded in time with values in C^{0,a}, ∂_t u + div(fu) = 0. If 2a + b > 1, the half-line (1,f) dominates.*
 
 *Idea*: the commutator of Constantin, E and Titi gives the conservation of w²; so uniqueness across the hypersurfaces of (1,f), and R1. The flow is not used, and w may not be constant along the curves of f. For w bounded, renormalisation gives the same if f is continuous and W^{1,1} in x. The threshold is that of Obukhov and Corrsin [CCS].
-**checked_by: second reader.**
+*Constancy does fail*, with a = b = 1/2 and div f = 0: an explicit f on ℝ × ℝ², homogeneous of degree 1/2, and u = t − x₁|x|^(−1/2); the curve x = 0 is one of f, and u(t,0) = t.
+**checked_by: lean**, for f and u continuous in (t,x): `Causal.HolderTransport.dominatesEquation_weakTransport_of_divFree`; the example: `Causal.HolderTransport.sol_notMem_invariants`. The case of W^{1,1}: second reader.
 
 ---
 
@@ -190,7 +193,8 @@ Both directions use (S): « if », to have a closed cone field; « only if », t
 
 ### Q9. What R12 leaves
 n ≥ 4, where the fundamental solutions are not positive; and whether an exceptional αβ < 0 exists for n ≤ 3.
-*First step*: n = 1, αβ < 0: the support of the fundamental solution of an explicit operator of order 4. **checked_by: author.**
+For two transports, n = 1, there is none: the function of Riemann Σ (αβξη)^j/(j!)² is analytic and is 1 at 0, so it is not 0 on a dense set (Lean: `Causal.CouplingHull.dense_riemann_ne_zero`, `Causal.CouplingHull.coupling_fills_hull`).
+*First step*: two waves, n = 1, αβ < 0: the support of the fundamental solution of an explicit operator of order 4. **checked_by: author.**
 
 ---
 
@@ -200,7 +204,7 @@ n ≥ 4, where the fundamental solutions are not positive; and whether an except
 - **Does causality explain the envelope of an open set?** Yes, for the envelope of Strohmaier: R11. It contains the « timelike envelope » of [SW], which is made of homotopies only, in one step. The holes and the « doldrums » of [LRR] do no harm, since R11 describes both sides by the same local moves.
 - **Does a ball distinguish coupled and uncoupled waves?** No: for a convex S the domain of the hull is the intersection of the domains. The right question is on the influence of a point: R12.
 - **First steps under Osgood**: n = 1 is R13; coefficients independent of t, R14.
-- **Transport for 1 − b < 2a**: R15.
+- **Transport for 1 − b < 2a**: R15 (Lean: `Causal.HolderTransport.dominatesEquation_weakTransport`).
 - **Is the dual of the hyperbolicity cone the slowest causality?** Yes: R3.
 - **Do the cones of a smooth solution of Burgers' equation control its entropy competitors?** No: u = 0 and a shock. Without a common bound on the values, no cone field with dt > 0 determines u = 0 by the past (Lean: `Causal.PdeNegative.not_determinedByPastAE_entropy_of_cone`). At a constant c, for states in [a,b], the smallest cone is given by the speeds [(a+c)/2, (b+c)/2].
 - **Is heat dominated by nothing useful?** No: the horizontal half-lines dominate it, and a closed cone field dominates it iff each of its cones contains a horizontal vector (Lean, in ℝ × ℝⁿ: `Causal.HeatCones.dominates_iff_horizontal`).
