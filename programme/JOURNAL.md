@@ -2257,3 +2257,11 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - closed as scoped: the order half in every dimension; the equivalence without condition on surfaces (null coordinates, Goursat) and on spatially flat FLRW and Minkowski in every dimension; for a general metric with n ≥ 2, conditional on HasNullSolutions. Audit minor (docstrings, applied).
 - pushed before: 04ad14fd. commits: af27f457
 - asked of the author: a programme on local existence for linear waves with variable coefficients (Sobolev energy estimates)? It would remove the condition, and give existence beside domination.
+
+## 2027-01-01 · planning run, then wave of 3 · T-loc-euler-vortex, T-loc-heat-cones, T-tool-pde-atlas-check
+- planner: 20 targets, 6 ready; a route to local existence for linear waves by trigonometric polynomials on a torus, 8 steps, no Sobolev space (T-lor-cauchy-*), waiting for the author; two questions on definitions (T-abs-equation-presheaf, T-abs-dominates-past).
+- T-loc-heat-cones: closed, audit clean. Dominates iff each cone contains a horizontal vector, in every dimension, cones depending on the point.
+- T-loc-euler-vortex: closed, audit clean. « Incompressibility removes every causality » was false at some constant solutions: in dimension 2 a cone field dominates at c iff each cone contains ±(1,c) and a horizontal vector.
+- T-tool-pde-atlas-check: tools/pde_atlas.py, run by make check through its test.
+- pushed before: 084e1213. commits: dfd67d3c
+- next: T-lor-waves-below-osgood and T-lor-waves-lipschitz (one weak equation for both), T-lor-maxwell-gauge
