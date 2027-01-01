@@ -2303,3 +2303,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - pushed, hub gate with two reds which are the uncommitted notes of the ett-course session; the committed notes pass.
 - nothing on the line of dominating causalities is ready without the author: T-abs-equation-presheaf (distributions, entropy and discontinuous solutions), T-abs-dominates-past, T-lor-cauchy-* (local existence for linear waves, 8 steps).
 - texts for the lectures, kept as files for the ett-course session: campaign/T-lor-waves-log-lipschitz, T-loc-coupling-hull, T-loc-transport-holder (AUDIT-1.json).
+
+## 2027-01-01 · T-lor-osgood-duality, T-lor-osgood-classical, T-lor-osgood-waves-dimension-n
+- closed together: Osgood's condition is sufficient in every dimension. H¹ solutions, divergence form, modulus along one time-like direction: the closed light cones dominate up to null sets (R17). C² solutions, not in divergence form, bounded lower order terms: uniqueness across space-like hypersurfaces (R16).
+- last audits of the Lean with no finding on a statement or a proof; the 15 remaining edits were in texts and one docstring, applied, package gate green after them. The theorem of Chapter 16 was then read by an auditor who had not written it: the proof holds; three sentences around it corrected (one was false: a metric independent of t is allowed only if ∂_t is time-like).
+- novelty: not claimed. Del Santo-Prizzi 2004, Remark 3, calls the sufficiency an open problem, and names no class of solutions. Not read: Colombini-Del Santo 2002 and others, listed in programme/pde.
+- commits: 22d8af88
+- waiting on the author: a letter to a specialist; « dominates up to null sets » as a second definition. Left in Q1: the converse for n >= 2, lower order terms in H¹, coefficients only measurable across the direction.
