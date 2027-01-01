@@ -2285,3 +2285,9 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 
 ## 2027-01-01 · hub gate at fb612cb9
 - two reds, gate-lectures and gate-tests: the uncommitted rewrite of the notes by the ett-course session (98 Lean names of its private copy). The committed notes pass (tools/lecture.py on git archive HEAD: 182 statements, 597 names). No other red. Pushed.
+
+## 2027-01-01 · T-loc-coupling-hull, T-loc-transport-holder
+- closed; audits minor (docstrings, applied). Coupling changes the influence, and not which cone fields dominate. Hölder class: 2a + b > 1, with a bounded divergence; a new example on ℝ × ℂ where the solution grows along a constant characteristic.
+- texts for Chapter 16 kept in the two AUDIT-1.json (lecture_edits, chapter16), until the ett-course session says that the chapter is stable.
+- commits: 29cd1a93
+- under audit: T-lor-waves-log-lipschitz, which claims the whole theorem in dimension 1+1 (every Osgood modulus)
