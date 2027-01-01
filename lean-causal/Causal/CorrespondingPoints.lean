@@ -10,7 +10,8 @@ full names and statements, so that a layer-1 module may use it. This module impo
 `Causal.CauchyDiamond` and `Causal.Pushout` only: no model (`Causal.Minkowski`, `Causal.Static`,
 `Causal.SingularFlat`, `Causal.Flat.*`, `Causal.Model.*`, `Causal.Port.*`), directly or
 transitively, and no `Causal.CBG.*` module. `Causal.CBG.Corresponding` imports it and keeps the
-Level A (`CGHDData`, A2 and the restart of a `CBG.Geometry`). **No label is marked** (DEC-60). Cited, unmarked:
+Level A (`CGHDData`, A2 and the restart of a `CBG.Geometry`). The theorem of the maximal Cauchy extension uses
+`Causal.CorrespondingMargin`, the forms with `≤` only, and not `KSide`. **No label is marked** (DEC-60). Cited, unmarked:
 `lem:corresponding_K` — `ETT.tex:2100`, `rem:non_separe_cas` — `ETT.tex:2016`, `lem:passe_pgcd` —
 `ETT.tex:2042`, `lem:Sigma_separe` — `ETT.tex:2062`, `cor:K_ordre_Sigma` — `ETT.tex:2082`,
 `prop:K_calcul` — `ETT.tex:1557`, `prop:K_densite_sing` — `ETT.tex:1634`; Sbierski 1309.7591

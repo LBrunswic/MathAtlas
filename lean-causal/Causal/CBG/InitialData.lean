@@ -237,7 +237,7 @@ theorem isAcausal (N : DataDev 𝔊.toPreGeometry Sig) :
     (Causality.curvesExtend_of_t1_secondCountable _)
 
 /-- **Lemma 3.3 for a morphism over `Sig`** (Sbierski's remark after it: Def 2.2 need not ask an
-embedding): it is injective, by `injOn_of_injOn_cauchy` and the field `Geometry.timeFunction`. -/
+embedding): it is injective, by `injOn_of_injOn_cauchy` and the theorem `Geometry.timeFunction`. -/
 theorem IsMorphism.injective {N N' : DataDev 𝔊.toPreGeometry Sig} {f : N.carrier → N'.carrier}
     (hf : N.IsMorphism N' f) : Injective f := by
   obtain ⟨T, hTc, hTs⟩ := 𝔊.timeFunction N.str N.globallyHyperbolic

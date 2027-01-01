@@ -6,6 +6,10 @@ Sbierski 1309.7591, `papers/gx/sources/1309.7591/`). Home: `lean-causal/Causal/C
 It overlaps ETT §4 (`theo:CBG` and its lemmas, `scaffold/CausalScaffold/SubExtension.lean`): marking
 ETT labels is the ETT campaign's; rows stay partial until the singular instance discharges the model.
 
+**Amended 2027-01-01** (the author: the theory is rebuilt on `≤` alone). The A2 fields on `≪`, `K^±` and `sing_α` of §2–§3 are in
+`KGeometry` (`Causal/CBG/KGeometry.lean`). `Geometry` asks `futureOpen` and `pastOpen` instead, and §3.4 is proved with the past with a
+margin (`Causal/CorrespondingMargin.lean`) in place of `K⁻`.
+
 ## 1. Statement
 A geometry 𝔊 (§2) gives admissible spacetimes (T2, connected, a structure and the causality it
 generates) and structure morphisms (each an `IsEMorphism`). A **Cauchy development** of `M₀` is

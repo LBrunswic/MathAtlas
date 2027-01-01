@@ -89,6 +89,31 @@ theorem Structure.exists_glue {F : Field E} {Z : Type u} [TopologicalSpace Z] {�
   exact ((s (i z)).isSolAt ⟨z, hi z⟩).map (f := Subtype.val) ((O (i z)).isOpen.isOpenEmbedding_subtypeVal.map_nhds_eq _)
     (Eventually.of_forall fun x => hτ _ x) (Eventually.of_forall fun x => hu _ x)
 
+/-- Each point is a limit of points of its chronological future, and of its chronological past. -/
+theorem Structure.mem_closure_Iplus_Iminus {F : Field E} {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    (s : Structure F M) (x : M) : x ∈ closure (s.causality.Iplus ⊤ {x}) ∧ x ∈ closure (s.causality.Iminus ⊤ {x}) := by
+  refine ⟨mem_closure_iff_nhds.2 fun U hU => ?_, mem_closure_iff_nhds.2 fun U hU => ?_⟩
+  · obtain ⟨-, -, q, hq, -, h⟩ := s.exists_time_lt_lt hU
+    exact ⟨q, hq, Precausality.mem_Iplus_singleton.2 (s.lt_top_iff.2 h)⟩
+  · obtain ⟨p, hp, -, -, h, -⟩ := s.exists_time_lt_lt hU
+    exact ⟨p, hp, Precausality.mem_Iminus_singleton.2 (s.lt_top_iff.2 h)⟩
+
+/-- The future of an open set is open: near `y ≥ x`, all points are after a point near `x` of a smaller time. -/
+theorem Structure.futureOpen {F : Field E} {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] (s : Structure F M) :
+    s.causality.FutureOpen := fun V => isOpen_iff_mem_nhds.2 <| by
+  rintro y ⟨x, hx, hxy⟩
+  obtain ⟨p, hp, -, -, h, -⟩ := s.exists_time_lt_lt (V.isOpen.mem_nhds hx)
+  refine mem_of_superset ((isOpen_Ioi.preimage s.isLocalHomeomorph.continuous).mem_nhds (h.trans_le (s.le_top_iff.1 hxy)))
+    fun z hz => ⟨p, hp, s.le_top_iff.2 (le_of_lt hz)⟩
+
+/-- The past of an open set is open. -/
+theorem Structure.pastOpen {F : Field E} {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] (s : Structure F M) :
+    s.causality.PastOpen := fun V => isOpen_iff_mem_nhds.2 <| by
+  rintro y ⟨x, hx, hyx⟩
+  obtain ⟨-, -, q, hq, -, h⟩ := s.exists_time_lt_lt (V.isOpen.mem_nhds hx)
+  refine mem_of_superset ((isOpen_Iio.preimage s.isLocalHomeomorph.continuous).mem_nhds ((s.le_top_iff.1 hyx).trans_lt h))
+    fun z hz => ⟨q, hq, s.le_top_iff.2 (le_of_lt hz)⟩
+
 /-- **The solutions of `x' = F(t, x)` are a geometry** (`thm:ode-maximal` (1)), in the sense of `Causal.CBG.ShortGeometry`. -/
 noncomputable def geometry (F : Field E) : CBG.ShortGeometry.{u} where
   Str M _ := Structure F M
@@ -127,15 +152,8 @@ noncomputable def geometry (F : Field E) : CBG.ShortGeometry.{u} where
   glue O s hcov hs := Structure.exists_glue O s hcov hs
   tarentin s _ := s.tarentin
   causallyArcConnected s _ := s.causallyArcConnected
-  pushUp s _ := s.pushUp
-  mem_closure_Iplus s _ x := mem_closure_iff_nhds.2 fun U hU => by
-    obtain ⟨-, -, q, hq, -, h⟩ := s.exists_time_lt_lt hU
-    exact ⟨q, hq, Precausality.mem_Iplus_singleton.2 (s.lt_top_iff.2 h)⟩
-  mem_closure_Iminus_or s _ x := Or.inl <| mem_closure_iff_nhds.2 fun U hU => by
-    obtain ⟨p, hp, -, -, h, -⟩ := s.exists_time_lt_lt hU
-    exact ⟨p, hp, Precausality.mem_Iminus_singleton.2 (s.lt_top_iff.2 h)⟩
-  isCompact_Jplus_inter_Jminus s _ _ hS p := s.isCompact_Jplus_inter_Jminus hS p
-  isCompact_Jminus_inter_Jplus s _ _ hS p := s.isCompact_Jminus_inter_Jplus hS p
+  futureOpen s _ := s.futureOpen
+  pastOpen s _ := s.pastOpen
   secondCountable_of_cauchy s _ _ _ _ := s.secondCountable
 
 variable (F : Field E)

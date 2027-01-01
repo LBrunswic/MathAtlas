@@ -38,7 +38,7 @@ model). Cited, unmarked: `theo:CBG` — `ETT.tex:1884`, its proof `ETT.tex:2335�
 * **`cbg`** — the principal theorem (universal form, DEC-59): **sorry-free** (axioms: `propext`,
   `Classical.choice`, `Quot.sound`), stated and proved here since interface round 2 (the sorried
   `CBG/Geometry.cbg` is deleted). `cbg_of_mcghdInjective` is the construction under its parameter
-  `MCGHDInjective`, which always holds (`mcghdInjective`, Lemma 3.3 from the field
+  `MCGHDInjective`, which always holds (`mcghdInjective`, Lemma 3.3 from the theorem
   `Geometry.timeFunction`); `cbg_of_hasTimeFunctions` is `cbg` with a now-redundant hypothesis,
   kept for `Flat/CBG`.
 * The construction, in Sbierski's order: index set `SmallDev 𝔊 s₀ : Type u` (package 9);
@@ -66,7 +66,7 @@ model). Cited, unmarked: `theo:CBG` — `ETT.tex:1884`, its proof `ETT.tex:2335�
 | paper / Sbierski | here |
 |---|---|
 | `M₀` GH singular flat (`ETT.tex:1885`) | ✓ `Geometry` (DEC-60); ⚠ strengthened as in `cbg`: a Cauchy surface `S`, `M₀` T2, connected, second countable (`CBG/Geometry` SCOPE) |
-| Lemma 3.3 (`ψ_{ik}` injective) is **proved** from the Lorentzian structure (a time function on each GHD; the embedding property is then used at l. 1157) | ✓ proved from the interface field `Geometry.timeFunction` (A2, interface round 2 (1): a time function on every GH admissible spacetime) — `mcghdInjective` (`mcghdMap_injOn`, `IsCGHD.injOn`); no hypothesis carried by `cbg` |
+| Lemma 3.3 (`ψ_{ik}` injective) is **proved** from the Lorentzian structure (a time function on each GHD; the embedding property is then used at l. 1157) | ✓ proved from the theorem `Geometry.timeFunction` (A2, interface round 2 (1): a time function on every GH admissible spacetime) — `mcghdInjective` (`mcghdMap_injOn`, `IsCGHD.injOn`); no hypothesis carried by `cbg` |
 | (3.15) transitive: `U_ik ∩ ψ⁻¹(U_kl)` is a CGHD (l. 1166–1170) | ✓ the conclusion (`mcghd_cocycle`); ⚠ route replaced (SCOPE) |
 | `M̃` Hausdorff from Thm 2.7 (l. 1172) | ✓ `maxSpace_t2` |
 | `M̃` GH with Cauchy surface `ι̃(M)` (l. 1226–1240) | ✓ `maxStr_globallyHyperbolic` (ETT's GH: causal + compact diamonds), `maxStr_isCauchySurface`; ⚠ route: chains, not timelike curves |
@@ -821,7 +821,7 @@ variable {𝔊 : Geometry.{u}} {M₀ : Type u} [TopologicalSpace M₀] {s₀ : �
 variable (𝔊 s₀) in
 /-- **The MCGHD morphisms are injective**, for every pair of developments (Sbierski: « the
 corresponding isometric embedding `ψ_{α_i α_k}` »), as a predicate: the parameter of the
-construction below. It always holds (`mcghdInjective`, Lemma 3.3 from the interface field
+construction below. It always holds (`mcghdInjective`, Lemma 3.3 from the theorem
 `Geometry.timeFunction`). -/
 def MCGHDInjective : Prop :=
   ∀ N₁ N₂ : Dev 𝔊.toPreGeometry s₀, InjOn (mcghdMap N₁ N₂) (mcghdOpens N₁ N₂)
@@ -1078,10 +1078,10 @@ section Principal
 
 variable {𝔊 : Geometry.{u}} {M₀ : Type u} [TopologicalSpace M₀]
 
-/-- **The time-function field of interface round 2 (design §6), as a predicate on a geometry**:
+/-- **A time function on every globally hyperbolic spacetime, as a predicate on a geometry** (interface round 2, design §6):
 every admissible globally hyperbolic spacetime (T2, connected, second countable) carries a
 continuous function strictly increasing along `≤` (`Causality.HasTimeFunction`, `Causal.CurvesExtend`).
-Every geometry satisfies it: the field `Geometry.timeFunction` is a proof,
+Every geometry satisfies it: the theorem `Geometry.timeFunction` is a proof,
 `𝔊.timeFunction : 𝔊.HasTimeFunctions` (definitional unfolding). Kept because `Flat/CBG` names
 it (`flatGeometryOf_hasTimeFunctions`, and the redundant hypothesis of `cbg_of_hasTimeFunctions`). Flat: `Flat/GerochFlat`; `E₀`:
 `SingularGeroch`. -/
@@ -1100,8 +1100,8 @@ theorem cbg_of_mcghdInjective [T2Space M₀] [ConnectedSpace M₀] [SecondCounta
 /-- **CBG — the principal theorem** (`theo:CBG`, `ETT.tex:1884`, universal reading DEC-59,
 framework DEC-60; Sbierski Thm 2.8): a globally hyperbolic admissible `M₀` (T2, connected, second
 countable) with a Cauchy surface has a **universal** Cauchy development — every development maps
-into it by a unique morphism of developments. Sorry-free: the gluing of all small developments
-(`cbg_of_mcghdInjective`), its MCGHD morphisms injective by Lemma 3.3 from the interface field
+into it by a unique morphism of developments. Sorry-free: the conditions of `Geometry` on the causalities speak of `≤` only. The gluing of all small developments
+(`cbg_of_mcghdInjective`), its MCGHD morphisms injective by Lemma 3.3 from the theorem
 `Geometry.timeFunction` (round 2; `mcghdInjective`). -/
 theorem cbg [T2Space M₀] [ConnectedSpace M₀] [SecondCountableTopology M₀]
     (s₀ : 𝔊.Str M₀)

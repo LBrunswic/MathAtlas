@@ -14,7 +14,8 @@ Target `T-loc-ode-maximal`, third file. No label of `ETT.tex` is marked. It is T
 > Let $\beta=\sup\hat I$, and assume that $\beta<+\infty$. (1) When $t\to\beta$, $(t,\hat\xi(t))$ has no limit in $\Omega$. (2) If
 > $f(t,\hat\xi(t))$ is bounded for $t$ close to $\beta$, then $\hat\xi(t)$ has a limit $y\in E$, and $(\beta,y)\notin\Omega$.
 
-* `Ode.cbgGeometry F`: the `Causal.CBG.Geometry` of the solutions, by `ShortGeometry.toGeometry`.
+* `Ode.cbgGeometry F`: the `Causal.CBG.Geometry` of the solutions, by `ShortGeometry.toGeometry`. `Ode.cbgKGeometry F`: with the second
+  relation, a `Causal.CBG.KGeometry`.
 * `Ode.Structure.IsMor.isCauchyEmbedding`: every morphism of connected Hausdorff spaces is a Cauchy embedding, a Cauchy surface being a point.
 * `Ode.exists_maximalExtension`: the maximal Cauchy extension of an open interval with a solution, **from `Causal.CBG.cbg`**, read on intervals.
 * `Ode.Maximal`, **`Ode.exists_maximal_solution`**: the maximal solution. `Ode.Maximal.unique`.
@@ -51,6 +52,12 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- **The geometry of the solutions, for the theorem of Choquet-Bruhat and Geroch.** -/
 noncomputable def cbgGeometry (F : Field E) [CompleteSpace E] : CBG.Geometry.{u} :=
   (geometry F).toGeometry (geometry_rigid F) (geometry_restartFuture F) (geometry_restartPast F)
+
+/-- **The geometry of the solutions, with the second relation**: push-up holds, and each point is a limit of points of its chronological
+future and of its chronological past (`KGeometry.ofGeometry`). -/
+noncomputable def cbgKGeometry (F : Field E) [CompleteSpace E] : CBG.KGeometry.{u} :=
+  .ofGeometry (cbgGeometry F) fun s _ =>
+    ⟨Structure.pushUp s, fun x => (Structure.mem_closure_Iplus_Iminus s x).1, fun x => Or.inl (Structure.mem_closure_Iplus_Iminus s x).2⟩
 
 variable {F : Field E}
 

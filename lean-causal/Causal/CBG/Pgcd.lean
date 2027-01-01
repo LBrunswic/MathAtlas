@@ -43,7 +43,7 @@ Def 2.4, Cor 3.2, Lemma 3.3, **Thm 3.4**.
   set Cauchy-including `ι₂(M₀)`, and every common Cauchy development lies in `U` with its morphism
   the restriction of `ψ`. Uniqueness: `mcghd_unique`. Rigidity is `Geometry.rigid` (A1,
   `IsRigidFor IsMor`), not `SubExtension.IsRigid`. No hypothesis beyond the geometry and `M₀`
-  connected: Lemma 3.3's time function is the interface field `Geometry.timeFunction` (round 2),
+  connected: Lemma 3.3's time function is the theorem `Geometry.timeFunction` (round 2),
   through `Dev.causality_hasTimeFunction`.
 * **`prop:Cauchy_pgcd` over the geometry, in ETT's form** (`cauchy_pgcd_geometry`): a maximal
   common sub-development (`CommonSubDev`, `def:common_sub_extension` with developments and
@@ -72,7 +72,7 @@ Def 2.4, Cor 3.2, Lemma 3.3, **Thm 3.4**.
 | rigidity (`rem:CBG_analytique`, `prop:GX_liouville`) | ✓ `Geometry.rigid` (A1, into Hausdorff targets) |
 | `ℰ` (b): a `𝕄≥0`-morphism | ✓ a structure morphism `𝔊.IsMor` (DEC-60); ⚠ the thesis's (b), `these.tex:6407`, asks no morphism at all (finding) |
 | `ℰ` (b) / Sbierski Def 2.4: `φ_M` injective | ⚠ weakened: not asked (as ETT prints); derived (`IsCGHD.injOn`) |
-| `φ` injective on `∧` (ETT gap 1) | ✓ proved (`IsCGHD.injOn`, Lemma 3.3 in the abstract setting, `CBG/Injective`) from the interface field `Geometry.timeFunction` (A2, interface round 2 (1): a time function on every GH admissible spacetime), via `Dev.causality_hasTimeFunction`; no hypothesis carried |
+| `φ` injective on `∧` (ETT gap 1) | ✓ proved (`IsCGHD.injOn`, Lemma 3.3 in the abstract setting, `CBG/Injective`) from the theorem `Geometry.timeFunction` (A2, interface round 2 (1): a time function on every GH admissible spacetime), via `Dev.causality_hasTimeFunction`; no hypothesis carried |
 | `i₁(M₀) → ∧` a Cauchy embedding (ETT gap 2) | ✓ proved from A2 (`causallyArcConnected`); curves extend by `Causality.curvesExtend_of_t1_secondCountable` |
 | common sub-extension: Cauchy embeddings `M → M₁, M₂` | ✓ `CommonSubDev`: a `Dev` with injective morphisms of developments (Cauchy images automatic) |
 | morphism of common sub-extensions: an `𝕄≥0`-morphism commuting with `b`, `c` (`ETT.tex:1926–1927`) | ✓ `CommonSubDev.IsMorphism` also asks `f ∘ ι_X = ι_Y`, redundant given `injective_b` (`CommonSubDev.isMorphism_iff`) |
@@ -274,7 +274,7 @@ theorem IsCGHD.eqOn [ConnectedSpace M₀] {W W' : Opens N₁.carrier}
     exact (congrFun h.2.2 x).trans (congrFun h'.2.2 x).symm
 
 /-- **Lemma 3.3 for a common Cauchy development** (`CBG/Injective`): its morphism is injective —
-by the time function of `N₁` (`Dev.causality_hasTimeFunction`, from the interface field
+by the time function of `N₁` (`Dev.causality_hasTimeFunction`, from the theorem
 `Geometry.timeFunction`). -/
 theorem IsCGHD.injOn {W : Opens N₁.carrier} {f : N₁.carrier → N₂.carrier}
     (h : IsCGHD N₁ N₂ W f) : InjOn f W := by

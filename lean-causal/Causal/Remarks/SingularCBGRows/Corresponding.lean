@@ -91,7 +91,7 @@ theorem corresponding_K (X : CommonSubExtension E₁ E₂) (h₀ : IsMassSpaceti
     (p, q) ∈ Gluing.C X.j₁ X.j₂ ↔ E₁.causality.Kminus ⊤ {p} ∩ E₁.causality.Jplus ⊤ (E₁.emb '' S) ⊆ range X.j₁ ∧
       BijOn X.f (E₁.causality.Kminus ⊤ {p} ∩ E₁.causality.Jplus ⊤ (E₁.emb '' S)) (E₂.causality.Kminus ⊤ {q} ∩ E₂.causality.Jplus ⊤ (E₂.emb '' S)) := by
   haveI := h₀.connected
-  have h := CBG.ett_corresponding_K (X.toSub h₀) (S := S) (p := p) (q := q) (by rw [← causality_baseStr h₀] at hS; exact hS) hp.1 hq.1
+  have h := CBG.ett_corresponding_K (𝔊 := SingularRestart.massStr_geometry) (X.toSub h₀) (S := S) (p := p) (q := q) (by rw [← causality_baseStr h₀] at hS; exact hS) hp.1 hq.1
     (by rw [E₁.causality_toDev h₀]; exact hp.2) (by rw [E₂.causality_toDev h₀]; exact hq.2)
   rw [E₁.causality_toDev h₀, E₂.causality_toDev h₀] at h
   exact h
@@ -119,9 +119,9 @@ theorem model_corresponding (X : CommonSubExtension E₁ E₂) (h₀ : IsMassSpa
       ∀ (p : E₁.carrier) (q : E₂.carrier), (p, q) ∈ Gluing.C X.j₁ X.j₂ → ∀ α : ℝ, 0 ≤ α →
         (p ∈ SFALocal.sing E₁.carrier α ↔ q ∈ SFALocal.sing E₂.carrier α) := by
   haveI := h₀.connected
-  refine ⟨fun p hp ↦ (CBG.ett_model_corresponding (X.toSub h₀) hp).1, fun p q hpq α hα ↦ ?_⟩
+  refine ⟨fun p hp ↦ (CBG.ett_model_corresponding (𝔊 := SingularRestart.massStr_geometry) (X.toSub h₀) hp).1, fun p q hpq α hα ↦ ?_⟩
   by_cases hp : p ∈ frontier (range X.j₁)
-  · exact (CBG.ett_model_corresponding (X.toSub h₀) hp).2 q hpq α hα
+  · exact (CBG.ett_model_corresponding (𝔊 := SingularRestart.massStr_geometry) (X.toSub h₀) hp).2 q hpq α hα
   · -- a graph pair
     have h1 : (p, q) ∈ Gluing.graph X.j₁ X.j₂ := by
       by_contra h2

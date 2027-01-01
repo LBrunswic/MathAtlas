@@ -14,8 +14,8 @@ the fields of `Causal.CBG`.
 * `PreGeometry.exists_restart_future_of_germ`, `PreGeometry.exists_restart_past_of_germ`: the conclusion of the fields
   `restart_future`, `restart_past` at one boundary point `p`, from **one** morphism `φ` near `p` which agrees with `ψ` on
   `O ∩ U` *above* `S` (below `S` in the past form). No germ is asked at the other boundary points, nor that `φ p = q`.
-* `Geometry.slice_future`, `Geometry.slice_past`: A4, verbatim, in every `Geometry`. `Geometry.germGeometry`: **every
-  `Geometry` is a `GermGeometry`**, with no hypothesis on `sing₀`; it settles the SCOPE of `Causal.CBG.GermGeometry`.
+* `Geometry.slice_future`, `Geometry.slice_past`: A4, verbatim, in every `Geometry`. `KGeometry.germGeometry`: **every
+  `KGeometry` is a `GermGeometry`**, with no hypothesis on `sing₀`; it settles the SCOPE of `Causal.CBG.GermGeometry`.
 * For local models: `Causal.CBG.LocalModelSlice`, a module apart because `Causal.CBG.FromModel` imports
   `Causal.SingularFlat`, which is not of the ETT layer.
 
@@ -23,7 +23,7 @@ the fields of `Causal.CBG`.
 
 * The A2 facts used are causal arc-connectedness, tarentin and the two compact slabs. Nothing is said of a `PreGeometry` without them.
 * `exists_restart_*_of_germ` does not produce the germ `φ`: that is the model's part. The sheaf laws are those of the two structures.
-* The A2 facts on the chronology (push-up, `Z^±`, the `K^±` calculus) are not used here; `Causal.CBG.Corresponding` uses them.
+* Nothing here uses the facts on `≪` and `K^±`, which are fields of `KGeometry`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -208,17 +208,27 @@ theorem slice_past : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [Connecte
   𝔊.toPreGeometry.slice_past_of_facts 𝔊.causallyArcConnected 𝔊.tarentin 𝔊.isCompact_Jplus_inter_Jminus
     𝔊.isCompact_Jminus_inter_Jplus
 
-/-- **Every `Geometry` is a `GermGeometry`**: `toGermGeometry` without its hypothesis `sing₀ = ∅`. -/
-def germGeometry : GermGeometry.{u} where
-  toGeometry := 𝔊
-  germExt_future := 𝔊.germExt_future
-  germExt_past := 𝔊.germExt_past
-  slice_future := 𝔊.slice_future
-  slice_past := 𝔊.slice_past
-
-@[simp] theorem germGeometry_toGeometry : 𝔊.germGeometry.toGeometry = 𝔊 := rfl
-
 end Geometry
+
+namespace KGeometry
+
+variable (𝔊 : KGeometry.{u})
+
+/-- **Every `KGeometry` is a `GermGeometry`**: `toGermGeometry` without its hypothesis `sing₀ = ∅`. The four facts hold over every
+`Geometry` (`Geometry.germExt_future`, `Geometry.germExt_past`, `Geometry.slice_future`, `Geometry.slice_past`). -/
+def germGeometry : GermGeometry.{u} where
+  toKGeometry := 𝔊
+  germExt_future := 𝔊.toGeometry.germExt_future
+  germExt_past := 𝔊.toGeometry.germExt_past
+  slice_future := 𝔊.toGeometry.slice_future
+  slice_past := 𝔊.toGeometry.slice_past
+
+@[simp] theorem germGeometry_toKGeometry : 𝔊.germGeometry.toKGeometry = 𝔊 := rfl
+
+end KGeometry
+
+/-- The former name of `KGeometry.germGeometry`. -/
+alias Geometry.germGeometry := KGeometry.germGeometry
 
 end CBG
 

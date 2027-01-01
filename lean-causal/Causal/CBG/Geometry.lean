@@ -1,7 +1,7 @@
 import Causal.SubExtension
 import Causal.CompactCauchy
 import Causal.PushoutCausal
-import Causal.CBG.SingularPast
+import Causal.CorrespondingMargin
 import Causal.GXStructure
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
@@ -65,12 +65,12 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
 | Liouville on the regular part (`prop:GX_liouville`) | ⚠ added: `LocalModel.localUnique_reg` (B2 on a fully regular component, values in a fully regular component) + `regularChart` — not a thesis definition; true for gx's `𝕄 ⊕ Σ_α 𝔼_α` and for `Minkowski d` |
 | manifolds Hausdorff, connected (`these.tex:1357`, `5729`) | ✓ `Dev` carriers `T2Space`, `ConnectedSpace`; ⚠ weakened: `glue` asks a structure on a glued space that is `T2Space` and `PreconnectedSpace`, not on every one. Time orientations do not glue on a non-Hausdorff space: with one global continuous timelike field in the structure, and morphisms that keep the cones only, two Minkowski planes glued along small discs `D_k → 0` by boosts of rapidity `k` carry no such field. A Hausdorff connected glued manifold of finite dimension with a C² Lorentzian metric is second countable (Geroch), and there a partition of unity gives the field. The field asking less, `cbg` covers more geometries |
 | second countable (`these.tex:1357`, `rem:CBG_manquant` (i)) | ✓ carried (gx review C2): `Dev` carriers `SecondCountableTopology`; the A2/B3 fields assume it, and so does the restart (`restart_*`: `M` and `N`); ⚠ added obligation `secondCountable_of_cauchy` (GH + SC Cauchy surface ⇒ SC), for `M̄` (package 10) |
-| the causal facts of `𝔼≥0`-manifolds (`defi:causal_E0`, `ETT.tex:1344`; `prop:K_calcul`, `prop:K_densite_sing`) | ⚠ weakened (DEC-197, DEC-311): Level A asks **only the consequences the CBG proofs consume**, each its own A2 field (`causallyArcConnected`, `tarentin`, `pushUp`, `stronglyTarentinFuture`, `stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense`), on globally hyperbolic `M`; the bundle `SingularFlatAxioms` (corrected, DEC-64: `Iplus_of_lt`) is not a hypothesis of CBG, it is Level B's field B3, from which `CBG/FromModel` derives them |
+| the causal facts of `𝔼≥0`-manifolds (`defi:causal_E0`, `ETT.tex:1344`; `prop:K_calcul`, `prop:K_densite_sing`) | ⚠ weakened (DEC-197, DEC-311, and the author's decision of 2027-01-01): Level A asks **only consequences which speak of `≤`**, each its own A2 field (`causallyArcConnected`, `tarentin`, `futureOpen`, `pastOpen`, the two slabs), on globally hyperbolic `M`. The facts on `≪`, on `K^±` and on `sing_α` are the fields of `KGeometry` (`Causal.CBG.KGeometry`), which extends `Geometry`; the bundle `SingularFlatAxioms` (corrected, DEC-64: `Iplus_of_lt`) is Level B's field B3, from which `CBG/FromModel` derives them |
 | curves extend | ✓ no field (DEC-190): a theorem on T1, second countable spaces, `Causality.curvesExtend_of_t1_secondCountable` (`Causal.CurvesExtendSecondCountable`), used directly by the CBG proofs; the A2 and B3 fields `curvesExtend` are removed |
 | `M₀` globally hyperbolic (`theo:CBG`, `ETT.tex:1885`; `theo:Cauchy_ext`, `these.tex:6288`) | ⚠ strengthened: `cbg` (stated and proved in `CBG/Maximal`) also assumes a Cauchy surface `S` (the library's `GloballyHyperbolic`, `Causal/Properties.lean:144`, is causal + compact diamonds and gives none; without one no `Dev` exists); recoverable at the singular flat instance via `theo:geroch_sing` (`ETT.tex:1771`, DEC-18), never for an abstract `Geometry` |
 | Sbierski Thm 3.6 (a strictly larger CGHD, from a corresponding point with (3.10); `prop:Cauchy_non_max`, `ETT.tex:2178`) | ⚠ asked: the fields `restart_future`/`restart_past`, at one point with (3.10); `MapClusterPt q (𝓝[U] p) ψ` is Def 3.5. Lemma 3.8 (the former A3, `germExt_*`) and the slice (the former A4, `slice_*`) are not asked: Lemma 3.8 for the structure morphisms is a theorem (`CGHDData.exists_germ`, `CBG/Corresponding`), the slice is one where `sing₀ = ∅` (`CBG/GermGeometry`) |
 | "maximal" | DEC-59: `Dev.IsUniversal` (Sbierski); `Dev.IsETTMaximal` the ETT form, equivalent given `cbg` (`CBG/Maximal`) |
-| Sbierski Lemma 3.3 (`ψ` injective; « time function » on each GHD) | ✓ round 2 (1): `Geometry.timeFunction` (A2), `LocalModel.timeFunction` (B3): every GH admissible spacetime has a continuous function strictly increasing along `≤` (the body of `Causality.HasTimeFunction`, `Causal.CurvesExtend`); discharges the `hT` of `Pgcd`, `NoCorresponding`, `Ppcm` and `Geometry.HasTimeFunctions` of `Maximal` |
+| Sbierski Lemma 3.3 (`ψ` injective; « time function » on each GHD) | ✓ no field: the theorem `Geometry.timeFunction`, from `tarentin` (`Causality.GloballyHyperbolic.hasTimeFunction`): every GH admissible spacetime has a continuous function strictly increasing along `≤` (the body of `Causality.HasTimeFunction`, `Causal.CurvesExtend`); discharges the `hT` of `Pgcd`, `NoCorresponding`, `Ppcm` and `Geometry.HasTimeFunctions` of `Maximal`. `LocalModel.timeFunction` (B3) is a field of the local models |
 | `cor:model_corresponding` (`ETT.tex:2158`), type of corresponding points | ⚠ added, read on `Y` (round 4 (3), gx-agreed): `LocalModel.typeAgreement`, at non-BTZ `y₀`, for pieces containing a chronological diamond with tip `y₀` |
 | B4 slices (Sbierski (3.12), Lemma 3.11) | ⚠ replaced (round 4 (2), gx-agreed): cone-slice forms `coneSliceFuture` (off `sing₀`), `coneSlicePast` (everywhere); the level-set B4 is deleted |
 | model Hausdorff; singular loci closed | ✓ round 4 (1), (4): `[t2Y : T2Space Y]`, `isOpen_regY`; `dense_regY` (added by the round-4 author, accepted by gx 2026-11-02) |
@@ -85,13 +85,10 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
   (`Dev`, `Dev.IsMorphism`, `Dev.IsUniversal`, `Dev.IsETTMaximal`, `Dev.self`) and the facts that
   need no `cbg`: `Dev.IsUniversal.unique`, `Dev.IsUniversal.isETTMaximal`,
   `Dev.IsETTMaximal.isUniversal`, proved outright. The file is sorry-free.
-* **Interface round 2 (design §6, gx 2026-11-01), applied.** (1) `Geometry.timeFunction` and its
-  Level-B counterpart `LocalModel.timeFunction`: GH admissible (T2, connected, SC) ⇒ a continuous
-  `T` strictly increasing along `≤`. Stated with the body of `Causality.HasTimeFunction` written
-  out, because that definition lived in `CBG/Pgcd`, downstream (it is in `Causal.CurvesExtend`, upstream,
-  since T-abs-hoist-time-function); the two are definitionally equal,
-  so `𝔊.timeFunction s hGH` is a `(𝔊.causality s).HasTimeFunction` and
-  `fun s hGH => 𝔊.timeFunction s hGH` a `𝔊.HasTimeFunctions` (`CBG/Maximal`) as they stand.
+* **Interface round 2 (design §6, gx 2026-11-01), applied.** (1) A time function on every GH admissible spacetime (T2, connected, SC).
+  It was a field `timeFunction`; since 2027-01-01 it is the theorem `Geometry.timeFunction`, with the same statement, so
+  `𝔊.timeFunction s hGH` is a `(𝔊.causality s).HasTimeFunction` and
+  `fun s hGH => 𝔊.timeFunction s hGH` a `𝔊.HasTimeFunctions` (`CBG/Maximal`). `LocalModel.timeFunction` is still a field.
   (2) `LocalModel.localUnique_sing_adherent`, the past-side B2 step in gx's form. **Finding
   (round 2; resolved by round 3, next bullet)
   (from `CBG/FromModel`'s `BTZAxioms.exists_le_inter_Iminus_subset`)**: at a BTZ point
@@ -147,19 +144,20 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
 * **`glue` is asked of Hausdorff, preconnected `Z` only** (T-abs-cbg-glue-hausdorff; checklist).
   Its two uses prove both facts before the structure: `exists_ppcmStr`, `exists_maxStr`.
 * `Dev` carriers are types (open subsets as subtypes, `restrict`): a development is an object.
-* **A2 since T-abs-hoist-cbg-geometry (DEC-197, DEC-311, DEC-190).** The former A2 fields
-  `singularFlatAxioms` and `curvesExtend` are gone; the module imports no model. gx review, applied:
-  C1 is Level B's (B3 asks the corrected bundle, DEC-64); C2: second countability a hypothesis, and
+* **A2 since 2027-01-01: one relation.** The author decided that the theory is rebuilt on `≤` alone. The former fields `pushUp`,
+  `stronglyTarentinFuture`, `stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense`, and `sing`, `isMor_sing`, are in `KGeometry`.
+  The proof of `cbg` used them only through the density and the monotony of `K^±`; `futureOpen` and `pastOpen` replace them, and the past
+  with a margin (`Causal.Margin`) replaces `K⁻` (`Causal.CorrespondingMargin`). They are weaker: `KGeometry` derives them from the former
+  fields, and `Causal.CBG.EventsGeometry` has geometries whose `≪` is empty. `≪` is still in two definitions, `IsEMorphismOn` and
+  `CausallyArcConnected`.
+  The former A2 fields `singularFlatAxioms` and `curvesExtend` are gone (DEC-197, DEC-311, DEC-190); the module imports no model. gx
+  review, applied: C1 is Level B's (B3 asks the corrected bundle, DEC-64); C2: second countability a hypothesis, and
   the field `secondCountable_of_cauchy`; C4: `localUnique_sing` kept strong.
-  Consumers: `CBG/Pgcd` (`causallyArcConnected`), `CBG/Corresponding` (all eight, through
-  `kSide_future`/`kSide_past`), `CBG/NoCorresponding` (the monotony of `K^±`, Lemma 3.11),
-  `CBG/Ppcm` (`tarentin`, density of `K^±`), `CBG/ETTSubExtension` (`causallyArcConnected`),
-  `CBG/ETTSection4` (Geroch's Cauchy surface). The monotony of `K^±` and the density of `K⁺` are
-  derived there (`Geometry.K_monotone`, `Geometry.K_dense`, `CBG/Corresponding`), not asked.
-  The A2 fields are **not independent** (`CBG/SingularPast`): each of `tarentin` and `kPastDense`
-  follows from the other and the remaining ones (`Causality.tarentin_of_KPastDenseOn`,
-  `KPastDenseOn.of_tarentin`), and `timeFunction` from `tarentin`
-  (`Causality.GloballyHyperbolic.hasTimeFunction`). They are kept, being what the proofs consume.
+  Consumers: `CBG/Pgcd` (`causallyArcConnected`), `CBG/Corresponding` (all, through `marginSide_future`/`marginSide_past`),
+  `CBG/Ppcm` (`tarentin`, the two slabs), `CBG/ETTSubExtension` (`causallyArcConnected`).
+  The A2 fields are **not independent**: the two slabs follow from the others, and this is their default value
+  (`Causality.GloballyHyperbolic.isCompact_Jplus_inter_Jminus`, `Causal.CorrespondingMargin`). The short list (`Causal.CBG.ShortGeometry`)
+  does not have them.
 * **Size bound (§3.6) consistency**: every `Dev` carrier is SC and T2, hence T0 and of cardinality
   `≤ 𝔠`, so it embeds in `Set ℕ` as the design's `SmallDev` needs; the glued `M̄` re-enters `Dev`
   by `secondCountable_of_cauchy` (its Cauchy surface is the image of `M₀`'s, SC as a subspace of
@@ -211,7 +209,9 @@ structure PreGeometry where
     Str M → Str N → Opens M → (M → N) → Prop
 
 /-- **Level A: what the CBG proof consumes** (design §2). Each field is justified, in its
-docstring, by its use in the design's §3. -/
+docstring, by its use in the design's §3. The fields on the causalities (A2) speak of `≤` only; `≪` enters by the definitions of an
+abstract morphism and of causal arc-connectedness, and no step of the proof uses it. The facts on `≪`, on `K^±` and on the singular
+loci are in `KGeometry` (`Causal.CBG.KGeometry`). -/
 structure Geometry extends PreGeometry.{u} where
   /-- Sheaf law, restriction. §3.3 (candidates restricted to overlaps). -/
   isMor_mono : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] {s : Str M}
@@ -274,12 +274,6 @@ structure Geometry extends PreGeometry.{u} where
   (`not_isRigidFor_branchingLine`). §3.1 (Cor 3.2), §3.3, §3.7 (cocycle, uniqueness). -/
   rigid : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] [T2Space N] (s : Str M)
     (t : Str N), IsRigidFor (IsMor s t)
-  /-- The singular loci `sing_α`. §3.4 (`lem:corresponding_K`, BTZ points). -/
-  sing : ∀ {M : Type u} [TopologicalSpace M], Str M → ℝ → Set M
-  /-- Morphisms preserve the type of a point (`cor:model_corresponding`). §3.4. -/
-  isMor_sing : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] {s : Str M}
-    {t : Str N} {W : Opens M} {f : M → N}, IsMor s t W f → ∀ {x : M}, x ∈ W → ∀ {α : ℝ},
-    0 ≤ α → (x ∈ sing s α ↔ f x ∈ sing t α)
   /-- **A2, causal arc-connectedness** (`cor:massA_cac`). Each A2 fact is asked of a **globally
   hyperbolic** admissible `M` (T2, connected, second countable), its only use. §3.1–§3.6. -/
   causallyArcConnected : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
@@ -289,51 +283,30 @@ structure Geometry extends PreGeometry.{u} where
   tarentin : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
     (causality s).Tarentin
-  /-- **A2, push-up** (`cor:pushup_sing`). §3.4 (the `K^±`-calculus). -/
-  pushUp : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+  /-- **A2, the futures of the open sets are open** (`def:causally_open_spacetime_open` at `U = M`, future half). So the past with a
+  margin, `{z | J⁺(z) is a neighbourhood of x}`, is dense in `J⁻(x)` and grows along `≤`. §3.4 (Lemma 3.9). -/
+  futureOpen : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    (causality s).PushUp
-  /-- **A2**, `Z⁺ = M` (`rem:btz_pas_tarentin`). §3.4 (`K⁺ = I⁺`; Lemma 3.11). -/
-  stronglyTarentinFuture : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    (causality s).FutureOpen
+  /-- **A2, the pasts of the open sets are open** (past half; no time reversal). §3.4. -/
+  pastOpen : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    (causality s).StronglyTarentinFuture
-  /-- **A2**, `Z⁻ ⊇ M ∖ sing₀` (`rem:btz_pas_tarentin`). §3.4 (`K⁻ = I⁻` off `sing₀`). -/
-  stronglyTarentinPast : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    (causality s).StronglyTarentinPastOff (sing s 0)
-  /-- **A2**, `I⁻(p) = ∅` on `sing₀` (`defi:causal_E0`). §3.4 (`lem:corresponding_K`). -/
-  chronalPastEmpty : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    (causality s).ChronalPastEmptyOn (sing s 0)
-  /-- **A2**, `K⁻(p) = J⁻(p) ∖ {p}` on `sing₀` (`prop:K_calcul` (c)). §3.4. -/
-  kPast : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    (causality s).KPastOn (sing s 0)
-  /-- **A2**, `sing₀ ∩ J⁻(x) ⊆ closure K⁻(x)` (`prop:K_densite_sing`). §3.4, §3.5. -/
-  kPastDense : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    (causality s).KPastDenseOn (sing s 0)
-  /-- **A2, a time function on every globally hyperbolic admissible spacetime** (design §6, round 2
-  (1), gx 2026-11-01): a continuous `T : M → ℝ` strictly increasing along `≤`, the body of
-  `Causality.HasTimeFunction` (`Causal.CurvesExtend`), definitionally: `𝔊.timeFunction s hGH` is a
-  `(𝔊.causality s).HasTimeFunction`. Weaker than `Causality.IsTimeFunction`. §3.2 (Sbierski Lemma
-  3.3, `IsCGHD.injOn`), hence §3.3, §3.5, §3.7. Derived from `LocalModel.timeFunction` at Level B.
-  Implied by `tarentin` (`Causality.GloballyHyperbolic.hasTimeFunction`, `LevinTimeFunction`). -/
-  timeFunction : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    ∃ T : M → ℝ, Continuous T ∧ ∀ x y, (causality s).le ⊤ x y → x ≠ y → T x < T y
-  /-- **A2**: `J⁺(Σ) ∩ J⁻(p)` compact (R1). §3.4 (Lemmas 3.9, 3.11). -/
+    (causality s).PastOpen
+  /-- **A2**: `J⁺(Σ) ∩ J⁻(p)` compact (R1). §3.4 (Lemmas 3.9, 3.11). It follows from the fields above, and this is its default value:
+  a model need not prove it. -/
   isCompact_Jplus_inter_Jminus : ∀ {M : Type u} [TopologicalSpace M] [T2Space M]
     [ConnectedSpace M] [SecondCountableTopology M] (s : Str M),
     (causality s).GloballyHyperbolic → ∀ S : Set M,
     (causality s).IsCauchySurface S → ∀ p : M,
-      IsCompact ((causality s).Jplus ⊤ S ∩ (causality s).Jminus ⊤ {p})
-  /-- **A2**, time-reversed form (no duality). §3.4. -/
+      IsCompact ((causality s).Jplus ⊤ S ∩ (causality s).Jminus ⊤ {p}) :=
+    fun s hG _ hS p => hG.isCompact_Jplus_inter_Jminus (tarentin s hG) (causallyArcConnected s hG) (pastOpen s hG) hS p
+  /-- **A2**, time-reversed form (no duality), with a default value too. §3.4. -/
   isCompact_Jminus_inter_Jplus : ∀ {M : Type u} [TopologicalSpace M] [T2Space M]
     [ConnectedSpace M] [SecondCountableTopology M] (s : Str M),
     (causality s).GloballyHyperbolic → ∀ S : Set M,
     (causality s).IsCauchySurface S → ∀ p : M,
-      IsCompact ((causality s).Jminus ⊤ S ∩ (causality s).Jplus ⊤ {p})
+      IsCompact ((causality s).Jminus ⊤ S ∩ (causality s).Jplus ⊤ {p}) :=
+    fun s hG _ hS p => hG.isCompact_Jminus_inter_Jplus (tarentin s hG) (causallyArcConnected s hG) (futureOpen s hG) hS p
   /-- **A2, second countability from a Cauchy surface** (gx review C2): a globally hyperbolic
   admissible spacetime with a second-countable Cauchy surface is second countable (gx discharges
   it by the splitting `M ≅ S × ℝ`, `IsCausalFlow.exists_isCauchySplitting` / `geroch_sing_split`).
@@ -411,6 +384,14 @@ variable (𝔊 : Geometry.{u}) {M N : Type u} [TopologicalSpace M] [TopologicalS
 theorem isMor_val (s : 𝔊.Str M) (W : Opens M) :
     𝔊.IsMor (𝔊.restrict s W) s ⊤ (Subtype.val : W → M) :=
   (𝔊.isMor_corestrict_iff s W (𝔊.restrict s W) ⊤ id).1 (𝔊.isMor_id _ ⊤)
+
+/-- **A time function on every globally hyperbolic admissible spacetime**: a continuous `T : M → ℝ` strictly increasing along `≤`, the
+body of `Causality.HasTimeFunction` (`Causal.CurvesExtend`). It follows from `tarentin` (`Causal.LevinTimeFunction`). §3.2 (Sbierski Lemma
+3.3, `IsCGHD.injOn`), hence §3.3, §3.5, §3.7. Weaker than `Causality.IsTimeFunction`. -/
+theorem timeFunction {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] (s : 𝔊.Str M)
+    (hG : (𝔊.causality s).GloballyHyperbolic) :
+    ∃ T : M → ℝ, Continuous T ∧ ∀ x y, (𝔊.causality s).le ⊤ x y → x ≠ y → T x < T y :=
+  hG.hasTimeFunction (𝔊.tarentin s hG)
 
 /-- A morphism on `W` is a morphism on the open subset `W` seen as a space. -/
 theorem IsMor.restrict {s : 𝔊.Str M} {t : 𝔊.Str N} {W : Opens M} {f : M → N}

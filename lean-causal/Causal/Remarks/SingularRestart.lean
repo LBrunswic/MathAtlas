@@ -15,7 +15,7 @@ Proved here is the enlargement at such a `p ∈ ∂U`, in the form of Sbierski 1
 is contained strictly in a globally hyperbolic `U'` with the Cauchy surface `S`, and `ψ` extends to a morphism of `U'`. That `U'` is
 again a common sub-extension, that is that this morphism is a Cauchy embedding in `N`, is not said here.
 
-* **`massStr_geometry`**: the `Causal.CBG.Geometry` of all `E_{≥0}`-manifolds, with no hypothesis.
+* **`massStr_geometry`**: the `Causal.CBG.KGeometry` of all `E_{≥0}`-manifolds, with no hypothesis.
 * **`massStr_restart_future`**, **`massStr_restart_past`**: the fields `restart_future`, `restart_past` of
   `Causal.CBG.Geometry` for `massPreGeometry`, that is `RestartFuture` and `RestartPast` of `Causal.Remarks.SingularPreGeometry`,
   with no hypothesis left; at a regular, a massive or a BTZ point.
@@ -231,8 +231,8 @@ theorem massStr_restart_past : RestartPast.{u} := by
   obtain ⟨U', ψ', -, h1⟩ := exists_restart_past h hinj hG hG' hSU hS hSU' hS' hSV hp hsp hq
   exact ⟨U', ψ', h1⟩
 
-/-- **The `E_{≥0}`-structures are a `Causal.CBG.Geometry`**: `massGeometry` with its two restarts proved. -/
-noncomputable def massStr_geometry : CBG.Geometry.{u} := massGeometry massStr_restart_future massStr_restart_past
+/-- **The `E_{≥0}`-structures are a `Causal.CBG.KGeometry`**, so a `Causal.CBG.Geometry`: `massGeometry` with its two restarts proved. -/
+noncomputable def massStr_geometry : CBG.KGeometry.{u} := massGeometry massStr_restart_future massStr_restart_past
 
 end SingularRestart
 

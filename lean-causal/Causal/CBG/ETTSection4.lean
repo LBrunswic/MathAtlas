@@ -9,7 +9,8 @@ Target `T-ett-cbg-anchor` (2026-11-20). Bridges the sorry-free CBG development (
 `docs/CBG-DESIGN.md`) to ETT §4 in the paper's own setting: two Cauchy extensions `M₁`, `M₂` of
 `M₀`, a common sub-extension `N` (`CommonSubDev`, `j₁ = b`, `j₂ = c`), `f = j₂ ∘ j₁⁻¹`, and the
 **literal** `C` (pairs with non-separated images in `(M₁ ⊔ M₂)/N`, `Gluing.C b c`). **No label is
-marked**: everything holds over an abstract `Geometry` (DEC-60). The `E_{≥0}`-manifolds are one
+marked**: everything holds over an abstract `Geometry` (DEC-60); `ett_corresponding_K`, `_past`, `ett_model_corresponding` and
+`theo_CBG_of_modelMeasures`, which speak of `K^±`, of `sing_α` or of the model measures, hold over a `KGeometry`. The `E_{≥0}`-manifolds are one
 (`Causal.SingularRestart.massStr_geometry`); the rows are stated on them, and marked, in `Causal.Remarks.SingularCBG` and `Causal.Remarks.SingularCBGRows`. Cited, unmarked:
 `theo:CBG` — `ETT.tex:1884`, `rem:CBG_analytique` — `ETT.tex:1903`, `prop:ppcm_Cauchy` —
 `ETT.tex:1994`, `lem:corresponding_K` — `ETT.tex:2100`, `cor:ext_continue` — `ETT.tex:2144`,
@@ -61,7 +62,7 @@ marked**: everything holds over an abstract `Geometry` (DEC-60). The `E_{≥0}`-
   `restart_*` (Sbierski Thm 3.6 at one point with (3.10); Lemma 3.8 for the morphisms follows, `CGHDData.exists_germ`),
   derived from germs and slices off the BTZ locus by `Geometry.ofLocalModelOfBTZ` and everywhere for the regular flat
   model (`flat_cbg`); proved at every point, BTZ included, for the `E_{≥0}`-manifolds, by another way
-  (`Causal.Remarks.SingularRestart`). `lem:corresponding_K` uses A2 only.
+  (`Causal.Remarks.SingularRestart`). `lem:corresponding_K` uses the fields of a `KGeometry`, without the restarts.
 * `prop:C_connexe`'s closedness is immediate for the literal `C` (the closure of the graph).
 * `prop:Cauchy_point_min` printed is true but empty (`ett_cauchy_point_min_literal`); the printed
   `prop:Cauchy_non_max` is false (`ett_cauchy_non_max_literal_false`, inhabited by `_flat`).
@@ -160,10 +161,10 @@ theorem theo_CBG [T2Space M₀] [ConnectedSpace M₀] [SecondCountableTopology M
 
 /-- **`theo:geroch_sing` (i)⇒(iii) over a geometry**: a globally hyperbolic admissible spacetime with
 the model measures has a Cauchy surface. As `SingularFlatAxioms.geroch_sing_i_imp_iii`, from the A2
-fields alone (DEC-311): the measures glue by `Geometry.K_monotone`, `J^±(p) ≠ {p}` by
+fields of a `KGeometry` alone (DEC-311): the measures glue by `KGeometry.K_monotone`, `J^±(p) ≠ {p}` by
 `Causal.CBG.SingularPast`. A one-point space, which the bundle excludes (`noIsolated`), is its own
 Cauchy surface. -/
-theorem Geometry.exists_isCauchySurface_of_modelMeasures (𝔊 : Geometry.{u}) {M : Type u}
+theorem KGeometry.exists_isCauchySurface_of_modelMeasures (𝔊 : KGeometry.{u}) {M : Type u}
     [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M]
     [MeasurableSpace M] [BorelSpace M] (s : 𝔊.Str M) (hGH : (𝔊.causality s).GloballyHyperbolic)
     (hM : (𝔊.causality s).ModelMeasures) : ∃ S : Set M, (𝔊.causality s).IsCauchySurface S := by
@@ -180,11 +181,14 @@ theorem Geometry.exists_isCauchySurface_of_modelMeasures (𝔊 : Geometry.{u}) {
       ((𝔊.kPastDense s hGH).Jminus_ne_singleton (𝔊.stronglyTarentinPast s hGH) (𝔊.kPast s hGH))
       (𝔊.stronglyTarentinFuture s hGH).Jplus_ne_singleton hGH⟩
 
+/-- The former name of `KGeometry.exists_isCauchySurface_of_modelMeasures`. -/
+alias Geometry.exists_isCauchySurface_of_modelMeasures := KGeometry.exists_isCauchySurface_of_modelMeasures
+
 /-- **`theo:CBG` from global hyperbolicity alone, given the model measures** (the named hypothesis
 `ModelMeasures` of `prop:mesure_admissible` / `theo:geroch_sing`, kb/0012): the Cauchy surface is
-produced by `theo:geroch_sing` (i)⇒(iii), from the A2 fields
-(`Geometry.exists_isCauchySurface_of_modelMeasures`). -/
-theorem theo_CBG_of_modelMeasures [T2Space M₀] [ConnectedSpace M₀] [SecondCountableTopology M₀]
+produced by `theo:geroch_sing` (i)⇒(iii), from the fields of a `KGeometry`
+(`KGeometry.exists_isCauchySurface_of_modelMeasures`). -/
+theorem theo_CBG_of_modelMeasures {𝔊 : KGeometry.{u}} [T2Space M₀] [ConnectedSpace M₀] [SecondCountableTopology M₀]
     [MeasurableSpace M₀] [BorelSpace M₀] (s₀ : 𝔊.Str M₀)
     (hGH : (𝔊.causality s₀).GloballyHyperbolic) (hM : (𝔊.causality s₀).ModelMeasures) :
     ∃ Mbar : Dev 𝔊.toPreGeometry s₀, Mbar.IsCEMaximal ∧ Mbar.IsUniversal ∧
@@ -316,6 +320,12 @@ section Lemmas
 variable {𝔊 : Geometry.{u}} {M₀ : Type u} [TopologicalSpace M₀] {s₀ : 𝔊.Str M₀}
   {N₁ N₂ : Dev 𝔊.toPreGeometry s₀} [Nonempty M₀]
 
+/-! The statements on `K^±` and on the singular loci are over a `KGeometry`. -/
+
+section K
+
+variable {𝔊 : KGeometry.{u}} {s₀ : 𝔊.Str M₀} {N₁ N₂ : Dev 𝔊.toPreGeometry s₀}
+
 /-- **`lem:corresponding_K` in ETT's words** (`ETT.tex:2100–2107`): `Σ₀` a Cauchy surface of `M₀`,
 `Σᵢ = ιᵢ(Σ₀)`; for `p ∈ ∂j₁(N) ∩ J⁺(Σ₁)` and `q ∈ ∂j₂(N) ∩ J⁺(Σ₂)`, `(p, q) ∈ C` (literal) iff
 `f` induces a bijection `K⁻(p) ∩ J⁺(Σ₁) → K⁻(q) ∩ J⁺(Σ₂)`. -/
@@ -355,6 +365,21 @@ theorem ett_corresponding_K_past (X : CommonSubDev N₁ N₂) {S : Set M₀}
   rw [X.mem_C_iff, X.coe_U]
   exact this
 
+/-- **`cor:model_corresponding` in ETT's words** (`ETT.tex:2159–2160`): a point `p ∈ ∂j₁(N)` has
+at most one corresponding point, and corresponding points have the same type `sing_α`, `α ≥ 0`. -/
+theorem ett_model_corresponding (X : CommonSubDev N₁ N₂) {p : N₁.carrier}
+    (hp : p ∈ frontier (range X.b)) :
+    (∀ q q' : N₂.carrier, (p, q) ∈ Gluing.C X.b X.c → (p, q') ∈ Gluing.C X.b X.c → q = q') ∧
+      ∀ q : N₂.carrier, (p, q) ∈ Gluing.C X.b X.c → ∀ α : ℝ, 0 ≤ α →
+        (p ∈ 𝔊.sing N₁.str α ↔ q ∈ 𝔊.sing N₂.str α) := by
+  obtain ⟨S, hS, -⟩ := N₁.isCauchyEmbedding.exists_cauchy
+  have h := X.cghdData hS
+  have hp' : p ∈ frontier (X.U : Set N₁.carrier) := by rwa [X.coe_U]
+  exact ⟨fun q q' hq hq' => h.eq_of_corresponds hp' (X.mem_C_iff.1 hq) (X.mem_C_iff.1 hq'),
+    fun q hq α hα => h.mem_sing_iff hp' (X.mem_C_iff.1 hq) hα⟩
+
+end K
+
 /-- **`cor:ext_continue` in ETT's words** (`ETT.tex:2144–2145`): for every `(p, q) ∈ C`
 (literal, graph pairs included), `f` extended by `f(p) = q` is continuous at `p` on
 `j₁(N) ∪ {p}`. -/
@@ -377,19 +402,6 @@ theorem ett_ext_germ (X : CommonSubDev N₁ N₂) {p : N₁.carrier} {q : N₂.c
   refine ⟨O, φ, hpO, hφ, hφp, fun x hx => heq ?_⟩
   rw [Opens.coe_inf, X.coe_U]
   exact hx
-
-/-- **`cor:model_corresponding` in ETT's words** (`ETT.tex:2159–2160`): a point `p ∈ ∂j₁(N)` has
-at most one corresponding point, and corresponding points have the same type `sing_α`, `α ≥ 0`. -/
-theorem ett_model_corresponding (X : CommonSubDev N₁ N₂) {p : N₁.carrier}
-    (hp : p ∈ frontier (range X.b)) :
-    (∀ q q' : N₂.carrier, (p, q) ∈ Gluing.C X.b X.c → (p, q') ∈ Gluing.C X.b X.c → q = q') ∧
-      ∀ q : N₂.carrier, (p, q) ∈ Gluing.C X.b X.c → ∀ α : ℝ, 0 ≤ α →
-        (p ∈ 𝔊.sing N₁.str α ↔ q ∈ 𝔊.sing N₂.str α) := by
-  obtain ⟨S, hS, -⟩ := N₁.isCauchyEmbedding.exists_cauchy
-  have h := X.cghdData hS
-  have hp' : p ∈ frontier (X.U : Set N₁.carrier) := by rwa [X.coe_U]
-  exact ⟨fun q q' hq hq' => h.eq_of_corresponds hp' (X.mem_C_iff.1 hq) (X.mem_C_iff.1 hq'),
-    fun q hq α hα => h.mem_sing_iff hp' (X.mem_C_iff.1 hq) hα⟩
 
 /-- **`prop:C_connexe` in ETT's words** (`ETT.tex:2241–2242`): `C₁ = {p ∈ ∂j₁(N) | ∃ q, (p,q) ∈ C}`
 is open in `∂j₁(N)`, and `C ∩ (∂j₁(N) × ∂j₂(N))` is closed (in `M₁ × M₂`, hence in

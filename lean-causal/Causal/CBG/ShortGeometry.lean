@@ -1,5 +1,5 @@
 import Causal.CBG.CausalConvex
-import Causal.CBG.Geometry
+import Causal.CBG.KGeometry
 import Causal.CauchySliceCausal
 import Causal.CurvesExtendSecondCountable
 import Causal.LevinTimeFunction
@@ -9,8 +9,8 @@ import Causal.LevinTimeFunction
 
 Target `T-abs-extend-one-end`, second part (layer 1: no model). There is no paper label behind it, so
 **no label is marked**. It is Definition `def:geometry` of the lecture notes `lectures/ett`
-(Chapter 5), with `def:common-part`, `def:rigid` and `def:restart`, against
-`Causal.CBG.Geometry`:
+(`09-maximal.tex`), with `def:common-part`, `def:rigid` and `def:restart`, against
+`Causal.CBG.Geometry`. The author decided on 2027-01-01 that the condition (3) speaks of `≤` only. In this form:
 
 > A geometry is a class of spaces with a structure, each of them having a causality, and of maps
 > $f:W\to N$, called morphisms, where $W$ is an open set of a space of the class and $N$ a space of
@@ -23,10 +23,7 @@ Target `T-abs-extend-one-end`, second part (layer 1: no model). There is no pape
 > structures, such that the identity of each intersection is a morphism from one structure to the
 > other, then it has a structure which induces them.
 > (3) (causality) Let $M$ be a connected, globally hyperbolic topological spacetime of the class. It is
-> tarentin and arc-connected, and has the push-up property. Each $x\in M$ is a limit of points of
-> $I^+(x)$. It is also a limit of points of $I^-(x)$, or it satisfies $I^-(x)=\varnothing$ and
-> $K^-(x)=J^-(x)\setminus\{x\}$. For each Cauchy surface $S$, the sets $J^+(S)\cap J^-(x)$ and
-> $J^-(S)\cap J^+(x)$ are compact.
+> tarentin, causally arc-connected and causally open.
 > (4) (size) A connected Hausdorff space of the class which is globally hyperbolic, and which has a
 > Cauchy surface with a countable basis, has a countable basis.
 
@@ -42,7 +39,11 @@ Target `T-abs-extend-one-end`, second part (layer 1: no model). There is no pape
   `restartPast_ofGeometry`, hence **`ShortGeometry.exists_geometry_iff`**: the two lists are
   equivalent. `ShortGeometry.ofGeometry_toGeometry`: the way back gives the same short geometry. The short
   list has the models of `Geometry`: flat spacetimes, and flat spacetimes with particles
-  (`Causal.Model.ShortGeometry`).
+  (`Causal.Model.ShortGeometry`). `ShortGeometry.ofKGeometry`: a `KGeometry` satisfies the short list.
+* **`KGeometry.exists_kGeometry_iff`**: a `Geometry` comes from a `KGeometry` if and only if its globally hyperbolic spacetimes have
+  the push-up property and, for each `x`, `x ∈ closure I⁺(x)`, and `x ∈ closure I⁻(x)` or (`I⁻(x) = ∅` and
+  `K⁻(x) = J⁻(x) ∖ {x}`). These conditions were in the list (3) before 2027-01-01. They are not consequences of the new list:
+  `Causal.CBG.EventsGeometry`.
 
 ## The fields of `Geometry` which the short list does not have
 
@@ -51,10 +52,7 @@ Target `T-abs-extend-one-end`, second part (layer 1: no model). There is no pape
 | `absolutelyMinimalOn` | the gluing axiom of `Causality` (`Causality.absolutelyMinimalOn`) |
 | `isMor_corestrict_iff` | the inclusion is a morphism, and so is its inverse |
 | `glue`, along open embeddings | `glue` along open subsets, and transport |
-| `sing`, `isMor_sing` | `sing₀` = the points whose chronological past is empty near them (`Causality.locPastEmpty`), a local condition; `sing_α = ∅` for `α ≠ 0` |
-| `stronglyTarentinFuture`, `stronglyTarentinPast`, `chronalPastEmpty`, `kPast` | the conditions (3) on `I⁺(x)`, `I⁻(x)`, `K⁻(x)`; on a T1 space `sing₀ = {I⁻(x) = ∅}`, by gluing (`mem_locPastEmpty_iff`) |
-| `kPastDense` | `Causality.KPastDenseOn.of_tarentin` |
-| `timeFunction` | `Causality.GloballyHyperbolic.hasTimeFunction` |
+| `isCompact_Jplus_inter_Jminus`, `isCompact_Jminus_inter_Jplus` | the conditions (3) (`Causality.GloballyHyperbolic.isCompact_Jplus_inter_Jminus`, `Causal.CorrespondingMargin`) |
 | `restart_*`: `U`, `f(U)` globally hyperbolic with Cauchy surfaces `S`, `f(S)` | not used, except for the convexity of `U` (`causallyConvexIn_of_isCauchySurfaceOn`) |
 | `restart_*`: `U'` globally hyperbolic with Cauchy surface `S` | `U'` causally convex and contains `S` |
 | `restart_*`: `MapClusterPt` | a sequence, by the countable bases |
@@ -69,6 +67,7 @@ Target `T-abs-extend-one-end`, second part (layer 1: no model). There is no pape
 | (2) the identity of an intersection is a morphism | ✓ a map `O i → O j`, equal to the identity on `O i ∩ O j`; there is none if `O j` is empty and `O i` is not: such a cover is not asked to glue, ⚠ weakened (leave the empty members out) |
 | (2) restricted, transported | ✓ the inclusion, and the homeomorphism, are morphisms; that is all what « restricted » and « transported » say |
 | (3) for connected, Hausdorff, second countable, globally hyperbolic spaces | ✓ |
+| (3) causally open: `J^±_U(V)` open for all open sets `V ⊂ U` of `M` | ⚠ weakened: `U = M` only, `Causality.FutureOpen`, `Causality.PastOpen` (`CausallyOpen.futureOpen`, `CausallyOpen.pastOpen`) |
 | (4) for connected, Hausdorff, globally hyperbolic spaces | ✓ no countable basis assumed |
 | rigidity | ✓ `IsRigidFor`, `N` Hausdorff |
 | a common part; corresponding points by a sequence | ✓ `IsCommonPart`; the sequence |
@@ -76,11 +75,11 @@ Target `T-abs-extend-one-end`, second part (layer 1: no model). There is no pape
 
 ## SCOPE (disclosed)
 
-* `sing` of `toGeometry` is read on the causality. For a model with its own singular loci
-  (`Causal.CBG.LocalModel`) it need not be the `sing` of the model. `cbg` does not mention `sing`; a
-  statement which does (corresponding points have the same type, `Causal.CBG.ETTSection4`) speaks
-  here of `I⁻ = ∅` only.
-* The other way round, `toGeometry (ofGeometry 𝔊 …)` has the pre-geometry of `𝔊` and not its `sing`.
+* `≪` is in the list by two definitions only: a morphism respects it (`IsEMorphismOn`), and causal arc-connectedness has a clause on it.
+  Both are empty if `≪` is empty.
+* The singular loci of `KGeometry.ofGeometry` are read on the causality (`PreGeometry.causalSing`). For a model with its own singular
+  loci (`Causal.CBG.LocalModel`) they need not be the ones of the model; a statement which mentions them (corresponding points have the
+  same type, `Causal.CBG.ETTSection4`) speaks there of `I⁻ = ∅` only.
 * `IsCommonPart` is the `CGHDData` of `Causal.CBG.Corresponding` without global hyperbolicity (asked apart) and
   with « causally convex » in place of what `IsCommonPart.fields` derives from it.
 
@@ -213,32 +212,14 @@ structure ShortGeometry extends PreGeometry.{u} where
   causallyArcConnected : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
     (causality s).CausallyArcConnected
-  /-- (3) It has the push-up property. -/
-  pushUp : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+  /-- (3) The future of an open set is open. -/
+  futureOpen : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    (causality s).PushUp
-  /-- (3) Each point is a limit of points of `I⁺(x)`. -/
-  mem_closure_Iplus : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    (causality s).FutureOpen
+  /-- (3) The past of an open set is open. -/
+  pastOpen : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    ∀ x, x ∈ closure ((causality s).Iplus ⊤ {x})
-  /-- (3) It is also a limit of points of `I⁻(x)`, or `I⁻(x) = ∅` and `K⁻(x) = J⁻(x) ∖ {x}`. -/
-  mem_closure_Iminus_or : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    ∀ x, x ∈ closure ((causality s).Iminus ⊤ {x}) ∨
-      ((causality s).Iminus ⊤ {x} = ∅ ∧
-        (causality s).Kminus ⊤ {x} = (causality s).Jminus ⊤ {x} \ {x})
-  /-- (3) `J⁺(S) ∩ J⁻(x)` is compact, `S` a Cauchy surface, -/
-  isCompact_Jplus_inter_Jminus : ∀ {M : Type u} [TopologicalSpace M] [T2Space M]
-    [ConnectedSpace M] [SecondCountableTopology M] (s : Str M),
-    (causality s).GloballyHyperbolic → ∀ S : Set M,
-    (causality s).IsCauchySurface S → ∀ p : M,
-      IsCompact ((causality s).Jplus ⊤ S ∩ (causality s).Jminus ⊤ {p})
-  /-- (3) and so is `J⁻(S) ∩ J⁺(x)`. -/
-  isCompact_Jminus_inter_Jplus : ∀ {M : Type u} [TopologicalSpace M] [T2Space M]
-    [ConnectedSpace M] [SecondCountableTopology M] (s : Str M),
-    (causality s).GloballyHyperbolic → ∀ S : Set M,
-    (causality s).IsCauchySurface S → ∀ p : M,
-      IsCompact ((causality s).Jminus ⊤ S ∩ (causality s).Jplus ⊤ {p})
+    (causality s).PastOpen
   /-- (4) A connected Hausdorff, globally hyperbolic space of the class which has a Cauchy surface with
   a countable basis has a countable basis. -/
   secondCountable_of_cauchy : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
@@ -384,48 +365,6 @@ theorem exists_seq_of_mapClusterPt [FirstCountableTopology N] {U : Set M} {f : M
 end GH
 
 variable (𝔖) in
-/-- The singular loci read on the causality: `sing₀` is the set of the points with an empty
-chronological past near them, the other ones are empty. -/
-def sing {M : Type u} [TopologicalSpace M] (s : 𝔖.Str M) (α : ℝ) : Set M :=
-  {x | α = 0 ∧ x ∈ (𝔖.causality s).locPastEmpty}
-
-/-- On a T1 space, `sing₀` is the set of the points with an empty chronological past. -/
-theorem mem_sing_zero {M : Type u} [TopologicalSpace M] [T1Space M] {s : 𝔖.Str M} {x : M} :
-    x ∈ 𝔖.sing s 0 ↔ (𝔖.causality s).Iminus ⊤ {x} = ∅ :=
-  ⟨fun h => Causality.mem_locPastEmpty_iff.1 h.2, fun h => ⟨rfl, Causality.mem_locPastEmpty_iff.2 h⟩⟩
-
-section A2
-
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-  [SecondCountableTopology M] (s : 𝔖.Str M) (hG : (𝔖.causality s).GloballyHyperbolic)
-
-include hG
-
-theorem stronglyTarentinFuture : (𝔖.causality s).StronglyTarentinFuture := fun x N hN => by
-  rw [inter_comm]
-  exact mem_closure_iff_nhds.1 (𝔖.mem_closure_Iplus s hG x) N hN
-
-theorem stronglyTarentinPast : (𝔖.causality s).StronglyTarentinPastOff (𝔖.sing s 0) :=
-  fun x hx N hN => by
-    rcases 𝔖.mem_closure_Iminus_or s hG x with h | h
-    · rw [inter_comm]
-      exact mem_closure_iff_nhds.1 h N hN
-    · exact absurd (mem_sing_zero.2 h.1) hx
-
-theorem kPast : (𝔖.causality s).KPastOn (𝔖.sing s 0) := fun x hx => by
-  rcases 𝔖.mem_closure_Iminus_or s hG x with h | h
-  · rw [mem_sing_zero.1 hx, closure_empty] at h
-    exact absurd h (notMem_empty x)
-  · exact h.2
-
-theorem kPastDense : (𝔖.causality s).KPastDenseOn (𝔖.sing s 0) :=
-  Causality.KPastDenseOn.of_tarentin (𝔖.tarentin s hG) hG.1 (𝔖.pushUp s hG)
-    (𝔖.causallyArcConnected s hG) (stronglyTarentinPast s hG) (fun _ hx => mem_sing_zero.1 hx)
-    (kPast s hG)
-
-end A2
-
-variable (𝔖) in
 /-- **The short list gives a `Geometry`**: with rigidity and the restart property, every field of
 `Causal.CBG.Geometry` follows from `ShortGeometry`, with the same structures, causalities and
 morphisms. -/
@@ -445,20 +384,10 @@ def toGeometry (hR : 𝔖.Rigid) (hf : 𝔖.RestartFuture) (hp : 𝔖.RestartPas
   isMor_transport := 𝔖.isMor_transport
   glue := glue_embeddings
   rigid := hR
-  sing := 𝔖.sing
-  isMor_sing h _ hx _ _ := and_congr_right fun _ =>
-    Causality.mem_locPastEmpty_iff_of_isEMorphismOn (𝔖.isEMorphismOn_of_isMor h) hx
   causallyArcConnected := 𝔖.causallyArcConnected
   tarentin := 𝔖.tarentin
-  pushUp := 𝔖.pushUp
-  stronglyTarentinFuture := stronglyTarentinFuture
-  stronglyTarentinPast := stronglyTarentinPast
-  chronalPastEmpty _ _ _ hx := mem_sing_zero.1 hx
-  kPast := kPast
-  kPastDense := kPastDense
-  timeFunction s hG := hG.hasTimeFunction (𝔖.tarentin s hG)
-  isCompact_Jplus_inter_Jminus := 𝔖.isCompact_Jplus_inter_Jminus
-  isCompact_Jminus_inter_Jplus := 𝔖.isCompact_Jminus_inter_Jplus
+  futureOpen := 𝔖.futureOpen
+  pastOpen := 𝔖.pastOpen
   secondCountable_of_cauchy := 𝔖.secondCountable_of_cauchy
   restart_future s t U ψ S h hinj hM hN _ _ hSU hS hSU' hS' _ p q hpU hfirst hq := by
     obtain ⟨U', f', hlt, hconv, hmor, heq⟩ := hf s t U ψ S hM hN
@@ -502,19 +431,12 @@ def ofGeometry (𝔊 : Geometry.{u}) : ShortGeometry.{u} where
         exact hy ▸ y.2
   tarentin := 𝔊.tarentin
   causallyArcConnected := 𝔊.causallyArcConnected
-  pushUp := 𝔊.pushUp
-  mem_closure_Iplus s hG x := mem_closure_iff_nhds.2 fun N hN => by
-    rw [inter_comm]
-    exact 𝔊.stronglyTarentinFuture s hG x N hN
-  mem_closure_Iminus_or s hG x := by
-    by_cases hx : x ∈ 𝔊.sing s 0
-    · exact Or.inr ⟨𝔊.chronalPastEmpty s hG x hx, 𝔊.kPast s hG x hx⟩
-    · refine Or.inl (mem_closure_iff_nhds.2 fun N hN => ?_)
-      rw [inter_comm]
-      exact 𝔊.stronglyTarentinPast s hG x hx N hN
-  isCompact_Jplus_inter_Jminus := 𝔊.isCompact_Jplus_inter_Jminus
-  isCompact_Jminus_inter_Jplus := 𝔊.isCompact_Jminus_inter_Jplus
+  futureOpen := 𝔊.futureOpen
+  pastOpen := 𝔊.pastOpen
   secondCountable_of_cauchy := 𝔊.secondCountable_of_cauchy
+
+/-- **A `KGeometry` satisfies the short list.** -/
+def ofKGeometry (𝔊 : KGeometry.{u}) : ShortGeometry.{u} := ofGeometry 𝔊.toGeometry
 
 /-- From the short list to `Geometry` and back, nothing changes. -/
 theorem ofGeometry_toGeometry (𝔖 : ShortGeometry.{u}) (hR : 𝔖.Rigid) (hf : 𝔖.RestartFuture)
@@ -581,6 +503,81 @@ theorem exists_geometry_iff (𝔓 : PreGeometry.{u}) :
     exact ⟨𝔖.toGeometry h1 h2 h3, rfl⟩
 
 end ShortGeometry
+
+/-! ## 5. The conditions on `≪` which give a `KGeometry` -/
+
+/-- The singular loci read on the causality: `sing₀` is the set of the points with an empty
+chronological past near them, the other ones are empty. -/
+def PreGeometry.causalSing (𝔓 : PreGeometry.{u}) {M : Type u} [TopologicalSpace M] (s : 𝔓.Str M) (α : ℝ) : Set M :=
+  {x | α = 0 ∧ x ∈ (𝔓.causality s).locPastEmpty}
+
+/-- On a T1 space, `sing₀` is the set of the points with an empty chronological past. -/
+theorem PreGeometry.mem_causalSing_zero {𝔓 : PreGeometry.{u}} {M : Type u} [TopologicalSpace M] [T1Space M] {s : 𝔓.Str M} {x : M} :
+    x ∈ 𝔓.causalSing s 0 ↔ (𝔓.causality s).Iminus ⊤ {x} = ∅ :=
+  ⟨fun h => Causality.mem_locPastEmpty_iff.1 h.2, fun h => ⟨rfl, Causality.mem_locPastEmpty_iff.2 h⟩⟩
+
+/-- **The conditions on `≪`** which a `KGeometry` adds to a `Geometry`, without `sing`, for the globally hyperbolic spacetimes: push-up;
+each point `x` is a limit of points of `I⁺(x)`; it is also a limit of points of `I⁻(x)`, or `I⁻(x) = ∅` and `K⁻(x) = J⁻(x) ∖ {x}`. -/
+def PreGeometry.ChronalConditions (𝔓 : PreGeometry.{u}) : Prop :=
+  ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] (s : 𝔓.Str M),
+    (𝔓.causality s).GloballyHyperbolic → (𝔓.causality s).PushUp ∧
+      (∀ x, x ∈ closure ((𝔓.causality s).Iplus ⊤ {x})) ∧
+      ∀ x, x ∈ closure ((𝔓.causality s).Iminus ⊤ {x}) ∨
+        ((𝔓.causality s).Iminus ⊤ {x} = ∅ ∧
+          (𝔓.causality s).Kminus ⊤ {x} = (𝔓.causality s).Jminus ⊤ {x} \ {x})
+
+namespace KGeometry
+
+/-- **A `Geometry` with the conditions on `≪` is a `KGeometry`**, the singular loci being read on the causality. -/
+def ofGeometry (𝔊 : Geometry.{u}) (h : 𝔊.ChronalConditions) : KGeometry.{u} :=
+  have hZ : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] (s : 𝔊.Str M),
+      (𝔊.causality s).GloballyHyperbolic → (𝔊.causality s).StronglyTarentinPastOff (𝔊.causalSing s 0) :=
+    fun s hG x hx N hN => by
+      rcases (h s hG).2.2 x with h | h
+      · rw [inter_comm]
+        exact mem_closure_iff_nhds.1 h N hN
+      · exact absurd (PreGeometry.mem_causalSing_zero.2 h.1) hx
+  have hK : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] (s : 𝔊.Str M),
+      (𝔊.causality s).GloballyHyperbolic → (𝔊.causality s).KPastOn (𝔊.causalSing s 0) := fun s hG x hx => by
+    rcases (h s hG).2.2 x with h | h
+    · rw [PreGeometry.mem_causalSing_zero.1 hx, closure_empty] at h
+      exact absurd h (notMem_empty x)
+    · exact h.2
+  { 𝔊 with
+    sing := 𝔊.causalSing
+    isMor_sing := fun h _ hx _ _ => and_congr_right fun _ =>
+      Causality.mem_locPastEmpty_iff_of_isEMorphismOn (𝔊.isEMorphismOn_of_isMor h) hx
+    pushUp := fun s hG => (h s hG).1
+    stronglyTarentinFuture := fun s hG x N hN => by
+      rw [inter_comm]
+      exact mem_closure_iff_nhds.1 ((h s hG).2.1 x) N hN
+    stronglyTarentinPast := hZ
+    chronalPastEmpty := fun _ _ _ hx => PreGeometry.mem_causalSing_zero.1 hx
+    kPast := hK
+    kPastDense := fun s hG => Causality.KPastDenseOn.of_tarentin (𝔊.tarentin s hG) hG.1 (h s hG).1
+      (𝔊.causallyArcConnected s hG) (hZ s hG) (fun _ hx => PreGeometry.mem_causalSing_zero.1 hx) (hK s hG) }
+
+@[simp] theorem ofGeometry_toGeometry (𝔊 : Geometry.{u}) (h : 𝔊.ChronalConditions) : (ofGeometry 𝔊 h).toGeometry = 𝔊 := rfl
+
+/-- A `KGeometry` satisfies the conditions on `≪`. -/
+theorem chronalConditions (𝔊 : KGeometry.{u}) : 𝔊.ChronalConditions := fun s hG =>
+  ⟨𝔊.pushUp s hG,
+    fun x => mem_closure_iff_nhds.2 fun N hN => by
+      rw [inter_comm]
+      exact 𝔊.stronglyTarentinFuture s hG x N hN,
+    fun x => by
+      by_cases hx : x ∈ 𝔊.sing s 0
+      · exact Or.inr ⟨𝔊.chronalPastEmpty s hG x hx, 𝔊.kPast s hG x hx⟩
+      · refine Or.inl (mem_closure_iff_nhds.2 fun N hN => ?_)
+        rw [inter_comm]
+        exact 𝔊.stronglyTarentinPast s hG x hx N hN⟩
+
+/-- **What `KGeometry` adds to `Geometry`**: the conditions on `≪`. -/
+theorem exists_kGeometry_iff (𝔊 : Geometry.{u}) :
+    (∃ 𝔎 : KGeometry.{u}, 𝔎.toGeometry = 𝔊) ↔ 𝔊.ChronalConditions :=
+  ⟨by rintro ⟨𝔎, rfl⟩; exact 𝔎.chronalConditions, fun h => ⟨ofGeometry 𝔊 h, rfl⟩⟩
+
+end KGeometry
 
 end CBG
 

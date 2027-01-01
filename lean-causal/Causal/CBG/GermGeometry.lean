@@ -18,13 +18,13 @@ point (A4, `slice_future`, `slice_past`; the end of the proof of Thm 3.6, `:662�
 
 * `PreGeometry.restart_future_of_germExt_of_slice`, `…_past_…`: **A3 and A4 give the restart** (the former proof of
   `CGHDData.exists_extension`), from the laws of morphisms alone.
-* `GermGeometry`: `Geometry` with the four old fields; the restarts have default values, so an instance written for the
-  old `Geometry` compiles with this name. `CBG/FromModel` builds one from a local model, `Flat/CBG` the flat one.
+* `GermGeometry`: `KGeometry` with the four old fields; the restarts have default values, so an instance written for the
+  old `Geometry` compiles with this name, without its field `timeFunction`, which is now a theorem. `CBG/FromModel` builds one from a local model, `Flat/CBG` the flat one.
 * `Geometry.germExt_future`, `Geometry.germExt_past`: **conversely A3, verbatim, holds in every `Geometry`**
   (`CGHDData.exists_germ`).
-* `Geometry.slice_future_of_sing_zero_eq_empty`, `…_past_…`: A4, verbatim, on every structure with `sing₀ = ∅`, from A2
+* `KGeometry.slice_future_of_sing_zero_eq_empty`, `…_past_…` (also in the namespace `Geometry`): A4, verbatim, on every structure with `sing₀ = ∅`, from the fields of a `KGeometry`
   (`Causal.CauchySliceCausal`).
-* `Geometry.toGermGeometry`: a `Geometry` with `sing₀ = ∅` everywhere is a `GermGeometry`.
+* `KGeometry.toGermGeometry`: a `KGeometry` with `sing₀ = ∅` everywhere is a `GermGeometry`.
 
 ## SCOPE (disclosed)
 
@@ -33,7 +33,7 @@ point (A4, `slice_future`, `slice_past`; the end of the proof of Thm 3.6, `:662�
   (`campaign/T-abs-cbg-restart-field/Probe.lean`), without a germ at every corresponding point, which for the vacuum
   equations Sbierski's paper gives only through Thm 2.7.
 * A4 holds on every spacetime of a `Geometry`, BTZ points included, from A2 and with no restart:
-  `Geometry.slice_future`, `Geometry.slice_past`, and `Geometry.germGeometry`, `toGermGeometry` without its hypothesis
+  `Geometry.slice_future`, `Geometry.slice_past`, and `KGeometry.germGeometry`, `toGermGeometry` without its hypothesis
   (`Causal.CBG.SliceOrder`, by `Causal.CauchySliceOrder`). The forms with `sing₀ = ∅` below are special cases, kept.
 * The converses may not be used to prove the restart of a model.
 
@@ -170,15 +170,15 @@ theorem PreGeometry.restart_past_of_germExt_of_slice (𝔊 : PreGeometry.{u})
     𝔊.isMor_piecewise hmono hloc hcongr h hφ heq hsub,
     fun x hx => piecewise_eq_of_mem _ _ _ hx, hgh, hcy⟩
 
-/-- **A geometry with germ extensions and local slices**: a `Geometry` with the four facts A3 (`germExt_*`)
+/-- **A geometry with germ extensions and local slices**: a `KGeometry` with the four facts A3 (`germExt_*`)
 and A4 (`slice_*`) that `Geometry` asked before T-abs-cbg-restart-field. The two restarts have default values,
 derived from the four (`PreGeometry.restart_future_of_germExt_of_slice`, `…_past_…`): an instance that proved
-the old fields is written as before, with this name in place of `Geometry`. Every theorem of the CBG
-development is stated over `Geometry`; this structure records what an analytic model proves.
+the old fields is written as before, with this name in place of `Geometry`. No theorem of the CBG
+development is stated over it; this structure records what an analytic model proves.
 A3 follows from the restart (`Geometry.germExt_future`, `Geometry.germExt_past`), and so does A4 where
-`sing₀ = ∅` (`Geometry.toGermGeometry`), and in general from A2 (`Geometry.germGeometry`, `Causal.CBG.SliceOrder`):
-every `Geometry` is a `GermGeometry`. -/
-structure GermGeometry extends Geometry.{u} where
+`sing₀ = ∅` (`KGeometry.toGermGeometry`), and in general from A2 (`Geometry.slice_future`, `Geometry.slice_past`, `Causal.CBG.SliceOrder`):
+every `KGeometry` is a `GermGeometry` (`KGeometry.germGeometry`). -/
+structure GermGeometry extends KGeometry.{u} where
   /-- **A3, germ extension at a corresponding boundary point in the future of `Σ`** (Sbierski
   Lemma 3.8; `cor:ext_continue`; the `K⁻` side at BTZ points). `U ⊆ M` is a common Cauchy
   sub-development with injective morphism `ψ`, `q` corresponds to `p ∈ ∂U`. `M`, `N` second
@@ -285,8 +285,14 @@ theorem germExt_past : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace
     CGHDData.exists_germ ⟨h, hinj, hG, hG', hGU, hGV, hSU, hS, hSU', hS', hSV⟩ hp
       (corresponds_iff_mapClusterPt.2 hq)
 
+end Geometry
+
+namespace KGeometry
+
+variable (𝔊 : KGeometry.{u})
+
 /-- **The former field A4, future side, where `sing₀ = ∅`** (its statement verbatim, with that hypothesis on
-`s`): `Causality.exists_cauchy_slice_future_of_stronglyTarentin` with the A2 fields. No restart is used. -/
+`s`): `Causality.exists_cauchy_slice_future_of_stronglyTarentin` with the fields of a `KGeometry`. No restart is used. -/
 theorem slice_future_of_sing_zero_eq_empty : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : 𝔊.Str M), 𝔊.sing s 0 = ∅ → ∀ (U : Opens M) (S : Set M),
     (𝔊.causality s).GloballyHyperbolic →
@@ -304,7 +310,7 @@ theorem slice_future_of_sing_zero_eq_empty : ∀ {M : Type u} [TopologicalSpace 
   exact ⟨U', h1, h2, h3, h4⟩
 
 /-- **The former field A4, past side, where `sing₀ = ∅`** (its statement verbatim, with that hypothesis on
-`s`): `Causality.exists_cauchy_slice_past_of_stronglyTarentin` with the A2 fields. No restart is used. -/
+`s`): `Causality.exists_cauchy_slice_past_of_stronglyTarentin` with the fields of a `KGeometry`. No restart is used. -/
 theorem slice_past_of_sing_zero_eq_empty : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : 𝔊.Str M), 𝔊.sing s 0 = ∅ → ∀ (U : Opens M) (S : Set M),
     (𝔊.causality s).GloballyHyperbolic →
@@ -321,22 +327,28 @@ theorem slice_past_of_sing_zero_eq_empty : ∀ {M : Type u} [TopologicalSpace M]
     (𝔊.isCompact_Jminus_inter_Jplus s hG S hS) hp hpS h310.subset (O.isOpen.mem_nhds hO)
   exact ⟨U', h1, h2, h3, h4⟩
 
-/-- **Without BTZ points the restart is equivalent to the four old facts**: a `Geometry` whose structures have
+/-- **Without BTZ points the restart is equivalent to the four old facts**: a `KGeometry` whose structures have
 `sing₀ = ∅` is a `GermGeometry`. So the two fields are not weaker there; what they change is what a model must
 prove, and in which order. -/
 def toGermGeometry (h0 : ∀ {M : Type u} [TopologicalSpace M] (s : 𝔊.Str M), 𝔊.sing s 0 = ∅) :
     GermGeometry.{u} where
-  toGeometry := 𝔊
-  germExt_future := 𝔊.germExt_future
-  germExt_past := 𝔊.germExt_past
+  toKGeometry := 𝔊
+  germExt_future := 𝔊.toGeometry.germExt_future
+  germExt_past := 𝔊.toGeometry.germExt_past
   slice_future s := 𝔊.slice_future_of_sing_zero_eq_empty s (h0 s)
   slice_past s := 𝔊.slice_past_of_sing_zero_eq_empty s (h0 s)
 
-@[simp] theorem toGermGeometry_toGeometry
+@[simp] theorem toGermGeometry_toKGeometry
     (h0 : ∀ {M : Type u} [TopologicalSpace M] (s : 𝔊.Str M), 𝔊.sing s 0 = ∅) :
-    (𝔊.toGermGeometry h0).toGeometry = 𝔊 := rfl
+    (𝔊.toGermGeometry h0).toKGeometry = 𝔊 := rfl
 
-end Geometry
+end KGeometry
+
+/-- The former name of `KGeometry.slice_future_of_sing_zero_eq_empty`. -/
+alias Geometry.slice_future_of_sing_zero_eq_empty := KGeometry.slice_future_of_sing_zero_eq_empty
+
+/-- The former name of `KGeometry.slice_past_of_sing_zero_eq_empty`. -/
+alias Geometry.slice_past_of_sing_zero_eq_empty := KGeometry.slice_past_of_sing_zero_eq_empty
 
 end CBG
 

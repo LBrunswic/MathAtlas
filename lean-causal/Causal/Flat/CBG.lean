@@ -778,7 +778,7 @@ theorem causality_flatStr (M : Type) [TopologicalSpace M] [ChartedSpace (Minkows
 
 variable (d) in
 /-- **The flat geometry with A3 and A4** (`GermGeometry`): `GermGeometry.ofLocalModelOfGermSlice` of the flat
-model with its proved A3/A4. `flatGeometry d` is its `Geometry` (`flatGermGeometry_toGeometry`). -/
+model with its proved A3/A4. `flatGeometry d` is its `KGeometry` (`flatGermGeometry_toKGeometry`). -/
 noncomputable def flatGermGeometry : GermGeometry.{0} :=
   GermGeometry.ofLocalModelOfGermSlice
     (flatModelOf d flat_isCompact_Jplus_inter_Jminus flat_isCompact_Jminus_inter_Jplus)
@@ -790,7 +790,7 @@ variable (d) in
 noncomputable def flatGeometryOf (hJ₁ : FlatCompactJplusJminus d) (hJ₂ : FlatCompactJminusJplus d)
     (hA3f : (flatModelOf d hJ₁ hJ₂).GermExtFuture) (hA3p : (flatModelOf d hJ₁ hJ₂).GermExtPast)
     (hA4f : (flatModelOf d hJ₁ hJ₂).SliceFuture) (hA4p : (flatModelOf d hJ₁ hJ₂).SlicePast) :
-    Geometry.{0} :=
+    KGeometry.{0} :=
   Geometry.ofLocalModelOfGermSlice (flatModelOf d hJ₁ hJ₂) hA3f hA3p hA4f hA4p
 
 variable (d) in
@@ -798,18 +798,17 @@ variable (d) in
 proved A3/A4 of the flat model (`flatModelOf_germExtFuture`, `…Past`, `flatModelOf_sliceFuture`,
 `…Past`). (Before interface round 4 this bypassed `CBG/FromModel`'s generic constructor and its
 tagged A3/A4 `sorry`s; both are gone since round 4.) -/
-noncomputable def flatGeometry : Geometry.{0} :=
+noncomputable def flatGeometry : KGeometry.{0} :=
   flatGeometryOf d flat_isCompact_Jplus_inter_Jminus flat_isCompact_Jminus_inter_Jplus
     flatModelOf_germExtFuture flatModelOf_germExtPast flatModelOf_sliceFuture
     flatModelOf_slicePast
 
 variable (d) in
-/-- The flat geometry is the `Geometry` of `flatGermGeometry d`. -/
-theorem flatGermGeometry_toGeometry : (flatGermGeometry d).toGeometry = flatGeometry d := rfl
+/-- The flat geometry is the `KGeometry` of `flatGermGeometry d`. -/
+theorem flatGermGeometry_toKGeometry : (flatGermGeometry d).toKGeometry = flatGeometry d := rfl
 
 /-- **The time-function predicate** (`Geometry.HasTimeFunctions`) holds in every flat geometry: it
-is the geometry's own field `timeFunction` (interface round 2), discharged in the flat model by the
-Geroch time (`flat_hasTimeFunction`). -/
+is the theorem `Geometry.timeFunction`. -/
 theorem flatGeometryOf_hasTimeFunctions {hA3f : (flatModelOf d hJ₁ hJ₂).GermExtFuture}
     {hA3p : (flatModelOf d hJ₁ hJ₂).GermExtPast} {hA4f : (flatModelOf d hJ₁ hJ₂).SliceFuture}
     {hA4p : (flatModelOf d hJ₁ hJ₂).SlicePast} :

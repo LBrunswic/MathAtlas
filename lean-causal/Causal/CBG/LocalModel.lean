@@ -229,14 +229,14 @@ structure LocalModel where
   (`ChartIso`, kb/0018). The chart transports then agree on overlaps. -/
   chartIso_mem : ∀ e ∈ G, ChartIso causalityY causalityY e
   /-- **B3**: elements of `G` preserve the type of a point (`prop:GX_sing_dec`). Gives
-  `Geometry.isMor_sing`, and makes `chartedSing` chart-independent. -/
+  `KGeometry.isMor_sing`, and makes `chartedSing` chart-independent. -/
   sing_mem : ∀ e ∈ G, ∀ y ∈ e.source, ∀ α : ℝ, 0 ≤ α → (y ∈ singY α ↔ e y ∈ singY α)
   /-- **B3, the global causal facts of `𝔼≥0`-manifolds** (gx §4 (i): the **corrected** bundle
   `SingularFlatAxioms`, gx review C1, DEC-64 — the former `Iplus_eq` is false in `E₀`, radial null
   ray; not local, so not derivable from `Y`). Second countability is a hypothesis (C2; gx §4 (vi)
   is now `secondCountable_of_cauchy`).
 
-  Gives eight A2 fields (DEC-311: Level A asks the consumed consequences, the bundle stays the
+  Gives eight fields of `KGeometry` (DEC-311: Level A asks the consumed consequences, the bundle stays the
   models' source, layer 3), in `Geometry.ofLocalModelOfGermSlice` (`CBG/FromModel`):
   `causallyArcConnected`, `tarentin`, `pushUp` and `stronglyTarentinFuture` are fields of the
   bundle, `stronglyTarentinPast` is half of `mem_Zminus_iff`, `chronalPastEmpty` is `Iminus_eq_empty`,
@@ -250,11 +250,11 @@ structure LocalModel where
     [SecondCountableTopology M] [ChartedSpace Y M] [HasGroupoid M G],
     (chartedCausality causalityY M).SingularFlatAxioms (chartedSing singY M)
   /-- **B3, time functions** (design §6, interface round 2 (1), the counterpart of
-  `Geometry.timeFunction`, which `Geometry.ofLocalModelOfGermSlice` fills from it): every globally hyperbolic
+  the theorem `Geometry.timeFunction`, which does not use it since 2027-01-01): every globally hyperbolic
   admissible `M` carries a continuous `T : M → ℝ` strictly increasing along `≤` (the body of
   `Causality.HasTimeFunction`, `Causal.CurvesExtend`, verbatim). Flat instance: the Geroch time of admissible
   measures (`Flat/GerochFlat`; `Flat/CBG` already proves the statement for `flatCausality`); `E₀`:
-  `SingularGeroch` (gx). Gives A2 (`timeFunction`). -/
+  `SingularGeroch` (gx). -/
   timeFunction : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] [ChartedSpace Y M] [HasGroupoid M G],
     (chartedCausality causalityY M).GloballyHyperbolic →

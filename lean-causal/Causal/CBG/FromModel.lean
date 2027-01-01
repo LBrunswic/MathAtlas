@@ -57,7 +57,7 @@ Lemma 3.8, Thm 3.6.
   `φ i j`), `FamilyGlueData.preimage_ι_range_ι`, and the wrappers
   `FamilyGlueData.hasGroupoid_chartedSpace_of_eqOn`/`liftPropOn_ι_of_eqOn` (transitions given by
   any morphism agreeing with `φ i j` on `U i j`).
-* **Interface round 4 (2026-11-02): `Geometry.ofLocalModelOfBTZ 𝔐 hA3f hA3p hA4f : Geometry`,
+* **Interface round 4 (2026-11-02): `Geometry.ofLocalModelOfBTZ 𝔐 hA3f hA3p hA4f : KGeometry`,
   sorry-free**: every field of Level A derived from Level B, the restart through A3 and A4, except the
   **BTZ-point cases** of A3 and A4, the three explicit hypotheses `𝔐.GermExtFutureBTZ`, `𝔐.GermExtPastBTZ`,
   `𝔐.SliceFutureBTZ` (A3 future / past, A4 future, at boundary points `p ∈ sing₀`; A4 past has
@@ -67,12 +67,11 @@ Lemma 3.8, Thm 3.6.
   `slice_future_of_cone` / `slice_past_of_cone` from the fields `coneSliceFuture` /
   `coneSlicePast`. `Geometry.ofLocalModelNoBTZ 𝔐 (h0 : singY 0 = ∅)` needs no hypothesis. The
   sorried `Geometry.ofLocalModel` and `ofLocalModel_toPreGeometry` are deleted (no user).
-* `Geometry.ofLocalModelOfGermSlice 𝔐 hA3f hA3p hA4f hA4p : Geometry`: **every field of Level A
-  except A3/A4 derived from Level B** — interface round 2's `timeFunction` included, from
-  `LocalModel.timeFunction` — A3/A4 taken as the hypotheses `𝔐.GermExtFuture`,
+* `Geometry.ofLocalModelOfGermSlice 𝔐 hA3f hA3p hA4f hA4p : KGeometry`: **every field of Level A
+  except A3/A4 derived from Level B**, the fields on `≪`, `K^±` and the singular loci included — A3/A4 taken as the hypotheses `𝔐.GermExtFuture`,
   `GermExtPast`, `SliceFuture`, `SlicePast` (the types of `GermGeometry`'s four fields, read on `𝔐`).
   Since T-abs-cbg-restart-field the body is that of `GermGeometry.ofLocalModelOfGermSlice : GermGeometry`, whose restarts
-  are derived from A3 and A4, and `Geometry.ofLocalModelOfGermSlice` is its `Geometry`; likewise
+  are derived from A3 and A4, and `Geometry.ofLocalModelOfGermSlice` is its `KGeometry`, used as a `Geometry` by the coercion; likewise
   `GermGeometry.ofLocalModelOfBTZ`.
 * The B2 step of A3 with the connectedness made a hypothesis:
   `LocalModel.exists_eqOn_of_connected_reg` (B2 `localUnique_reg`, any maximal-atlas charts),
@@ -120,7 +119,7 @@ Lemma 3.8, Thm 3.6.
 | `prop:GX_liouville` (`these.tex:1476–1480`): `M₁` connected, `f₁ = f₂` on a non-empty open set | ⚠ strengthened: model rigidity B1 (in place of analyticity), `LocallyConnectedSpace Y`, target `T2` (Level A asks it) |
 | design §2: sheaf laws, identity, composition, congruence, `inv`, `restrict`, `corestrict`, `transport` | ✓ carried (derived from Level B, `ClosedUnderRestriction G`) |
 | design §2: `glue` | ✓ carried; the construction glues the non-empty pieces (an empty piece embeds vacuously) |
-| design §2: `sing`, `isMor_sing`, A2 fields | ✓ carried (`LocalModel.sing`, B3 `sing_mem`; the B3 fields read through `s.1`, `s.2`; the eight causal A2 fields of DEC-311 from B3's bundle, `LocalModel.singularFlatAxioms_str`) |
+| design §2: `sing`, `isMor_sing`, A2 fields | ✓ carried (`LocalModel.sing`, B3 `sing_mem`; the B3 fields read through `s.1`, `s.2`; the eight causal facts of DEC-311, fields of `Geometry` and of `KGeometry`, from B3's bundle; `futureOpen` and `pastOpen` have their default values, `LocalModel.singularFlatAxioms_str`) |
 | design §2: A3 (`germExt_*`) from B2 + `regularChart` | ⚠ partial (round 4): derived at every boundary point `p` off the BTZ locus, regular or massive (`germExtFuture_of`, `germExtPast_of`, via `germ_future_nonBTZ`, `germ_past_nonBTZ`), from `T2Space Y`, `typeAgreement`, `isOpen_regY` (agreed) and `dense_regY` (**⚠ added, not agreed**); at BTZ `p` taken as the hypotheses `GermExtFutureBTZ`, `GermExtPastBTZ`. No `sorry` |
 | design §2: A4 (`slice_*`) from B4 | ⚠ partial (round 4): derived from the cone-slice B4 fields (`slice_future_of_cone` off the BTZ locus, `slice_past_of_cone` everywhere); A4 past proved outright (`slicePast`), A4 future at BTZ `p` taken as the hypothesis `SliceFutureBTZ`. No `sorry` |
 
@@ -1104,7 +1103,7 @@ def SlicePast : Prop :=
       (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S
 
 /-- **B3 read on a Level-B structure** `s`: `LocalModel.singularFlatAxioms` for the causality and the
-singular loci of `s`. The source of the eight A2 fields `causallyArcConnected`, …, `kPastDense`
+singular loci of `s`. The source of the eight fields `causallyArcConnected`, …, `kPastDense`
 (DEC-311) in `Geometry.ofLocalModelOfGermSlice`. -/
 theorem singularFlatAxioms_str {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : 𝔐.Str M) :
@@ -1200,9 +1199,6 @@ noncomputable def GermGeometry.ofLocalModelOfGermSlice (𝔐 : LocalModel.{u})
     Causality.Kminus_eq_Jminus_diff hGH.1 ((𝔐.singularFlatAxioms_str s).singularPastAt p hp)
   kPastDense s _ _ _ x hpx :=
     ((𝔐.singularFlatAxioms_str s).K_densite_sing x).2 (Precausality.mem_Jminus_singleton.2 hpx)
-  timeFunction {M} _ _ _ _ s hGH := by
-    letI := s.1; haveI := s.2
-    exact 𝔐.timeFunction hGH
   isCompact_Jplus_inter_Jminus {M} _ _ _ _ s hGH S hS p := by
     letI := s.1; haveI := s.2
     exact 𝔐.isCompact_Jplus_inter_Jminus hGH S hS p
@@ -1217,10 +1213,10 @@ noncomputable def GermGeometry.ofLocalModelOfGermSlice (𝔐 : LocalModel.{u})
   slice_future := hA4f
   slice_past := hA4p
 
-/-- **Level B ⇒ Level A, modulo A3/A4**: the `Geometry` of `GermGeometry.ofLocalModelOfGermSlice`. -/
+/-- **Level B ⇒ Level A, modulo A3/A4**: the `KGeometry` of `GermGeometry.ofLocalModelOfGermSlice`. -/
 noncomputable def Geometry.ofLocalModelOfGermSlice (𝔐 : LocalModel.{u}) (hA3f : 𝔐.GermExtFuture)
-    (hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : Geometry.{u} :=
-  (GermGeometry.ofLocalModelOfGermSlice 𝔐 hA3f hA3p hA4f hA4p).toGeometry
+    (hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : KGeometry.{u} :=
+  (GermGeometry.ofLocalModelOfGermSlice 𝔐 hA3f hA3p hA4f hA4p).toKGeometry
 
 /-! ### The B2 step of A3, with the connectedness made a hypothesis
 
@@ -2953,14 +2949,14 @@ noncomputable def GermGeometry.ofLocalModelOfBTZ (𝔐 : LocalModel.{u}) (hA3f :
 namespace Geometry
 
 /-- **Level B ⇒ Level A, the BTZ cases as explicit hypotheses** (design §2, interface round 4):
-every field of `Geometry` is derived from the local model (`ofLocalModelOfGermSlice`, with A3 by
+every field of `KGeometry` is derived from the local model (`ofLocalModelOfGermSlice`, with A3 by
 `germExtFuture_of`/`germExtPast_of`, A4 by `sliceFuture_of`/`slicePast`), except the three
 BTZ-point residuals `hA3f : 𝔐.GermExtFutureBTZ`, `hA3p : 𝔐.GermExtPastBTZ`,
 `hA4f : 𝔐.SliceFutureBTZ` (A3 future / past and A4 future at boundary points of the BTZ locus;
 A4 past has none). Replaces the sorried `Geometry.ofLocalModel` (deleted 2026-11-02). -/
 noncomputable def ofLocalModelOfBTZ (𝔐 : LocalModel.{u}) (hA3f : 𝔐.GermExtFutureBTZ)
-    (hA3p : 𝔐.GermExtPastBTZ) (hA4f : 𝔐.SliceFutureBTZ) : Geometry.{u} :=
-  (GermGeometry.ofLocalModelOfBTZ 𝔐 hA3f hA3p hA4f).toGeometry
+    (hA3p : 𝔐.GermExtPastBTZ) (hA4f : 𝔐.SliceFutureBTZ) : KGeometry.{u} :=
+  (GermGeometry.ofLocalModelOfBTZ 𝔐 hA3f hA3p hA4f).toKGeometry
 
 @[simp] theorem ofLocalModelOfBTZ_toPreGeometry (𝔐 : LocalModel.{u}) (hA3f : 𝔐.GermExtFutureBTZ)
     (hA3p : 𝔐.GermExtPastBTZ) (hA4f : 𝔐.SliceFutureBTZ) :
@@ -2968,7 +2964,7 @@ noncomputable def ofLocalModelOfBTZ (𝔐 : LocalModel.{u}) (hA3f : 𝔐.GermExt
 
 /-- **Level B ⇒ Level A for a model without BTZ points** (`singY 0 = ∅`; the flat model, or a
 model with massive particles only): no hypothesis beyond the fields. -/
-noncomputable def ofLocalModelNoBTZ (𝔐 : LocalModel.{u}) (h0 : 𝔐.singY 0 = ∅) : Geometry.{u} :=
+noncomputable def ofLocalModelNoBTZ (𝔐 : LocalModel.{u}) (h0 : 𝔐.singY 0 = ∅) : KGeometry.{u} :=
   ofLocalModelOfBTZ 𝔐 (LocalModel.germExtFutureBTZ_of_singY_zero h0)
     (LocalModel.germExtPastBTZ_of_singY_zero h0) (LocalModel.sliceFutureBTZ_of_singY_zero h0)
 

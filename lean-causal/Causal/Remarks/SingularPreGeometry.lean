@@ -25,7 +25,7 @@ DEC-25 covered by the models `E_κ`, `κ ≥ 0`, their natural causality, and th
   and `eq_causality_of_glue` (it is the only causality for which the embeddings are abstract `𝕄≥0`-morphisms).
 * `massGlue_restrict`: the open subsets of a cover satisfy the hypotheses of the gluing, which gives back the structure.
 * `massStr_a2Facts` and `massStr_secondCountable_of_cauchy`: the facts A2.
-* **`massGeometry hf hp`**: the `Causal.CBG.Geometry` of all `E_{≥0}`-manifolds, from the two restarts `RestartFuture`,
+* **`massGeometry hf hp`**: the `Causal.CBG.KGeometry` of all `E_{≥0}`-manifolds, from the two restarts `RestartFuture`,
   `RestartPast`, which are the fields `restart_future`, `restart_past` of `Causal.CBG.Geometry` word for word. Every other field,
   `rigid` included, is proved.
 
@@ -412,8 +412,8 @@ def RestartPast : Prop :=
         (massPreGeometry.causality s).IsCauchySurfaceOn U' S
 
 /-- **The geometry of all `E_{≥0}`-manifolds, massive and BTZ lines together, from the two restarts**: every other field of
-`Causal.CBG.Geometry` is proved. -/
-noncomputable def massGeometry (hf : RestartFuture.{u}) (hp : RestartPast.{u}) : CBG.Geometry.{u} where
+`Causal.CBG.KGeometry` is proved. -/
+noncomputable def massGeometry (hf : RestartFuture.{u}) (hp : RestartPast.{u}) : CBG.KGeometry.{u} where
   toPreGeometry := massPreGeometry
   isMor_mono := massPreGeometry_laws.1
   isMor_of_locally := massPreGeometry_laws.2.1
@@ -439,7 +439,6 @@ noncomputable def massGeometry (hf : RestartFuture.{u}) (hp : RestartPast.{u}) :
   chronalPastEmpty s hG := (massStr_a2Facts s hG).chronalPastEmpty
   kPast s hG := (massStr_a2Facts s hG).kPast
   kPastDense s hG := (massStr_a2Facts s hG).kPastDense
-  timeFunction s hG := (massStr_a2Facts s hG).timeFunction
   isCompact_Jplus_inter_Jminus s hG := (massStr_a2Facts s hG).isCompact_Jplus_inter_Jminus
   isCompact_Jminus_inter_Jplus s hG := (massStr_a2Facts s hG).isCompact_Jminus_inter_Jplus
   secondCountable_of_cauchy := massStr_secondCountable_of_cauchy

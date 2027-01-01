@@ -1,19 +1,20 @@
-import Causal.CBG.Geometry
+import Causal.CBG.KGeometry
 import Causal.CompactSlabs
 import Causal.CauchySliceOrder
 import Causal.CBG.SingularPast
 import Causal.CorrespondingPoints
 
 /-!
-# The facts A2 of `Causal.CBG.Geometry` for one causality, and the `K`-calculus without singular point
+# The facts A2 of `Causal.CBG.KGeometry` for one causality, and the `K`-calculus without singular point
 
 ETT programme, layer 1 (T-abs-lorentz-modelfree-hoist; ETT-layer imports only, no model, no metric). **No label
 is marked.** Moved from lean-lorentz (`Lorentz/SmoothCausal/Facts.lean`, part 1, target T-loc-smooth-causal-ladder),
 names and statements unchanged; `Geometry.a2Facts` was a check there (`Probe.lean` of that target).
 
-* `A2Facts C sing₀`: the bodies of the fields A2 of `Causal.CBG.Geometry` for one causality (DEC-311: the eight
-  consumed facts, the time function, the two slabs).
-* `Geometry.a2Facts`: a `Geometry` gives them for each of its globally hyperbolic structures.
+* `A2Facts C sing₀`: for one causality, the facts A2 of `Causal.CBG.KGeometry`: the eight facts of DEC-311 (on `≪`, `K^±` and
+  the singular set too), the time function, the two slabs. `Causal.CBG.Geometry` asks less, on `≤` only; what the theorem of the
+  maximal extension uses of it, for one causality, is `MarginSide` (`Causal.CorrespondingMargin`).
+* `KGeometry.a2Facts`: a `KGeometry` gives them for each of its globally hyperbolic structures.
 * `kSide_empty`: the `K`-calculus `KSide C S ∅` from global hyperbolicity, push-up and chronal neighbours.
 * `A2Facts.kSide`, `A2Facts.kSide_dual`: the `K`-calculus of the future of a Cauchy surface at the singular set, and that of its
   past, in the dual causality, with no singular point; `A2Facts.isClosed_isOpen`: `J^±(S)` are closed, `J^±(S) ∖ S` open
@@ -23,19 +24,19 @@ names and statements unchanged; `Geometry.a2Facts` was a check there (`Probe.lea
 
 ## Hypothesis checklist
 
-| `Causal.CBG.Geometry` | here |
+| `Causal.CBG.KGeometry` | here |
 |---|---|
-| `M` Hausdorff, connected, second countable, `s` globally hyperbolic | not in `A2Facts`; ✓ carried by `Geometry.a2Facts` |
+| `M` Hausdorff, connected, second countable, `s` globally hyperbolic | not in `A2Facts`; ✓ carried by `KGeometry.a2Facts` |
 | `sing s 0` | `sing₀`, any set |
 | `KSide`: `separates`, `isCompact` | ✓ carried by `kSide_empty`, as hypotheses on `S`; the other fields are proved |
 
 ## SCOPE (disclosed)
 
-* The twelfth field A2, `secondCountable_of_cauchy`, is not in `A2Facts`: it speaks of an `M` not yet known to be second
+* The field `secondCountable_of_cauchy` is not in `A2Facts`: it speaks of an `M` not yet known to be second
   countable. Its body is empty on a second countable `M`.
-* `A2Facts` is a list of hypotheses, not minimal; `A2Facts.kSide`, `A2Facts.kSide_dual` and `A2Facts.isClosed_isOpen` take it. The
+* `A2Facts` is a list of hypotheses, not minimal: the time function and the two slabs follow from the others; `A2Facts.kSide`, `A2Facts.kSide_dual` and `A2Facts.isClosed_isOpen` take it. The
   fields `restart_future`, `restart_past` are about pairs of structures and are not in it.
-* Over a `Causal.CBG.Geometry`, `A2Facts.kSide` and `A2Facts.kSide_dual` are `kSide_future` and `kSide_past`
+* Over a `Causal.CBG.KGeometry`, `A2Facts.kSide` and `A2Facts.kSide_dual` are `kSide_future` and `kSide_past`
   (`Causal.CBG.Corresponding`); `kSide_empty` asks chronal neighbours, so no singular point, and of `S` only the two clauses
   `separates` and `isCompact`.
 * Models: `Lorentz.TimeOrientation.causality_a2Facts` (lean-lorentz), at `sing₀ = ∅`; here
@@ -50,9 +51,9 @@ universe u
 
 namespace Causal.CBG
 
-/-- **The facts A2 of `Causal.CBG.Geometry`, for one causality** `C` with singular set `sing₀`: the bodies of
-the eleven fields A2 of `Geometry` on a second countable `M`, in their order (`secondCountable_of_cauchy`,
-the twelfth, is empty there). In a `Geometry` each is asked of the globally hyperbolic structures only. -/
+/-- **The facts A2 of `Causal.CBG.KGeometry`, for one causality** `C` with singular set `sing₀`, on a second countable `M`
+(`secondCountable_of_cauchy` is empty there). `timeFunction` is a theorem over a geometry, the others are fields. In a `KGeometry` each
+is asked of the globally hyperbolic structures only. -/
 structure A2Facts {M : Type u} [TopologicalSpace M] (C : Causality M) (sing₀ : Set M) : Prop where
   causallyArcConnected : C.CausallyArcConnected
   tarentin : C.Tarentin
@@ -68,9 +69,8 @@ structure A2Facts {M : Type u} [TopologicalSpace M] (C : Causality M) (sing₀ :
   isCompact_Jminus_inter_Jplus : ∀ S : Set M, C.IsCauchySurface S → ∀ p : M,
     IsCompact (C.Jminus ⊤ S ∩ C.Jplus ⊤ {p})
 
-/-- **A `Geometry` gives the facts A2 for each of its globally hyperbolic structures**: `A2Facts` is the A2 block of
-`Geometry`, field by field, with `sing₀ = sing s 0`. -/
-theorem Geometry.a2Facts (𝔊 : Geometry.{u}) {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+/-- **A `KGeometry` gives the facts A2 for each of its globally hyperbolic structures**, with `sing₀ = sing s 0`. -/
+theorem KGeometry.a2Facts (𝔊 : KGeometry.{u}) {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : 𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic) :
     A2Facts (𝔊.causality s) (𝔊.sing s 0) where
   causallyArcConnected := 𝔊.causallyArcConnected s hG
@@ -84,6 +84,9 @@ theorem Geometry.a2Facts (𝔊 : Geometry.{u}) {M : Type u} [TopologicalSpace M]
   timeFunction := 𝔊.timeFunction s hG
   isCompact_Jplus_inter_Jminus := 𝔊.isCompact_Jplus_inter_Jminus s hG
   isCompact_Jminus_inter_Jplus := 𝔊.isCompact_Jminus_inter_Jplus s hG
+
+/-- The former name of `KGeometry.a2Facts`. -/
+alias Geometry.a2Facts := KGeometry.a2Facts
 
 /-- **The `K`-calculus of a spacetime without singular point**: globally hyperbolic, push-up, chronal
 neighbours. `S` is any set such that `J⁺(S)` is a neighbourhood of the points of `J⁺(S) ∖ S` and the slabs

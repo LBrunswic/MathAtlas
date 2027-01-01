@@ -71,7 +71,7 @@ Cited, unmarked: `prop:ppcm_Cauchy` — `ETT.tex:1994`, `defi:ppcm` — `ETT.tex
 | paper | here |
 |---|---|
 | `M₀` GH singular flat, `M₁`, `M₂` Cauchy extensions (`ETT.tex:1995–1996`) | ✓ `N₁ N₂ : Dev 𝔊 s₀` over any `Geometry` (DEC-60); `[ConnectedSpace M₀]` carried as in packages 4, 6 (`lem:C_ext_connexe`) |
-| `ψ` an isometric **embedding** (Sbierski: « the isometric embedding of `U` into `M′` ») | ✓ derived (`mcghdMap_injOn`: Lemma 3.3, `IsCGHD.injOn`, from the interface field `Geometry.timeFunction`, round 2); not carried by `exists_ppcm` / `exists_common_extension`. The construction lemmas (`ppcmStr`, `ppcmDev`, `ppcmDev_desc`, `ppcmDev_unique`, …) keep `hinj` as a proof parameter (see SCOPE) |
+| `ψ` an isometric **embedding** (Sbierski: « the isometric embedding of `U` into `M′` ») | ✓ derived (`mcghdMap_injOn`: Lemma 3.3, `IsCGHD.injOn`, from the theorem `Geometry.timeFunction`, round 2); not carried by `exists_ppcm` / `exists_common_extension`. The construction lemmas (`ppcmStr`, `ppcmDev`, `ppcmDev_desc`, `ppcmDev_unique`, …) keep `hinj` as a proof parameter (see SCOPE) |
 | `ppcm` « a manifold by construction — the charts descend » (`ETT.tex:2000–2001`) | ✓ `Geometry.glue` (transitions `id`, `ψ`, `ψ⁻¹`; Sbierski's atlas, step 1) |
 | second countable (`ETT.tex:2001`; Sbierski step 2) | ✓ `ppcm_secondCountable` (open quotient of `N₁ ⊔ N₂`) |
 | Hausdorff (`ETT.tex:2323–2324`, `rem:non_separe_cas`) | ✓ `t2Space_gluing_mcghd` (package 6, Thm 3.13) |
@@ -85,8 +85,7 @@ Cited, unmarked: `prop:ppcm_Cauchy` — `ETT.tex:1994`, `defi:ppcm` — `ETT.tex
 
 * **No `Geometry` field is asked for this construction alone.** The construction uses `glue`,
   `isMor_*`, `isMor_inv`, `absolutelyMinimalOn`, `rigid`, and on `N₁`, `N₂` (developments, so GH)
-  A2's `causallyArcConnected`, `tarentin`, the density of `K^±` (`Geometry.K_dense`), `isCompact_*`,
-  `timeFunction`. On `ppcm` itself none of the curve extension, `isCompact_*`,
+  A2's `causallyArcConnected`, `tarentin`, `isCompact_*`, and the time function. On `ppcm` itself none of the curve extension, `isCompact_*`,
   `secondCountable_of_cauchy` is used (only `timeFunction`, in `ppcmDev_desc_injective`, once
   `ppcm` is a `Dev`), so the package-10 risk (design §6) does not arise here.
 * **Interface round 2 (1), applied.** The two hypotheses this package carried before the field
@@ -544,7 +543,8 @@ section DevFacts
 variable {𝔊 : Geometry.{u}} {M₀ : Type u} [TopologicalSpace M₀] {s₀ : 𝔊.Str M₀}
 
 /-- **A Cauchy surface of a development gives a `CauchySide`** (A2: `isCompact_*`,
-`tarentin`, and `Geometry.K_dense`; the development's causal arc-connectedness and curve extension). -/
+`tarentin`; the development's causal arc-connectedness and curve extension). `J^±(S)` are closed by
+`IsCauchySurface.isClosed_Jplus_of_tarentin`. -/
 theorem Dev.cauchySide (N : Dev 𝔊.toPreGeometry s₀) {S : Set N.carrier}
     (hS : (𝔊.causality N.str).IsCauchySurface S) :
     Causality.CauchySide (𝔊.causality N.str) S := by
@@ -553,11 +553,9 @@ theorem Dev.cauchySide (N : Dev 𝔊.toPreGeometry s₀) {S : Set N.carrier}
   have hext := N.causality_curvesExtend
   have hac := hS.isAcausal hC hext
   have hJm : IsClosed ((𝔊.causality N.str).Jminus ⊤ S) :=
-    Causality.isClosed_Jminus_of_dense (fun x => (𝔊.K_dense N.str hG x).2)
-      (𝔊.isCompact_Jminus_inter_Jplus N.str hG S hS)
+    hS.isClosed_Jminus_of_tarentin (𝔊.tarentin N.str hG) hC hG.1
   have hJp : IsClosed ((𝔊.causality N.str).Jplus ⊤ S) :=
-    Causality.isClosed_Jminus_of_dense (C := (𝔊.causality N.str).dual)
-      (fun x => (𝔊.K_dense N.str hG x).1) (𝔊.isCompact_Jplus_inter_Jminus N.str hG S hS)
+    hS.isClosed_Jplus_of_tarentin (𝔊.tarentin N.str hG) hC hG.1
   exact
     { cover := Causality.mem_Jplus_union_Jminus_of_isCauchySurface hext hS
       crossing := fun x y hx hy hxy =>

@@ -151,7 +151,9 @@ import Causal.CBG.CausalConvex
 import Causal.CBG.SingularPast
 import Causal.StronglyTarentin
 import Causal.CBG.Geometry
+import Causal.CBG.KGeometry
 import Causal.CBG.ShortGeometry
+import Causal.CBG.EventsGeometry
 import Causal.CBG.LocalModel
 import Causal.CBG.ETTSection4
 import Causal.CBG.Injective
@@ -272,6 +274,7 @@ import Causal.Port.E0SingularFlat
 import Causal.Port.E0ModelRows
 import Causal.CorrespondingPoints
 import Causal.CorrespondingSpacelike
+import Causal.CorrespondingMargin
 import Causal.CorrespondingSide
 import Causal.CauchyDual
 import Causal.Model.CurvesExtendModels
@@ -552,6 +555,7 @@ import Causal.Model.GerochClosedOnly
 import Causal.Model.CauchyClosedOrder
 import Causal.Model.CauchySliceCausal
 import Causal.Model.ShortGeometry
+import Causal.Model.EventsGeometry
 import Causal.UnionGloballyHyperbolic
 import Causal.Model.UnionGloballyHyperbolic
 import Causal.Model.UnionTimelikeLineTop
@@ -729,6 +733,32 @@ import Causal.Ode.GeometryStructure
 import Causal.Ode.Geometry
 import Causal.Ode.Maximal
 import Causal.Ode.MaximalBlowup
+import Causal.Margin
+import Causal.MarginMeasure
+import Causal.OneRelation
+import Causal.InducedChronology
+import Causal.MarginIdeal
+import Causal.MarginGeroch
+import Causal.Model.HeatMetrics
+import Causal.Model.MarginBubble
+import Causal.Model.MarginBubbleMetric
+import Causal.Model.MarginCones
+import Causal.Model.MarginConstantCone
+import Causal.Model.MarginHalfPlane
+import Causal.Model.MarginLines
+import Causal.Model.MarginOde
+import Causal.Model.MarginOneSided
+import Causal.Model.MarginParallel
+import Causal.Model.MarginSingular
+import Causal.Model.MarginTools
+import Causal.Model.CollapseBubble
+import Causal.Model.CollapseLower
+import Causal.Model.CollapseOrdered
+import Causal.Model.CollapseProfile
+import Causal.Model.CollapseTable
+import Causal.Model.CollapseTools
+import Causal.Model.CollapseTwoColour
+import Causal.Model.CollapseUpper
 
 /-!
 # Causal — topological spacetimes
