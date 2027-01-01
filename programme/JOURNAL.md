@@ -2252,3 +2252,8 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - closed, audit minor (one statement added, written and compiled by the auditor): the half-line of e dominates the equation of heat iff e is horizontal; the analyticity in x is proved by the maximum principle, with no integral.
 - pushed before: 572c0eee. commits: 0c4bc8e7
 - in progress: T-lor-waves-slowest
+
+## 2027-01-01 · T-lor-waves-slowest
+- closed as scoped: the order half in every dimension; the equivalence without condition on surfaces (null coordinates, Goursat) and on spatially flat FLRW and Minkowski in every dimension; for a general metric with n ≥ 2, conditional on HasNullSolutions. Audit minor (docstrings, applied).
+- pushed before: 04ad14fd. commits: af27f457
+- asked of the author: a programme on local existence for linear waves with variable coefficients (Sobolev energy estimates)? It would remove the condition, and give existence beside domination.
