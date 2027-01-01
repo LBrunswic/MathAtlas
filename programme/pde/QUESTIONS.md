@@ -31,8 +31,10 @@ Hence dominating cones are the duals of convex cones of « good » covectors. Co
 ### R4. Smooth linear waves: the light cones are the slowest
 *Let Pu = □_g u + X(u) + au, g smooth, dt time-like, C a closed cone field with dt > 0 on C and no empty fibre, which dominates P. Then C contains the light cones.*
 
-*Idea*: on a null hypersurface, a progressing wave gives a smooth solution which is 0 on one side, and not on the other near p.
-**checked_by: second reader.**
+*Idea*: on a null hypersurface, a progressing wave gives a smooth solution which is 0 on one side, and not on the other near p. The hypersurface has a conormal σ ≠ 0, null, positive on C(p). In dimension at least 2 the fibres of C may be empty.
+
+Each half of domination is enough, by time reversal. With `thm:linear-waves`: C dominates at u if and only if it contains the light cones.
+**checked_by: second reader.** Lean: the equivalence on every time-oriented surface, `Lorentz.linearWaveEquation_tfae_of_finrank_two`; for e^{2f(t)}(−dt² + |dx|²) in every dimension, X and a functions of t, `Lorentz.conformalSlab_linearWaveEquation_tfae`; for every metric, *if* the progressing solutions exist, `Lorentz.dominates_linearWaveEquation_iff_of_hasNullSolutions`. *Left in Lean*: these solutions for n ≥ 2, that is, a linear Cauchy problem with variable coefficients.
 
 ### R5. No bubble if and only if Osgood
 *(1) Let g be continuous, T a constant time-like vector in a chart, and |g_{y+sT} − g_y| ≤ C ω(s) locally, with ∫₀ ds/ω = ∞, ω continuous and nondecreasing, ω(0) = 0, ω > 0 after. Then locally J⁺(p) is in the closure of I⁺(p). (2) If ω is concave and the integral converges, a metric of modulus ω in dimension 1+1 has a bubble.*

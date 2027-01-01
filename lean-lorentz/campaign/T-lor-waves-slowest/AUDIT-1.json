@@ -1,0 +1,176 @@
+{
+ "target": "T-lor-waves-slowest",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "none (programme target); R4, order half, every dimension",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "exists_isPastNull_pos derived by hand: on the segment from grad(theta) (past time-like) to grad(q), the first non-time-like gradient n is null, -n future causal, g(n,.) > 0 on K; n != 0 since K is not empty. Empty K: any past null vector, which needs dim >= 2; the hypothesis is 1 < dim or K not empty. Causal.IsCone includes convexity. One covector per point is weaker than a time function. Conditional inclusion and equivalence: conditional in the name (_of_hasNullSolutions) or in the docstring, in the checklist and in SCOPE; the REPORT marks the part `partial`."
+  },
+  {
+   "label": "HasSolutionAcross, HasNullSolutions",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "One local solution v of the homogeneous equation, 0 where phi < phi(p), not 0 near p, dphi_p = sigma: no cone field in it, so the conclusion is not hidden. Not vacuous: proved on every surface. Not automatic: probe, for sigma positive on the future causal vectors, g C^1 and X = a = 0, HasSolutionAcross is false. It is what R4 steps 2-4 give."
+  },
+  {
+   "label": "surfaces",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "By hand: null field C^{m+1} from the quadratic formula, flow chart C^{m+1}, box(xi) = 0 (gradient in the kernel of the Hessian, trace in a null basis), alpha, beta, gamma C^m in (xi,eta), U C^{m+1}; so C^k for 2 <= k <= m+1, 1 <= m <= infinity. g C^{m+1}, X and a C^m. Goursat is a real proof: V = L_z V + source read on [0,1]^2 in C([0,1]^2), |L_z| < 1, Ring.inverse, C^m dependence on z, and scale invariance; no hypothesis left. v = 0 for xi <= 0, and U(x,0) = exp(-1/x) > 0 with (xi,eta) open. Any time-oriented surface, Hausdorff and sigma-compact; no time function asked."
+  },
+  {
+   "label": "e^{2f(t)}(-dt^2+|dx|^2)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "box(l) = (N-2) f' l(T) e^{-2f}, b(T,.) = t: checked by hand. There is no effective potential and no plane wave: the solution is U(xi,eta) with t affine in (xi,eta), by Goursat again. J is any open set, not only an interval. X may have space components. Radiation universe t^2(-dt^2+|dx|^2), dimension 1+3: instance verified."
+  },
+  {
+   "label": "Minkowski",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Same conclusion as SymmetricHyperbolic.dominates_waveEquation_iff, for n >= 1 (the older theorem has no Nontrivial F). Signs: linearWaveEquation (minkowski F) 0 0 0 is waveEquation F."
+  },
+  {
+   "label": "tfae",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "True: null solutions are available for n and -n, the future half uses -n. The opposite cones dominate and contain no future causal vector: « time increases » cannot be omitted."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "the six files with lean -DwarningAsError=true, oleans in /tmp, no lake build; 119 constants swept; with import Lorentz: no name clash. Graduation rehearsed in /tmp as Lorentz.WavesSlowest.* with the docstring edits below: compiles, warnings as errors."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/WavesSlowest/Theorems.lean:33",
+   "what": "The docstring cites Causal.not_exists_slowest_dominatesEquation_of_isCausal, which does not exist.",
+   "fix": "Causal.Causality.not_exists_slowest_dominatesEquation_of_isCausal"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/WavesSlowest/Theorems.lean:216,354",
+   "what": "SymmetricHyperbolic.dominates_waveEquation_iff is said to be a case of the Minkowski theorem; it has no Nontrivial F, so this holds for n >= 1 only.",
+   "fix": "say n >= 1, F != 0"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/WavesSlowest/Conformal.lean",
+   "what": "No hypothesis checklist (lean-causal kb 0006); the strengthened hypotheses are in SCOPE only. Goursat and Reduction have none either, but are tools without a counterpart in R4.",
+   "fix": "checklist in `edits`"
+  }
+ ],
+ "checks_of_the_reported_findings": "1: right (sigma != 0 uses C(p) not empty). 2: right for atlas.toml; QUESTIONS.md, R4, already says « no empty fibre », and is then correct in every dimension. 3: right. 4: right, regularity as said. 5: a statement of scope.",
+ "notes": [
+  "Roadmap evidence « Local existence in the package: Lorentz.QuasilinearExistence » is not right: LocalExistence is a named hypothesis there, proved for the wave equation in the plane only. So the closer's « not in the library » is true.",
+  "Near duplicates, no change asked: Causal.ODEFlow.chartField (class C^1, other chart expression); Causal.isClosed_coneAt_union_zero (vector space case); Lorentz.formTrace_smulRight (formTrace_tensor is its form without the gradient). No overlap with ConvexNbhd, NullGeodesic or WaveUniqueness; WaveLine is d'Alembert for constant coefficients.",
+  "The course theorem asks for no empty fibre; the Lean does not."
+ ],
+ "scope": "git status: the dispatched files and the campaign directory only.",
+ "graduation": {
+  "moves": [
+   "scaffold/LorentzScaffold/WavesSlowest.lean -> Lorentz/WavesSlowest.lean",
+   "scaffold/LorentzScaffold/WavesSlowest/Order.lean -> Lorentz/WavesSlowest/Order.lean",
+   "scaffold/LorentzScaffold/WavesSlowest/Goursat.lean -> Lorentz/WavesSlowest/Goursat.lean",
+   "scaffold/LorentzScaffold/WavesSlowest/Reduction.lean -> Lorentz/WavesSlowest/Reduction.lean",
+   "scaffold/LorentzScaffold/WavesSlowest/Plane.lean -> Lorentz/WavesSlowest/Plane.lean",
+   "scaffold/LorentzScaffold/WavesSlowest/Conformal.lean -> Lorentz/WavesSlowest/Conformal.lean",
+   "scaffold/LorentzScaffold/WavesSlowest/Theorems.lean -> Lorentz/WavesSlowest/Theorems.lean"
+  ],
+  "imports": "LorentzScaffold.WavesSlowest -> Lorentz.WavesSlowest in the seven files (imports, and the mentions in docstrings); add import Lorentz.WavesSlowest to Lorentz.lean (in `edits`)"
+ },
+ "edits_note": "Each `replace` occurs once (checked on a copy). Apply the three Theorems.lean and one Conformal.lean edits before the move. On the copy, after the move: tools/lecture.py check passes (180 statements, 581 names), notes.pdf builds, the TOML files parse.",
+ "edits": [
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "The criterion asks for coefficients of class $C^1$. For an equation of transport, its curves are enough, even if they are not unique.",
+   "by": "For these equations the criterion loses nothing: among the cone fields along which a given time increases, the light cones are the slowest which dominate. We prove it on surfaces, and when the coefficients depend on the time only.\n\n\\begin{structural}\n\\begin{theorem}[The slowest cones of linear waves]\\label{thm:slowest-waves}\\lean{Lorentz.linearWaveEquation_tfae_of_finrank_two, Lorentz.dominates_linearWaveEquation_iff_of_finrank_two, Lorentz.conformalSlab_linearWaveEquation_tfae, Lorentz.minkowski_linearWaveEquation_tfae, Lorentz.TimeOrientation.exists_isPastNull_pos, Lorentz.Goursat.exists_goursat}\nLet $M$, $g$, $X$, $a$, $h$ and the equation be as in Theorem \\ref{thm:linear-waves}, let $u\\in\\mathrm{Sol}(M)$, and let $t:M\\to\\R$ be a function of class $C^1$ with $dt>0$ on the future causal vectors of $g$. Assume that one of the following holds:\n\\begin{assertions}\n\\item $M$ has dimension $2$, $g$ is of class $C^2$, and $X$ and $a$ are of class $C^1$;\n\\item $M=J\\times\\R^n$, where $J\\subset\\R$ is open and $n\\geq1$, $t$ is the first coordinate, $g=e^{2f(t)}(-dt^2+\\abs{dx}^2)$ with $f$ of class $C^2$, and the components of $X$ and the function $a$ are functions of $t$ of class $C^1$.\n\\end{assertions}\nLet $C$ be a closed cone field on $M$ with no empty fibre, such that $dt>0$ on $C$. The following are equivalent: the causality of $C$ dominates the equation at $u$; $u$ is determined by the past for it; $u$ is determined by the future for it; $C$ contains the future causal vectors of $g$.\n\\end{theorem}\n\\end{structural}\n\\begin{proof} If $C$ contains the future causal vectors of $g$, its causality is faster than that of $g$, so it dominates, by Theorem \\ref{thm:linear-waves} and Proposition \\ref{prop:faster}. Assume now that $C(p)$ does not contain the future causal vector $z$. We show that $u$ is not determined by the past.\n\n\\emph{1. A null form.} There is a linear form $q$ on $T_pM$ with $q>0$ on $C(p)$ and $q(z)<0$. All the forms of the segment from $dt_p$ to $q$ are positive on $C(p)$, hence not $0$. The gradient of $dt_p$ is time-like. If all the gradients were time-like, they would stay in the same cone, and $q$ would be positive on the future causal vectors, as $dt_p$ is. So there is a first form $\\sigma$ on the segment whose gradient is not time-like. This gradient is light-like.\n\n\\emph{2. What we need.} Near $p$, let $\\xi$ be a function of class $C^2$ with $\\xi(p)=0$ and $d\\xi_p=\\sigma$, and $v$ a solution of class $C^2$ of the equation with $h=0$, such that $v=0$ where $\\xi\\leq0$, and $v$ is not $0$ near $p$. Then $u+v$ is a solution near $p$, equal to $u$ where $\\xi<0$, and not near $p$. As $d\\xi_p>0$ on $C(p)$, the proof of Theorem \\ref{thm:bridge-converse}, which uses of $\\varphi$ only that it is of class $C^1$, shows that $u$ is not determined by the past. For the future, we use $-\\sigma$ in place of $\\sigma$.\n\n\\emph{3. Null coordinates.} We choose $\\xi$, and a function $\\eta$ of class $C^2$, with $\\eta(p)=0$, such that $d\\xi$ and $d\\eta$ are light-like and independent. In case (1), $\\xi$ and $\\eta$ are constant along the integral curves of the two light-like direction fields, which are of class $C^2$. Then $\\Box_g\\xi=0$: since $g^{-1}(d\\xi,d\\xi)=0$, the gradient of $\\xi$ is in the kernel of the Hessian of $\\xi$, whose trace is $0$ in a basis of light-like vectors. In case (2), $\\xi$ and $\\eta$ are affine functions: $d\\xi=\\sigma$, and $d\\eta$ is, up to a factor, the other light-like form of the plane of $\\sigma$ and $dt$. So $t$ is an affine function of $(\\xi,\\eta)$, and $\\Box_g\\xi$ is $(n-1)e^{-2f}f'$ times a constant, a function of $t$. The same holds for $\\eta$. In both cases, for $v=U(\\xi,\\eta)$,\n$$\\Box_gv=2g^{-1}(d\\xi,d\\eta)\\,\\partial_1\\partial_2U+\\Box_g\\xi\\,\\partial_1U+\\Box_g\\eta\\,\\partial_2U,$$\nand $g^{-1}(d\\xi,d\\eta)\\neq0$. So the equation for $v$ is $\\partial_1\\partial_2U=\\alpha\\,\\partial_1U+\\beta\\,\\partial_2U+\\gamma\\,U$, where $\\alpha,\\beta,\\gamma$ are functions of $(\\xi,\\eta)$ of class $C^1$.\n\n\\emph{4. The problem of Goursat.} Let $F:\\R\\to\\R$ be of class $C^\\infty$, zero on $]-\\infty,0]$ and positive after. We look for $U$ near $0$ with $U(x,0)=F(x)$ and $U(0,y)=0$. The unknown is $V=\\partial_1\\partial_2U$, and $U(x,y)=F(x)+\\int_0^x\\!\\int_0^yV$. The equation becomes $V=LV+\\alpha F'+\\gamma F$, where $L$ is linear, and made of $\\alpha\\int_0^y$, $\\beta\\int_0^x$ and $\\gamma\\int_0^x\\!\\int_0^y$. On the rectangle with the opposite corners $0$ and $z$, we read it on $[0,1]^2$ by a change of scale: it is an equation in the Banach space $C([0,1]^2)$, with an operator of class $C^1$ in $z$, and of norm $<1$ for $z$ small. So there is one solution, $V$ is of class $C^1$, and $U$ is of class $C^2$. If $x\\leq0$, the source is $0$ on the rectangle, so $U=0$. And $U(x,0)=F(x)>0$ for $x>0$, so $v$ is not $0$ near $p$.\n\\end{proof}\n\nFor another metric in dimension at least $3$, step 1 is the same, and what is missing is the solution $v$ of step 2. If $g$, $X$ and $a$ are smooth, one begins with a sum $\\sum_ja_jF_j(\\xi)$, where $d\\xi$ is light-like and each $F_j$ is a primitive of $F_{j-1}$, and corrects it by the solution of a linear Cauchy problem. This problem is not solved here.\n\nThe criterion asks for coefficients of class $C^1$. For an equation of transport, its curves are enough, even if they are not unique."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "\\item For a first order system, there is a criterion on the coefficients: \\emph{the energy current is in the cones} (Theorem \\ref{thm:energy}).",
+   "by": "\\item For a first order system, there is a criterion on the coefficients: \\emph{the energy current is in the cones} (Theorem \\ref{thm:energy}).\n\\item For linear waves on a surface, a cone field along which time increases dominates \\emph{if and only if} it contains the light cones (Theorem \\ref{thm:slowest-waves})."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "Example \\ref{ex:waves-slowest}; Lemma \\ref{lem:energy};",
+   "by": "Example \\ref{ex:waves-slowest}; Theorem \\ref{thm:slowest-waves}, also for solutions of class $C^k$ and for cone fields with empty fibres (for a general metric in dimension at least $3$, Lean has the equivalence under the hypothesis that the solutions $v$ of its step 2 exist: \\texttt{Lorentz.dominates\\_linearWaveEquation\\_iff\\_of\\_hasNullSolutions}); Lemma \\ref{lem:energy};"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "for Example \\ref{ex:heat-horizontal}, that of the target \\texttt{T-loc-heat-horizontal})",
+   "by": "for Example \\ref{ex:heat-horizontal}, that of the target \\texttt{T-loc-heat-horizontal}; for Theorem \\ref{thm:slowest-waves}, that of the target \\texttt{T-lor-waves-slowest})"
+  },
+  {
+   "file": "lectures/ett/lecture.toml",
+   "replace": "\"thm:three-steps\", \"cor:waves\"]",
+   "by": "\"thm:three-steps\", \"cor:waves\", \"thm:slowest-waves\"]"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "statement = \"For a smooth linear wave equation, a dominating closed cone field on which t increases, dt time-like, contains the light cones.\"",
+   "by": "statement = \"For a smooth linear wave equation in dimension at least 2, a dominating closed cone field on which t increases, dt time-like, contains the light cones.\""
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "It leaves the time-like covectors at a null σ, σ ≠ 0. Take φ near p",
+   "by": "It leaves the time-like covectors at a null σ, and σ ≠ 0 since σ > 0 on C(p), if C(p) is not empty. If C(p) is empty, take for σ any null covector of the closure of the component of dt, σ ≠ 0; there is one in dimension at least 2. Take φ near p"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lean = \"constant coefficients, every dimension: Causal.lightCone_leNested_of_dominates\"",
+   "by": "lean = '''The equivalence (a closed cone field with t increasing dominates at u iff it contains the light cones), and with each half of domination alone. Unconditional: every time-oriented surface, X and a included, g C^{m+1}, X and a C^m, solutions C^k, 2 <= k <= m+1, by Goursat's problem in null coordinates in place of steps 2-4: Lorentz.linearWaveEquation_tfae_of_finrank_two; e^{2f(t)}(-dt^2+|dx|^2) on J x R^n and Minkowski space, X and a functions of t, every n >= 1: Lorentz.conformalSlab_linearWaveEquation_tfae, Lorentz.minkowski_linearWaveEquation_tfae. Every (M,g): step 1, Lorentz.TimeOrientation.exists_isPastNull_pos; the conclusion is conditional on the solutions of steps 2-4, the predicate Lorentz.TimeOrientation.HasNullSolutions: Lorentz.dominates_linearWaveEquation_iff_of_hasNullSolutions. Left: steps 2-4 for n >= 2 (a linear Cauchy problem with variable coefficients). Constant coefficients, other causalities than those of cones: Causal.lightCone_leNested_of_dominates.'''"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lean = \"within reach: n = 1 only\"",
+   "by": "lean = '''With t increasing, the light cone is the slowest: for n = 1 and every smooth real q(t,x), Lorentz.linearWaveEquation_tfae_of_finrank_two; for n >= 1 and q = q(t), Lorentz.minkowski_linearWaveEquation_tfae. The sideways cones: within reach, n = 1 only.'''"
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "*Idea*: on a null hypersurface, a progressing wave gives a smooth solution which is 0 on one side, and not on the other near p.\n**checked_by: second reader.**",
+   "by": "*Idea*: on a null hypersurface, a progressing wave gives a smooth solution which is 0 on one side, and not on the other near p. The hypersurface has a conormal σ ≠ 0, null, positive on C(p). In dimension at least 2 the fibres of C may be empty.\n\nEach half of domination is enough, by time reversal. With `thm:linear-waves`: C dominates at u if and only if it contains the light cones.\n**checked_by: second reader.** Lean: the equivalence on every time-oriented surface, `Lorentz.linearWaveEquation_tfae_of_finrank_two`; for e^{2f(t)}(−dt² + |dx|²) in every dimension, X and a functions of t, `Lorentz.conformalSlab_linearWaveEquation_tfae`; for every metric, *if* the progressing solutions exist, `Lorentz.dominates_linearWaveEquation_iff_of_hasNullSolutions`. *Left in Lean*: these solutions for n ≥ 2, that is, a linear Cauchy problem with variable coefficients."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "replace": "| `Lorentz.Osgood.*` | Osgood's condition",
+   "by": "| `Lorentz.WavesSlowest.*` | the light cones are the slowest cone field which dominates linear waves (T-lor-waves-slowest, R4 of `programme/pde/atlas.toml`), for `lectures/ett/16-dominating.tex`: for `□_g u + X u + a u = h` and a closed cone field along which time increases, « dominates at `u` », « `u` is determined by the past », « by the future » and « contains the light cones » are equivalent, on every time-oriented surface (`linearWaveEquation_tfae_of_finrank_two`, `g` C^{m+1}, `X`, `a` C^m), and in every dimension for `e^{2f(t)}(-dt² + dx²)` and Minkowski space with `X`, `a` functions of `t` (`conformalSlab_linearWaveEquation_tfae`, `minkowski_linearWaveEquation_tfae`); for a general metric in dimension `1 + n`, `n ≥ 2`, conditional on the named hypothesis `TimeOrientation.HasNullSolutions` (`dominates_linearWaveEquation_iff_of_hasNullSolutions`); a null covector positive on a closed cone (`TimeOrientation.exists_isPastNull_pos`); Goursat's problem in class C^m (`Goursat.exists_goursat`); `□ξ = 0` for `dξ` null in dimension two |\n| `Lorentz.Osgood.*` | Osgood's condition"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "replace": "import Lorentz.Osgood\n",
+   "by": "import Lorentz.Osgood\nimport Lorentz.WavesSlowest\n"
+  },
+  {
+   "file": "programme/roadmap.toml",
+   "replace": "Constant coefficients: SymmetricHyperbolic.dominates_waveEquation_iff. Local existence in the package: Lorentz.QuasilinearExistence.",
+   "by": "Constant coefficients: SymmetricHyperbolic.dominates_waveEquation_iff. Local existence is not in the package: Lorentz.QuasilinearExistence has it as a named hypothesis, proved for the wave equation in the plane only."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WavesSlowest/Theorems.lean",
+   "replace": "`Causal.not_exists_slowest_dominatesEquation_of_isCausal`",
+   "by": "`Causal.Causality.not_exists_slowest_dominatesEquation_of_isCausal`"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WavesSlowest/Theorems.lean",
+   "replace": "the equation of Klein and Gordon. `SymmetricHyperbolic.dominates_waveEquation_iff` is the case `X = 0`, `a = 0`, `h = 0`.",
+   "by": "the equation of Klein and Gordon. The case `X = 0`, `a = 0`, `h = 0` is `SymmetricHyperbolic.dominates_waveEquation_iff` for `n ≥ 1`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WavesSlowest/Theorems.lean",
+   "replace": "is the case `X = 0`, `a = 0`, `h = 0`: another proof of `SymmetricHyperbolic.dominates_waveEquation_iff`.",
+   "by": "is the case `X = 0`, `a = 0`, `h = 0`: another proof of `SymmetricHyperbolic.dominates_waveEquation_iff`, for `F ≠ 0`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WavesSlowest/Conformal.lean",
+   "replace": "## SCOPE (disclosed)\n",
+   "by": "## Hypothesis checklist\n\n| R4 | here |\n|---|---|\n| any smooth metric | ✗ **strengthened**: `e^{2 f(λ)} b`, `b` constant |\n| `X`, `a` functions on `M` | ✗ **strengthened**: functions of `λ` |\n| smooth | ⚠ weakened: `f` of class `C^{m+1}`, `X` and `a` of class `C^m`, solutions `C^k`, `2 ≤ k ≤ m + 1`, `1 ≤ m ≤ ∞` |\n| any dimension | ✓ |\n\n## SCOPE (disclosed)\n"
+  }
+ ]
+}

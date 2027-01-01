@@ -1,0 +1,148 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-waves-slowest",
+ "files": [
+  "scaffold/LorentzScaffold/WavesSlowest.lean",
+  "scaffold/LorentzScaffold/WavesSlowest/Order.lean",
+  "scaffold/LorentzScaffold/WavesSlowest/Goursat.lean",
+  "scaffold/LorentzScaffold/WavesSlowest/Reduction.lean",
+  "scaffold/LorentzScaffold/WavesSlowest/Plane.lean",
+  "scaffold/LorentzScaffold/WavesSlowest/Conformal.lean",
+  "scaffold/LorentzScaffold/WavesSlowest/Theorems.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "collectAxioms on the 108 declarations: propext, Classical.choice, Quot.sound at most. Each file typechecks with -DwarningAsError=true. Imported together with the whole of Lorentz: no name clash. causal_import_gate: ok.",
+ "labels": [],
+ "statements": [
+  {
+   "part": "A",
+   "text": "R4, every dimension, and the equivalence with the energy criterion",
+   "status": "partial: conditional on the named predicate TimeOrientation.HasNullSolutions (allowed by the dispatch)",
+   "decls": [
+    "Lorentz.TimeOrientation.exists_isPastNull_pos",
+    "Lorentz.HasSolutionAcross",
+    "Lorentz.TimeOrientation.HasNullSolutions",
+    "Lorentz.not_determinedByPast_of_hasSolutionAcross",
+    "Lorentz.not_determinedByFuture_of_hasSolutionAcross",
+    "Lorentz.futureCausal_subset_of_determinedByPast",
+    "Lorentz.futureCausal_subset_of_determinedByFuture",
+    "Lorentz.futureCausal_subset_of_dominates_of_hasNullSolutions",
+    "Lorentz.dominates_of_futureCausal_subset",
+    "Lorentz.dominates_linearWaveEquation_iff_of_hasNullSolutions",
+    "Lorentz.TimeOrientation.IsTemporal.exists_covector",
+    "Lorentz.linearWaveEquation_tfae_of_forall_null"
+   ],
+   "hypotheses": [
+    {
+     "paper": "solutions of steps 2-4 of R4",
+     "here": "added",
+     "note": "HasNullSolutions: at each p, for each past null n, a C^k solution of the homogeneous equation near p, 0 where phi < phi(p), not 0 near p, dphi_p = g(n,.)"
+    },
+    {
+     "paper": "t increases on C, dt time-like",
+     "here": "weakened",
+     "note": "at each point a covector positive on C(p) and on the future causal vectors"
+    },
+    {
+     "paper": "g, X, a smooth",
+     "here": "weakened",
+     "note": "inclusion: g continuous, M of class C^2, X and a arbitrary; converse: g C^1, X and a continuous"
+    },
+    {
+     "paper": "C dominates",
+     "here": "weakened",
+     "note": "one solution determined by the past alone, or by the future alone; h arbitrary"
+    },
+    {
+     "paper": "dimension not said",
+     "here": "strengthened",
+     "note": "1 < dim M, or C(p) not empty at the point considered"
+    }
+   ]
+  },
+  {
+   "part": "B, dimension 1+1",
+   "text": "the predicate and the equivalence on every time-oriented surface, X and a included",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Goursat.exists_goursat",
+    "Lorentz.boxIn_comp_pair",
+    "Lorentz.hasSolutionAcross_of_pair",
+    "Lorentz.boxIn_eq_zero_of_null",
+    "Lorentz.exists_null_coordinate",
+    "Lorentz.hasSolutionAcross_of_finrank_two",
+    "Lorentz.hasNullSolutions_of_finrank_two",
+    "Lorentz.linearWaveEquation_tfae_of_finrank_two",
+    "Lorentz.dominates_linearWaveEquation_iff_of_finrank_two"
+   ],
+   "hypotheses": [
+    {
+     "paper": "smooth",
+     "here": "weakened",
+     "note": "g C^{m+1}, X and a C^m, solutions C^k, 2 <= k <= m+1, 1 <= m <= infinity"
+    }
+   ]
+  },
+  {
+   "part": "B, every dimension, coefficients depending on time",
+   "text": "e^{2f(t)}(-dt^2+|dx|^2) on J x F (spatially flat FLRW in conformal time) and Minkowski space, X and a functions of t",
+   "status": "closed",
+   "decls": [
+    "Lorentz.boxIn_linear",
+    "Lorentz.hasSolutionAcross_of_conformallyFlat",
+    "Lorentz.conformalSlab_hasSolutionAcross",
+    "Lorentz.conformalSlab_linearWaveEquation_tfae",
+    "Lorentz.minkowski_hasSolutionAcross",
+    "Lorentz.minkowski_linearWaveEquation_tfae",
+    "Lorentz.dominates_waveEquation_iff_of_minkowski"
+   ],
+   "hypotheses": [
+    {
+     "paper": "X, a smooth functions on M",
+     "here": "strengthened",
+     "note": "functions of t only; constants (Klein-Gordon, damping) are included"
+    }
+   ]
+  },
+  {
+   "part": "instances",
+   "text": "non-vacuity",
+   "status": "closed",
+   "decls": [
+    "Lorentz.surface_example",
+    "Lorentz.kleinGordon_ray_not_dominates",
+    "Lorentz.radiation_example",
+    "Lorentz.reverse_dominates_not_subset"
+   ],
+   "hypotheses": []
+  }
+ ],
+ "findings": [
+  "programme/pde/atlas.toml, R4, step 1 (lines 33-40): 'It leaves the time-like covectors at a null sigma, sigma != 0' uses C(p) != empty (then sigma > 0 on C(p) gives sigma != 0). If C(p) is empty the segment from dt to sigma_1 may meet the null cone at 0 only (sigma_1 = -dt). The conclusion stays true for dim M >= 2: every covector is positive on the empty set, so any null sigma != 0 serves. Proposed words: 'if C(p) is empty, take any null sigma != 0'.",
+  "R4 does not say dim M >= 2. In dimension 1 there is no null vector, and steps 1-4 say nothing. For C(p) not empty the inclusion is then immediate; for C(p) empty it needs the solutions of an ordinary differential equation. The statement is not false there; it is not covered by the proof.",
+  "R4's word 'contradiction' needs only that one solution be determined by the past; with the time reversal, by the future alone. So for a cone field along which t increases each half of domination is equivalent to domination. This is stronger than the printed statement.",
+  "Regularity: smoothness is not needed in dimension 1+1 (g C^{m+1}, X and a C^m, solutions C^{m+1}).",
+  "Steps 2-4 of R4 were read and no gap was found, but they are not checked in Lean for n >= 2."
+ ],
+ "questions": [
+  "'Contains the light cones' is read as: C(p) contains all the future causal vectors, the solid cone. For dim M >= 2 it is equivalent to containing the null ones, C(p) being convex.",
+  "'t increasing' is read as dt > 0 on C; then also dt > 0 on the future causal vectors, which fixes the time orientation (dt time-like)."
+ ],
+ "extra_decls": [
+  "Lorentz.Goursat.exists_goursat (Goursat's problem, class C^m, m <= infinity, without iteration)",
+  "Lorentz.boxIn_comp_pair",
+  "Lorentz.formTrace_tensor",
+  "Lorentz.Metric.dAlembert_add",
+  "Lorentz.minkowskiTime_isFutureCausal_iff",
+  "Lorentz.contDiffAt_chartField",
+  "Lorentz.isClosed_fibre_union_zero (general tangent bundle version of Causal.isClosed_coneAt_union_zero)"
+ ],
+ "kb_proposals": [
+  "A linear integral equation with coefficients of class C^m: read the solution on a fixed square by a change of scale, in C([0,1]^2); then op(z) and its inverse are C^m in the parameter z (contDiffOn_nemytskii, contDiffAt_ringInverse) and no C^m norm is needed (Lorentz.Goursat).",
+  "Solutions of a wave equation which are functions of two null functions: boxIn_comp_pair and hasSolutionAcross_of_pair reduce them to Goursat's problem; to use it, give xi, eta and the three coefficients.",
+  "TFAE.out on statements with binders: give the expected iff in a 'have', or the .mp does not elaborate.",
+  "Names which are tokens: omega, sigma (unitInterval), Pi, lambda, infinity inside identifiers."
+ ],
+ "notes": "The roadmap row: the general statement in dimension 1+n, n >= 2, remains conditional, disclosed in SCOPE of the root, Order and Theorems. What is missing is one theorem: a local C^k solution of a linear wave equation with variable coefficients and zero data. hasSolutionAcross_of_pair would also give the radial null covectors of a warped product B^2 x_r F; those alone do not give the equivalence, so this was not written."
+}
