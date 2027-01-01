@@ -1,0 +1,130 @@
+{
+ "target": "T-lor-metric-own-causality",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(no ledger label) thm:metric-waves, lectures/ett/18-two-causalities.tex",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "WaveSystem.dominates_of_contDiffOn_values says the printed theorem, with O open in a normed space of finite dimension, Z0 open in Z, G : Z0 -> Lorentzian contravariant tensors C1, F C1 on O x Z0 x L(V,Z), solutions C^k, k >= 2, with values in Z0; the conclusion is past and future determination (def:dominating) for coneCausality (def:metric of the text), for every time orientation of the metric with (g.form x).inverse = G(u x). The signature is asked of G on the dual and carried to g by IsLorentzTensor.isLorentzForm_inverse. No mark, as it should be."
+  },
+  {
+   "label": "WaveSystem.dominates",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Stronger than the text: G, F functions of (x,u,du), Lipschitz in the jet near the jets of u only, uniformly for x near each point; g C1; nothing on G(x,v,dv). By hand: G(u)D2w = [F(v)-F(u)] - [G(v)-G(u)]D2v, bounded by K(|w|+|dw|) once the jets of u and v are equal at p (the Lean proves this from v = u on {psi < psi(p)}). For X = G sigma timelike, sigma(A(q,q)) = 2 P(X)^2 - P(GP) sigma(X) - a^2 sigma(X) > 0. For u C2 and G C1, x -> G(x,u,du) is C1."
+  },
+  {
+   "label": "WaveSystem.metric_dominates",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "G(z) = z^-1, unknown in symForms V; regularity of g derived from the equation. At degenerate values the inverse is 0 and the equation reads 0 = F: more competitors v, so a stronger theorem. metricEquation_isSolution_iff is the coordinate form, with the inverse matrix."
+  },
+  {
+   "label": "Quasilinear.dominates (ERS 4.61)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Same operator as Quasilinear.IsSolution (scalarSolvesAt_iff: formTrace (field g u x) (D2u) = F); every ERS solution is a solution here (isSolution_scalarEquation). u C2, g C1 on all of R x V*, F locally Lipschitz: same hypotheses on (g,F) as Quasilinear.uniqueNear, consistent with QuasilinearLocal."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warningAsError": "ok on the four files",
+  "causal_import_gate": "ok"
+ },
+ "instances_checked_by_hand": [
+  "plane wave: g(-1,a) = t + <a,x> as a covector since <a,b> = 0; l(g^-1 l) = -1 + |a|^2 = 0; D2g = H'' l l <b,dx>^2, so the contraction is 0. Equal to m near x iff t + <a,x> < 0. A concrete instance elaborates: X = R^2, a = e_0, b = e_1.",
+  "(2/t) m: g^-1(dt,dt) = -t/2, (2/t)'' = 4/t^3, product -2/t^2 = (2/t)'. m is a second solution (0 = 0).",
+  "u = t: D2u = 0, F = 0."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearCones/Examples.lean:6-26 and QuasilinearCones.lean:23",
+   "what": "Examples.lean has no Hypothesis checklist, and the root docstring says that each file has its own.",
+   "fix": "Add a checklist to Examples.lean (waveMetric_pair: |a| = 1, b != 0, a orthogonal to b; exU_dominates_values: Z0 = R, G = stretchForm(z^2)^-1, F = 0)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearCones/Examples.lean:14,149",
+   "what": "waveMetric_pair needs dim X >= 2 (a and b orthogonal, both non-zero); this follows from the hypotheses but is not said. In dimension 1+1 it gives nothing.",
+   "fix": "Say it in the SCOPE and the docstring."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearCones/Metric.lean:19,30-31",
+   "what": "The comparison says u is C2 only and v is any solution, hence equality on D^+-(S). This is true of Quasilinear.dominates; the named scalar theorem Quasilinear.eventuallyEq_of_mem_domain asks both u and v to be Quasilinear.IsSolution, that is smooth and hyperbolic.",
+   "fix": "Say at line 19 that it is for two smooth solutions of ERS, and that the C2 case is WaveSystem.eventuallyEq_of_mem_domain."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-lor-metric-own-causality/REPORT.json:3",
+   "what": "`package` is the target id.",
+   "fix": "\"lean-lorentz\"."
+  }
+ ],
+ "closer_findings": [
+  {
+   "where": "lectures/ett/18-two-causalities.tex:37",
+   "confirmed": true,
+   "note": "`which is of class C^2` was false of g in general (take G C1 and not C2): g is C1, and C1 is enough. The theorem is not affected. The session which holds the lectures corrected it to C^1 during this audit: the finding is now moot."
+  }
+ ],
+ "duplicates": "No statement is duplicated. dualForm is SymmetricHyperbolic.coordForm for any basis; traceL_comp_eq_sum extends formTrace_eq_sum to G not invertible; eventuallyEq_zero_of_norm_contract_le contains the scalar lemma of WaveUniqueness (Z = R), disclosed in Energy.lean. No name clash: scaffold and the root Lorentz import together.",
+ "graduation": {
+  "move": [
+   "scaffold/LorentzScaffold/QuasilinearCones.lean -> Lorentz/QuasilinearCones.lean",
+   "scaffold/LorentzScaffold/QuasilinearCones/{Energy,Equation,Metric,Examples}.lean -> Lorentz/QuasilinearCones/"
+  ],
+  "rename_imports": "LorentzScaffold.QuasilinearCones -> Lorentz.QuasilinearCones",
+  "root": "add `import Lorentz.QuasilinearCones` at the end of Lorentz.lean",
+  "readme_row": "| `Lorentz.QuasilinearCones.*` | the causality of the metric is the causality of the equation (T-lor-metric-own-causality, DEC-387), namespace `Lorentz.WaveSystem`, for `lectures/ett/18-two-causalities.tex`: for `∑ G^{αβ}(x, u, du) ∂_α ∂_β u = F(x, u, du)` on an open set of a vector space, `u` C² with values in a space of finite dimension, the light cones of the metric with inverse `G(x, u, du)` dominate the equation at `u` (`dominates`; `dominates_of_contDiffOn_values` is `thm:metric-waves`); equality on `D^±(S)` (`eventuallyEq_of_mem_domain`); the unknown is the metric itself, `∑ g^{αβ} ∂_α ∂_β g_{μν} = F_{μν}(x, g, ∂g)` (`metric_dominates`, `metric_eventuallyEq_of_mem_domain`); the scalar equation (4.61) of ERS 1802.03020 (`Lorentz.Quasilinear.dominates`); the energy lemma for a second order inequality with values in a vector space (`eventuallyEq_zero_of_norm_contract_le`); instances: plane waves, `(2/t) m`, `u = t`. Not here: a manifold in place of the open set, and the harmonic gauge for Einstein's equation; 2027-01-01 |",
+  "readme_after": "the row `Lorentz.Dominating.*`"
+ },
+ "edits": [
+  {
+   "file": "lectures/ett/18-two-causalities.tex",
+   "replace": "\\label{thm:metric-waves}\\admitted{proved here from Lemma \\ref{lem:energy}; not yet in Lean in this form}",
+   "by": "\\label{thm:metric-waves}\\lean{Lorentz.WaveSystem.dominates_of_contDiffOn_values, Lorentz.WaveSystem.dominates, Lorentz.WaveSystem.metric_dominates}"
+  },
+  {
+   "file": "lectures/ett/18-two-causalities.tex",
+   "replace": "for the metric $g$, which is of class $C^1$, and there is no other term of order $2$:",
+   "by": "for the metric $g$, which is of class $C^1$ because $G$ is of class $C^1$ and $u$ of class $C^2$, and there is no other term of order $2$:"
+  },
+  {
+   "file": "lectures/ett/18-two-causalities.tex",
+   "replace": "Lemma \\ref{lem:energy} asks only for this inequality.",
+   "by": "Lemma \\ref{lem:energy} asks only for this inequality. The proof is the same if $G$ is a function of $x$, $u$ and $du$: as $u$ is of class $C^2$, $g$ is still of class $C^1$."
+  },
+  {
+   "file": "lectures/ett/18-two-causalities.tex",
+   "replace": "\\label{ex:ricci}\\admitted{a classical formula; see \\cite{CBG}}",
+   "by": "\\label{ex:ricci}\\lean{Lorentz.WaveSystem.metric_dominates, Lorentz.WaveSystem.metricEquation_isSolution_iff}\\admitted{the formula for the curvature is classical, see \\cite{CBG}, and is not in Lean; what is in Lean is that the light cones of $g$ dominate the equation $\\sum g^{\\alpha\\beta}\\partial_\\alpha\\partial_\\beta g_{\\mu\\nu}=F_{\\mu\\nu}(x,g,\\partial g)$ at $g$}"
+  },
+  {
+   "file": "lectures/ett/18-two-causalities.tex",
+   "replace": "\\label{ex:einstein}\\lean{Lorentz.vacuum_exists_isUniversal}",
+   "by": "\\label{ex:einstein}\\lean{Lorentz.vacuum_exists_isUniversal}\\admitted{the maximal extension is in Lean; that the equation is a system of wave equations in the coordinates of Example \\ref{ex:ricci} is classical, and not in Lean}"
+  },
+  {
+   "file": "lectures/ett/18-two-causalities.tex",
+   "replace": "Theorem \\ref{thm:two} and Example \\ref{ex:slow}, in Lean; Example \\ref{ex:heat-metrics} and Theorem \\ref{thm:metric-waves}, here.",
+   "by": "Theorems \\ref{thm:metric-waves} and \\ref{thm:two} and the domains of Example \\ref{ex:slow}, in Lean; Example \\ref{ex:heat-metrics} too, except that the solutions given by the heat kernel stay Lorentzian, which is proved here. The form of the curvature in the coordinates of Example \\ref{ex:ricci} is quoted."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lean = \"Lorentz.Quasilinear.WaveData.ers_theorem_4_64 and the related statements of Corollary cor:waves\"",
+   "by": "lean = '''At u, both halves: Lorentz.Quasilinear.dominates (the light cones of g(u,du) dominate the equation at u, for g of class C^1, F locally Lipschitz, u of class C^2, on an open set of a vector space of finite dimension); for systems with the same second order part for all the components, Lorentz.WaveSystem.dominates. Developments: Lorentz.Quasilinear.WaveData.ers_theorem_4_64 and the related statements of Corollary cor:waves'''"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lean = \"Lorentz.vacuum_exists_isUniversal. Within reach: the negative statement.\"",
+   "by": "lean = '''Lorentz.vacuum_exists_isUniversal. For the equation sum g^{ab} d_a d_b g_{mn} = F_{mn}(x, g, dg), on an open set of a vector space: the light cones of g dominate it at g (Lorentz.WaveSystem.metric_dominates). Not in Lean: that Ric(g) = 0 has this form in coordinates with Box_g x^m = 0. Within reach: the negative statement.'''"
+  }
+ ],
+ "edits_note": "Apply after graduation: tools/lecture.py refuses a \\lean name which is not strict. The lecture file is held by another session and changes: recheck that each replace occurs once."
+}

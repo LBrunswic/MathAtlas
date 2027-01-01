@@ -1,0 +1,105 @@
+{
+ "target": "T-lor-metric-own-causality",
+ "package": "lean-lorentz",
+ "files": [
+  "scaffold/LorentzScaffold/QuasilinearCones.lean",
+  "scaffold/LorentzScaffold/QuasilinearCones/Energy.lean",
+  "scaffold/LorentzScaffold/QuasilinearCones/Equation.lean",
+  "scaffold/LorentzScaffold/QuasilinearCones/Metric.lean",
+  "scaffold/LorentzScaffold/QuasilinearCones/Examples.lean"
+ ],
+ "name_chosen": "QuasilinearCones (root module and directory), in place of MetricCausalityOfEquation",
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "(none; lecture notes, lectures/ett/18-two-causalities.tex, thm:metric-waves)",
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Lorentz.WaveSystem.dominates",
+    "Lorentz.WaveSystem.dominates_of_contDiffOn",
+    "Lorentz.WaveSystem.dominates_of_contDiffOn_values",
+    "Lorentz.WaveSystem.dominates_causality",
+    "Lorentz.WaveSystem.eventuallyEq_of_mem_domain",
+    "Lorentz.WaveSystem.metric_dominates",
+    "Lorentz.WaveSystem.metric_dominates_causality",
+    "Lorentz.WaveSystem.metric_eventuallyEq_of_mem_domain",
+    "Lorentz.Quasilinear.dominates",
+    "Lorentz.Quasilinear.eventuallyEq_of_mem_domain"
+   ],
+   "anchor_of_the_lecture_theorem": "Lorentz.WaveSystem.dominates_of_contDiffOn_values (G a function of u only, C1 on an open set of values, solutions with values there); the general form is Lorentz.WaveSystem.dominates",
+   "hypotheses": [
+    {
+     "paper": "M open in R^{1+n}",
+     "here": "carried",
+     "note": "O : Opens V, V a real normed space of finite dimension"
+    },
+    {
+     "paper": "G : Z -> Lorentzian symmetric matrices, C1, Z open",
+     "here": "weakened",
+     "note": "G is a function of (x, u, du). In `dominates` G is Lipschitz in (u, du) near the jet of u, locally uniformly in x, and the metric g with inverse G(x, u, du) is C1"
+    },
+    {
+     "paper": "F of class C1",
+     "here": "weakened",
+     "note": "Lipschitz in (u, du) near the jet of u, locally uniformly in x"
+    },
+    {
+     "paper": "u, v of class C2",
+     "here": "carried",
+     "note": "C^k, k >= 2"
+    },
+    {
+     "paper": "g has a time orientation",
+     "here": "carried",
+     "note": "the datum tau"
+    },
+    {
+     "paper": "the values of v in Z, where G is Lorentzian",
+     "here": "weakened",
+     "note": "nothing is asked of G(x, v, dv)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "lectures/ett/18-two-causalities.tex:37, proof of thm:metric-waves: « the coefficients of w are those of a linear wave equation for the metric g, which is of class C^2 ». If « which » is the metric, this is false in general: G is of class C^1, so g = G(u)^{-1} is of class C^1 only. C^1 is enough, for the energy lemma and for thm:linear-waves. If it is w, the sentence should say so.",
+    "The theorem is true as printed. G may depend on du as well, with no more regularity of u: for u of class C^2 and G of class C^1, G(x, u, du) is of class C^1, which is what the energy lemma asks. The dispatch thought that u of class C^3 is needed; it is not.",
+    "The Lean proof is not « the scalar estimate, summed »: the scalar lemma cannot be applied to each component, because the bound couples the components. (dw, w) satisfies a first order symmetric hyperbolic system whose energy form is the sum over the components of P(X) G P' + P'(X) G P - (P'(G P) + a a') X, X = G(dpsi), and the lemma is SymmetricHyperbolic.eventuallyEq_zero_of_lt, which is lem:energy of the text. So the text's reference to lem:energy is right."
+   ],
+   "questions": [
+    "The inverse of a degenerate form is 0 in Lean. So `metricEquation` counts as solutions the maps which satisfy 0 = F where they are degenerate. This only makes the theorems stronger (more solutions v are compared with g). The equation with a constraint on the states is `equationOn`.",
+    "`O` is an open set of a vector space and not a manifold: the equation is written with coordinate derivatives. On a manifold one needs a connection, or to say that the equation has this form in each chart. Not done."
+   ]
+  }
+ ],
+ "examples": [
+  "Lorentz.WaveSystem.waveMetric_pair: m and a plane wave m + H(t + <a,x>) <b,dx>^2 are two solutions of g^{ab} d_a d_b g = 0 on R x X, equal near x iff t + <a,x> < 0, and the light cones of each dominate the equation there",
+  "Lorentz.WaveSystem.conformal_dominates: (2/t) m on {t > 0}, a solution of g^{ab} d_a d_b g = d_t g; m is another solution (const_isSolution)",
+  "Lorentz.WaveSystem.exU_dominates: the scalar equation, g(u, du) = -dt^2 + (1 + u^2 + (d_0 u)^2)|dx|^2, u = t",
+  "Lorentz.WaveSystem.exU_dominates_values: an instance of the statement of the lecture"
+ ],
+ "extra_decls": [
+  "Lorentz.WaveSystem.contract",
+  "Lorentz.WaveSystem.contract_eq_sum",
+  "Lorentz.WaveSystem.apply_contract_fderiv",
+  "Lorentz.WaveSystem.contract_rankOne",
+  "Lorentz.WaveSystem.eventuallyEq_zero_of_norm_contract_le",
+  "Lorentz.WaveSystem.symmHypAt_waveEnergy",
+  "Lorentz.WaveSystem.IsLorentzTensor",
+  "Lorentz.WaveSystem.IsLorentzTensor.isLorentzForm_inverse",
+  "Lorentz.WaveSystem.eventually_opens_iff",
+  "Lorentz.WaveSystem.solvesAt_iff_sum",
+  "Lorentz.WaveSystem.metricEquation_isSolution_iff",
+  "Lorentz.WaveSystem.symForms"
+ ],
+ "not_done": [
+  "The link with the vacuum equations in harmonic coordinates: the formula Ric = -1/2 g^{ab} d_a d_b g_{mn} + Q(g, dg) is not in the package. Lorentz.VacuumReduced is another reduced system, of first order, in a parallel frame. It is a remark in the docstring of Metric.lean."
+ ],
+ "kb_proposals": [
+  "A second order equation with values in a space Z: WaveSystem.equation G F k O, with G, F functions of (x, jet); dominates asks for the metric with inverse G(x, u, du) and for Lipschitz bounds at the jets of u only.",
+  "The energy estimate of sum G^{ab} d_a d_b for a vector valued unknown is that of the first order form waveEnergy on (dw, w): SymmHypAt, and no second Carleman estimate.",
+  "A Submodule of V ->L V ->L R as the space of values: give the instances NormedAddCommGroup, NormedSpace for it and for V ->L it as shortcuts, and prove calculus lemmas for a general Z first; otherwise the synthesis of AddCommGroup times out."
+ ],
+ "notes": "Axioms: propext, Classical.choice, Quot.sound for all the theorems above. scripts/causal_import_gate.py: ok. Imports of strict modules only: Lorentz.Dominating.{Form,LinearWave}, Lorentz.WaveUniqueness.Local, Lorentz.SmoothCauchyTime.Theorem, Lorentz.MetricCone.Lipschitz, Lorentz.QuasilinearEquation.{Equation,Examples}, Lorentz.TimelikeLines.Instance. Two theorems are in the namespace Lorentz.Quasilinear (dominates, eventuallyEq_of_mem_domain), the rest in Lorentz.WaveSystem. The causality by piecewise C1 curves: with g of class C2 in general, and with no other hypothesis when the unknown is the metric."
+}
