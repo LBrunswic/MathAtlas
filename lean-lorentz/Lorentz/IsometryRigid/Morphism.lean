@@ -4,7 +4,7 @@ import Lorentz.IsometricEmbedding
 # The morphisms of the smooth Lorentzian geometry: isometric on an open set, time orientation preserved
 
 Target T-loc-vacuum-rigid (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). No label is marked.
-This is the `IsMor` of the instance `Lorentz.classGeometry` of `Causal.CBG.Geometry`
+This is the `IsMor` of the instance `Lorentz.classGeometry` of `Causal.CBG.KGeometry`
 (`Lorentz/VacuumGeometry/Geometry.lean`), defined here once.
 
 `Metric.IsIsometricOn gN gM n W f`: `f : N → M` is C^n on the open `W` and `f^* gM = gN` at the points of

@@ -306,7 +306,7 @@ is solved for and no constraint equation is used. The isometry `exp(s N) ↦ exp
 second half of Sbierski's Theorem 2.6 are in `Lorentz/VacuumUniqueness/Local.lean`. What stays cited for the vacuum equation is existence, `VacuumDevelopmentExists`.
 
 A class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has
-`LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8
+`LocalUniqueness` gives a `Causal.CBG.KGeometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8
 over a globally hyperbolic spacetime. Statements are over `classPreGeometry P`, which asks nothing of `P`; the
 geometry appears in the proofs only.
 

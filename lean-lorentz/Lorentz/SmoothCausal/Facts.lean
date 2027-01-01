@@ -3,12 +3,13 @@ import Causal.CauchySliceCausal
 import Causal.CBG.A2Facts
 
 /-!
-# The causal facts of `Causal.CBG.Geometry` for the metrics of the package
+# The causal facts of `Causal.CBG.KGeometry` for the metrics of the package
 
 Target T-loc-smooth-causal-ladder (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). **No label is marked.**
 
 1. Used from lean-causal (module `Causal.CBG.A2Facts`): `Causal.CBG.A2Facts C sing₀`, the bodies of the fields A2 of
-   `Causal.CBG.Geometry` for one causality (DEC-311: the eight consumed facts, the time function, the two slabs), and
+   `Causal.CBG.KGeometry` for one causality (the eight facts of DEC-311, the time function, which is a theorem over a geometry,
+   and the two slabs), and
    `Causal.CBG.kSide_empty`, the `K`-calculus `KSide C S ∅`
    from global hyperbolicity, push-up and chronal neighbours.
 2. **A locally Lipschitz metric and ETT's Cauchy surfaces**, `sing₀ = ∅`:
@@ -33,7 +34,7 @@ Target T-loc-smooth-causal-ladder (`programme/roadmap.toml`; layer 3, model `smo
 
 * No `Causal.CBG.Geometry` is built here: `glue` and `transport` are in `Lorentz/StructureGlue/`, the restart in
   `Lorentz/VacuumRestart/`, the assembly in `Lorentz/VacuumGeometry/Geometry.lean` (`classGeometry`). That a
-  `Geometry` gives `A2Facts` for each of its structures is `Causal.CBG.Geometry.a2Facts`.
+  `KGeometry` gives `A2Facts` for each of its structures is `Causal.CBG.KGeometry.a2Facts`.
 * The twelfth field A2, `secondCountable_of_cauchy`, is `Lorentz.TimeOrientation.secondCountable_of_cauchy`, for a C²
   metric. For a C¹ or Lipschitz one it is open here.
 * The fields of `Geometry` name `IsCauchySurface`, ETT's; so does part 2.
@@ -82,7 +83,7 @@ theorem causality_compactSlabs_opens {W : Opens M} (hG : τ.causality.GloballyHy
   Causal.Causality.compactSlabs_of_isCauchySurfaceOn_of_ladder hG τ.causality_causallyArcConnected
     (τ.causality_pushUp hg) τ.causality_chronalNeighbours hS
 
-/-- **The facts A2 of `Causal.CBG.Geometry` hold for a globally hyperbolic locally Lipschitz metric, with an
+/-- **The facts A2 of `Causal.CBG.KGeometry` hold for a globally hyperbolic locally Lipschitz metric, with an
 empty singular set.** A C¹ metric is locally Lipschitz: `Metric.IsCkMetric.a2Facts`. -/
 theorem causality_a2Facts (hG : τ.causality.GloballyHyperbolic) :
     Causal.CBG.A2Facts τ.causality ∅ :=

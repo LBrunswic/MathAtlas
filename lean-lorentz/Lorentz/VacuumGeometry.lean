@@ -19,7 +19,7 @@ which for `Ric = 0` is a theorem, `vacuumLocalUniqueness`).
 | module | what |
 |---|---|
 | `Opens` | `PassesToOpens`; the structure induced on an open subset |
-| `Geometry` | **`classGeometry`, the `Causal.CBG.Geometry` of the class** |
+| `Geometry` | **`classGeometry`, the `Causal.CBG.KGeometry` of the class** |
 | `Maximal` | **the common extension and the maximal development of a globally hyperbolic spacetime of the class** |
 | `Complete` | a geodesically complete development is the maximal one |
 | `Flat` | the flat metrics: no hypothesis on the class; the half-space `{t < a}`, whose maximal development is Minkowski space |

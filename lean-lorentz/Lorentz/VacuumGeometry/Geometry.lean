@@ -10,12 +10,12 @@ Target T-loc-vacuum-geometry (`programme/roadmap.toml`; layer 3, model `smooth-v
 * `classPreGeometry P`: the spacetimes are the smooth manifolds with a smooth time-oriented Lorentzian metric in the class
   `P`; the causality is that of the piecewise C¹ causal curves; the morphisms are the smooth isometric maps preserving the
   time orientation.
-* `classGeometry`: **the `Causal.CBG.Geometry` of the class `P`**, when `P` is local and kept by isometries
+* `classGeometry`: **the `Causal.CBG.KGeometry` of the class `P`** (a `Causal.CBG.Geometry` with the facts on `≪` and `K^±`), when `P` is local and kept by isometries
   (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has local uniqueness (`LocalUniqueness`).
 
 ## Where each field comes from
 
-| field of `Causal.CBG.Geometry` | source |
+| field of `Causal.CBG.KGeometry` | source |
 |---|---|
 | `isMor_mono`, `isMor_of_locally`, `isMor_id`, `isMor_comp`, `isMor_congr`, `isMor_inv` | `TimeOrientation.IsMorOn` |
 | `isEMorphismOn_of_isMor`, `absolutelyMinimalOn` | `IsMorOn.isEMorphismOn`, `causality_absolutelyMinimalOn` |
@@ -23,7 +23,7 @@ Target T-loc-vacuum-geometry (`programme/roadmap.toml`; layer 3, model `smooth-v
 | `transport`, `isMor_transport`, `glue` | `LorentzStructure.transport`, `InClass.glue` (**use `IsLocalClass`**) |
 | `rigid` | `TimeOrientation.isRigidFor`, Sbierski's Lemma 3.1 |
 | `sing`, `isMor_sing` | empty: a smooth spacetime has no singular point |
-| the facts A2 on globally hyperbolic spacetimes, the time function, the compact slabs | `Metric.IsCkMetric.a2Facts` |
+| the facts A2 on globally hyperbolic spacetimes, the compact slabs | `Metric.IsCkMetric.a2Facts` |
 | `secondCountable_of_cauchy` | `TimeOrientation.secondCountable_of_cauchy` (Geroch) |
 | `restart_future`, `restart_past` | `LorentzStructure.restart_future`, `restart_past`, Theorem 3.6 (**use `LocalUniqueness`**) |
 
@@ -102,11 +102,11 @@ theorem classPreGeometry_secondCountable {M : Type u} [TopologicalSpace M] [T2Sp
 variable {K : Type w} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
 
 /-- **The geometry of a class of smooth Lorentzian metrics with local uniqueness**: every localisation property that the
-theorem on maximal Cauchy developments consumes (`Causal.CBG.Geometry`), for the smooth time-oriented metrics of a class
+theorem on maximal Cauchy developments consumes (`Causal.CBG.Geometry`), and the facts on `≪` and `K^±` (`Causal.CBG.KGeometry`), for the smooth time-oriented metrics of a class
 `P` that is local, kept by isometries, passes to open subsets, and has local uniqueness for the hypersurfaces modelled on
 `K`, `dim K + 1 = dim E`. The module docstring says where each field comes from. -/
 def classGeometry (hloc : IsLocalClass.{u, u} ∞ ∞ P) (hopen : PassesToOpens.{u, u} ∞ ∞ P)
-    (huniq : LocalUniqueness.{u, u, w} E K P) (hK : finrank ℝ K + 1 = finrank ℝ E) : Causal.CBG.Geometry.{u} where
+    (huniq : LocalUniqueness.{u, u, w} E K P) (hK : finrank ℝ K + 1 = finrank ℝ E) : Causal.CBG.KGeometry.{u} where
   toPreGeometry := classPreGeometry P
   isMor_mono {M N _ _ s t W W' f} h hW := by
     letI := s.1.cs; haveI := s.1.man1; letI := t.1.cs; haveI := t.1.man1
@@ -154,7 +154,6 @@ def classGeometry (hloc : IsLocalClass.{u, u} ∞ ∞ P) (hopen : PassesToOpens.
   chronalPastEmpty s h := (classPreGeometry_a2Facts s h).chronalPastEmpty
   kPast s h := (classPreGeometry_a2Facts s h).kPast
   kPastDense s h := (classPreGeometry_a2Facts s h).kPastDense
-  timeFunction s h := (classPreGeometry_a2Facts s h).timeFunction
   isCompact_Jplus_inter_Jminus s h := (classPreGeometry_a2Facts s h).isCompact_Jplus_inter_Jminus
   isCompact_Jminus_inter_Jplus s h := (classPreGeometry_a2Facts s h).isCompact_Jminus_inter_Jplus
   secondCountable_of_cauchy {M _ _ _} s := by

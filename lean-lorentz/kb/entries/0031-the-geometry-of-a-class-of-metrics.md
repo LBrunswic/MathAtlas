@@ -4,7 +4,7 @@ title: "The geometry of a class of metrics, and maximal developments"
 kind: pattern
 created: 2026-12-23
 ---
-- The Causal.CBG.Geometry of a class P of smooth metrics is classGeometry hloc hopen huniq hK. State theorems over classPreGeometry P, which asks nothing of P; give (𝔊 := classGeometry hloc hopen huniq hK) to the abstract theorem in the proof.
+- The Causal.CBG.KGeometry of a class P of smooth metrics is classGeometry hloc hopen huniq hK. State theorems over classPreGeometry P, which asks nothing of P; give (𝔊 := classGeometry hloc hopen huniq hK) to the abstract theorem in the proof.
 - A new class owes three facts: IsLocalClass, PassesToOpens, LocalUniqueness. For the metrics locally isometric to a given one the first two are isLocalClass_isLocallyIsometricTo and passesToOpens_isLocallyIsometricTo; for the flat ones the third is localUniqueness_flat.
 - Maximal over a spacetime is Dev.IsUniversal. By classDev_isUniversal_iff it is enough to give one morphism from each development; two morphisms are equal by classDev_isMorphism_eq.
 - To identify a maximal development in an example: classDev_isUniversal_of_isGeodesicallyComplete. Model: minkowskiHalfSpace_isUniversal.

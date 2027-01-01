@@ -2,6 +2,7 @@ import Lorentz.MetricCone.Pair
 import Lorentz.MetricCone.Lipschitz
 import Lorentz.MetricCone.Bubble
 import Lorentz.MetricCone.Spiral
+import Lorentz.MetricCone.Collapse
 
 /-!
 # A Lorentzian metric as a cone field, and the two causal relations
@@ -19,6 +20,7 @@ For a time-oriented continuous Lorentzian metric, `C = τ.causality` is the caus
 | `MetricCone.Lipschitz` | locally Lipschitz metrics: push-up, plainness and `K^± = I^±` for `D`; `C = D` iff `≤` of `C` is locally closed; C² metrics: `C = D` |
 | `MetricCone.Bubble` | the bubbling metric, Hölder of exponent `0 < a < 1`: `C = D` |
 | `MetricCone.Spiral` | a continuous metric on `ℝ³` with `C ≠ D`, for which the `≤` of `C` is not locally closed |
+| `MetricCone.Collapse` | for `D`: push-up is the conjunction of two collapses; locally Lipschitz, or Osgood's condition: the openings of `≤`, `K^±` and `≪` are one relation |
 
 ## Is `C = D`?
 

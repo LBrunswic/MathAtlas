@@ -31,7 +31,7 @@ place of strongly causal, and every diamond compact. For a time-oriented **conti
 2. **The facts at an empty singular set**, by name: `causality_stronglyTarentinFuture`,
    `causality_stronglyTarentinPastOff`, `causality_chronalPastEmptyOn`, `causality_kPastOn`,
    `causality_kPastDenseOn`. `causality_geometryFacts` collects, for a locally Lipschitz metric in
-   finite dimension, the field `absolutelyMinimalOn` and the fields A2 of `Causal.CBG.Geometry` that
+   finite dimension, the field `absolutelyMinimalOn` and the fields A2 of `Causal.CBG.KGeometry` that
    name no Cauchy surface.
 3. **Abstract theorems applied**: `alexandrovTopology_eq_of_globallyHyperbolic` (the Alexandrov
    topology is the manifold's), `not_forall_le_of_inextensible` (no inextensible causal curve is
@@ -69,7 +69,7 @@ Minkowski plane without its origin is strongly causal and has a diamond that is 
   `Lorentz.SmoothCausal.SmoothCurves` (`causality_le_iff_leOfClass`, `globallyHyperbolic_iff_ofClass`).
 * `≤` is that of piecewise C¹ causal curves at every regularity (OQ-180, open). For a metric that is
   not smooth, compact diamonds are asked of that relation.
-* Fields A2 of `Causal.CBG.Geometry` that are not here, all about a Cauchy surface:
+* Fields A2 of `Causal.CBG.KGeometry` that are not here, all about a Cauchy surface:
   `isCompact_Jplus_inter_Jminus`, `isCompact_Jminus_inter_Jplus` (`Lorentz.SmoothCausal.Facts`,
   `causality_a2Facts`) and `secondCountable_of_cauchy` (`Lorentz.SecondCountable`, for a C² metric).
 * `minkowskiTime_le_iff` and `minkowskiTime_lt_iff` compute the relations of `Lorentz.minkowskiTime`
@@ -195,11 +195,12 @@ theorem chronalPastEmptyOn_iff {S : Set M} : τ.causality.ChronalPastEmptyOn S �
   rw [h p hp] at this
   exact this.ne_empty rfl
 
-/-- **The field `absolutelyMinimalOn` of `Causal.CBG.Geometry` and its fields A2 that name no Cauchy
-surface**, for a locally Lipschitz
+/-- **The field `absolutelyMinimalOn` of `Causal.CBG.KGeometry` and its fields A2 that name no Cauchy
+surface**, with the time function, for a locally Lipschitz
 metric on a Hausdorff, second countable C² manifold of finite dimension. In the order of the fields:
 `absolutelyMinimalOn`, `causallyArcConnected`, `tarentin`, `pushUp`, `stronglyTarentinFuture`,
-`stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense` (at `sing₀ = ∅`), `timeFunction`.
+`stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense` (at `sing₀ = ∅`), then the time function, which is a
+theorem over a geometry.
 Only the last uses global hyperbolicity, the Hausdorff property and second countability. -/
 theorem causality_geometryFacts [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) 2 M] [T2Space M]
     [SecondCountableTopology M] (hg : g.IsLocallyLipschitz) :
