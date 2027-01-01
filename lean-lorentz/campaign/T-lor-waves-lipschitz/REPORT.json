@@ -1,0 +1,107 @@
+{
+ "package": "lean-lorentz",
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (#print axioms on the ten main theorems). The seven files typecheck with -DwarningAsError=true.",
+ "labels": [],
+ "target": "T-lor-waves-lipschitz",
+ "files": [
+  "scaffold/LorentzScaffold/RoughWaves.lean",
+  "scaffold/LorentzScaffold/RoughWaves/WeakWave.lean",
+  "scaffold/LorentzScaffold/RoughWaves/Mollify.lean",
+  "scaffold/LorentzScaffold/RoughWaves/Lipschitz.lean",
+  "scaffold/LorentzScaffold/RoughWaves/ProfileWave.lean",
+  "scaffold/LorentzScaffold/RoughWaves/Examples.lean",
+  "scaffold/LorentzScaffold/RoughWaves/Comparison.lean"
+ ],
+ "statements": [
+  {
+   "part": "1. the weak equation (shared by the two targets)",
+   "status": "closed",
+   "decls": [
+    "Lorentz.RoughWaves.IsTest",
+    "Lorentz.RoughWaves.IsWeakDeriv",
+    "Lorentz.RoughWaves.fluxForm",
+    "Lorentz.RoughWaves.star",
+    "Lorentz.RoughWaves.fluxForm_eq",
+    "Lorentz.RoughWaves.IsWeakWaveOn",
+    "Lorentz.RoughWaves.integrable_flux",
+    "Lorentz.RoughWaves.GermClass",
+    "Lorentz.RoughWaves.WeakWaveAt",
+    "Lorentz.RoughWaves.weakWaveEquation",
+    "Lorentz.RoughWaves.weakWaveEquation_plane_iff",
+    "Lorentz.RoughWaves.weakWaveEquation_opens_iff",
+    "Lorentz.RoughWaves.IsWeakWaveOn.sub",
+    "Lorentz.RoughWaves.weakWaveEquation_const",
+    "Lorentz.RoughWaves.IsWeakDeriv.ae_eq",
+    "Lorentz.RoughWaves.weakWaveEquation_eq_linearWaveEquation"
+   ],
+   "note": "Near each point, in each chart of the atlas: u is continuous, has a weak derivative D which is integrable, and the integral of sqrt|det g| g^{-1}(D, dpsi) is 0 for each C^infinity test function with compact support near the point. The class of the solutions is a condition on germs: all, lipschitz, contDiff k, sobolev q. It is a Causal.localEquation, so a sheaf without partition of unity. For g of class C1 and the class C2 it has the same solutions, on every open set, as Lorentz.linearWaveEquation g 0 0 0 2."
+  },
+  {
+   "part": "2. the domination",
+   "status": "closed",
+   "decls": [
+    "Lorentz.RoughWaves.coneCausality_dominates_lipschitz",
+    "Lorentz.RoughWaves.coneCausality_dominates_contDiff",
+    "Lorentz.RoughWaves.coneCausality_dominates_weakWaveEquation",
+    "Lorentz.RoughWaves.coneCausality_dominates_lipschitz_opens",
+    "Lorentz.RoughWaves.weakWaveEquation_uniqueAcross",
+    "Lorentz.RoughWaves.WeakWaveAt.eventually_eq_zero"
+   ],
+   "hypotheses": [
+    {
+     "paper": "an open set of R^2",
+     "here": "weakened",
+     "note": "a surface M of class C^infinity, Hausdorff, sigma-compact; coneCausality_dominates_lipschitz_opens is the case of an open set"
+    },
+    {
+     "paper": "g continuous, no modulus",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "u locally Lipschitz, hence C1",
+     "here": "carried",
+     "note": "C^k, k >= 1"
+    }
+   ]
+  },
+  {
+   "part": "non-vacuity",
+   "status": "closed",
+   "decls": [
+    "Lorentz.RoughWaves.rootWave_isSolution",
+    "Lorentz.RoughWaves.rootTime_dominates"
+   ],
+   "note": "rootMetric = -(1+sqrt|x|)dt^2+dx^2, not locally Lipschitz; the solution t - int_0^x ds/sqrt(1+sqrt|s|) is C1 and not constant."
+  }
+ ],
+ "findings": [
+  "The planner's hand proof is correct (campaign/T-lor-waves-lipschitz/HAND.md). Two steps are not needed: the limit of w by Ascoli and the integral curves by Peano. The mollified functions U, w satisfy |d(U - sigma w)(V_sigma)| <= eta(eps) -> 0, and a maximum principle on a cap (le_of_transport) bounds them.",
+  "Its sign convention: with *alpha = alpha o S, S^2 = 1, the null fields are V_sigma = T + sigma S T, and it is u - sigma w (not u + sigma w) which is constant along V_sigma.",
+  "« w = 0 for phi < phi(p), which is connected in a small box » is replaced by the convex bottom of the cap; the connectedness is not needed."
+ ],
+ "questions": [
+  "W^{1,1}: the solutions are maps, as Causal.Equation asks, so I took « continuous, with near each point a weak derivative in L^1 ». Solutions of W^{1,1}_loc which are not continuous are not treated. Allowing them makes the counterexample no weaker; it changes nothing for the locally Lipschitz class.",
+  "Test functions: C^infinity, the weaker condition on u, so the larger set of solutions and the stronger domination. That C1 test functions give the same equation is standard (density) and is not proved.",
+  "On a surface the equation is asked in each chart of the atlas given with M. Independence of the atlas is not proved for a continuous metric; on an open set of R^2 there is one chart, so the question does not arise there."
+ ],
+ "extra_decls": [
+  "Lorentz.RoughWaves.le_of_transport",
+  "Lorentz.RoughWaves.exists_mollified",
+  "Lorentz.RoughWaves.hasFDerivAt_mollify",
+  "Lorentz.RoughWaves.null_add_star",
+  "Lorentz.RoughWaves.star_star",
+  "Lorentz.RoughWaves.div_flux",
+  "Lorentz.RoughWaves.formDet_mul_formTrace",
+  "Lorentz.RoughWaves.isWeakDeriv_of_contDiffAt",
+  "LipschitzWith.isWeakDeriv"
+ ],
+ "kb_proposals": [
+  "A transport by a field which is only continuous: a maximum principle on a cap (RoughWaves.le_of_transport) replaces Peano's theorem and the integral curves.",
+  "Poincare's lemma for 1-forms on convex open sets is in mathlib: Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric.",
+  "In a file with `open scoped ContDiff`, the letter of the modulus is a notation: a variable with that name does not parse."
+ ],
+ "notes": "One theorem has set_option maxHeartbeats 400000 (eventually_eq_zero_of_star). T-lor-waves-log-lipschitz can use WeakWave as it is, with GermClass.all."
+}

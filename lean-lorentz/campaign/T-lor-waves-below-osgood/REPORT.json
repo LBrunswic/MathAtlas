@@ -1,0 +1,107 @@
+{
+ "package": "lean-lorentz",
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (#print axioms on the ten main theorems). The seven files typecheck with -DwarningAsError=true.",
+ "labels": [],
+ "target": "T-lor-waves-below-osgood",
+ "files": [
+  "scaffold/LorentzScaffold/RoughWaves.lean",
+  "scaffold/LorentzScaffold/RoughWaves/WeakWave.lean",
+  "scaffold/LorentzScaffold/RoughWaves/ProfileWave.lean",
+  "scaffold/LorentzScaffold/RoughWaves/BelowOsgood.lean"
+ ],
+ "statements": [
+  {
+   "part": "1. the weak equation (shared by the two targets)",
+   "status": "closed",
+   "decls": [
+    "Lorentz.RoughWaves.IsTest",
+    "Lorentz.RoughWaves.IsWeakDeriv",
+    "Lorentz.RoughWaves.fluxForm",
+    "Lorentz.RoughWaves.star",
+    "Lorentz.RoughWaves.fluxForm_eq",
+    "Lorentz.RoughWaves.IsWeakWaveOn",
+    "Lorentz.RoughWaves.integrable_flux",
+    "Lorentz.RoughWaves.GermClass",
+    "Lorentz.RoughWaves.WeakWaveAt",
+    "Lorentz.RoughWaves.weakWaveEquation",
+    "Lorentz.RoughWaves.weakWaveEquation_plane_iff",
+    "Lorentz.RoughWaves.weakWaveEquation_opens_iff",
+    "Lorentz.RoughWaves.IsWeakWaveOn.sub",
+    "Lorentz.RoughWaves.weakWaveEquation_const",
+    "Lorentz.RoughWaves.IsWeakDeriv.ae_eq",
+    "Lorentz.RoughWaves.weakWaveEquation_eq_linearWaveEquation"
+   ],
+   "note": "Near each point, in each chart of the atlas: u is continuous, has a weak derivative D which is integrable, and the integral of sqrt|det g| g^{-1}(D, dpsi) is 0 for each C^infinity test function with compact support near the point. The class of the solutions is a condition on germs: all, lipschitz, contDiff k, sobolev q. It is a Causal.localEquation, so a sheaf without partition of unity. For g of class C1 and the class C2 it has the same solutions, on every open set, as Lorentz.linearWaveEquation g 0 0 0 2."
+  },
+  {
+   "part": "3. the counterexample",
+   "status": "closed",
+   "decls": [
+    "Lorentz.RoughWaves.tiltMetric",
+    "Lorentz.RoughWaves.tiltTime",
+    "Lorentz.RoughWaves.tiltMetric_hasGlobalModulus",
+    "Lorentz.RoughWaves.lateWave",
+    "Lorentz.RoughWaves.isWeakWaveOn_lateWave",
+    "Lorentz.RoughWaves.lateWave_isSolution",
+    "Lorentz.RoughWaves.fst_lt_of_le",
+    "Lorentz.RoughWaves.not_determinedByPast_of_lateWave",
+    "Lorentz.RoughWaves.lateWave_not_lipschitz",
+    "Lorentz.RoughWaves.exists_wave_not_dominated"
+   ],
+   "hypotheses": [
+    {
+     "paper": "a concave modulus with int_0 ds/omega finite",
+     "here": "carried",
+     "note": "IsConcaveModulus and not Osgood; the concavity is used for the modulus of the metric only"
+    },
+    {
+     "paper": "each causality along which t increases",
+     "here": "weakened",
+     "note": "asked only for y <= 0 in R^2"
+    }
+   ],
+   "note": "« Does not dominate at 0 »: the solution 0 is not determined by the past. exists_wave_not_dominated also says that the same light cones dominate among the locally Lipschitz solutions."
+  },
+  {
+   "part": "H1",
+   "status": "closed",
+   "decls": [
+    "Lorentz.RoughWaves.not_osgood_of_sq",
+    "Lorentz.RoughWaves.lateWave_isSolution_sobolev",
+    "Lorentz.RoughWaves.exists_wave_not_dominated_sobolev"
+   ],
+   "note": "int_0 ds/omega^2 finite is the only integral hypothesis: it implies the other one."
+  },
+  {
+   "part": "instances",
+   "status": "closed",
+   "decls": [
+    "Lorentz.RoughWaves.tiltTime_rpow",
+    "Lorentz.RoughWaves.tiltTime_rpow_sobolev"
+   ],
+   "note": "s^b, 0 < b < 1; in H1 for b < 1/2."
+  }
+ ],
+ "findings": [
+  "The hand proof is correct. One bound is stated too strongly: |u_x| <= C/omega(|x|) holds where omega(|x|) <= 1; in general it is C/min(omega(|x|),1). Nothing changes.",
+  "One integration by parts is enough: the equation d*du = 0 for this u is the definition of the weak derivative, with d_t psi and d_x psi as test functions.",
+  "That u is not Lipschitz near the origin is a corollary of the local theorem of T-lor-waves-lipschitz, with no computation."
+ ],
+ "questions": [
+  "W^{1,1}: the solutions are maps, as Causal.Equation asks, so I took « continuous, with near each point a weak derivative in L^1 ». Solutions of W^{1,1}_loc which are not continuous are not treated. Allowing them makes the counterexample no weaker; it changes nothing for the locally Lipschitz class.",
+  "Test functions: C^infinity, the weaker condition on u, so the larger set of solutions and the stronger domination. That C1 test functions give the same equation is standard (density) and is not proved."
+ ],
+ "extra_decls": [
+  "Lorentz.RoughWaves.isWeakDeriv_profileWave",
+  "Lorentz.RoughWaves.memLp_profileDiff",
+  "Lorentz.RoughWaves.integral_eq_zero_of_hasDerivAt_off",
+  "Lorentz.RoughWaves.isWeakWaveOn_of_star_eq",
+  "Lorentz.RoughWaves.abs_oddProfile_sub_le"
+ ],
+ "kb_proposals": [
+  "omega^2 is a modulus and min(omega,1)^2 = min(omega^2,1): the lemmas on 1/omega apply to 1/omega^2."
+ ],
+ "notes": "No claim on « determined by the future ». The first half of R13 (under Osgood the cones dominate in W^{1,1}) is T-lor-waves-log-lipschitz and is not here. programme/pde/atlas.toml R13 says lean = \"no; the counterexample is within reach\": the counterexample is now in Lean."
+}

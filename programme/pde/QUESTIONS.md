@@ -88,10 +88,12 @@ Entropy and viscosity solutions are determined by the past, not by the future (e
 ### R13. Dimension 1+1: Osgood's condition is sharp for the wave equation of a metric
 *Let ω be a concave modulus. These are equivalent: (i) ∫₀ ds/ω = ∞; (ii) for every continuous Lorentzian metric with a time orientation, of local modulus Cω, on an open set of R², the closed light cones dominate d\*du = 0 among the weak solutions in W^{1,1}_loc.*
 
+Among the locally Lipschitz solutions no condition is needed: the closed light cones of every continuous metric dominate. So the class of the solutions decides too.
+
 What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) needs no concavity, and contains H¹_loc. The counterexample is in H¹ only if ∫₀ ds/ω² < ∞. No lower order term and no density.
 
-*Idea*: (i) ⇒ (ii): the equation is exactly two transports; their derivatives are signed measures, and Ambrosio and Bernard's theorem [AB, Theorem 1] applies after a cut-off along the null curves. The converse: f(x) = sgn(x)ω(|x|), null directions (1,f), (1,f−2), Φ(r) = ∫₀^r ds/ω, h(s) = e^{−1/s} for s > 0 and 0 for s ≤ 0: u = h(t − Φ(|x|)) is a solution, 0 for t ≤ 0 and not after.
-**checked_by: second reader.**
+*Idea*: (i) ⇒ (ii): the equation is exactly two transports; their derivatives are signed measures, and Ambrosio and Bernard's theorem [AB, Theorem 1] applies after a cut-off along the null curves. The converse: f(x) = sgn(x)min(ω(|x|),1), null directions (1,f), (1,f−2), Φ(r) = ∫₀^r ds/min(ω,1), h(s) = e^{−1/s} for s > 0 and 0 for s ≤ 0: u = h(t − Φ(|x|)) is a solution, 0 for t ≤ 0 and not after, and |u_x| ≤ C/min(ω(|x|),1). Lipschitz solutions: mollify; the error along a null field is at most Lip(u) times the oscillation of the metric.
+**checked_by: second reader** for (i) ⇒ (ii). Lean for the rest: `Lorentz.RoughWaves.exists_wave_not_dominated`, `Lorentz.RoughWaves.exists_wave_not_dominated_sobolev`, `Lorentz.RoughWaves.coneCausality_dominates_lipschitz`.
 
 ### R14. Metrics independent of t
 *g continuous, independent of t, with ∂_t time-like. The light cones dominate □_g u = 0 for u ∈ H¹ (weak solutions).*
@@ -118,12 +120,13 @@ What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) n
 |---|---|---|
 | ω(s) = s log(1/s), all n, lower order terms of [CM] | yes | [CM, Theorem 1.4, Remark 1.6], b_j, c_j ∈ C^α, 1/2 < α < 1 |
 | n = 1, wave equation of a metric, Osgood | yes | R13, (i) ⇒ (ii) |
+| n = 1, wave equation of a metric, only continuous, u locally Lipschitz | yes, without Osgood | R13, Lean: `Lorentz.RoughWaves.coneCausality_dominates_lipschitz` |
 | n = 1, ∂_j(a_jk ∂_k u) with det(a) not constant | open | does not split into two transports |
 | independent of t, ∂_t time-like, all n | yes, without Osgood | R14 |
 | depending on t only, Hölder | expected yes, without Osgood | duality with the Gevrey theory [CM, p. 2, on Colombini, De Giorgi, Spagnolo]; finite speed for the dual problem to be verified |
 | n ≥ 2, depending on t and rough in x, Osgood | **open** | « an open problem » in [DSP1, Remark 3] (2004) |
-| Osgood fails, all n, class W^{1,1} | no | R13, the counterexample, with flat variables |
-| Osgood fails, ∫₀ ds/ω² < ∞, all n, H¹ | no | the same |
+| Osgood fails, all n, class W^{1,1} | no | R13, the counterexample, with flat variables; n = 1 in Lean: `Lorentz.RoughWaves.exists_wave_not_dominated` |
+| Osgood fails, ∫₀ ds/ω² < ∞, all n, H¹ | no | the same; n = 1 in Lean: `Lorentz.RoughWaves.exists_wave_not_dominated_sobolev` |
 
 *Order*: everything else; under Osgood the cones have no bubble (R5). *Analysis*: uniqueness across one space-like hypersurface.
 *First step*: n = 1 with det(a) = −ρ², ρ of modulus ω: two transports coupled by dρ, which is not a function. Then n = 2 with one rough space variable.
@@ -142,6 +145,7 @@ The difference of two solutions satisfies a linear equation with a real smooth p
 
 *Order*: the null curves branch, there are bubbles. *Analysis*: signed densities in L² for a velocity in C^{0,b}, dimension 1. One point from which the curves leave gives a density 1/ω, which is not in L². So the example of R13 does not work.
 *First step*: a set of points of emission of positive dimension, which moves with time; or a proof that a solution in L² cannot be created.
+*Around it, in Lean*: no for ω(s) = s^b with b < 1/2 (`Lorentz.RoughWaves.tiltTime_rpow_sobolev`); yes for every continuous metric if u is locally Lipschitz (`Lorentz.RoughWaves.coneCausality_dominates_lipschitz`).
 *Status*: not found; this precise range was not searched separately.
 **checked_by: author.**
 

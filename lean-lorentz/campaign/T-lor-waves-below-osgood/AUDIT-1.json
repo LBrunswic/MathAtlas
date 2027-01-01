@@ -1,0 +1,66 @@
+{
+ "target": "T-lor-waves-below-osgood",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "statements": [
+  {
+   "name": "exists_wave_not_dominated",
+   "faithful": true,
+   "notes": "By hand: f = sgn(x)min(omega(|x|),1), null directions (1,f), (1,f-2), det = -1; for alpha(1,f) = 0, alpha o S = alpha, so *du = du and the weak equation is the symmetry of the second derivatives of psi. |f(x)-f(y)| <= 2 omega(|x-y|). HasGlobalModulus is one constant C on the whole plane, for the norm of the form. u is continuous on R^2, 0 for t <= 0, not 0 near 0. Hypothesis: IsConcaveModulus and not Osgood, nothing else."
+  },
+  {
+   "name": "the quantifier on causalities",
+   "faithful": true,
+   "notes": "For each C with: y <=_{R^2} 0 and y != 0 imply t(y) < 0. Weaker than « t increases along C »; it is satisfied by the closed light cones and by the piecewise C1 ones, which are stated separately, so it is not vacuous. The conclusion is that 0 is not determined by the past; 0 is a solution, so C does not dominate (probe)."
+  },
+  {
+   "name": "W^{1,1} as read",
+   "faithful": true,
+   "notes": "Continuous, with a weak derivative in L^1 near each point. Disclosed. A smaller class makes the counterexample stronger."
+  },
+  {
+   "name": "exists_wave_not_dominated_sobolev",
+   "faithful": true,
+   "notes": "int_0^1 ds/omega^2 finite is the only integral hypothesis; it implies the other one (not_osgood_of_sq). 0 is not determined among the solutions in H^1_loc."
+  },
+  {
+   "name": "tiltTime_rpow, tiltTime_rpow_sobolev",
+   "faithful": true,
+   "notes": "s^b, 0 < b < 1, and b < 1/2. The ranges are right: 2b < 1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "the seven files with -DwarningAsError=true: no message; lake build LorentzScaffold.RoughWaves: ok; collectAxioms on all 281 constants of the eight modules: propext, Classical.choice, Quot.sound only"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/BelowOsgood.lean:12",
+   "what": "The target, quoted in the docstring, says « a continuous solution which begins at one event ». exists_wave_not_dominated says only: 0 for t <= 0 and not 0 near the origin. That u is 0 near each (0,x), x != 0, is true and nowhere stated, and the REPORT does not say so. The failure of domination does not need it.",
+   "fix": "lemma lateWave_eventually_eq_zero and one more clause of the theorem: proposed_edits of T-lor-waves-lipschitz/AUDIT-1.json; compiled"
+  },
+  {
+   "severity": "minor",
+   "where": "programme/pde/atlas.toml R13 (2); QUESTIONS.md R13",
+   "what": "The closer's finding is right: |u_x| <= C/omega(|x|) is false where omega(|x|) > 1 in the construction with min(omega,1); the bound is C/min(omega(|x|),1).",
+   "fix": "proposed_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Mollify.lean:6, ProfileWave.lean:4, Examples.lean:5, Comparison.lean:4",
+   "what": "These four tool files have a title, the target and the provenance, but no hypothesis checklist and no SCOPE section. The main files have both, and what they say is true.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Mollify.lean:35",
+   "what": "LipschitzWith.isWeakDeriv is the one declaration outside Lorentz.RoughWaves (_root_). No clash at the pin; mathlib could take the name.",
+   "fix": "optional: move it into the namespace"
+  }
+ ],
+ "graduation": "with T-lor-waves-lipschitz: the moves and all the edits are in lean-lorentz/campaign/T-lor-waves-lipschitz/AUDIT-1.json"
+}

@@ -1,0 +1,213 @@
+{
+ "target": "T-lor-waves-lipschitz",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "statements": [
+  {
+   "name": "weakWaveEquation",
+   "faithful": true,
+   "notes": "By hand: with S as in `star`, the integrand sqrt|det g| g^{-1}(D,dpsi) is D(S e2) psi_1 - D(S e1) psi_2, so the equation says that D o S = *du is weakly closed. Both factors S e_i enter once, so reversing the orientation changes nothing: the density is orientation free. Probe: for -dt^2+dx^2 it is -a1 b1 + a2 b2. D is integrable on an open W around the point, psi is C^infinity with compact support in W, u is continuous: each integral is one of an integrable function (integrable_flux), so no junk value. D is unique a.e. (IsWeakDeriv.ae_eq). GermClass is a condition on germs with a congruence, which is what localEquation needs."
+  },
+  {
+   "name": "weakWaveEquation_eq_linearWaveEquation",
+   "faithful": true,
+   "notes": "Equality of the solution sets on every open set, for g C1 and the class C2, with the library's own linearWaveEquation g 0 0 0 2. It is an honest check of the weak form: the divergence form is computed (div_flux), and both implications are proved."
+  },
+  {
+   "name": "the atlas",
+   "faithful": true,
+   "notes": "The equation is asked in every chart of the given atlas. That it does not depend on the atlas is not proved and is disclosed (WeakWave SCOPE, REPORT questions); it is true by change of variables, with test functions regularised if the atlas is only C1. The domination proof uses only the chart at p (weakWave_eventuallyEq). On an open set of R^2 there is one chart (weakWaveEquation_opens_iff)."
+  },
+  {
+   "name": "coneCausality_dominates_lipschitz",
+   "faithful": true,
+   "notes": "Hypotheses: surface C^infinity, Hausdorff, sigma-compact; g continuous; a time orientation. No modulus, no Osgood. Dominates is past and future; both halves are proved (s = 1, -1). Every space-like function phi of UniqueAcross is allowed. Maximum principle re-derived: d(U - sigma w)(V_sigma(x)) = sigma int rho(x-y) du_y((S_x - S_y)V) dy, at most Lip(u) osc(S) |V|; on the cap the maximum of f - lam l is at the bottom, so |U| <= lam(m+k). Correct."
+  },
+  {
+   "name": "consistency with the counterexample",
+   "faithful": true,
+   "notes": "lateWave is not Lipschitz at 0 (lateWave_not_lipschitz, |u_x| ~ 1/omega), so the two theorems do not meet. Nor is the branching of the null curves an obstacle: a Lipschitz solution has u -/+ w constant along all of them, and the proof uses none. exists_wave_not_dominated states both halves for the same metric."
+  },
+  {
+   "name": "non-vacuity",
+   "faithful": true,
+   "notes": "rootTime_dominates: a concrete metric which is not locally Lipschitz and a C1 solution which is not constant."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "the seven files with -DwarningAsError=true: no message; lake build LorentzScaffold.RoughWaves: ok; collectAxioms on all 281 constants of the eight modules: propext, Classical.choice, Quot.sound only"
+ },
+ "duplicates": "None with Lorentz.Osgood (order only; reused, not restated) or Causal.TransportContinuous (C1 solutions of a transport, by Peano curves; another equation and another proof). No Lorentz.RoughWaves in the strict library; no name twice among the files.",
+ "maxHeartbeats": "One theorem, eventually_eq_zero_of_star, 400000. It is needed: at 200000 it times out. Acceptable: the strict library has the same value in Lorentz/VacuumReduced/Uniqueness.lean:198, and the use in lean-causal is to disclose it in SCOPE.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Lipschitz.lean:134",
+   "what": "maxHeartbeats 400000 is in REPORT.json but not in the SCOPE of the module.",
+   "fix": "one line of SCOPE: proposed_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Mollify.lean:6, ProfileWave.lean:4, Examples.lean:5, Comparison.lean:4",
+   "what": "These four tool files have a title, the target and the provenance, but no hypothesis checklist and no SCOPE section. The main files have both, and what they say is true.",
+   "fix": "none required"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Mollify.lean:35",
+   "what": "LipschitzWith.isWeakDeriv is the one declaration outside Lorentz.RoughWaves (_root_). No clash at the pin; mathlib could take the name.",
+   "fix": "optional: move it into the namespace"
+  }
+ ],
+ "graduation": {
+  "order": "1. the edits of BelowOsgood.lean and Lipschitz.lean in the scaffold; 2. the moves; 3. the sed; 4. lake build Lorentz.RoughWaves; 5. Lorentz.lean and README; 6. programme/pde and lectures, whose gates resolve the names in the strict library",
+  "moves": [
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/RoughWaves.lean",
+    "lean-lorentz/Lorentz/RoughWaves.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/WeakWave.lean",
+    "lean-lorentz/Lorentz/RoughWaves/WeakWave.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Mollify.lean",
+    "lean-lorentz/Lorentz/RoughWaves/Mollify.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Lipschitz.lean",
+    "lean-lorentz/Lorentz/RoughWaves/Lipschitz.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/ProfileWave.lean",
+    "lean-lorentz/Lorentz/RoughWaves/ProfileWave.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/BelowOsgood.lean",
+    "lean-lorentz/Lorentz/RoughWaves/BelowOsgood.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Examples.lean",
+    "lean-lorentz/Lorentz/RoughWaves/Examples.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Comparison.lean",
+    "lean-lorentz/Lorentz/RoughWaves/Comparison.lean"
+   ]
+  ],
+  "sed": "s/^import LorentzScaffold\\.RoughWaves/import Lorentz.RoughWaves/ in the eight files"
+ },
+ "proposed_edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/BelowOsgood.lean",
+   "replace": "theorem continuous_lateWave : Continuous (lateWave ω) := continuous_profileWave contDiff_expNegInvGlue (continuous_slideAbs h hO)\n",
+   "by": "theorem continuous_lateWave : Continuous (lateWave ω) := continuous_profileWave contDiff_expNegInvGlue (continuous_slideAbs h hO)\n\n/-- **The solution begins at one event**: it is `0` near each point of `{t ≤ 0}` but the origin. -/\ntheorem lateWave_eventually_eq_zero {p : ℝ²} (hp : p.1 ≤ 0) (h0 : p ≠ 0) : ∀ᶠ q in 𝓝 p, lateWave ω q = 0 := by\n  have key : p.1 < slideAbs ω p.2 := by\n    rcases eq_or_ne p.2 0 with h2 | h2\n    · exact (lt_of_le_of_ne hp fun h1 ↦ h0 (Prod.ext h1 h2)).trans_le (slideAbs_nonneg h hO _)\n    · have := OsgoodBubble.strictMono_slideOf h hO (abs_pos.2 h2)\n      rw [slideOf_zero] at this\n      exact hp.trans_lt this\n  filter_upwards [(isOpen_lt continuous_fst ((continuous_slideAbs h hO).comp continuous_snd)).mem_nhds key] with q hq\n  exact expNegInvGlue.zero_of_nonpos (sub_nonpos.2 (le_of_lt hq))\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/BelowOsgood.lean",
+   "replace": "    Continuous u ∧ (weakWaveEquation g .all).IsSolution u ∧ (∀ p : ℝ², p.1 ≤ 0 → u p = 0) ∧ (¬ ∀ᶠ p in 𝓝 (0 : ℝ²), u p = 0) ∧ ¬ GermClass.lipschitz.mem u 0 ∧\n",
+   "by": "    Continuous u ∧ (weakWaveEquation g .all).IsSolution u ∧ (∀ p : ℝ², p.1 ≤ 0 → u p = 0) ∧ (∀ p : ℝ², p.1 ≤ 0 → p ≠ 0 → ∀ᶠ q in 𝓝 p, u q = 0) ∧\n    (¬ ∀ᶠ p in 𝓝 (0 : ℝ²), u p = 0) ∧ ¬ GermClass.lipschitz.mem u 0 ∧\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/BelowOsgood.lean",
+   "replace": "lateWave_isSolution hm hO, fun p ↦ lateWave_eq_zero hm hO,\n    lateWave_not_eventually_zero, lateWave_not_lipschitz hm hO,",
+   "by": "lateWave_isSolution hm hO, fun p ↦ lateWave_eq_zero hm hO,\n    fun p ↦ lateWave_eventually_eq_zero hm hO, lateWave_not_eventually_zero, lateWave_not_lipschitz hm hO,"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/BelowOsgood.lean",
+   "replace": "which is a weak solution of `d * du = 0`, is `0` for `t ≤ 0`, and is not `0`\nnear the origin.",
+   "by": "which is a weak solution of `d * du = 0`, is `0` for `t ≤ 0`, and\nbegins at one event: it is `0` near each other point of `{t ≤ 0}`, and is not `0` near the origin."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/BelowOsgood.lean",
+   "replace": "`u` is continuous, a weak solution with a weak derivative in `L¹_loc`, `0` for `t ≤ 0`, not `0` near the origin;",
+   "by": "`u` is continuous, a weak solution with a weak derivative in `L¹_loc`, `0` for `t ≤ 0`, and begins at the origin (`lateWave_eventually_eq_zero`, `lateWave_not_eventually_zero`);"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/RoughWaves/Lipschitz.lean",
+   "replace": "* No lower order term, no density, no dimension `n ≥ 2`.\n",
+   "by": "* No lower order term, no density, no dimension `n ≥ 2`.\n* `maxHeartbeats` is 400000 for one theorem, `eventually_eq_zero_of_star`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "replace": "import Lorentz.MaxwellGauge\n",
+   "by": "import Lorentz.MaxwellGauge\nimport Lorentz.RoughWaves\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "replace": "| `Lorentz.WavesSlowest.*` |",
+   "by": "| `Lorentz.RoughWaves.*` | `d*du = 0` in the weak sense for a metric which is only continuous, in dimension `1+1` (T-lor-waves-lipschitz, T-lor-waves-below-osgood, R13 of `programme/pde/atlas.toml`), for `lectures/ett/16-dominating.tex`: the equation `weakWaveEquation g R`, `R` a class of germs (`all`, `lipschitz`, `contDiff k`, `sobolev q`), which is `□_g u = 0` for `g` C¹ and `u` C² (`weakWaveEquation_eq_linearWaveEquation`); the closed light cones dominate among the locally Lipschitz solutions, with no modulus (`coneCausality_dominates_lipschitz`, by a maximum principle, `le_of_transport`, without the null curves); for each concave `ω` with `∫₀ ds/ω < ∞` a metric of modulus `Cω` and a continuous solution with a derivative in `L¹_loc` which begins at one event, so that no causality along which `t` increases dominates (`exists_wave_not_dominated`), in `H¹_loc` if `∫₀ ds/ω² < ∞` (`exists_wave_not_dominated_sobolev`). Not here: the cones dominate in `W^{1,1}` under Osgood's condition. `maxHeartbeats` in `Lipschitz` (SCOPE) |\n| `Lorentz.WavesSlowest.*` |"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "(2) f(x) = sgn(x)ω(|x|), Φ(r) = ∫₀^r ds/ω, h(s) = e^{−1/s} for s > 0 and 0 for s ≤ 0, u = h(t − Φ(|x|)), and g with null directions (1,f), (1,f−2). Then u_t + f u_x = 0, so *du = ±du and d*du = 0. u = 0 for t ≤ 0 and not after. |u_x| ≤ C/ω(|x|), which is integrable; it is in L² only if ∫₀ ds/ω² < ∞.",
+   "by": "(2) f(x) = sgn(x)min(ω(|x|),1), Φ(r) = ∫₀^r ds/min(ω,1), h(s) = e^{−1/s} for s > 0 and 0 for s ≤ 0, u = h(t − Φ(|x|)), and g with null directions (1,f), (1,f−2). Then u_t + f u_x = 0, so *du = ±du and d*du = 0. u = 0 for t ≤ 0, and begins at the origin. |u_x| ≤ C/min(ω(|x|),1), which is locally integrable; it is in L² near 0 if and only if ∫₀ ds/ω² < ∞.\n(3) Among the locally Lipschitz solutions no modulus is needed: the closed light cones of every continuous metric dominate. With V_σ = T + σST, *α = α∘S, and dw = *du after mollification, d(u − σw)(V_σ) is at most Lip(u) times the oscillation of S at the scale ε, and a maximum principle on a small cap gives u = 0. The null curves, which may branch, are not used."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lean = \"no; the counterexample is within reach\"",
+   "by": "checked_note = \"Lean: (2) and (3). (1), that is (i) => (ii): the second reader only.\"\nlean = '''(2): Lorentz.RoughWaves.exists_wave_not_dominated, and in H^1 Lorentz.RoughWaves.exists_wave_not_dominated_sobolev, for the continuous functions with a weak derivative in L^1_loc; omega(s) = s^b: Lorentz.RoughWaves.tiltTime_rpow, Lorentz.RoughWaves.tiltTime_rpow_sobolev (b < 1/2). (3): Lorentz.RoughWaves.coneCausality_dominates_lipschitz, on every surface. The equation: Lorentz.RoughWaves.weakWaveEquation. Not in Lean: (1).'''"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "for the wave equation of a metric (R13); if the metric is continuous and independent of t, d_t time-like (R14).",
+   "by": "for the wave equation of a metric (R13); if n = 1, for the wave equation of every continuous metric, among the locally Lipschitz solutions (R13); if the metric is continuous and independent of t, d_t time-like (R14)."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "Elementary counterexample: f(x) = sgn(x) omega(|x|), Phi(r) = int_0^r ds/omega < infinity,",
+   "by": "Elementary counterexample: f(x) = sgn(x) min(omega(|x|),1), Phi(r) = int_0^r ds/min(omega,1) < infinity,"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "u = 0 for t <= 0 and not after. u is in W^{1,1} since 1/omega is integrable.",
+   "by": "u = 0 for t <= 0 and not after. u is in W^{1,1}_loc since 1/omega is integrable at 0."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lean = '''the cones: R5, Lorentz.osgood_tfae. Within reach: the elementary counterexample'''",
+   "by": "lean = '''the cones: R5, Lorentz.osgood_tfae. For n = 1 and the wave equation of a metric: the elementary counterexample, Lorentz.RoughWaves.exists_wave_not_dominated; the locally Lipschitz solutions, Lorentz.RoughWaves.coneCausality_dominates_lipschitz. Not in Lean: the flat variables, n > 1, and every positive result for solutions which are not Lipschitz'''"
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) needs no concavity, and contains H¹_loc.",
+   "by": "Among the locally Lipschitz solutions no condition is needed: the closed light cones of every continuous metric dominate. So the class of the solutions decides too.\n\nWhat is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) needs no concavity, and contains H¹_loc."
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "The converse: f(x) = sgn(x)ω(|x|), null directions (1,f), (1,f−2), Φ(r) = ∫₀^r ds/ω, h(s) = e^{−1/s} for s > 0 and 0 for s ≤ 0: u = h(t − Φ(|x|)) is a solution, 0 for t ≤ 0 and not after.\n**checked_by: second reader.**",
+   "by": "The converse: f(x) = sgn(x)min(ω(|x|),1), null directions (1,f), (1,f−2), Φ(r) = ∫₀^r ds/min(ω,1), h(s) = e^{−1/s} for s > 0 and 0 for s ≤ 0: u = h(t − Φ(|x|)) is a solution, 0 for t ≤ 0 and not after, and |u_x| ≤ C/min(ω(|x|),1). Lipschitz solutions: mollify; the error along a null field is at most Lip(u) times the oscillation of the metric.\n**checked_by: second reader** for (i) ⇒ (ii). Lean for the rest: `Lorentz.RoughWaves.exists_wave_not_dominated`, `Lorentz.RoughWaves.exists_wave_not_dominated_sobolev`, `Lorentz.RoughWaves.coneCausality_dominates_lipschitz`."
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "| n = 1, ∂_j(a_jk ∂_k u) with det(a) not constant | open | does not split into two transports |",
+   "by": "| n = 1, wave equation of a metric, only continuous, u locally Lipschitz | yes, without Osgood | R13, Lean: `Lorentz.RoughWaves.coneCausality_dominates_lipschitz` |\n| n = 1, ∂_j(a_jk ∂_k u) with det(a) not constant | open | does not split into two transports |"
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "| Osgood fails, all n, class W^{1,1} | no | R13, the counterexample, with flat variables |\n| Osgood fails, ∫₀ ds/ω² < ∞, all n, H¹ | no | the same |",
+   "by": "| Osgood fails, all n, class W^{1,1} | no | R13, the counterexample, with flat variables; n = 1 in Lean: `Lorentz.RoughWaves.exists_wave_not_dominated` |\n| Osgood fails, ∫₀ ds/ω² < ∞, all n, H¹ | no | the same; n = 1 in Lean: `Lorentz.RoughWaves.exists_wave_not_dominated_sobolev` |"
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "*Status*: not found; this precise range was not searched separately.",
+   "by": "*Around it, in Lean*: no for ω(s) = s^b with b < 1/2 (`Lorentz.RoughWaves.tiltTime_rpow_sobolev`); yes for every continuous metric if u is locally Lipschitz (`Lorentz.RoughWaves.coneCausality_dominates_lipschitz`).\n*Status*: not found; this precise range was not searched separately."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "This problem is not solved here.",
+   "by": "This problem is not solved here.\n\nIn dimension $2$ the metric may be much rougher. If $g$ is only continuous, $\\Box_gu$ has no meaning, since it contains the derivatives of $g$, but $d{*}du=0$ has one. Let $M$ be an open set of $\\R^2$ and $g$ a continuous Lorentzian metric on $M$. A \\emph{weak solution} on an open set $U\\subset M$ is a continuous function $u:U\\to\\R$ such that each point of $U$ has an open neighbourhood $W\\subset U$ on which $u$ has, in the sense of distributions, an integrable derivative $du$, with\n$$\\int_W\\sqrt{\\abs{\\det g}}\\;g^{-1}(du,d\\psi)=0$$\nfor every $\\psi:W\\to\\R$ of class $C^\\infty$ with compact support. If $g$ is of class $C^1$ and $u$ of class $C^2$, this is $\\Box_gu=0$.\n\n\\begin{theorem}[Rough metrics in dimension $1+1$]\\label{thm:rough-waves}\\lean{Lorentz.RoughWaves.weakWaveEquation, Lorentz.RoughWaves.weakWaveEquation_opens_iff, Lorentz.RoughWaves.weakWaveEquation_eq_linearWaveEquation, Lorentz.RoughWaves.coneCausality_dominates_lipschitz_opens, Lorentz.RoughWaves.exists_wave_not_dominated, Lorentz.RoughWaves.exists_wave_not_dominated_sobolev}\n\\begin{assertions}\n\\item Let $g$ be a continuous Lorentzian metric with a time orientation on an open set of $\\R^2$. Its causality dominates the equation whose solutions are the locally Lipschitz weak solutions of $d{*}du=0$.\n\\item Let $\\omega:[0,\\infty[\\,\\to[0,\\infty[$ be continuous and concave, with $\\omega(0)=0$, $\\omega(s)>0$ for $s>0$, and $\\int_0^1\\frac{ds}{\\omega(s)}<\\infty$. There are on $\\R^2$, with coordinates $(t,x)$, a Lorentzian metric $g$ with a time orientation, $A>0$ with $\\abs{g_p(v,w)-g_q(v,w)}\\leq A\\,\\omega(\\abs{p-q})\\,\\abs v\\abs w$ for all $p,q,v,w\\in\\R^2$, and a weak solution $u$ on $\\R^2$ which is $0$ on $\\{t\\leq0\\}$ and is not $0$ near the origin. The solution $0$ is not determined by the past, among the weak solutions, for the causality of $g$, nor for any causality such that $y\\leq0$ and $y\\neq0$ imply $t(y)<0$. If $\\int_0^1\\frac{ds}{\\omega(s)^2}<\\infty$, this holds among the weak solutions whose derivative is locally square-integrable.\n\\end{assertions}\n\\end{theorem}\n\nSo not only the metric decides, but also the class of the solutions: for the metric of (2), the light cones dominate among the locally Lipschitz solutions, and no causality with $t$ increasing dominates among all the weak ones. Two light-like curves may leave the same event; this is no obstacle to (1), whose proof does not use them.\n\n\\begin{proof} Let $S$ be the field of endomorphisms of $\\R^2$ such that ${*}\\alpha=\\alpha\\circ S$ for the forms $\\alpha$. It is continuous, $S^2=1$ and $g(z,Sz)=0$. A function $u$ is a weak solution if and only if, near each point, $du\\circ S$ is closed in the sense of distributions.\n\n(1) By Theorem \\ref{thm:bridge} and by linearity, let $u$ be a Lipschitz weak solution near $p$, which is $0$ where $\\varphi<\\varphi(p)$, with $l=d\\varphi_p>0$ on $C_g(p)$. We show that $u=0$ near $p$; the other side is similar.\n\n\\emph{Two light-like fields.} Let $X$ be a constant vector, time-like and future at $p$. For $\\sigma=\\pm1$ let $V_\\sigma=X+\\sigma SX$. Then $\\sigma SV_\\sigma=V_\\sigma$, so $g(V_\\sigma,V_\\sigma)=0$, and $g(X,V_\\sigma)=g(X,X)<0$: near $p$, $V_\\sigma$ is continuous, light-like and future.\n\n\\emph{Mollify.} Let $\\rho_\\varepsilon\\geq0$ be smooth, of integral $1$, zero off the ball of radius $\\varepsilon$. On a ball $B$ around $p$, let $u_\\varepsilon=u*\\rho_\\varepsilon$; the form $(du\\circ S)*\\rho_\\varepsilon$ is smooth and closed, so it is $dw_\\varepsilon$ for a function $w_\\varepsilon$. At a point $x$, for $V=V_\\sigma(x)=\\sigma S_xV$,\n$$d(u_\\varepsilon-\\sigma w_\\varepsilon)_x(V)=\\sigma\\int\\rho_\\varepsilon(x-y)\\,du_y\\bigl((S_x-S_y)V\\bigr)\\,dy.$$\nAs $du$ is bounded and $S$ is continuous, this tends to $0$ with $\\varepsilon$, uniformly in $x$. This is the only place where \\enquote{Lipschitz} is used.\n\n\\emph{A maximum principle.} There are $c,\\kappa>0$ such that $l(V_\\sigma)\\geq c+\\kappa\\abs{V_\\sigma}$ near $p$. For $k>0$ small, let $K$ be the set of the $x$ with $l(x-p)\\geq-k$ and $l(x-p)+\\kappa\\abs{x-p}\\leq\\frac k2$, a compact neighbourhood of $p$, and let $F$ be its bottom, where $l(x-p)=-k$. On $F$, $\\kappa\\abs{x-p}\\leq\\frac{3k}2$, so $l(x-p)\\leq-\\frac\\kappa2\\abs{x-p}-\\frac k4$: if $k$ is small, $u=0$ on a neighbourhood of $F$. So, for $\\varepsilon$ small, $u_\\varepsilon=0$ and $dw_\\varepsilon=0$ on $F$, which is convex, and we may choose $w_\\varepsilon=0$ on $F$. Let $f=\\pm(u_\\varepsilon-\\sigma w_\\varepsilon)$ and $\\lambda>0$. If $\\varepsilon$ is small, $\\abs{df(V_\\sigma)}<\\lambda c$ on $K$. From a point $x$ of $K$ which is not in $F$, one stays in $K$ when one goes a little in the direction $-V_\\sigma(x)$, and there $f-\\lambda l$ increases. So its maximum on $K$ is on $F$, and $f\\leq\\frac{3k}2\\lambda$ on $K$. As $2u_\\varepsilon$ is the sum of $u_\\varepsilon-w_\\varepsilon$ and $u_\\varepsilon+w_\\varepsilon$, $\\abs{u_\\varepsilon}\\leq\\frac{3k}2\\lambda$ on $K$. We let $\\varepsilon$, then $\\lambda$, tend to $0$: $u=0$ on $K$.\n\n(2) Let $m=\\min(\\omega,1)$, $f(x)=m(x)$ for $x\\geq0$ and $f(x)=-m(-x)$ for $x<0$, and\n$$g=-dt^2+\\bigl(dx-(f(x)-1)\\,dt\\bigr)^2,$$\nwhose light-like directions are $(1,f)$ and $(1,f-2)$; the future is the side where $t$ increases. As in the proof of Theorem \\ref{thm:osgood}, $\\abs{f(x)-f(y)}\\leq\\omega(\\abs{x-y})$ if $x$ and $y$ have the same sign; otherwise $\\abs x,\\abs y\\leq\\abs{x-y}$, and it is at most $2\\,\\omega(\\abs{x-y})$. This gives $A$. Let $\\Phi(r)=\\int_0^r\\frac{ds}{m(s)}$, $h(s)=e^{-1/s}$ for $s>0$, $h(s)=0$ for $s\\leq0$, and\n$$u(t,x)=h\\bigl(t-\\Phi(\\abs x)\\bigr).$$\nIt is continuous. Off $\\{x=0\\}$ it is of class $C^1$, with $du=h'\\bigl(t-\\Phi(\\abs x)\\bigr)\\bigl(dt-\\frac{dx}{f(x)}\\bigr)$, which is locally integrable. By an integration by parts on each line, off one point, it is the derivative of $u$ on $\\R^2$ in the sense of distributions. It is $0$ on $(1,f)$, and for such a form ${*}du=du$. So ${*}du$ is closed, and $u$ is a weak solution. It is $0$ for $t\\leq0$, and $u(t,0)=h(t)>0$ for $t>0$. If $y\\leq0$ and $y\\neq0$ imply $t(y)<0$, then $u=0$ near each such $y$, and $u$ is not $0$ near the origin: $0$ is not determined by the past. Along the causal curves of $g$, $t$ increases strictly. Finally $\\frac1{m^2}\\leq1+\\frac1{\\omega^2}$, and $\\frac1\\omega\\leq1+\\frac1{\\omega^2}$.\n\\end{proof}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "for Theorem \\ref{thm:slowest-waves}, that of the target \\texttt{T-lor-waves-slowest};",
+   "by": "for Theorem \\ref{thm:slowest-waves}, that of the target \\texttt{T-lor-waves-slowest}; for Theorem \\ref{thm:rough-waves}, that of the target \\texttt{T-lor-waves-lipschitz};"
+  }
+ ],
+ "edits_tested": "Each replace occurs once in the live files at the time of the audit. Both Lean files compile with the edits, with -DwarningAsError=true. On a copy with the files graduated and all the edits: tools/pde_atlas.py check ok (87 names), causal_import_gate ok, tools/lecture.py gives the same number of failures (51) as the live tree before the edits, none of them on thm:rough-waves; the notes compile, and the undefined references are those of the rewrite in progress in the lectures. The graduated modules themselves were not rebuilt under their new names.",
+ "lectures_placement": "lectures/ett/16-dominating.tex, after the proof of thm:slowest-waves, not in a structural environment, so lecture.toml does not change. Not in chapter 03: it belongs to the general theory, which may not refer to equations. The file is being changed by another session; the anchor is a line which that session has not changed."
+}
