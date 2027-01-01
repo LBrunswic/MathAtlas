@@ -2298,3 +2298,8 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - text for Chapter 16 (it replaces thm:rough-waves): AUDIT-1.json, field lecture, for the ett-course session.
 - commits: 4b539576
 - what is left on this line: solutions which are not continuous (T-abs-equation-presheaf, a ruling); lower order terms; n ≥ 2, open in the literature of 2004
+
+## 2027-01-01 · end of the loop « focus on the lean »: waiting on rulings
+- pushed, hub gate with two reds which are the uncommitted notes of the ett-course session; the committed notes pass.
+- nothing on the line of dominating causalities is ready without the author: T-abs-equation-presheaf (distributions, entropy and discontinuous solutions), T-abs-dominates-past, T-lor-cauchy-* (local existence for linear waves, 8 steps).
+- texts for the lectures, kept as files for the ett-course session: campaign/T-lor-waves-log-lipschitz, T-loc-coupling-hull, T-loc-transport-holder (AUDIT-1.json).
