@@ -2282,3 +2282,6 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - closed: thm:metric-waves of Chapter 18, and more (G and F may depend on du; u of class C² is enough). Audit minor (docstrings, applied). The counter-case, a flow of heat on metrics, is proved by the ett-course session in lean-causal. Not in Lean: the vacuum equations in harmonic coordinates.
 - six edits for Chapter 18: campaign/T-lor-metric-own-causality/lecture-edits.json.
 - commits: 3e936f8e
+
+## 2027-01-01 · hub gate at fb612cb9
+- two reds, gate-lectures and gate-tests: the uncommitted rewrite of the notes by the ett-course session (98 Lean names of its private copy). The committed notes pass (tools/lecture.py on git archive HEAD: 182 statements, 597 names). No other red. Pushed.
