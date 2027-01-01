@@ -2271,3 +2271,9 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - the lectures and lean-causal are held by the ett-course session (DEC-387: the notes are rebuilt on ≤ alone); the edit for Chapter 15 is campaign/T-lor-maxwell-gauge/lecture-edits.json, sent to it.
 - T-lor-metric-own-causality added and started, asked by that session for Chapter 18.
 - commits: f7f46969
+
+## 2027-01-01 · T-lor-waves-lipschitz, T-lor-waves-below-osgood
+- closed by one closer, one weak equation for both; audits minor (one clause added to the statement, « begins at one event », by the auditor's compiled edit).
+- two edits for Chapter 16 (thm:rough-waves): campaign/T-lor-waves-lipschitz/lecture-edits.json, for the ett-course session, which rewrites the notes.
+- commits: 6891dbd1
+- next on this line: T-lor-waves-log-lipschitz (R13 (1) for log-Lipschitz metrics, GermClass.all of RoughWaves.WeakWave)
