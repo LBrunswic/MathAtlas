@@ -2277,3 +2277,8 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - two edits for Chapter 16 (thm:rough-waves): campaign/T-lor-waves-lipschitz/lecture-edits.json, for the ett-course session, which rewrites the notes.
 - commits: 6891dbd1
 - next on this line: T-lor-waves-log-lipschitz (R13 (1) for log-Lipschitz metrics, GermClass.all of RoughWaves.WeakWave)
+
+## 2027-01-01 · T-lor-metric-own-causality (DEC-387)
+- closed: thm:metric-waves of Chapter 18, and more (G and F may depend on du; u of class C² is enough). Audit minor (docstrings, applied). The counter-case, a flow of heat on metrics, is proved by the ett-course session in lean-causal. Not in Lean: the vacuum equations in harmonic coordinates.
+- six edits for Chapter 18: campaign/T-lor-metric-own-causality/lecture-edits.json.
+- commits: 3e936f8e
