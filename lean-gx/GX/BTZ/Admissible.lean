@@ -24,8 +24,8 @@ Target `T-btz-admissible` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/B
   conclusion `GX.BTZAdm.btzprop_holonomy_e0` (`ρ ∘ μ` admissible for a marking `μ`) is sorry-free:
   its Barbot input, the faithfulness and discreteness of the linear part
   (`GX.BTZAdm.e0RegM_linearPart_faithful_discrete`, l.1148–1149), is proved from lean-causal's
-  Barbot (DEC-34) in `GX/BTZ/AdmissibleLinear.lean` (SCOPE (a)). The row stays unmarked
-  on SCOPE (b) (`𝔼₀` only) and (d) (the marking is a hypothesis).
+  Barbot (DEC-34) in `GX/BTZ/AdmissibleLinear.lean` (SCOPE (a)). The row is certified in
+  `GX/BTZ/HolonomyPrintedCor.lean`; it is not marked here, by SCOPE (b), (d) (the marking is a hypothesis).
 
 > Let $\phi$ be an affine parabolic isometry of $\mass{}$, we note $\phi_L$ its linear part and
 > $\tau_\phi$ its translation part. We say $\tau_\phi$ is tangent if $\tau_\phi$ is normal to the
@@ -57,7 +57,7 @@ Target `T-btz-admissible` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/B
 | `ρ_L` discrete and faithful (l.1143) | ✓ `linearPart ∘ ρ` injective, its image a discrete subgroup of `SO₀(1,2)` (`Causal.Flat.lorentzTopology`, the operator-norm topology) |
 | `ρ_L(cᵢ)` parabolic, `τ_ρ(cᵢ)` tangent (l.1144–1145) | ✓ `IsParabolic (linOf (ρ (c i)))`, `IsTangentTranslation (ρ (c i))` |
 | the proposition: `M` GH Cauchy-compact (and Cauchy-maximal, the section's standing notation l.1127) | ⚠ `𝔼₀` only (T-btz-scope); Cauchy-compact read as DEC-107 (a compact `C¹` spacelike Cauchy surface); `π₁(Reg M)` not metabelian carried, as in `GX.e0RegM_holonomy` (the paper's `2g − 2 + s > 0` with anabelian `π₁`) |
-| "the holonomy of the peripheral generators" (l.1150) | ⚠ read through loops: a peripheral generator is sent to the class of `σ · C · σ⁻¹`, `C` a small circle around a BTZ point in a chart (`IsBTZLoop`); the marking `Γ ≅ π₁(Reg M)` itself is T-btz-headline-repr's (needs-ruling), so the marked statement takes a homomorphism `μ` from `Γ` into the deck group sending each `cⱼ` to such a loop |
+| "the holonomy of the peripheral generators" (l.1150) | ⚠ read through loops: a peripheral generator is sent to the class of `σ · C · σ⁻¹`, `C` a small circle around a BTZ point in a chart (`IsBTZLoop`); the marking `Γ ≅ π₁(Reg M)` itself is defined later, `GX.HolonomyPrinted.Marking` (DEC-367, DEC-393), so the marked statement takes here a homomorphism `μ` from `Γ` into the deck group sending each `cⱼ` to such a loop |
 | Barbot § 7.3, parabolic ⇒ tangent (l.1150) | ✓ not used: around a BTZ line the holonomy is explicit (`holonomy_btzLoop`), conjugate to `btzHol 0 (2π)`, which fixes the origin of `𝐌³` |
 | Barbot: `ρ_L` discrete and faithful (l.1148) | ✓ proved (`e0RegM_linearPart_faithful_discrete`, from `GX.BTZAdm.linearPart_comp_faithful_discrete`), SCOPE (a) |
 
@@ -80,8 +80,8 @@ Target `T-btz-admissible` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/B
   non-trivial unipotent part, its D-1 reading); in `SO₀(1, 2)` such an element fixes exactly a null
   line (`exists_fixedLine_of_isParabolic`), so the paper's "line of fixed points" exists.
 * (d) The marked form (`btzprop_holonomy_e0`) takes the marking as a hypothesis (an injective `μ`
-  from `Γ` into the deck group of `Reg M̃`, each `cⱼ` sent to a BTZ loop); that every marking of
-  `π₁(Σ*) ≅ π₁(Reg M)` is of this form is T-btz-headline-repr's.
+  from `Γ` into the deck group of `Reg M̃`, each `cⱼ` sent to a BTZ loop); a marking of
+  `π₁(Reg M)` is of this form by definition, `GX.HolonomyPrinted.Marking` (DEC-367).
 * (e) The relator `∏[aᵢ,bᵢ]∏cⱼ` uses mathlib's commutator `⁅a, b⁆ = a * b * a⁻¹ * b⁻¹`; the paper
   does not fix a convention, so this is a reading (the other convention gives an isomorphic group).
 

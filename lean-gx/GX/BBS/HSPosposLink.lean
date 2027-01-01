@@ -75,8 +75,8 @@ this piece. 0 `sorry`, standard axioms only.
   neighbourhood of the meridian, T-bbs-pospos-complete); which side of the cut is glued by `P_λ`
   and hence whether the link's lifted holonomy is `δ² g` for the lift of `P_λ` or of `P_λ⁻¹` in
   `HSPosposGlue`'s convention (N57 § 4); the foliations and the return map.
-* **(b) Not decided.** Which flag is the printed « positive way » / « negative way » (l.2168–2169,
-  the author's). In the library's convention `.lightlike b true` is « library-positive », i.e.
+* **(b) The sign.** The printed « positive way » (l.2168) is the flag `false`, the « negative way »
+  (l.2169) the flag `true` (the author, OQ-179, DEC-388 (h)). In the library's convention `.lightlike b true` is « library-positive », i.e.
   negative in the convention of record (DEC-232; lean-gx kb 0303,
   `GX.GammaLinkCircle.HasType.spacelike_true_not_isPositiveGlue`).
 * **(c) Terminology (imprecise, not refuted).** l.2168 says `x` and `y` « become positive

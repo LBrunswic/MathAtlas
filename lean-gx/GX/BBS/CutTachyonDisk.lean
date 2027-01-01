@@ -10,8 +10,8 @@ import GX.BBS.HSApexDegreeZero
 Target `T-bbs-cuttachyon2-disk` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx). `papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`,
 standard axioms only.
 
-* `bbsrem:cuttachyon2` — `colI_v1.tex:1299` — partial (unmarked: of the two clauses l.1307–1310 one fails whatever the answer to OQ-179,
-  SCOPE (d)): the surgered space `S` itself, `GX.CutDatum.Glued`, its HS-structure, and what l.1301–1307 say of it,
+* **`bbsrem:cuttachyon2`** — `colI_v1.tex:1299` — marked under DEC-388, with « past » corrected to « future » at l.1310
+  (SCOPE (d)): the surgered space `S` itself, `GX.CutDatum.Glued`, its HS-structure, and what l.1301–1307 say of it,
   `GX.bbsrem_cuttachyon2_disk`, `GX.CutDatum.apex_link`, `GX.CutDatum.positive_iff`. `GX.BBS.HSLinkRemarks` and `GX.BBS.HolonomyBridge`
   read the remark on the link of the surgery; here that link is the link of the point `x` of `S`
   (`GX.GammaLinkCircle.IsCutGlueLink.isApexLink`), which was argued there.
@@ -62,7 +62,7 @@ copy `src` with `γ y ∉ U`, and a point `y` of the other copy with `γ⁻¹ y 
 | « one cannot match one side on the other » | ✓ `γ r ≠ r`; false if `U` contains the whole ray `GX.exists_isStarNhd_image_ray_eq` |
 | « the resulting space is still homeomorphic to the disk » | ✓ `GX.CutDatum.surface`; ⚠ with the unmatched points left out (SCOPE (b)) |
 | « the resulting HS-singularity is space-like, of degree `2` » | ✓ `GX.CutDatum.apex_link`, every link |
-| « positive if and only if … » (l.1307–1310) | ⚠ `GX.CutDatum.positive_iff` (SCOPE (d)) |
+| « positive if and only if … » (l.1307–1310) | ✓ `GX.CutDatum.positive_iff`, first clause, with l.1310 corrected (SCOPE (d)) |
 
 ## SCOPE (disclosed)
 
@@ -74,8 +74,9 @@ copy `src` with `γ y ∉ U`, and a point `y` of the other copy with `γ⁻¹ y 
   not asserted: if « the holonomy » is the isometry of l.1286–1293, from the past copy to the future copy, it is the definition of `γ`; if it is the
   gluing map of a positive loop, it holds for the two directions `w` on one side of `x` only (`GX.CutGlue.sourceFirst_iff`).
 * **(d) The sign.** `IsPositiveGlueAt`: the holonomy is the gluing map (the convention of record); `IsPositiveAt`: the literal reading of l.733–740. They are
-  opposite at `x`, and OQ-179 asks which is meant. With the printed rule, `x` satisfies the first iff `γ y` is in the future of `y` on `r`, the
-  second iff it is in the past, for both orientations of `r`: so l.1309–1310 fails in the first, l.1307–1309 in the second.
+  opposite at `x`, and the author means the first (OQ-179, DEC-388). With the printed rule, `x` satisfies the first iff `γ y` is in the future of `y` on `r`, the
+  second iff it is in the past, for both orientations of `r`: so l.1307–1309 holds as printed, and « past » at l.1310 is
+  corrected to « future »; in the second it would be l.1307–1309 that fails.
 * **(e) Readings carried**: singular HS-surface, HS-isomorphism, link at `p̄` (`GX.BBS.HSSuspension`, `GX.BBS.HSPositive`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal only through the imports. The proof of
@@ -2646,7 +2647,7 @@ theorem CutDatum.apex_link (𝒟 : CutDatum) (hγ : 𝒟.γ ≠ 1) {L : Type} [T
   have h4 : C.HasType (.trivialHolonomy 2) := ⟨θ, hθ, E, D, f, hl, hr1, hr2, hr.eq_delta_sq hθ hl⟩
   rcases h3 with h3 | h3 <;> exact absurd (h3.unique h4) (by simp)
 
-/-- **Positivity of the point `x` of `S`, for both answers to the open question on the sign of the
+/-- **Positivity of the point `x` of `S`, for the two conventions on the sign of the
 holonomy** (`IsPositiveGlueAt`, the holonomy is the gluing map; `IsPositiveAt`, its inverse), and
 for both gluing rules, whatever the orientation of `r`. -/
 theorem CutDatum.positive_iff (𝒟 : CutDatum) (hγ : 𝒟.γ ≠ 1) :

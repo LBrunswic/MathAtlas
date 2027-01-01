@@ -711,7 +711,7 @@ singular HS-surface every hypothesis of `regions_of_two_disks` holds, except tha
 open discs, and `T` is not the only de Sitter region. The proof takes the completed double `S̄₂` of
 `GX.BBS.HSPosposBothAssembly` at `ζ = 1`, `λ = -1`. Not in the statement: that surface is
 `IsPositive` and not `IsPositiveGlue` (`Assembled.isPositive_iff`, `Assembled.isPositiveGlue_iff`), and
-which of the two is « positive » (l.1862) is OQ-179, open; whether `T` is an annulus. Nothing is claimed
+« positive » (l.1862) is the second (OQ-179, DEC-388); whether `T` is an annulus. Nothing is claimed
 about `bbsthm:thierry`, whose surface is a sphere (l.2176). -/
 theorem exists_two_disks_needed :
     ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularHSStructure M),

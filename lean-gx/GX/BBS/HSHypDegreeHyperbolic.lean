@@ -78,10 +78,10 @@ monotone. It remains to see that `H̄` is a disc if `f` is parabolic. Run `C` so
   photon of which has degree `≥ 4`, if the de Sitter region on the other side of `C` contains no closed causal curve and its singular points are BTZ-like (`GX.LightlikeSides.TwoSides.exists_isHypSidePair`); beside a de Sitter region with a singular point that is not BTZ-like, first a space-like point of degree `2`, it is not proved here: `GX.HypDegreeLightlike.exists_isHypSidePair` asks nothing of the de Sitter region.
 * **(b) `H̄` and `H`.** The word « of degree `0` » needs only that `H` is not a disc (`GX.HypDegreeZero.circleOfDegreeZero`); the word « hyperbolic » needs `H̄`.
 * **(c) Not claimed**: the converse, that `C` is not hyperbolic of degree `0` when `H̄` is a disc; that every cone angle of `H` is `2π` when `f` is parabolic (the proof gives « or `H` is a disc »); that `≤ 2π` is needed.
-* **(d) Instances.** None has a singular point of cone angle `< 2π` in an `H` such that `H̄` is not a disc; the link of the singular point of `instance_torus_declared` is regular. The surface of `instance_lightlike` is `IsPositive` and not `IsPositiveGlue`: which is the printed « positive » is OQ-179,
-  not decided here.
+* **(d) Instances.** None has a singular point of cone angle `< 2π` in an `H` such that `H̄` is not a disc; the link of the singular point of `instance_torus_declared` is regular. The surface of `instance_lightlike` is `IsPositive` and not `IsPositiveGlue`: the author means the latter
+  (OQ-179, DEC-388).
 * **(e) « An oriented surface »** (l.949) is not a clause of `IsSingularHSSurface`; as in `GX.BBS.HSHyphypNonPositive` it is argued and not formalized, for the instances too.
-* **(f)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
+* **(f)** Nothing printed is refuted, and OQ-175, OQ-176, OQ-179 and OQ-187, answered since (DEC-340, DEC-388), are not used.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSHypDegreeZero` (and through it `HSHypFirstCone`, `HSConeRecutCircle`, `HSHypExpDisc`), `GX.BBS.HSAnnulusFill`, `HSRegionAnnulus`, `HSHyphypRegular`, `HSDeSitterSideFullTurn`,
 `HSLightlikeSides`; `recut_keeps` and the first lines of `parabolic_aux` repeat steps of the proof of `GX.HypDegreeZero.disc_aux`, `photon_not_isolated_of_zero` repeats the end of `GX.SingularHSStructure.IsApexLink.photon_not_isolated_of_lightlike`, and `extreme_dev` follows

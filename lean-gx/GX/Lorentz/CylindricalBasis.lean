@@ -30,7 +30,7 @@ ledger label is marked: this is the first bullet only of `bbsrem:itemize_spaceli
 
 | the paper, in the statement of record DEC-292 | here |
 |---|---|
-| `M` a singular spacetime | ⚠ strengthened: a Hausdorff particle structure at κ = −1 (N68 § 7 (c), not ruled) |
+| `M` a singular spacetime | ⚠ strengthened: a Hausdorff particle structure at κ = −1 (N68 § 7 (c)), the class of DEC-389 (c) |
 | `M` homeomorphic to `S × ℝ` | ⚠ read: `S₀ ≃ₜ T`, `T` being the printed `S`; see SCOPE (b) |
 | a space-like slice through `p` | ✓ `IsCauchySurfaceFor C S₀`, `p ∈ S₀` (DEC-292) |
 | (not printed) | `Countable (ConnectedComponents S₀)`: true when `S` is second countable; `S₀` compact is not asked |

@@ -74,8 +74,8 @@ sign `+` for the antipodal structure. (7) The ends are filled by `GX.AnnulusFill
 
 ## SCOPE (disclosed)
 
-* **(a) Not `bbscor:de_sitter_region_homeomorphic`.** What separates `dsShapes_of_positive` from it: `CompactOneManifoldInput` is a hypothesis, proved in `GX.CompactOneManifold.compactOneManifoldInput`; « positive » is read in the
-  convention of record (`IsPositiveGlue`; OQ-179), and it is used only to exclude the closed extended leaves (whether the « CCC » of the text includes them is OQ-193: if it does, `dsShapes` needs no positivity). The points of `S₂` are of non-trivial
+* **(a) Not `bbscor:de_sitter_region_homeomorphic`.** What separates `dsShapes_of_positive` from it: `CompactOneManifoldInput` is a hypothesis, proved in `GX.CompactOneManifold.compactOneManifoldInput`; « positive » is
+  `IsPositiveGlue` (the author, OQ-179, DEC-388), and it is used only to exclude the closed extended leaves (whether the « CCC » of the text includes them is OQ-193, closed without an answer (DEC-388 (g)): if it does, `dsShapes` needs no positivity). The points of `S₂` are of non-trivial
   holonomy, which is the statement of record by DEC-323 (b). The clause « every singular point in `dS²(Σ)` is BTZ-like or in `S₂` » is a hypothesis here; for a causal `Σ` it is `GX.MisnerNear.sing_of_isCausal`.
 * **(b) The index formula** (l.2031) is not used and not proved.
 * **(c) Closed extended leaves.** For one `ε` only. Without positivity of record it is a hypothesis: `dsShape` says nothing of a region with a closed extended leaf for both `ε`.

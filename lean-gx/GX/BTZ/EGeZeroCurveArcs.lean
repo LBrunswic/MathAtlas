@@ -3,9 +3,10 @@ import GX.BTZ.EGeZeroCurveSpear
 /-!
 # btz § 2.1, l.913, for every `𝔼_{≥0}`-manifold: the arcs of an inextendible causal curve in a spear neighbourhood
 
-Target `T-btz-egezero-curve-spear` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`, l.913–915. 0 `sorry`, standard axioms. Row
-`btzrem:curve_spear`, not marked here: what is proved adds « that meet `Int(S)` » (OQ-222), without which the sentence is false
-(`GX.EGeZeroCurveSpear.exists_printed_false`).
+Target `T-btz-egezero-curve-spear` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`, l.913–915. 0 `sorry`, standard axioms.
+
+* **`btzrem:curve_spear`** — l.913–914: `btzrem_curve_spear_arcs`, with « that meet `Int(S)` », added by the author (DEC-392); without it the sentence is
+  false (`GX.EGeZeroCurveSpear.exists_printed_false`).
 
 > The hypotheses on the causal curve $c$ in the previous Lemmas may seem tedious but notice that they are satisfied by the connected components of the
 > intersection of an inextendible causal curve of some $\mass{\geq0}$-manifold $M$ with some (blunt) spear neighborhood $\S$ in $M$. (l.913–914)
@@ -24,8 +25,8 @@ Target `T-btz-egezero-curve-spear` (`roadmap/roadmap.toml`). `papers/btz/legacy/
 | « some spear neighborhood `S` in `M` » | ✓ `GX.EGeZeroSpears.IsSpearNbhd` (l.611, DEC-361), with an isomorphism as in the definition |
 | « (blunt) » | ✓ `GX.EGeZeroSpears.IsBluntSpearNbhd` (l.621), and `U* = reg_{>0}(U)`, the domain of the isomorphism; if `M` is an `𝔼_{>0}`-manifold, `U* = U` |
 | « inextendible causal curve » | ✓ `Inextensible ⊤ I c` (DEC-11, DEC-13), `I` any interval, constant pieces allowed; future, as l.886 asks |
-| « the connected components of the intersection » | ⚠ reading: the arcs of `c` in `U`, over the components of `{t ∈ I : c(t) ∈ U}`. For the set `c ∩ U`, the same if `M` is strongly causal (`image_component`) |
-| — | ⚠ added: « that meet `Int(S)` » (OQ-222) |
+| « the connected components of the intersection » | ⚠ reading (DEC-392 (b)): the arcs of `c` in `U`, over the components of `{t ∈ I : c(t) ∈ U}`. For the set `c ∩ U`, the same if `M` is strongly causal (`image_component`) |
+| — | ⚠ added: « that meet `Int(S)` » (DEC-392) |
 | « The hypotheses […] in the previous Lemmas » | ✓ `GX.E0SpearCurves.IsSpearCurve` (DEC-360) for `φ ∘ c` |
 
 ## The proof

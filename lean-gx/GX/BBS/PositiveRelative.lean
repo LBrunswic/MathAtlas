@@ -10,7 +10,7 @@ import GX.Lorentz.DSTriangleApex
 Target `T-bbs-positive-relative` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N76 § 2, N73 § 2.4). Source `papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms.
 
 * **`bbsdef:hs_surface_interaction_singular_line`** — `colI_v1.tex:1508` — marked under DEC-354, with DEC-217 and DEC-226, as a definition relative to the sign of l.896–921: `GX.SingularHSStructure.IsPositiveRel`,
-  `GX.SingularChartStructure.IsPositiveInteractionRel`, `GX.SingularChartStructure.IsPositiveLineRel`. **That sign is certified nowhere in this file; OQ-179 decides it.**
+  `GX.SingularChartStructure.IsPositiveInteractionRel`, `GX.SingularChartStructure.IsPositiveLineRel`. **That sign is certified nowhere in this file.** The author means the attracting one, `GX.SignConvention.gluing` (OQ-179, DEC-388).
 
 > A HS-surface, an interaction or a singular line is *positive* if all space-like and light-like singularities of degree $\geq 2$ therein are positive, and if all time-like singularities have a
 > cone angle less that $2\pi$. (l.1509–1511)
@@ -52,7 +52,7 @@ convention must be named. The file shows that the choice matters instead of leav
 | « a singular line » | ✓ `IsSingularLine` (l.971–973), through the circle of its points (l.983–984); one point, one link decide |
 | « therein » | ✓ the points of `𝒮` for a surface; the points of the line; for an interaction the singularities of `Σ_x`, equivalently the lines that end at `x` |
 | « space-like and light-like […] of degree `≥ 2` » | ✓ `0 ≤ Q(p)` and `2 ≤ linkType.degree` |
-| « are positive » | ⚠ the parameter `P`; both readings of l.896–921 are values of it; which one is the paper's is not said |
+| « are positive » | ⚠ the parameter `P`; both readings of l.896–921 are values of it; the paper's is the first (the author, OQ-179, DEC-388) |
 | « cone angle less that `2π` » | ✓ `coneAngle` (DEC-217) |
 | « singularities » | ⚠ a regular circle is not one (DEC-226 (a)), here for every kind of point; for both readings a regular circle is positive anyway |
 

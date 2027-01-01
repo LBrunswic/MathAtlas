@@ -8,8 +8,8 @@ Research target `T-bbs-pospos-survival` (`roadmap/roadmap.toml`; `papers/bbs/NOT
 (`GX.PosposCausal.Surf hζ λ`, `u₀ = baseU = [1 : 0]`, `P = PosposGlue.parab λ`) of `bbsrem:pospos`
 (`papers/bbs/legacy/labeled/colI_v1.tex` l.2160–2171). **No label is marked**: `bbsrem:pospos`
 also claims the necessity of positivity in `bbsprop:hyphyp`, the causality of the surgered region
-and that every leaf of `𝓕₂` joins the two boundary components; and which sign of `λ` is the
-printed « positive way » is not decided here. 0 `sorry`, standard axioms only.
+and that every leaf of `𝓕₂` joins the two boundary components. The printed « positive way »
+is `λ > 0` (DEC-388 (h)). 0 `sorry`, standard axioms only.
 
 > The main argument in the proof above is that if this surgery is performed in the positive way,
 > so that $x$ and $y$ become positive tachyons, then the resulting spacetime still admits two CCC,
@@ -79,7 +79,7 @@ printed « positive way » is not decided here. 0 `sorry`, standard axioms only.
   the statements record only « CCC with base point on the cut leaf »; that these CCCs *are*
   closed leaves is not stated; `GX.BBS.HSPosposClosedLeaves` gives the closed leaves, each the range
   of a CCC built there.
-* **(b) Not decided.** Which sign of `λ` is the printed « positive way » (l.2168). The regime proved
+* **(b) The sign.** The printed « positive way » (l.2168) is `λ > 0` (DEC-388 (h)). The regime proved
   is `λ ≥ −tanh(ζ/4)`, i.e. `(−λ) · 1 ≤ tanh(ζ/4)` for `GX.Pospos.R ζ 1 (−λ)`
   (`HSPosposLeafReturn` SCOPE (b)); it contains `λ = 0` (no surgery) and every `λ > 0`.
 * **(c) « two CCC ».** For `λ > −tanh(ζ/4)` two CCCs start at two distinct points of the cut leaf;

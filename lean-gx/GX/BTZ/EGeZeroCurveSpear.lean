@@ -8,7 +8,7 @@ import Causal.Remarks.SingularLocallyClosed
 # btz § 2.1, l.913: a causal curve of an `𝔼_{≥0}`-manifold in a spear neighbourhood satisfies the hypotheses of Lemmas 2.9 and 2.10
 
 Target `T-btz-egezero-curve-spear` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`, l.913–915. 0 `sorry`, standard axioms. Row
-`btzrem:curve_spear`, not marked: the sentence is false as printed and what is proved adds « that meet `Int(S)` » (OQ-222).
+`btzrem:curve_spear` is certified in `GX/BTZ/EGeZeroCurveArcs.lean`: the sentence is false as printed, and « that meet `Int(S)` » is added (DEC-392).
 
 > The hypotheses on the causal curve $c$ in the previous Lemmas may seem tedious but notice that they are satisfied by the connected components of the
 > intersection of an inextendible causal curve of some $\mass{\geq0}$-manifold $M$ with some (blunt) spear neighborhood $\S$ in $M$. (l.913–914)

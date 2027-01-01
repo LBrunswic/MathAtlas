@@ -86,8 +86,8 @@ file proves. 0 `sorry`, standard axioms only.
   not claimed causal.
 * **(b) Readings.** « Causal » for a region is `bbsdef:Hcausal` for the open sub-surface
   (`restrictTo`): no singular point (`surgered` is regular) and no CCC; the headline is stronger
-  (no CCC of the whole surface passes through `D′`). Which sign of `λ` is the printed « negative
-  way » (l.2169) is not decided: everything is stated in `λ`, for the regime `λ < −tanh(ζ/4)` of
+  (no CCC of the whole surface passes through `D′`). The printed « negative
+  way » (l.2169) is `λ < 0` (DEC-388 (h)); everything is stated in `λ`, for the regime `λ < −tanh(ζ/4)` of
   `PosposThreshold`/`HSPosposLeafReturn` SCOPE (b).
 * **(c) Not here.** That every leaf of `𝓕₂` joins the two boundary components (a properness
   statement, N58 § 5); the closed `1`-leaf below the threshold; the necessity claim of

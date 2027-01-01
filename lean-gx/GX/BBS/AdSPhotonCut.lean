@@ -49,7 +49,7 @@ positive sense iff `r < 0`. Hence `g x ≥ x` (l.919–921) iff `ε s > 0`, iff 
 
 * **(a)** The maps are given at the geodesic of record, and by `cut_every` for every light-like `c`. An isometry that reverses the orientation and fixes `c` pointwise exchanges the two halves (by hand), so it does not glue `L⁺` back.
 * **(b) The space**, of record by DEC-375 (a). The rule says nothing of the neighbourhoods of the points of `c`; here they are those of `ũAdS₃` (`cut_singular`). By hand, the space is the quotient of `ũAdS₃` cut open along `L⁺` by `x ∼ γ x`. `unique` takes the rule as two maps, not on curves.
-* **(c) « Positive ».** Which convention the paper means is OQ-179; nothing here answers it.
+* **(c) « Positive ».** The author means the convention of record (OQ-179, DEC-388), so l.1446–1447 is right as printed.
 * **(d) Not here**: a time orientation or a causality on the space, second countability, the degrees `2k`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; `Convex.isConnected`, `isPreconnected_iff_subset_of_disjoint_closed`.

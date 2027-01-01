@@ -68,10 +68,10 @@ other claims (SCOPE (e)). 0 `sorry`, standard axioms only.
 
 ## SCOPE (disclosed)
 
-* **(a) The convention of positivity** (OQ-179) is the author's: `IsPositiveGlue` is the convention
-  of record (DEC-250 (b)), `IsPositive` the library's other one, opposite here. Both are stated.
-* **(b) The sign.** Which sign of `λ` is the printed « positive way » (l.2168) or « negative way »
-  (l.2169) is not decided; every clause is stated in `λ`. The links at `x̄`, `ȳ` are light-like of
+* **(a) The convention of positivity**: `IsPositiveGlue` is what the author means (OQ-179, DEC-388),
+  `IsPositive` the library's other one, opposite here. Both are stated.
+* **(b) The sign.** The printed « positive way » (l.2168) is `λ > 0` and the « negative way »
+  (l.2169) `λ < 0` (DEC-388 (h)); every clause is stated in `λ`. The links at `x̄`, `ȳ` are light-like of
   degree `2`, not space-like: « positive tachyons » (l.2168) is not claimed.
 * **(c) The photon.** `u₀ = [1 : 0]` and `P = parab λ`. The reduction of any photon `x` of the past
   boundary of `D_I` and any parabolic fixing it to this case is T-bbs-pospos-normalisation

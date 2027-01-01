@@ -42,8 +42,8 @@ Everything is for the data `(c, Q, U)` of any light-like geodesic `c` of `ũAdS�
 
 `false` in `.lightlike b false 2` is the sign in the literal convention (`g x ≤ x`, `g` the factor of the holonomy of the developing
 map); in the convention of record (DEC-232, `IsPositiveGlue`: the gluing map, `g⁻¹`) the same circles are positive. `b` is the
-time orientation of the direction from which the line is read. Which convention the paper means is OQ-179, and what l.1429 is to
-become is OQ-187. Nothing here decides either.
+time orientation of the direction from which the line is read. The author means the convention of record (OQ-179, DEC-388): both
+lines are positive, and « negative », l.1429, is to be corrected (OQ-187).
 
 ## Hypothesis checklist: l.1425–1429, sentence by sentence
 

@@ -15,7 +15,7 @@ Target `T-bbs-holonomy-bridge` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx)
   singular HS-surface, an interaction through its HS-sphere; some apex link, DEC-226 (c)),
   `GX.SingularHSStructure.IsPositiveGlueAt`, the « every link » reading
   `GX.SingularHSStructure.IsPositiveGlueEvery`; the bridge `GX.GammaLinkCircle.isPositiveGlue_iff`.
-* **`bbsrem:cheminsing`** (marked under DEC-232, DEC-233) — `colI_v1.tex:1493` — as printed:
+* **`bbsrem:cheminsing`** (marked under DEC-388, with DEC-232, DEC-233) — `colI_v1.tex:1493` — as printed:
   `GX.bbsrem_cheminsing` (elliptic members of positive mass, light-like and space-like members
   positive); explicit light-like and space-like members `GX.Cheminsing.cheminsing_lightlike_pos`,
   `GX.Cheminsing.cheminsing_spacelike_pos`; the « continuous deformation » (x ↦ γ_x continuous,
@@ -25,9 +25,8 @@ Target `T-bbs-holonomy-bridge` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx)
   `GX.bbsrem_previous_section_observed_only` (the statement is symmetric under positive ↔
   negative); (i) `GX.rp1Iso_of_zpowers_eq` and (ii) `GX.conj_inv_swaps_timelike_spacelike` are
   convention-free.
-* `bbsrem:cuttachyon2` — `colI_v1.tex:1299` — partial (unmarked: the past-oriented clause fails in
-  the paper's convention under the printed rule, a finding; the surgered disc itself is in
-  `GX.BBS.CutTachyonDisk`): positive iff `γ` pushes `r` into its
+* `bbsrem:cuttachyon2` — `colI_v1.tex:1299` — not marked here: the mark is in `GX.BBS.CutTachyonDisk`, on the surgered
+  disc, with the past-oriented clause, l.1310, corrected to « future » (DEC-388 (b)): positive iff `γ` pushes `r` into its
   future, whatever the orientation of `r`, `GX.GammaLinkCircle.IsCutGlueLink.isPositiveGlue_iff_future`;
   the future-oriented clause as printed and the true form of the past-oriented one
   `GX.GammaLinkCircle.IsCutGlueLink.bbsrem_cuttachyon2`; the counterexample to the printed
@@ -45,7 +44,7 @@ Target `T-bbs-holonomy-bridge` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx)
 > image $\gamma y$ lies in the future of $y$. If $r$ is past oriented, the singularity is positive
 > if and only if $\gamma y$ lies in the past of $y$ for every $y$ in $r$. (l.1308–1311)
 
-## The convention (DEC-232)
+## The convention (DEC-232; the author's answer to OQ-179, DEC-388)
 
 lean-gx reads a lifted developing pair with `D (s + 1) = f (D s)` (`GX.GammaLinkCircle.IsLiftedDev`),
 so its lifted holonomy is the gluing map⁻¹; the paper's worked examples take the holonomy to be the

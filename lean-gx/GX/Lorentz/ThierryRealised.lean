@@ -20,7 +20,7 @@ homeomorphic to `Circle × ℝ`; case (2) is read with its proof's clause « and
 Sitter region » (l.2219) and with one hyperbolic region present (`ThierryHoles`).
 `bbsrem:easy_construct_singular_hyperbolic` is supported in its first sentence (the double is a
 Big Bang, now with « only one hyperbolic region » as one connected region, not pointwise); its
-white hole–black hole half (l.2233–2253) and the mark (DEC-294) are in `GX.Lorentz.ThierryWhiteBlack`.
+white hole–black hole half (l.2233–2253) is in `GX.Lorentz.ThierryWhiteBlack`, the mark (DEC-294, DEC-388) in `GX.BBS.WhiteBlackCut`.
 
 > (2) *Interaction of black holes or white holes:* There is no past or no future hyperbolic
 > region, and every de Sitter region is a either a disk containing a unique BTZ-like

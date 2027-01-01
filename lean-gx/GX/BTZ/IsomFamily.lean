@@ -9,9 +9,9 @@ Target T-btz-isom-family (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BT
 **0 `sorry`**, standard axioms. The two readings of OQ-150 (d), (e): both sides are proved here.
 
 * **`btzprop:isom`** — l.378–384: `btzprop_isom`, for all `α, β ∈ ℝ₊`, `α ≠ 2π`.
-* `btzcor:indeed_group_isometries` — l.385–387, not marked: as printed, for every `α ∈ ℝ₊`, it is
-  false at `α = 2π` (`indeed_group_isometries_counterexamples`). Proved for `α ≠ 2π`:
-  `btzcor_indeed_group_isometries`.
+* **`btzcor:indeed_group_isometries`** — l.385–387, in a corrected form, `α ≠ 2π`:
+  `btzcor_indeed_group_isometries`. As printed, for every `α ∈ ℝ₊`, it is false at `α = 2π`:
+  `indeed_group_isometries_counterexamples`.
 * **`btzcor:morphism_two_manifolds_local`** — l.391–394: `btzcor_morphism_two_manifolds_local` and
   `btzcor_morphism_two_manifolds_charts`, for all `𝔼_{≥0}`-manifolds.
 
@@ -71,7 +71,7 @@ decrease to the future.
 | `𝒰 ⊆ 𝔼_α` open, connected, with a singular point | ✓ |
 | `φ` an a.e. `𝕄`-morphism (l.359), a local homeomorphism | ✓ `IsAEMorphism`, `IsLocalHomeomorph` |
 | `isom(𝔼_α)` (l.372) | ✓ `isomE`, `isomGroup` (`isomE_ofCyl`) |
-| `α ∈ ℝ₊` in the first corollary | ⚠ strengthened: `α ≠ 2π`, needed |
+| `α ∈ ℝ₊` in the first corollary | ⚠ added: `α ≠ 2π`, by the author (DEC-390), needed |
 | « isometries » | ⚠ read: automorphisms of the singular `𝕄`-manifold, or isometries of `ds_α²` that keep the two orientations: the same maps |
 | `𝔼_{≥0}`-manifold (l.271–273) | ✓ `IsEGeZeroManifold`, which is `GX.BTZType.IsEManifold M {α \| 0 ≤ α}`: every singular point has a type `α ≥ 0`; no atlas is asked, as printed |
 | Hausdorff, second countable (l.261) | ⚠ weakened: not used |

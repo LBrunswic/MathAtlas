@@ -7,8 +7,8 @@ import GX.BBS.ClassisingPrinted
 
 Target `T-bbs-s7-cylindrical-general` (`roadmap/roadmap.toml`, paper `bbs`; `papers/bbs/NOTES-3+1.md`
 N69 §§ 1–2; DEC-291, DEC-292). The row `bbsrem:itemize_spacelike_slice_through` (`colI_v1.tex`
-l.3031–3040) is **not marked**: both bullets are proved for particle structures; which structures
-« singular spacetime » (l.3020) covers is a question to the author. **0 `sorry`**, standard axioms.
+l.3031–3040) is marked in `GX/Lorentz/SmoothSlices.lean`, with `S₋`, `S₊` of class `C^∞` off the lines, for particle
+structures (DEC-389); here `S₋`, `S₊` are of record, `C¹`. **0 `sorry`**, standard axioms.
 
 > Let $M$ be a singular spacetime homeomorphic to $S\times\mathbb R$ and let $p\in M$. (l.3020)
 >
@@ -44,7 +44,7 @@ l.3031–3040) is **not marked**: both bullets are proved for particle structure
 
 | the paper, in the statement of record DEC-291, DEC-292 | here |
 |---|---|
-| `M` a singular spacetime | ⚠ strengthened, not ruled: a Hausdorff particle structure at κ = −1, any cone angles; ⚠ weakened in the two general theorems |
+| `M` a singular spacetime | ⚠ read (DEC-389 (c)): a Hausdorff particle structure at κ = −1, any cone angles; ⚠ weakened in the two general theorems |
 | `M` homeomorphic to `S × ℝ` | ⚠ read: `S₀ ≃ₜ T`, `T` being the printed `S`; `M ≃ₜ T × ℝ` is neither assumed nor claimed |
 | a space-like slice through `p` | ✓ `IsCauchySurfaceFor C S₀`, `p ∈ S₀` (DEC-292) |
 | (not printed) | `Countable (ConnectedComponents S₀)`; in the general theorems `T3Space M`, `SecondCountableTopology M` instead. All hold when `S` is a second countable surface and `M ≃ₜ S × ℝ` |
@@ -54,7 +54,7 @@ l.3031–3040) is **not marked**: both bullets are proved for particle structure
 
 ## SCOPE (disclosed)
 
-* **(a) The class.** Not marked, see above. No compiled instance of the two general theorems is off the
+* **(a) The class** of the row is that of particle structures (DEC-389 (c)). No compiled instance of the two general theorems is off the
   class of particle structures: a Causality of record on a spacetime with another line is not built here.
 * **(b) The quantifier of the second bullet.** « For each cylindrical `U` and each pair `S₋`, `S₊` as in the
   definition » is false (by hand, N69 § 2); « for each `U` there are such `S₋`, `S₊` » is not claimed.

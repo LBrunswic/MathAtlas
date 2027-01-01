@@ -10,7 +10,8 @@ import GX.Lorentz.Cylindrical
 
 Target `T-bbs-s7-btzlike-no-cylinder` (`roadmap/roadmap.toml`, kind `research`; `papers/bbs/NOTES-3+1.md` N76 § 1); `l.` is a
 line of `papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms only. About `bbsrem:itemize_spacelike_slice_through`
-(l.3031), its first sentence, and the second question of OQ-211. No label is marked.
+(l.3031), its first sentence, and the second question of OQ-211. The author has answered CAUCHY and YES, particles only
+(DEC-389), so this file is no example against the remark. No label is marked.
 
 > A neighborhood $U$ of $p$ is said to be {\bf cylindrical} if $U$ is topologically a ball; $\partial_\pm C:=\partial U\cap
 > I^\pm(p)$ is a spacelike disk; there are two disjoint closed spacelike slices $S_-, S_+$ homeomorphic to $S$ such that
@@ -56,8 +57,8 @@ so it is acausal; its first fundamental form is `3 dh²/cosh² h + tanh² h dφ�
 |---|---|
 | `M` a singular spacetime homeomorphic to `S × ℝ` (l.3020) | ✓ in the example, `S = ℂ`; not used in `isCylindrical_false_of_btzLike` |
 | « cylindrical » | ✓ the definition of record, `IsCylindrical`, DEC-213: `∂±C ≃ₜ ℂ` |
-| a « spacelike slice through `p` » (l.3035) | ⚠ reading: a space-like surface of record, acausal in `M`: more than closed and space-like. « Cauchy surface », the other reading, is not decided here: SCOPE (d) |
-| the lines that `M` may have | all, the answer NO to the second question of OQ-211 |
+| a « spacelike slice through `p` » (l.3035) | ⚠ reading: a space-like surface of record, acausal in `M`: more than closed and space-like. The author means a Cauchy surface (DEC-389), for which this example says nothing: SCOPE (d) |
+| the lines that `M` may have | all; the author means particles only (OQ-211, DEC-389) |
 
 ## SCOPE (disclosed)
 

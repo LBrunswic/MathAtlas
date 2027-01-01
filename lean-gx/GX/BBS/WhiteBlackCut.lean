@@ -10,9 +10,9 @@ import GX.BBS.HSBTZSpiral
 Target `T-bbs-wbh-printed-cut` (`roadmap/roadmap.toml`; BBS in lean-gx; route `papers/bbs/NOTES-3+1.md` N52 § 1).
 `papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms only.
 
-* `bbsrem:easy_construct_singular_hyperbolic` — `colI_v1.tex:2231` — not marked here: the sentences l.2234–2251, which
-  `GX.Lorentz.ThierryWhiteBlack` leaves out. The two existence claims l.2232–2234 are there and in `GX.BBS.HSThierry`; which word
-  « positive » of l.2251 means is SCOPE (d).
+* **`bbsrem:easy_construct_singular_hyperbolic`** — `colI_v1.tex:2231` — marked under DEC-388 and DEC-294, with the condition of
+  l.2242–2243 corrected (SCOPE (a)): l.2234–2251 here, and l.2232–2233 by `GX.Thierry.example_hypDouble`, a Big Bang, and
+  `GX.Thierry.example_hypDouble_neg`, a Big Crunch (`GX.BBS.HSThierry`, imported).
 
 > take a point $p$ in $\dS^2$, let $d_{1}$, $d_{2}$ be the two projective circles in $\HS$ containing $p$, its opposite $-p$, and tangent to
 > $\partial\HH^2_{\pm}$. It decomposes $\HS^2$ in four regions. One of these components, that we denote by $U$, contains the past hyperbolic
@@ -75,7 +75,8 @@ Target `T-bbs-wbh-printed-cut` (`roadmap/roadmap.toml`; BBS in lean-gx; route `p
   whose segments up to their first common point have different proper times, nothing is in Lean; by hand, the same holds as soon as the interval between
   their ends is longer than one closed fundamental domain.
 * **(c) Transport.** `glued_example` comes from the double by `example_three_of_homeo`.
-* **(d) The sign.** The tachyon is `IsPositiveGlue` and not `IsPositive`; both are proved, and which one is « positive » is OQ-179.
+* **(d) The sign.** The tachyon is `IsPositiveGlue` and not `IsPositive`; both are proved, and « positive » is
+  the first, attracting (the author, OQ-179, DEC-388).
 * **(e)** `cov` has a junk value off `U ∪ {p}`. « `Σ_m` is the quotient of `U` » (l.2237–2238): `U` contains neither `p` nor `−p`, and its quotient is `Σ_m` without its singular points. « Spacetime » is read on the HS-surface (DEC-294).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal only through the imports.

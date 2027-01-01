@@ -6,7 +6,7 @@ import GX.BTZ.CuspCover
 # btz § 4.1 and § 6: the deformation space, the classes of admissible representations, and the holonomy between them
 
 Target `T-btz-deformation-core` (`roadmap/roadmap.toml`; `campaign/T-btz-headline-repr/PLAN.md`, § 1.4). `papers/btz/legacy/labeled/BTZ_1.tex`.
-**0 `sorry`**, standard axioms, no cited input. No row is marked: `btzprop:hol_map` (l.1172) and `btzthm:princ` (l.1648) wait on the author.
+**0 `sorry`**, standard axioms, no cited input. No row is marked here: `btzprop:hol_map` (l.1172) and `btzthm:princ` (l.1648) are certified in `GX/BTZ/Headline.lean`.
 
 > The deformation space of globally hyperbolic Cauchy-maximal `𝔼₀`-manifolds homeomorphic to `Σ × ℝ` with exactly `s` marked singular lines can be identified
 > to the tangent bundle of the Teichmüller space of `Σ*`. (l.1648)
@@ -49,8 +49,8 @@ path (`exists_eq_liftOf`).
 | « marked by `Σ* × ℝ` » (l.1651) | ⚠ on `π₁`, up to conjugation (DEC-367). See below |
 | the structure group | ✓ `Isom₀(𝕄)` (l.261): `F` keeps the orders (`rel_iff`) and the orientation |
 | « equivalence classes » (l.1167, no group named) | ⚠ under `Isom₀(𝕄)`. Under a group with the reflections of `ℍ²` the two parts become one, by hand the direct one. Under one with `−1`, `(ρ_L, τ)` and `(ρ_L, −τ)` would be one class |
-| an orientation of `Σ*` (not named) | both: `IsDirect` fixes one, `DefSpace g s` leaves it free. ⚠ For `s = 0`, which l.1166 and l.1172 allow, `IsDirect` says nothing: `hol` is well defined, and by hand its target is two copies of `T𝒯_{g,0}` |
-| `s ≥ 1` (not in l.1648) | ⚠ added where it is written. For `s = 0`: `hol` is defined, `IsDirect` and `IsOpposite` are void, so the two orientations are not told apart; `hol` is not injective, by hand from `GX.CocompactFuchsian.hol_not_injective`, for one closed surface, by hand of genus 4: no `MarkedMfd g 0` is in Lean |
+| an orientation of `Σ*` (not named) | both: `IsDirect` fixes one, as the main theorem does (DEC-393), `DefSpace g s` leaves it free. ⚠ For `s = 0`, which l.1166 and l.1172 allow, `IsDirect` says nothing: `hol` is well defined, and by hand its target is two copies of `T𝒯_{g,0}` |
+| `s ≥ 1` (not in l.1648) | ⚠ added where it is written, and in the theorem by the author (DEC-394). For `s = 0`: `hol` is defined, `IsDirect` and `IsOpposite` are void, so the two orientations are not told apart; `hol` is not injective, by hand from `GX.CocompactFuchsian.hol_not_injective`, for one closed surface, by hand of genus 4: no `MarkedMfd g 0` is in Lean |
 
 **A marking by a homeomorphism.** Another definition: `f : Σ × ℝ ≅ M` that sends `S × ℝ` to the lines, up to homotopy on `Σ* × ℝ`. By hand it is the same: `reg(M)` is
 aspherical, so `f` up to homotopy is `f_*` up to conjugation, and an isomorphism of `π₁` that keeps the peripheral classes comes from a homeomorphism of `Σ*` (Dehn–Nielsen–Baer).

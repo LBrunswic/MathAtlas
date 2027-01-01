@@ -9,7 +9,7 @@ Target `T-bbs-thierry-crunch` (`roadmap/roadmap.toml`; research, `papers/bbs/NOT
 `GX.Lorentz.ThierryRealised` only (DEC-33). **0 `sorry`**, standard axioms only.
 
 **No label is marked in this file** (research, nothing curated under `bbsthm:thierry`; the mark of
-`bbsrem:easy_construct_singular_hyperbolic`, DEC-294, is in `GX.Lorentz.ThierryWhiteBlack`). This file
+`bbsrem:easy_construct_singular_hyperbolic`, DEC-294 and DEC-388, is in `GX.BBS.WhiteBlackCut`). This file
 closes the Big Crunch sentence of `GX.Lorentz.ThierryRealised` SCOPE (c) and of
 `GX.Lorentz.HypConeHSApex` SCOPE (d): the case predicates are those of `GX.BBS.HSThierryCases`,
 read as ruled by **DEC-293**.

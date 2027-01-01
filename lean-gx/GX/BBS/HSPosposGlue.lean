@@ -91,7 +91,7 @@ Data (namespace `GX.PosposGlue`): `ζ > 0`; a photon `u₀ ∈ ∂ℍ²₊` over
   the torus' boost is `HS.boost 1 ζ`. The coordinate `z = (a − b)/(a + b)` is the one in which
   `B_ζ` is `z ↦ e^{−ζ} z` (`kLog_mk_im`), and `parab λ` is `P_λ` carried by `C`
   (`slUpper_conj_eq`, a matrix identity; that `spinLorentz` of `C⁻¹ S C` is `HS.boost 1 ζ` is not
-  formalized). Which sign of `λ` is the printed « negative way » is not decided (N56 § 5 (c)).
+  formalized). The printed « negative way » is `λ < 0` (DEC-388 (h)).
 * **(c) Not here.** The points `x`, `y` and their links; the foliations `𝓕₁`, `𝓕₂` of the surgered
   surface, its closed leaves and its causality (l.2167–2171; T-bbs-pospos-surgery with the return
   map `GX.BBS.PosposReturnMap`); the other de Sitter region `D_J` (`X < 0`), the same construction

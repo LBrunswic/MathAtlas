@@ -78,7 +78,7 @@ not here. 0 `sorry`, standard axioms only.
   in the other: were its conclusion shown to fail on `S̄₂`, which is not done here, `S̄₂` would show
   that positivity is necessary in the first, and that the proposition is false as printed in the
   second.
-* **(b) The sign.** Which sign of `λ` is the printed « negative way » (l.2169) is not decided.
+* **(b) The sign.** The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)).
 * **(c) The apices.** `ℍ²±(Σ)`, `dS²(Σ)` admit singular points (through the point of a link), so the
   regions of `S̄₂` are those of `S₂` because the four apices are light-like (`sing_subset`). That a
   causal curve stays off the singular set is part of the library's definition of a causal curve

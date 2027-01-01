@@ -54,8 +54,8 @@ Target `T-bbs-ads-tachyon-spacelike-wedge` (`roadmap/roadmap.toml`, kind `resear
 
 ## SCOPE (disclosed)
 
-* **(a) The word « negative ».** Which convention the paper means is asked in OQ-179, and which of its sentences on `c` and `c₊` is to be
-  corrected in OQ-187. Nothing here takes a side: l.1275 is true in the convention of DEC-232 and false in the literal one. That the two
+* **(a) The word « negative ».** The author means the convention of record (OQ-179, DEC-388), that of DEC-232: « negative », l.1275, is right as printed,
+  and the sentence on `c₊`, l.1235, is to be corrected (OQ-187). In the literal convention l.1275 is false. That the two
   constructions have opposite signs depends on no convention. By hand: reversing the orientation or the time orientation replaces `g` by
   `r g⁻¹ r⁻¹` or by `r g r⁻¹`, `r` a lift of the reversal, decreasing in the first case; the time-like directions are still moved to the right.
 * **(b) Normalisation.** The geodesic of record and the side `|t| < y₂`. For every `c` and every two space-like half-planes with

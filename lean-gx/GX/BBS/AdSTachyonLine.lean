@@ -82,8 +82,8 @@ reading of l.915 is on `g` (`GX.GammaLinkCircle.IsPositive`), the convention of 
 if `Q₁`, `Q₂` are the first and the second time-like plane met by a loop turning in the sense of `θ`
 (l.1203–1205), the direction of `Q₁` is that of `a` and the direction of `Q₂` that of `b`, and « the holonomy
 send `Q₁` onto `Q₂` » (l.1232) is true of `g⁻¹`, not of `g`. With the names of the library this `Q₁` contains
-`P₂ = P(φ₁ + ζ)` and this `Q₂` contains `P₁ = P(φ₁)`. The choice between the two conventions is OQ-179, for the
-author; nothing here takes a side.
+`P₂ = P(φ₁ + ζ)` and this `Q₂` contains `P₁ = P(φ₁)`. The author means the second convention
+(OQ-179, DEC-388), so both lines are positive.
 
 This is about `c`, directed by `p`. At `c₊` the chart is `−Ξ`, and `−id ∈ G₋₁` (`GX.neg_mem_kGroup`): it preserves the
 orientation and the time orientation. The abscissa `b` at the direction `p` goes to the abscissa `−b` of `c₊`
@@ -121,7 +121,8 @@ and the loop meets the directions of `P₁ = P(φ₁)` before those of `P₂ = P
   `E (s + 1) = E s`.
 * **(e)** `adsTachyonFlip` is stated as a homeomorphism only.
 * **(f)** The planes `Q₁`, `Q₂`, `L₁`, `L₂` of l.1196–1205 are not objects of this file: the paragraph « Which
-  holonomy » is a reading. The printed sentences on the signs of `c` and `c₊` are not decided here.
+  holonomy » is a reading. Of the printed sentences on the signs, the one on `c₊` is to be
+  corrected (OQ-187, DEC-388).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; `Complex.continuousAt_arg`,
 `IsClosedMap.isQuotientMap`, `IsQuotientMap.restrictPreimage_isOpen`, `tendsto_atTop_ciInf`.

@@ -6,7 +6,7 @@ import GX.BTZ.LevelFourInstance
 
 Target `T-btz-surj-construct` (`roadmap/roadmap.toml`; plan: `lean-gx/campaign/T-btz-headline-repr/PLAN.md` § 2, step 11). `papers/btz/legacy/labeled/BTZ_1.tex`, § 4.2.
 0 `sorry`, standard axioms, no cited input. **No row is marked**: `btzprop:surjective` (l.1250) is about a map between two sets of classes, which are not defined here; what is
-proved is what its surjectivity asks of the manifolds. The map is onto: `GX.DeformationSpace.btzprop_surjective` (`GX/BTZ/Headline.lean`).
+proved is what its surjectivity asks of the manifolds. The map is onto, and the row is certified: `GX.DeformationSpace.btzprop_surjective` (`GX/BTZ/Headline.lean`).
 
 > Starting from such an admissible representation $\rho: \Gamma \rightarrow \isom(\mass{})$, our goal is to construct a globally hyperbolic Cauchy-complete spacetime of given
 > admissible holonomy. (l.1183)
@@ -48,7 +48,7 @@ keep the lines and `φ(M)`, so `φ_*` is an isomorphism of `π₁(reg)`; the lin
 | the text | here |
 |---|---|
 | `ρ` admissible (l.1139–1146) | ✓ `IsAdmissible ρ` |
-| `s > 0`, `2g − 2 + s > 0` (l.1181) | ✓ carried: the assumptions of § 4.2, so of l.1250. In l.291 and l.1648 `s > 0` is missing (OQ-223) |
+| `s > 0`, `2g − 2 + s > 0` (l.1181) | ✓ carried: the assumptions of § 4.2, so of l.1250. In l.291 and l.1648 `s > 0` is missing, and is added by the author (DEC-394) |
 | `𝔼₀`-manifold (l.261–273) | ✓ `IsSpacetime D`, `IsEManifold N {0}` |
 | globally hyperbolic | ⚠ reading (DEC-358): causal with compact diamonds; it has a Cauchy surface |
 | Cauchy-maximal | ✓ `IsCauchyMaximal D {0}` |
@@ -64,7 +64,7 @@ keep the lines and `φ(M)`, so `φ_*` is an isomorphism of `π₁(reg)`; the lin
   each. The marking is an isomorphism of groups that respects the punctures; that it comes from a homeomorphism is not said.
 * (b) **The direction.** It is not said which of `cⱼ`, `cⱼ⁻¹` is the loop. By `GX.HolonomyPrinted.Marking.isDirect_iff` it is `cⱼ` for all `j` if and only if `ρ` is direct.
   « Direct » is a word for the loops, and mathlib's `a * b` in `π₁` is « `b`, then `a` »: the holonomy of a direct `cⱼ` is conjugate to `btzHol 0 (2π)`, which is `θ ↦ θ − 2π`
-  (`GX.CuspTube.btzHol_smul_dev`). The text has `θ ↦ θ + Θ`, `Θ > 0` (l.1242): these `ρ` are the opposite ones here. The theorem is for both.
+  (`GX.CuspTube.btzHol_smul_dev`). The text has `θ ↦ θ + Θ`, `Θ > 0` (l.1242): these `ρ` are the opposite ones here. The theorem is for both; the main theorem takes the direct ones (DEC-393).
 * (c) The two sets of classes and the map are in `GX/BTZ/DeformationSpace.lean`, not imported; `GX/BTZ/Headline.lean`
   joins the two files. The first has also the passage of a marking to a Cauchy extension, proved here
   independently, and here the holonomy is kept exactly. That `N` is unique, or depends continuously on `ρ`, is not here.

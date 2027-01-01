@@ -57,7 +57,7 @@ resp. is fibred by the leaves over the circle: an annulus.
 
 ## SCOPE (disclosed)
 
-* **(a) What is not decided.** The meaning of « positive » (OQ-179), and whether « CCC » includes the curves through the points of `𝒮` (OQ-193). In the wider sense « no CCC » is a stronger hypothesis (`dsRegions_shapes_of_noExt`).
+* **(a) What is not used.** The meaning of « positive » (OQ-179), and whether « CCC » includes the curves through the points of `𝒮` (OQ-193). In the wider sense « no CCC » is a stronger hypothesis (`dsRegions_shapes_of_noExt`).
 * **(b) `bbscor:Lclosed`** (l.2046–2053) is not treated: it fails without sign, for the closed causal curves of the regular part, on a torus to which this file applies (`GX.LclosedCycle.lclosed_fails`, `GX.BBS.LclosedTachyonCycle`).
 * **(c) The instance** has no closed continued leaf. The torus of `T-bbs-lclosed-tachyon-cycle`, not imported here, has one, through a tachyon of non-trivial holonomy; the corollary applied to it,
   a region with such a leaf being an annulus, is in `lean-gx/campaign/T-bbs-ds-shapes-regular/REPORT.json` (`probe`). No compiled statement gives a region with one in each foliation.

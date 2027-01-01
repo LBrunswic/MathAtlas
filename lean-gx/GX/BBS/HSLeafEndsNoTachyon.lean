@@ -457,7 +457,7 @@ theorem dsEnds_of_dsPart [CompactSpace M] (hA : IsSingularHSSurface M A) (hc : �
 compact connected singular HS-surface, no photon of degree `≥ 4`, no closed causal curve, every singular
 point in `dS²(Σ)` BTZ-like. The hypotheses `h1` (I1) and `h2` (I2) are the paper's statements
 `bbscor:de_sitter_region_homeomorphic` (in the form of the index formula) and `bbsprop:hyphyp`, not proved
-in full in the hub, and `hI` is the cited classification of compact 1-manifolds. Situation `0` is case (1)
+here, and `hI` is the cited classification of compact 1-manifolds. Situation `0` is case (1)
 for the completions `H̄`, not the printed case (1). -/
 theorem thierry_of_inputs [CompactSpace M] [ConnectedSpace M] (hA : IsSingularHSSurface M A)
     (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (hc : ¬ A.HasCCC)

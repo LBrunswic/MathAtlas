@@ -14,14 +14,14 @@ construction in `Σ_m` (l.2234–2250) is in `GX.BBS.WhiteBlackCut`. Proved, the
 double of a hyperbolic triangle, a Big Bang (`GX.HypTriangle.double_thierryBigBang`, strict
 `GX.Lorentz.ThierryRealised`) and, through the antipode, a Big Crunch
 (`GX.HypTriangle.double_thierryBigCrunch`, strict `GX.Lorentz.ThierryCrunch`); (ii) here, a white hole
-with a BTZ black hole and a tachyon of positive mass (`IsPositiveGlue`: a convention, OQ-179 is
-open), the double of a de Sitter triangle. The printed surface is that double:
+with a BTZ black hole and a tachyon of positive mass (`IsPositiveGlue`: positive means attracting,
+DEC-388), the double of a de Sitter triangle. The printed surface is that double:
 `GX.PrintedCut.glued_isIso`.
 
 `bbsthm:thierry` is **not marked** (the classification is not proved here; `GX.BBS.HSThierryCases` SCOPE (a)). The case
 predicates are those of `GX.BBS.HSThierryCases`, read as ruled by **DEC-293**; case (4) is
 `GX.SingularHSStructure.ThierryWhiteBlack`, the inclusive reading « at least one of each »
-(OQ-176 is open and not decided here). Causality is the predicate of record
+(the statement of record of the theorem has exactly one of each, DEC-388 (f), `GX.Thierry.example_dsDouble`). Causality is the predicate of record
 `GX.SingularHSStructure.IsCausal`; positivity of record is `IsPositiveGlue` (DEC-250 (b)).
 
 > (4) *Interaction of a white hole with a black hole:* There is no hyperbolic region. The surface
@@ -89,8 +89,8 @@ predicates are those of `GX.BBS.HSThierryCases`, read as ruled by **DEC-293**; c
   or `q′` (the tachyon has degree `2`). That `p̄` has no `.btzPast` / `.extremeBTZ false` link and `q̄′`
   no `.btzFuture` / `.extremeBTZ true` link is not stated in the library for the kite; the general fact
   it needs is there, two links at `p̄` of one point have the same type
-  (`GX.SingularHSStructure.IsApexLink.linkType_eq`, `GX.BBS.HSApexDegreeZero`, not imported). This does
-  not settle OQ-176.
+  (`GX.SingularHSStructure.IsApexLink.linkType_eq`, `GX.BBS.HSApexDegreeZero`, not imported). The form
+  of record of the theorem has exactly one of each (OQ-176, DEC-388 (f)).
 * **(b) The quadrilateral of the paper** (removing a component of `Σ_m ∖ (l′₁ ∪ l′₂)` and gluing)
   is in `GX.BBS.WhiteBlackCut`, HS-isomorphic to the double.
 * **(c) Positivity.** The library's `IsPositive` fails at the tachyon of every double

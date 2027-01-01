@@ -63,7 +63,7 @@ from the de Sitter side is behind. This does not depend on the orientation of `Z
 ## SCOPE (disclosed)
 
 * **(a)** `bbsprop:hyphyp` is not proved. Whether `D_S` is onto is a hypothesis here; that « `D` onto » makes `H` a disc is not said here.
-* **(b) The two conventions.** Both signs are stated, and the open question OQ-179 is not decided: `IsPositiveGlue` is the convention of record, `IsPositive` the literal reading of l.919–921. That « `D_S` onto ⇒ `D` onto » fails
+* **(b) The two conventions.** Both signs are stated: `IsPositiveGlue` is what the author means (OQ-179, DEC-388), `IsPositive` the literal reading of l.919–921. That « `D_S` onto ⇒ `D` onto » fails
   for the other sign is not proved here; `surjective_of_positive` gives only the reverse implication. In `instance_lightlike` both maps are onto.
 * **(c) Several light-like points.** `holonomy_le` and `holonomy_ge` allow any number of singular points, all of one sign. « By composing […] by parabolic elements, one for each » (l.1925) is stated for one singular
   point (`one_point`); for several, `pointCompare` gives the change at each, and the product is not written. No instance with two is given.

@@ -56,7 +56,7 @@ circle of the other; two points of the axis near one another have homotopic circ
   `HolonomyPrintedCor.lean`.
 * **The marking is data.** That a homeomorphism `M ≅ Σ × ℝ` that sends the lines to `S × ℝ` gives a `Marking` is by hand. An isomorphism of `π₁(Σ*)` with
   `π₁(reg(M))` for which some `cⱼ` is no loop around a line is not one: for it the conclusion may fail, `ρ_L(cⱼ)` being then hyperbolic for some, by hand.
-* **The direction** of the `cⱼ` is not fixed. With each marking, the one composed with a reflection of `Σ` is one too, for the opposite direction.
+* **The direction** of the `cⱼ` is not fixed here; in the main theorem it is (DEC-393, `GX/BTZ/Headline.lean`). With each marking, the one composed with a reflection of `Σ` is one too, for the opposite direction.
 * « Peripheral » is not said for the ends of `reg(M)`, but for the lines.
 * **An instance of all the hypotheses at once** is not in this file: `𝔼₀` has no marking with `2g − 2 + s > 0`. It is `GX.SurjConstruct.exists_level_two`
   (`GX/BTZ/SurjConstruct.lean`), `(g, s) = (0, 3)`, from the level 2 subgroup of `PSL₂(ℤ)`; and one for each admissible `ρ`, `s ≥ 1`: `exists_of_isAdmissible`.

@@ -78,7 +78,7 @@ Misner point.
 
 ## SCOPE (disclosed)
 
-* **(a) Not `bbscor:Lclosed`.** `limitSets_of_isCausal` is its statement with the following readings and hypotheses. Every point of `T ∩ S₂` has a link of non-trivial holonomy (DEC-323 (b)) and is positive in the convention of record; which convention l.906–915 mean is OQ-179, not decided here. For points of `T ∩ S₂` of any sign and holonomy, `leaf_ends_of_region` gives the ends under one more hypothesis, that `T` contains no closed extended `ε`-leaf.
+* **(a) Not `bbscor:Lclosed`.** `limitSets_of_isCausal` is its statement with the following readings and hypotheses. Every point of `T ∩ S₂` has a link of non-trivial holonomy (DEC-323 (b)) and is positive in the convention of record, the one the author means (OQ-179, DEC-388). For points of `T ∩ S₂` of any sign and holonomy, `leaf_ends_of_region` gives the ends under one more hypothesis, that `T` contains no closed extended `ε`-leaf.
   A leaf is given by the two extended half-leaves of each of its points, for the relation `GX.LeafExtended.ExtRel` (DEC-323 (c)), not by a parametrisation by `ℝ`; the limit set is `GX.LeafEndsRegular.limitSet`, taken in `Σ` along the order of the half-leaf, where l.2042–2043 use sequences and points of `T`. That a component of the
   non-isolated photons is a circle rests on `CompactOneManifoldInput` (DEC-295), a hypothesis inside `LimitCase`, proved in `GX.CompactOneManifold.compactOneManifoldInput`.
 * **(b) Not `bbscor:de_sitter_region_homeomorphic`.** Nothing is proved here on the shape of `T`; what is given is the hypothesis on `T ∩ 𝒮` of the theorems on it.

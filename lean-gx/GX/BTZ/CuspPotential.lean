@@ -6,7 +6,7 @@ import GX.BTZ.CuspFillCauchy
 
 Target `T-btz-surj-potential` (`roadmap/roadmap.toml`; plan: `lean-gx/campaign/T-btz-headline-repr/PLAN.md` § 2, step 10).
 `papers/btz/legacy/labeled/BTZ_1.tex`, § 4.2. 0 `sorry`, standard axioms, no cited input. **No row is marked**: this is one step of `btzprop:surjective`
-(l.1250).
+(l.1250), certified in `GX/BTZ/Headline.lean`.
 
 > For each $i\in \lsem 1,s\rsem$, define $\Delta_{i}:= \fix(\rho(c_i))$ the line of fixed point of the affine isometry $\rho(c_i)$ in Minkowski space and choose
 > some $p_i \in \Delta_i$. (l.1192)

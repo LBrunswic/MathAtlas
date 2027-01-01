@@ -4,9 +4,11 @@ import GX.Lorentz.SliceFlat
 /-!
 # BBS § 7.2: the slices of the cylindrical neighbourhoods `C^∞` off the lines, from any Cauchy surface through the point, rough or not
 
-Target `T-bbs-s7-smooth-slices` (`roadmap/roadmap.toml`, paper `bbs`), its points (1) and (2). The row
-`bbsrem:itemize_spacelike_slice_through` (`colI_v1.tex` l.3031–3040) is **not marked** here: which singular lines the
-« singular spacetime » of l.3020 may have waits for the author (OQ-211). **0 `sorry`**, standard axioms only.
+* **`bbsrem:itemize_spacelike_slice_through`** — `colI_v1.tex:3031` — `itemize_spacelike_slice_through_smooth`.
+
+In the readings of record DEC-291, DEC-292, DEC-389, which SCOPE (f) lists; the printed « open retract » is impossible
+and is replaced by the open slab (DEC-291). Targets `T-bbs-s7-smooth-slices`, `T-bbs-s7-cylindrical-mark`
+(`roadmap/roadmap.toml`, paper `bbs`). **0 `sorry`**, standard axioms only.
 
 > a smooth embedded space-like surface (l.2369); there are two disjoint closed spacelike slices `S₋`, `S₊` […]
 > (l.3025); If a spacelike slice through `p` exists then cylindrical neighborhoods form a fundamental family of
@@ -62,13 +64,19 @@ near the edge (`exists_params`, with room `ε`).
 
 ## SCOPE (disclosed)
 
-* **(a) Particle structures only.** `GX.CylindricalRetract` has the same with other singular lines off `S₀`
+* **(a) Particle structures only**, the class of DEC-389 (c). `GX.CylindricalRetract` has the same with other singular lines off `S₀`
   (`nhds_hasBasis_isCylindrical_of_regularOrParticle`, `itemize_spacelike_slice_through_of_isPushable`), with `C¹` slices; the
   `C^∞` form of these two is not here.
 * **(b) At the points of the lines** the surfaces have the clauses of l.2368 only; no tangent cone is described.
 * **(c) The slab about a rough `S₀`** is one about the smooth surface through `p`; it need not contain `S₀`.
 * **(d) `H` for a rough `S₀`.** Not claimed: that `H` is the identity off a compact set, nor that `H p = p`; only `p ∈ H(S₀)`.
 * **(e) Not here**: the cylinder about the vertex of `e(Σ)`, and the corollary l.3042–3050.
+* **(f) The readings of the row** (DEC-389). « Singular spacetime » (l.3020): a Hausdorff particle structure at κ = −1.
+  « Homeomorphic to `S × ℝ` »: `S₀ ≃ₜ T`, `T` being the printed `S`; `M ≃ₜ T × ℝ` is neither assumed nor claimed. « A
+  spacelike slice through `p` »: a Cauchy surface (the author, OQ-211), of record, with countably many components. The
+  second sentence: for arbitrarily small `U`, each with its own `S₋`, `S₊`. « Open retract »: the open slab `M'` of frontier
+  `S₋ ∪ S₊`, `closure M'` a strong deformation retract of `M`, `M'` a weak one; an open set with a non-empty frontier is a
+  retract of no Hausdorff space (`GX.not_isRetract_of_isOpen_of_frontier_nonempty`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin,
 through the strict imports (DEC-33).

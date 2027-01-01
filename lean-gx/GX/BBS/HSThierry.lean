@@ -5,10 +5,10 @@ import GX.Lorentz.ThierryCrunch
 # The classification of the closed connected causal HS-surfaces that are positive in the convention of record
 
 Research target `T-bbs-thierry-tachyon` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N66 § 5). `papers/bbs/legacy/labeled/colI_v1.tex` l.2175–2195 (`bbsthm:thierry`), l.2035–2039 (`bbscor:de_sitter_region_homeomorphic`), l.2046–2053
-(`bbscor:Lclosed`). **No label is marked.** 0 `sorry`, standard axioms only.
+(`bbscor:Lclosed`). No label is marked here: two of the marks are in `GX/BBS/HSThierryFull.lean`, that of `bbscor:de_sitter_region_homeomorphic` in `GX/BBS/DSShapesRegular.lean`. 0 `sorry`, standard axioms only.
 
 **What is proved, and what separates it from the printed text.** The printed conclusions, with
-* **the sign**: « positive » is `GX.SingularHSStructure.IsPositiveGlue`, the convention of record (DEC-232, DEC-250 (b)). Which convention l.906–921 mean is OQ-179, not decided here;
+* **the sign**: « positive » is `GX.SingularHSStructure.IsPositiveGlue`: attracting, by the author's answer to OQ-179 (DEC-388);
 * **one hypothesis that is not printed**: no point has a link based at a point of `dS²`, of degree `2`, with trivial holonomy. By DEC-323 (a), (b) such a point is a regular point declared singular, and the statements of record are for the surfaces without one;
 * **the circles of photons**: that every component of the non-isolated photons is homeomorphic to `Circle` is a hypothesis, `Circles A`, or comes from the **cited input** `GX.CompactOneManifoldInput` (DEC-295), a hypothesis in this file; `circles_of_input` is the one place where it is applied. It is a theorem, `GX.CompactOneManifold.compactOneManifoldInput` (`GX/BBS/HSPhotonCircles.lean`, not imported here);
 * **the readings** of the cases: DEC-293, and DEC-328: « sphere » in case (3), said of the hyperbolic region with its cuspidal points, and « connecting » in case (1); for the limit sets, DEC-323 (c) and DEC-325.
@@ -57,7 +57,7 @@ Tachyons, and light-like points on the circles of photons, are allowed, any numb
   (2) `HolePicture`: there is one hyperbolic region `H` in all; every de Sitter region `T` is adjacent to `H` along a circle of photons `Z`, and is a disc with `frontier T = Z` and one BTZ-like point, or an annulus with `frontier T = Z ∪ {x}`, `x` extreme and `T ∪ {x}` a disc; the point is future if `H` is past, past if `H` is future.
   (3) `bigBang_picture`: the points outside `V` are the cuspidal points, and `V̄ = Σ`.
   (4) `WhiteBlackPicture`: one de Sitter region `T`, `Σ = T ∪ {x, y}`, the shape of `T` in the four cases, and **`Σ` is homeomorphic to the sphere**. `whiteBlack_of_no_hyp`: `Σ` closed, connected, causal, without closed continued leaf and without hyperbolic region is so; (C) and (I) are not used.
-* **Case (4) and OQ-176.** `whiteBlack_iff_one`: under (P), « at least one past and at least one future » (`GX.SingularHSStructure.ThierryWhiteBlack`) and « exactly one of each » (`GX.ThierryAssembly.ThierryWhiteBlackOne`) are equivalent. `thierry_inclusive`: under (P), (C), the classification with the weaker form. Which one is printed is not decided.
+* **Case (4) and OQ-176.** `whiteBlack_iff_one`: under (P), « at least one past and at least one future » (`GX.SingularHSStructure.ThierryWhiteBlack`) and « exactly one of each » (`GX.ThierryAssembly.ThierryWhiteBlackOne`) are equivalent. `thierry_inclusive`: under (P), (C), the classification with the weaker form. « Exactly one of each » is the form of record (DEC-388 (f)).
 * **The corollaries, for the same surfaces.** `dsRegions_shapes_of_circles` (P), (C); `dsRegions_shapes_of_input` (P), (I): `GX.ThierryAssembly.DSShapesPrinted A`, the text of l.2036–2038, with `DSShapes A` and `GX.RegionShapesTachyon.HasShape A T` for every `T`. `leaves_limitSets_of_circles` (P), (C); `leaves_limitSets_of_input` (P), (I): for every de Sitter region `T`, both
   foliations and every `p ∈ T` that is not BTZ-like, `LimitPrinted` for the limit set of the future and of the past half-leaf of `p`. `leaves_limitCase` (P): the same with `GX.MisnerNear.LimitCase`, and `GX.ThierryAssembly.DSEnds A`, that every de Sitter region has a past and a future end; in `LimitCase` the circle is the consequence of (I), written inside it.
 * **Instances.** `Example A i`: (P), (C), homeomorphic to the sphere, and `printedSituation A i`. (1): `example_hs2`, `HS²`; `example_spacelike`, with two tachyons; `example_lightlike`, with a light-like singularity of non-trivial holonomy at each apex (they are on the two circles, one on each: `GX.HyphypNoTachyon.instance_lightlike`). (2): `example_btz`, `example_extreme`, the two printed alternatives, both signs.
@@ -78,7 +78,7 @@ As l.2215–2228, by the number of circles of photons beside a de Sitter region.
 | « singular […] HS-surface » (l.2176) | ✓ `IsSingularHSSurface M A`; « an oriented surface » (l.949) is not asked |
 | « closed […] connected » (l.1862) | ✓ by `surface_of_sphere`; hypotheses of `thierry_of_input` |
 | « causal » (l.1116) | ✓ `A.IsCausal`: no singular point of degree `≥ 4`, no closed causal curve of the regular part (DEC-231 (a)) |
-| « positive » (l.1509–1511, l.2022–2023) | ⚠ **a reading**: `A.IsPositiveGlue` (OQ-179 open) |
+| « positive » (l.1509–1511, l.2022–2023) | ✓ `A.IsPositiveGlue` (DEC-388) |
 | « homeomorphic to the sphere » | ✓ `Nonempty (M ≃ₜ Sph2)`; dropped in `thierry_of_input`, where case (3) loses the word « sphere » |
 | — | ✗ **added**: no link based at a point of `dS²` of type `.trivialHolonomy 2` (DEC-323) |
 | — | ✗ **added**: the cited input (DEC-295) |
@@ -94,16 +94,16 @@ As l.2215–2228, by the number of circles of photons beside a de Sitter region.
 | (3) « which is a singular hyperbolic sphere » | ⚠ a reading (DEC-328 (a)): `V̄ ≃ₜ Sph2`, `V̄` the region with the cuspidal points (l.1941–1942); `V = Σ` if and only if there is none (`bigBang_picture`) |
 | (3) « Big Bang », « Big Crunch » | ✓ the sign `b` of the region |
 | (4) « no hyperbolic region » | ✓ |
-| (4) « one past […] and one future BTZ-like singularity », « extreme or not » | ✓ exactly one of each, the stronger form (OQ-176); `thierry_inclusive` for the weaker |
+| (4) « one past […] and one future BTZ-like singularity », « extreme or not » | ✓ exactly one of each, the form of record (DEC-388 (f)); `thierry_inclusive` for the other, equivalent here |
 
 The corollaries: l.2036–2038 is `DSShapesPrinted`, clause by clause, for (P) and the circles or the input. For l.2048–2052: « every leaf » is every `p` in a de Sitter region that is not BTZ-like, with its two half-leaves for `GX.LeafExtended.ExtRel` (DEC-323 (c)); the limit set is taken in `Σ`, along the order of the leaf (`GX.LeafEndsRegular.limitSet`, DEC-325 (a)); « empty » is « without point in `T` »;
 « a boundary component » is the component of the photons through the limit point, contained in `frontier T` (DEC-325 (b)).
 
 ## SCOPE (disclosed)
 
-* **(a) What is left** of the three printed statements: the reading of « positive » (OQ-179); the cited input, or the circles, for the forms of this file (`GX/BBS/HSThierryFull.lean` has the forms without either); and, for the theorem, the readings of DEC-293 and DEC-328; for the leaves those of DEC-323 (c) and DEC-325. The condition on the holonomies is the statement of record by DEC-323.
+* **(a) What separates** this file from the three printed statements: the cited input, or the circles, for the forms of this file (`GX/BBS/HSThierryFull.lean` has the forms without either); and, for the theorem, the readings of DEC-293 and DEC-328; for the leaves those of DEC-323 (c) and DEC-325. The condition on the holonomies is the statement of record by DEC-323.
 * **(b) « Homeomorphic to the sphere ».** It is printed as a hypothesis (l.2176) and, in the conclusions, for case (3) only. It is used to have `Σ` compact and connected, and for case (3). In case (4) `Σ` is proved to be a sphere. In cases (1) and (2) that `Σ` is a sphere is not proved here; it is not printed as a conclusion. « Singular » in (3) is not read as « with at least one singular point »: that a sphere in case (3) has one is not proved here, and holds in `example_hypDouble`.
-* **(c) Literal reading.** `isPositive_not_enough` is not a counterexample to the printed theorem in the reading `IsPositive`: nothing is proved here on the homeomorphism type of `S̄₂`. In that reading the theorem fails on a sphere with two future hyperbolic regions, `GX.LiteralSphere.literal_reading_fails` (`GX.BBS.ThierryLiteralSphere`), orientation (l.949) being argued; which reading is meant is OQ-179.
+* **(c) Literal reading.** `isPositive_not_enough` is not a counterexample to the printed theorem in the reading `IsPositive`: nothing is proved here on the homeomorphism type of `S̄₂`. In that reading the theorem fails on a sphere with two future hyperbolic regions, `GX.LiteralSphere.literal_reading_fails` (`GX.BBS.ThierryLiteralSphere`), orientation (l.949) being argued; the author does not mean this reading (OQ-179, DEC-388).
 * **(d) OQ-193.** Closed causal curves are those of the regular part. A wider meaning of « CCC » would only add to the hypotheses. If it includes the leaves closed through space-like singularities, `shapes_aux` and `ends_aux` give the shapes and the ends without a hypothesis of sign, and `thierry_of_noClosedExtLeaf` the classification without the condition on the holonomies, but with the sign.
 * **(e) What the instances do not have.** `CompactOneManifoldInput` is a hypothesis in this file, and the instances have the circles instead, proved. No instance of case (2) has a tachyon; none of case (3) has a cuspidal point; none of case (4) has an extreme point. No instance has at once a tachyon and a light-like point of non-trivial holonomy.
 * **(f) Trivial holonomy.** `thierry_of_noClosedExtLeaf` allows it, under « no closed continued leaf »; whether (P) can do without the condition on the holonomies is not decided here.
@@ -683,7 +683,7 @@ def inclusiveSituation (A : SingularHSStructure M) : Fin 4 → Prop :=
   ![A.ThierryRegular, A.ThierryHoles, A.ThierryBigBang, A.ThierryWhiteBlack]
 
 /-- **The two readings of case (4) (OQ-176) agree on the surfaces of the theorem**: `Σ` closed, connected, causal, `A.IsPositiveGlue`, the points of `S₂` of non-trivial holonomy; « at least one of each », without hyperbolic region, holds if and only if « exactly one of each » does. Neither the circles
-nor the cited input is a hypothesis. Which one is printed is not decided. -/
+nor the cited input is a hypothesis. The second is the form of record (DEC-388 (f)). -/
 theorem whiteBlack_iff_one (hS : IsClosedCausalHSSurface A) (hp : A.IsPositiveGlue) (hh : ∀ x ∈ sTwo A, HasHolonomyAt A x) :
     A.ThierryWhiteBlack ↔ ThierryAssembly.ThierryWhiteBlackOne A :=
   ⟨fun h => (whiteBlack_of_no_hyp hS (noClosedExtLeaf hS hp hh) fun b => by cases b; exacts [h.2.1, h.1]).1, fun h => h.whiteBlack⟩
@@ -944,7 +944,7 @@ theorem every_situation : ∀ i : Fin 4, ∃ (M : Type) (_ : TopologicalSpace M)
   · exact ⟨_, _, _, example_kite.1⟩
 
 /-- **In the literal reading of « positive » the conclusion fails without « homeomorphic to the sphere »**: on the completed double `S̄₂` (`GX.HyphypNoTachyon.isPositiveGlue_needed`) all the hypotheses of `thierry_of_circles` hold but `A.IsPositiveGlue`, `A.IsPositive` holds in its place, `S₂ = ∅`, and none of
-the four situations holds. Nothing is claimed of the homeomorphism type of `S̄₂`, so nothing on the printed statement, which is for a sphere (for a sphere: `GX.LiteralSphere.literal_reading_fails`); which reading is meant is OQ-179. -/
+the four situations holds. Nothing is claimed of the homeomorphism type of `S̄₂`, so nothing on the printed statement, which is for a sphere (for a sphere: `GX.LiteralSphere.literal_reading_fails`); the author does not mean this reading (OQ-179, DEC-388). -/
 theorem isPositive_not_enough : ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularHSStructure M),
     IsClosedCausalHSSurface A ∧ A.IsPositive ∧ ¬ A.IsPositiveGlue ∧ sTwo A = ∅ ∧ Circles A ∧ ∀ i, ¬ discSituation A i := by
   obtain ⟨M, _, A, hS, hs, -, hC, hp, hng, -, h⟩ := HyphypNoTachyon.isPositiveGlue_needed

@@ -4,7 +4,11 @@ import GX.BBS.HSPhotonCircles
 /-!
 # The classification of the closed connected causal HS-surfaces positive in the convention of record, without cited input
 
-`papers/bbs/legacy/labeled/colI_v1.tex` l.2175–2195 (`bbsthm:thierry`), l.2035–2039 (`bbscor:de_sitter_region_homeomorphic`), l.2046–2053 (`bbscor:Lclosed`). **No label is marked.** 0 `sorry`, standard axioms only.
+`papers/bbs/legacy/labeled/colI_v1.tex`, § 5. 0 `sorry`, standard axioms only. « Positive » means attracting, by the author's answer to OQ-179 (DEC-388): `A.IsPositiveGlue`.
+
+* **`bbsthm:thierry`** — `colI_v1.tex:2175` — `GX.Thierry.thierry_printed`, with `GX.Thierry.situations_described` for « connecting » and for the signs in case (2); in the readings of DEC-293, DEC-323 (b), DEC-328.
+* `bbscor:de_sitter_region_homeomorphic` is marked in `GX/BBS/DSShapesRegular.lean`, without the sign; `GX.Thierry.dsRegions_shapes` is the form with the sign.
+* **`bbscor:Lclosed`** — `colI_v1.tex:2046` — `GX.Thierry.leaves_limitSets`; in the readings of DEC-323 (b), (c), DEC-325.
 
 The cited input of `GX/BBS/HSThierry.lean`, `GX.CompactOneManifoldInput` (DEC-295), is a theorem, `GX.CompactOneManifold.compactOneManifoldInput`. This file puts the two together; the readings, the printed text word by word and the instances are in `GX/BBS/HSThierry.lean`.
 
@@ -12,7 +16,7 @@ The cited input of `GX/BBS/HSThierry.lean`, `GX.CompactOneManifoldInput` (DEC-29
 
 * `thierry_printed`: the theorem as printed, on a sphere. `thierry`: without « homeomorphic to the sphere »; case (3) then does not say « sphere ». `situations_described`: the four situations in full.
 * `dsRegions_shapes`, `leaves_limitSets`: the two corollaries, for the surfaces of `thierry`.
-* `dsRegions_shapes_of_noClosedExtLeaf`, `leaves_limitSets_of_noClosedExtLeaf`: the two corollaries without a hypothesis of sign or on the holonomies; instead, no de Sitter region contains a closed leaf continued through `S₂` (OQ-193, not decided).
+* `dsRegions_shapes_of_noClosedExtLeaf`, `leaves_limitSets_of_noClosedExtLeaf`: the two corollaries without a hypothesis of sign or on the holonomies; instead, no de Sitter region contains a closed leaf continued through `S₂` (OQ-193; no statement of record uses them, DEC-388 (g)).
 * `circles`: on a closed connected causal singular HS-surface every component of the non-isolated photons is homeomorphic to `Circle`.
 
 ## Hypothesis checklist
@@ -20,13 +24,13 @@ The cited input of `GX/BBS/HSThierry.lean`, `GX.CompactOneManifoldInput` (DEC-29
 | BBS | here |
 |---|---|
 | « singular […] HS-surface », « causal », « homeomorphic to the sphere » (l.2176) | ✓ carried; « an oriented surface » (l.949) is not asked |
-| « positive » (l.1509–1511, l.2022–2023) | ⚠ **a reading**: `A.IsPositiveGlue` (OQ-179 open) |
+| « positive » (l.1509–1511, l.2022–2023) | ✓ `A.IsPositiveGlue` (DEC-388, the author's answer to OQ-179) |
 | — | ✗ **added**: no link based at a point of `dS²` of type `.trivialHolonomy 2` (DEC-323) |
 | the conclusions | as in the checklist of `GX/BBS/HSThierry.lean` |
 
 ## SCOPE (disclosed)
 
-* **(a)** What separates `thierry_printed` from the printed text: the reading of « positive » (OQ-179), the condition of DEC-323, and the readings of the cases (DEC-293, DEC-328: in case (3), « sphere » is said of the region with its cuspidal points; in case (1), « connecting » is adjacency, given by `situations_described`).
+* **(a)** What separates `thierry_printed` from the printed text: the condition of DEC-323, and the readings of the cases (DEC-293, DEC-328: in case (3), « sphere » is said of the region with its cuspidal points; in case (1), « connecting » is adjacency, given by `situations_described`).
 * **(b)** The scope of `GX/BBS/HSThierry.lean` holds here, but for the cited input.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

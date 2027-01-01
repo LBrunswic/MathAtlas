@@ -62,7 +62,7 @@ hyperbolic-side pair for `Z`, `H`, `b` (`GX.HypExpDisc.IsHypSidePair`): `D` is a
 * **(e) Light-like points on `Z`** are allowed off the sector: `IsHypSidePair` does not ask `E a` to be regular. The photons of the sector are regular, since `j` is an HS-map there. No instance with a light-like
   point on `Z` is given here; hyperbolic-side pairs through light-like points are in `GX.BBS.HSLightlikeSides`.
 * **(f) The converse** « `D′` onto implies `D` onto » is not claimed.
-* **(g)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
+* **(g)** Nothing printed is refuted, and OQ-175, OQ-176, OQ-179 and OQ-187, answered since (DEC-340, DEC-388), are not used.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSConeRecut` and through it on `GX.BBS.HSHypExpDisc`; `closure_subset` and `mem_hypRegions` are
 adapted from proofs compiled in the audit of T-bbs-cone-recut; lean-causal only through them (DEC-33).

@@ -44,10 +44,10 @@ Target `T-btz-surface-group-nonmetabelian` (`roadmap/roadmap.toml`).
   The converse (`2g − 2 + s ≤ 0`: `(g, s) ∈ {(0,0), (0,1), (0,2), (1,0)}`, abelian groups) is
   proved too, so `2g − 2 + s > 0` is exactly the non-metabelian range.
 * (b) As in `GX.BTZAdm.btzprop_holonomy_e0`: `𝔼₀` only (T-btz-scope), and the marking `μ` is a
-  hypothesis (an injective homomorphism into the deck group with each `cⱼ` a BTZ loop); that the
-  marking of `π₁(Σ*) ≅ π₁(Reg M)` is of this form is T-btz-headline-repr's.
-* (c) The genus `g` and `s` of the theorem are those of the marking `μ`; that they are the genus of
-  a Cauchy surface and the number of BTZ lines of `M` is again T-btz-headline-repr's.
+  hypothesis (an injective homomorphism into the deck group with each `cⱼ` a BTZ loop); a
+  marking of `π₁(Reg M)` is of this form by definition, `GX.HolonomyPrinted.Marking` (DEC-367).
+* (c) The genus `g` and `s` of the theorem are those of the marking `μ`; `s` is the number
+  of BTZ lines by `GX.HolonomyPrinted.Marking.line`; that `g` is the genus of a Cauchy surface is by hand (`GX/BTZ/SurjConstruct.lean`, SCOPE (a)).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

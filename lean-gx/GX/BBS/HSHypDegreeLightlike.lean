@@ -7,7 +7,7 @@ Research target `T-bbs-hypdegree0-lightlike` (`roadmap/roadmap.toml`; `papers/bb
 0 `sorry`, standard axioms only.
 
 * **`bbsprop:hypdegree0`** — `colI_v1.tex:1938` — `GX.HypDegreeLightlike.hyperbolicOfDegreeZero_of_photonCircle`, in the readings of record DEC-321 (a)–(c) and DEC-322: the `ℝP¹`-structure from the hyperbolic side is given by its developing pairs; one exists, and the statement is for every one;
-  « positive » is taken in either convention (OQ-179 is not decided).
+  « positive » is taken in either convention, so the statement does not depend on OQ-179.
 
 > Let $C$ be a circle of photons in $\Sigma$, and $H$ the hyperbolic region adjacent to $C$.
 > Let $\bar{H}$ be the open domain in $\Sigma$ comprising $H$ and all cuspidal singularities
@@ -56,7 +56,7 @@ degree `2` or regular, which `GX.PhotonSides.component_sides` and `GX.LeafEndsNo
 |---|---|
 | « closed (compact without boundary) connected » (l.1862) | ✓ `GX.HyphypNonPositive.IsClosedCausalHSSurface`; connected is not used, compact is used for `closure H` only |
 | « causal » (l.1862; l.1116: « no singularity of degree $\geq 4$ and no CCC ») | ✓ the same predicate. Its first clause excludes the photons of degree `≥ 4`; the second is not used |
-| « positive » (l.1862; l.1509–1511) | ✓ `A.IsPositive ∨ A.IsPositiveGlue`, either convention: OQ-179 is not decided. Used only through « cone angle `≤ 2π` » at the singular points of `H` |
+| « positive » (l.1862; l.1509–1511) | ✓ `A.IsPositive ∨ A.IsPositiveGlue`, either convention, whatever the answer to OQ-179. Used only through « cone angle `≤ 2π` » at the singular points of `H` |
 | « a circle of photons in $\Sigma$ » (l.1940; l.1866–1873) | ✓ `Z ⊆ A.photonPart`, `IsCircle Z`: any subset homeomorphic to `Circle`; that it is a whole component is proved. Singular points allowed, any number (l.1895–1896) |
 | « the hyperbolic region adjacent to $C$ » (l.1940) | ✓ `H ∈ A.hypRegions b`, `Z ⊆ closure H`, either sign `b`; it exists and is unique, `exists_adjacent_region` |
 | « $\bar{H}$ […] comprising $H$ and all cuspidal singularities contained in the closure of $H$ » (l.1941–1942) | ✓ `hypCompletion A H` (DEC-314 (b)); open by `GX.PhotonSides.isOpen_hypCompletion` |

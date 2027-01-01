@@ -10,7 +10,7 @@ hypothesis. The three rows are proved for every `𝔼_{≥0}`-manifold, massive 
 
 * **`btzprop:FZenon_injectif`** — l.576–579: `btzprop_FZenon_injectif`; with the words of l.225, `btzprop_FZenon_injectif_printed`.
 * **`btzrem:reg_GH`** — l.594–595: `btzrem_reg_GH`, « globally hyperbolic » being read as in the proof, l.597 (SCOPE, DEC-358).
-* `btzlem:past_BTZ` — l.535–541: `btzlem_past_BTZ`, both items. Not marked: « reg(c) » of l.539 is read as the non BTZ part `reg_{>0}(c)`; the
+* **`btzlem:past_BTZ`** — l.535–541: `btzlem_past_BTZ`, both items. « reg(c) » of l.539 is a misprint for the non BTZ part `reg_{>0}(c)` (DEC-391); the
   word read as the regular points of `c` makes the sentence false (`exists_curve_reg_disconnected`).
 
 > Let $M$ a $\mass{\geq0}$-manifold then a connected component of $\sing(M)$ is an inextendible causal curve; every causal curve $c$ of $M$

@@ -8,7 +8,7 @@ import GX.BBS.HSLeafEndsRegular
 Research target `T-bbs-pospos-leaf-closure` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N63
 § 2), for one clause of `bbsrem:pospos` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2160–2172), on the
 completed surface of `GX.PosposSingleAssembly.Single`. **No label is marked**: the remark makes other
-claims, and which sign of `λ` is the printed « negative way » (l.2169) is not decided here.
+claims. The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)).
 0 `sorry`, standard axioms only.
 
 > But if the surgery is performed in the negative way, with a sufficiently
@@ -85,7 +85,7 @@ boundary circle of `Φ (region)`, which contain `x̄`, resp. `ȳ`. The leaf of `
 * **(d) Not here.** For which `λ` other than `−coth(ζ/2)` some leaf is exceptional on both sides; the leaves
   of the other de Sitter region; the surgery made in `D_J` (`GX.BBS.HSModelGamma`); that the closed arcs vary continuously with
   the leaf, or that `Φ (region)` is an annulus; the doubly surgered surface.
-* **(e) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169). Nothing printed is
+* **(e) The sign.** The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)). Nothing printed is
   refuted.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;

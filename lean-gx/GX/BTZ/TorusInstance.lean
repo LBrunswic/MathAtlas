@@ -47,7 +47,7 @@ Credit: the ping-pong, the discreteness, the parabolic and the case `u = (1, 1, 
 |---|---|
 | admissible (l.1139–1146) | ✓ `IsAdmissible` |
 | equivalence classes (l.1167, no group named) | ⚠ under `Isom₀(𝕄)`. By hand, `x ↦ −x` conjugates `ρ_{u,v}` to `ρ_{−u,−v}`: with it `(α, β)` and `(−α, −β)` would be one class |
-| the sense of `cⱼ` | ⚠ OQ-224, open; both are said. `pt` is in the direct part, where `ρ(c)` turns as `θ ↦ θ − 2π`, the reverse of l.1242; `(pt p).reflect` in the opposite one |
+| the sense of `cⱼ` | ⚠ both are said; the main theorem takes the direct one (DEC-393). `pt` is in the direct part, where `ρ(c)` turns as `θ ↦ θ − 2π`, the reverse of l.1242; `(pt p).reflect` in the opposite one |
 | Teichmüller space | ⚠ in its place `LinClass`, all the homomorphisms `Γ → SO₀(1, 2)` up to conjugation by `SO₀(1, 2)`; here only the classes of `lin₀` and `lin₀ ∘ r` matter |
 
 ## SCOPE (disclosed)

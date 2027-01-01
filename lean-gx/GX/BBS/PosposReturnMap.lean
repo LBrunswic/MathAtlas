@@ -6,7 +6,7 @@ import GX.BBS.RP1Circles
 Research target `T-bbs-pospos-return-map` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md`
 N55 § 3, N56 § 4), piece (b) of T-bbs-pospos-surgery: the return-map lemma behind the last
 sentence of `bbsrem:pospos` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2160–2171), in pure
-`SL(2,ℝ)` acting on `ℝP¹` (`GX.RP1`). No label is marked: `bbsrem:pospos` (unmarked) claims the
+`SL(2,ℝ)` acting on `ℝP¹` (`GX.RP1`). No label is marked: `bbsrem:pospos` (marked in `GX.BBS.HSModelGamma`) claims the
 surgered surface, which this file does not build. 0 `sorry`, standard axioms only.
 
 > Cut along $L$, and glue back by a parabolic isometry fixing $x$ and $y$. [...] But if the
@@ -54,7 +54,9 @@ Data: `ζ > 0`, `z₀ > 0`, `λ ∈ ℝ`; the affine point `GX.Pospos.pt z = [z 
 
 * **(a) Not here.** The surgered surface, the foliation `𝓕₂`, its leaves and the reading of the
   return map on it (T-bbs-pospos-regular, the assembly of T-bbs-pospos-surgery).
-* **(b) Not decided.** Which sign of `λ` is the printed « negative way » (N56 § 5 (c)).
+* **(b) The sign.** `λ` here is the opposite of that of the surgery `GX.PosposGlue.parab`
+  (`GX.BBS.HSPosposLeafReturn`, SCOPE (b)), for which the printed « negative way » (l.2169) is `λ < 0`
+  (DEC-388 (h)): here it is `λ > 0`.
 * **(c) Nothing printed is asserted or refuted**: every claim of N56 § 4 is proved as stated.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict

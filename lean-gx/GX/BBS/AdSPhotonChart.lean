@@ -53,8 +53,8 @@ Everything is for the data `(c, Q, U)` of any light-like geodesic `c` of `ũAdS�
 
 * **(a)** Not here: the singular structure on `𝒩`, and that `lineHomeo` is an isomorphism for it: part (3),
   `GX.BBS.AdSPhotonSingular`.
-* **(b)** The word « positive » is given in both conventions; which one the paper means is asked in OQ-179, and nothing here
-  takes a side. The last sentence of l.1429 (OQ-187) is not treated here.
+* **(b)** The word « positive » is given in both conventions; the author means that of record
+  (OQ-179, DEC-388). The last sentence of l.1429 (OQ-187) is not treated here.
 * **(c)** `Δ.IsPhotonLine` begins the period at the direction of `P_{a₁}`, so its holonomy is `U_{a₂ − a₁}` read in `Φ`; the
   parametrisation that begins at `P_{a₂}` is not stated.
 

@@ -7,7 +7,7 @@ import GX.BBS.QuotientCircle
 Research target `T-bbs-pospos-conjugacy` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md`
 N58 § 2, piece (ii) of the causality of the surgered de Sitter region of `bbsrem:pospos`,
 `papers/bbs/legacy/labeled/colI_v1.tex` l.2169–2171). No label is marked: `bbsrem:pospos`
-(unmarked) claims the surgered surface and the causality of its de Sitter region, which this
+(marked in `GX.BBS.HSModelGamma`) claims the surgered surface and the causality of its de Sitter region, which this
 file does not build; it proves the real-line conjugacy that the time function `φ(ũ) − φ(ṽ)` of
 N58 § 2 needs. 0 `sorry`, standard axioms only.
 
@@ -59,8 +59,9 @@ N58 § 2 needs. 0 `sorry`, standard axioms only.
 
 * **(a) Not here.** The surgered region, the time function `ψ = φ(ũ) − φ(ṽ)` and its monotonicity
   (T-bbs-pospos-causal), the label arc (T-bbs-ds-label-causal).
-* **(b) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169): every statement
-  is in `λ`.
+* **(b) The sign.** Every statement is in `λ`. `λ` here is the opposite of that of the surgery `GX.PosposGlue.parab`
+  (`GX.BBS.HSPosposLeafReturn`, SCOPE (b)), for which the printed « negative way » (l.2169) is `λ < 0`
+  (DEC-388 (h)): here it is `λ > 0`.
 * **(c) Nothing printed is asserted or refuted.**
 * **(d) Imports.** `GX.BBS.QuotientCircle` is imported besides `GX.BBS.PosposThreshold`, to reuse
   its fundamental-domain conjugacy `GX.exists_reparam_conj_add_one`.

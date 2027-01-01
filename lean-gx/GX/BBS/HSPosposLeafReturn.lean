@@ -87,8 +87,8 @@ sin 2πt)]`; the point of `dS²` with labels `ι₁ = w`, `ι₋₁ = v` is `GX.
   statement records only the relation.
 * **(b) The frame.** The future return map is `R_{−λ}⁻¹` in the coordinate `w ↦ C w`, i.e. the
   past return map is `R_{−λ} = GX.Pospos.R ζ 1 (−λ)`: for `HSPosposGlue`'s `parab λ`, the regime
-  of `GX.Pospos.destruction_sharp` (`(−λ) z₀ > tanh(ζ/4)`, `z₀ = 1`) is `λ < −tanh(ζ/4)`. Which sign
-  of `λ` is the printed « negative way » (l.2169) is not decided here.
+  of `GX.Pospos.destruction_sharp` (`(−λ) z₀ > tanh(ζ/4)`, `z₀ = 1`) is `λ < −tanh(ζ/4)`. The
+  printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)).
 * **(c) Not here.** That the return is defined *only* off the exit arc (for `P v` in the open arc the
   leaf ends on the photon `P v` before returning); the fixed points and their dynamics on the
   surgered surface (`GX.BBS.PosposThreshold` has them in `ℝP¹`); the completion at `x`, `y`

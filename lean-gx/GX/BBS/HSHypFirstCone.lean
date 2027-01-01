@@ -66,7 +66,7 @@ The step, from the note (`NOTES-3+1.md`, N65 § 2, step 1, a text of the planner
 * **(d) The route is not quite the note's.** There is no supremum of `c`, no gluing of balls along the horocycle and no convexity: the largest continuation exists because two continuations over star-shaped sets
   agree along the rays to `p`, and `X` is a missing point of least gauge. On the geodesic the length is not used: with `g P₂ = P₁`, `|B(p, g(X + s p))|` does not decrease with `s`.
 * **(e) `ray`** follows the half-line `σ + s p`, `s ≥ 0`, of `ℝ^{1,2}`, projected to `HS²`; `s` is not the arc length nor proportional to it; that these curves are the geodesics of `ℍ²` is their definition here (planes through `0`), no metric being defined.
-* **(f)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
+* **(f)** Nothing printed is refuted, and OQ-175, OQ-176, OQ-179 and OQ-187, answered since (DEC-340, DEC-388), are not used.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSHypComplete` and `GX.BBS.HSConeRecut` (and through them `GX.BBS.HSHypExpDisc`);
 lean-causal only through them (DEC-33).

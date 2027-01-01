@@ -62,7 +62,7 @@ Research target `T-bbs-hyp-exp-disc` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-
   (`GX.BBS.HSAnnulusFullTurn`, SCOPE (b)).
 * **(e) The route.** The roadmap's route runs `s` over `]a, a⁺[`, `D a⁺ = D a + 1`, and uses that `D` is monotone. Here `s` runs over `ℝ`, and `D` is only shown to be open (that it is strictly monotone is `GX.ConeRecutCircle.strictMono_or_strictAnti`). The fixed point is found by
   `Causal.Flat.lorentz.exists_null_eigen_or_fixed_timelike`, not by the classification in `PSL(2,ℝ)`.
-* **(f)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
+* **(f)** Nothing printed is refuted, and OQ-175, OQ-176, OQ-179 and OQ-187, answered since (DEC-340, DEC-388), are not used.
 * **(g) The other ends.** `frontier H = Z` and `H̄ = H` leave no second circle of photons and no cuspidal point in `closure H`; an extreme BTZ-like point is not in the closure of a hyperbolic region
   (`GX.BBS.HSPhotonSides`). This is not restated for each kind of point.
 * **(h) The interface with the construction of `j`.** `exp_disc` asks that `j` be equal to the `k` of the pair on `N ∩ ℍ²_b`. A `j` equal to `e.symm` near `e (E a)`, `e` a chart at a regular `E a`, has first to be

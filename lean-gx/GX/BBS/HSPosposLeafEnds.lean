@@ -8,8 +8,8 @@ N60 § 3, N59 § 4): the future half, on the cut leaf, of the sentence of `bbsre
 (`papers/bbs/legacy/labeled/colI_v1.tex` l.2169–2171), read on DEC-296's surgered surface
 (`GX.PosposCausal.Surf hζ λ`, `u₀ = baseU = [1 : 0]`, `P = PosposGlue.parab λ`). **No label is
 marked**: `bbsrem:pospos` claims much more (the past half, the two boundary components, the
-causality, the necessity of positivity in `bbsprop:hyphyp`), and which sign of `λ` is the printed
-« negative way » (l.2169) is not decided here. 0 `sorry`, standard axioms only.
+causality, the necessity of positivity in `bbsprop:hyphyp`). The printed « negative way »
+(l.2169) is `λ < 0` (DEC-388 (h)). 0 `sorry`, standard axioms only.
 
 > But if the surgery is performed in the negative way, with a sufficiently big parabolic
 > element, the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new
@@ -93,7 +93,7 @@ Namespace `GX.PosposLeafEnds`. `v_n = (B_ζ⁻¹ P)ⁿ v` is `GX.PosposLeafEnds.
 * **(c) Not here.** The past half (T-bbs-pospos-leaf-past), the ends at the apices, the doubly
   surgered surface (T-bbs-pospos-both), « joins the two boundary components » as printed (the
   region's boundary circles), the causality.
-* **(d) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169): every statement is
+* **(d) The sign.** The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)); every statement is
   in `λ`; the regime of (4) is `λ < −tanh(ζ/4)`.
 * **(e) Nothing printed is asserted or refuted.**
 

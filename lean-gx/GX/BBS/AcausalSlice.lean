@@ -4,10 +4,14 @@ import GX.BBS.SurgeryCorollary
 # BBS § 7.2 with an acausal slice, not a Cauchy surface: cylindrical neighbourhoods, and the corollary
 
 Target `T-bbs-s7-acausal-slice` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N70 § 3); `l.` is a line of
-`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms only. Towards
-`bbsrem:itemize_spacelike_slice_through` (l.3031), its first sentence, and
-`bbscor:hs_sphere_lemma_surgery_key_spacetime` (l.3042); neither is marked: which lines `M` may have, and what
-« a spacelike slice » is, are asked of the author (OQ-211).
+`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms only.
+
+* **`bbscor:hs_sphere_lemma_surgery_key_spacetime`** — `colI_v1.tex:3042` — `surgery_corollary_of_isAcausal`, in the
+  readings of DEC-331, DEC-335, DEC-337, DEC-389.
+
+The row
+`bbsrem:itemize_spacelike_slice_through` (l.3031) is marked in `GX/Lorentz/SmoothSlices.lean`, for a Cauchy surface; here is its first
+sentence for more slices.
 
 > If a spacelike slice through $p$ exists then cylindrical neighborhoods form a fundamental family of neighborhoods.
 > (l.3035–3036)
@@ -59,7 +63,7 @@ on or above `S₀` is in `B` just before each of its points in `B`; so if it end
 
 ## SCOPE (disclosed)
 
-* (a) « Acausal » is added to « space-like slice »; with « closed and space-like » alone the sentence is false:
+* (a) « Acausal » is added to « space-like slice » (a Cauchy surface, which the author means, is acausal: DEC-389 (a)); with « closed and space-like » alone the sentence is false:
   `adsQuadric_instance`, where `M ≃ₜ (𝕊¹ × ℝ) × ℝ` and the slice is a disc. For a closed space-like slice homeomorphic to
   the `S` of `M ≃ₜ S × ℝ` nothing is refuted. That example has no particle; for the corollary only `isSurgeryPair_false`
   is here.

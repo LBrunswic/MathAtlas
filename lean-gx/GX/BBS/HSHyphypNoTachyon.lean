@@ -7,7 +7,7 @@ import GX.BBS.HSLightlikeSides
 **What is proved, and what is not** (`papers/bbs/legacy/labeled/colI_v1.tex` l.2056–2062, l.2175–2193). Neither `bbsprop:hyphyp` nor `bbsthm:thierry` is proved here, and no label is marked.
 * **The sign.** « Positive » is read in the convention of record, `GX.SingularHSStructure.IsPositiveGlue` (DEC-232, DEC-250 (b)): in l.906–921 `g` is the gluing map. In the literal reading of l.919–921,
   `GX.SingularHSStructure.IsPositive`, the sign of the light-like points of degree `2` and of non-trivial holonomy is the opposite one; with it in place of `IsPositiveGlue`, the statements below for all the pairs and
-  for the surface fail on a surface that satisfies their other hypotheses (`isPositiveGlue_needed`). Which of the two is meant is the open question OQ-179; nothing is decided here.
+  for the surface fail on a surface that satisfies their other hypotheses (`isPositiveGlue_needed`). The author means the convention of record (OQ-179, DEC-388).
 * **One condition that is not printed** is a hypothesis throughout: the singular points of the de Sitter regions are BTZ-like. So these are excluded: first of all the space-like points of degree `2` (tachyons), which the
   paper allows in `T` (l.2074, l.2142–2143); and the points of trivial holonomy declared singular.
 * **For the conclusion of the theorem, one hypothesis more**: the components of the non-isolated photons are homeomorphic to `Circle`, or `GX.CompactOneManifoldInput` (DEC-295), which is proved in `GX.CompactOneManifold.compactOneManifoldInput`. The
@@ -68,7 +68,7 @@ included (l.2074, and the caption l.2089); that is what it would add: a way to t
 | « closed (compact without boundary) » (l.1862) | ✓ `CompactSpace M`; without boundary in `IsSingularHSSurface` |
 | « connected » (l.1862) | ⚠ weakened: used only for the conclusion of the theorem |
 | « causal » (l.2058, l.1116) | ⚠ weakened: no degree `≥ 4` at the photons only; no closed causal curve in `T` for one pair, in `Σ` for all the pairs |
-| « positive » (l.2058) | ⚠ **a reading**, the convention of record `IsPositiveGlue` (OQ-179 open); for one pair weakened to the cone angles of `H` `≤ 2π` and the sign at the singular points of `C` |
+| « positive » (l.2058) | ✓ `IsPositiveGlue` (DEC-388, the author's answer to OQ-179); for one pair weakened to the cone angles of `H` `≤ 2π` and the sign at the singular points of `C` |
 | « a de Sitter component », « a hyperbolic region », « adjacent [...] along a circle of photons $C$ » | ✓ `T ∈ A.dsRegions`, `H ∈ A.hypRegions b`, `IsAdjacentAlong A T H C` (DEC-314 (a)) |
 | « the completion $\bar{H}$ of $H$ is not homeomorphic to the disk » | ✓ in `hyphypConcl_of_hyps`; elsewhere the negation is an alternative of the conclusion |
 | light-like points on `C` (l.1895–1896, l.2074) | ✓ allowed |
@@ -80,7 +80,7 @@ included (l.2074, and the caption l.2089); that is what it would add: a way to t
 
 * **(a) The added condition** is not printed: the printed proof treats « every singularity $x$ in $T$, or every light-like singularity in $C$ » (l.2074). Without it, for all the printed
   hypotheses, `A.IsPositiveGlue` and the points of `T` over `dS²` of degree `2` of non-trivial holonomy: `GX.HyphypTachyon.hyphypConcl_of_hyps`.
-* **(b) Positive (OQ-179)**: no choice is made. `isPositiveGlue_needed` is not a counterexample in the convention of record; it says that the sign cannot be dropped from
+* **(b) Positive (OQ-179, DEC-388)**: the convention of record. `isPositiveGlue_needed` is not a counterexample in the convention of record; it says that the sign cannot be dropped from
   `hyphypHolds_of_isPositiveGlue` and `thierry_of_circles`, nor replaced by the other one. Nor is it one to `bbsthm:thierry` in the literal reading, which is for a sphere (see (f)). That « BTZ-like », the bound on the degrees or
   `≤ 2π` are needed is not claimed; for the closed causal curves see `GX.HyphypRegular.ccc_needed`.
 * **(c) What the instances do not have.** On each circle of `instance_lightlike` there is one light-like point; none is given with two on one circle, nor with a cone point in `H` together with a light-like point on `C`. No instance of
@@ -525,7 +525,7 @@ section Needed
 
 /-- **`A.IsPositiveGlue` cannot be dropped, nor replaced by `A.IsPositive`**, in `hyphypHolds_of_isPositiveGlue` and `thierry_of_circles`: on the completed double `S̄₂` of
 `GX.HyphypNonPositive.exists_conclusionFails_one` (through `GX.HyphypRegular.regular_needed`) all the other hypotheses hold, the circles of photons included, `A.IsPositive` holds, and `A.IsPositiveGlue` does not; `HyphypHolds`
-fails, and none of the four situations holds. Which of the two is the printed « positive » is OQ-179, not decided here. -/
+fails, and none of the four situations holds. The printed « positive » is `A.IsPositiveGlue` (the author, OQ-179, DEC-388). -/
 theorem isPositiveGlue_needed : ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularHSStructure M),
     IsClosedCausalHSSurface A ∧ (∀ x ∈ A.sing, x ∈ A.dsPart → A.IsBTZLikeAt x) ∧ (∀ b, ∀ H ∈ A.hypRegions b, AnglesLe A H) ∧
       (∀ Z ∈ nonisolatedComponents A.photonPart, Nonempty (Z ≃ₜ Circle)) ∧ A.IsPositive ∧ ¬ A.IsPositiveGlue ∧

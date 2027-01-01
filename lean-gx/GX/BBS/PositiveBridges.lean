@@ -10,8 +10,8 @@ Target `T-bbs-oq179-bridges` (`roadmap/roadmap.toml`), for the rows `bbsrem:posi
 to the reader. 0 `sorry`, standard axioms.
 
 « Positive » is `GX.GammaLinkCircle.IsPositiveGlue` everywhere (DEC-250 (b)): the holonomy of
-l.906–921 is taken to be the gluing map. The theorems are about that predicate, so they hold whatever
-the answer to OQ-179; the answer decides only whether it is the paper's word.
+l.906–921 is taken to be the gluing map. This is the paper's word, by the author's answer to
+OQ-179 (DEC-388).
 
 > Consider a time-like geodesic $\ell$ in $\uAdS_3$, hitting the boundary of the future of $c$ at a
 > point in $P_1$. This geodesic corresponds to a time-like geodesic $\ell'$ in the singular spacetime

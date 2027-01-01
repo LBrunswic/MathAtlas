@@ -13614,3 +13614,17 @@ If all goes as planned: 8 rows before the bump, 9 at the first wave after it wit
 - **§ 4:** T-btz-cusp-and-cap, then T-btz-cusp-cauchy.
 - **§ 5:** T-btz-egezero-pgcd-ppcm; the Hausdorff point for l.635; for `bluntSpear_subset_M0`, step 4 on a truncated blunt spear.
 - **§ 6:** T-btz-hol-injective; for `s = 0`, the two quotients of a Fuchsian group are in Lean, `GX.CocompactFuchsian.hol_not_injective` (2026-12-29).
+
+---
+
+## N78 (2027-01-01) — the author has answered OQ-179 and OQ-211: eleven more rows of BBS are certified, two are open
+
+**OQ-179, YES: positive means attracting** (DEC-388). So g of l.906–921 is the gluing map, the convention of record. Words change at l.897 (with l.750 and l.922), l.1235, l.1429 and l.1310; the condition of l.2242 is corrected. L.1275, l.1278, l.1290–1293 and l.1446–1447 are right as printed. OQ-187 is closed by the same answer, OQ-176 by a delegated choice (DEC-388 (f)), OQ-193 without an answer.
+
+**OQ-211, CAUCHY and YES** (DEC-389): a space-like slice through p is a Cauchy surface, and the singular lines of § 7.2 are massive particles only.
+
+N52 to N77 were written before. Where they say that the sign, « CCC », case (4) of the theorem, or the slice « waits », « is not decided » or « is for the author », read DEC-388 and DEC-389. Their evidence on the two readings of « positive » (N72) is history.
+
+Open, and not answered: OQ-212 (l.1394–1402, the report on [matschull]) and OQ-216 (the theorem l.1832).
+
+**Addition, 2027-01-01** (the author's answers on btz; registers/DECISIONS.md, DEC-390 to DEC-394). The earlier entries are not edited. The questions of § 8, and OQ-220 in N76, are answered: l.386, « `α ≠ 2π` » is added (OQ-220); l.539, « reg(c) » is `reg_{>0}(c)` (OQ-221); l.913, « that meet `Int(S)` » is added (OQ-222); l.291 and l.1648, « `s ≥ 1` » is added (OQ-223); the representation, the orientation of `Σ*` is fixed (OQ-224: A). Of the eight rows of § 3 that waited on the author, seven are certified, l.291, 385, 535, 913, 1172, 1250 and 1648, and l.1166 stays cited. btz: 52 of 53.

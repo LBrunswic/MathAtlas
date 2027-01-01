@@ -4,8 +4,9 @@ import GX.BBS.AcausalSlice
 # BBS § 7.2, the slab about an acausal slice: it is a deformation retract of `M` exactly when the slice is a homotopy equivalence
 
 Target `T-bbs-s7-slice-homotopy` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N70 § 3; DEC-291); `l.` is a line of
-`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms only. Towards `bbsrem:itemize_spacelike_slice_through`
-(l.3031), its second sentence; not marked: what « a spacelike slice » is, is asked of the author (OQ-211).
+`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms only. The second sentence of
+`bbsrem:itemize_spacelike_slice_through` (l.3031) for a slice that is not a Cauchy surface; the author means a Cauchy surface
+(OQ-211, DEC-389), and the row is marked in `GX/Lorentz/SmoothSlices.lean`.
 
 > Let $M$ be a singular spacetime homeomorphic to $S\times\mathbb R$ and let $p\in M$. (l.3020)
 >

@@ -83,8 +83,8 @@ New here: the wedge turning `k` times at a light-like `p`. The definition and th
   suspensions is a morphism and a branched covering in the sense of `GX.IsBranchedCovering`, and for
   `k ≥ 2` its branching locus is the set of the two apices.
 * **(d) The sign is not in the remark.** `IsPositiveGlue` is an extra clause, in the convention of record
-  (DEC-250 (b)). The sign in the literal reading of l.917–921 is the opposite one, and which is meant is OQ-179,
-  open. The remark does not depend on it.
+  (DEC-250 (b)). The sign in the literal reading of l.917–921 is the opposite one, and is not the one meant
+  (OQ-179, DEC-388). The remark does not depend on it.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

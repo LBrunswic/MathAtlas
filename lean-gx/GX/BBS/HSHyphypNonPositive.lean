@@ -8,7 +8,7 @@ import GX.Lorentz.ThierryExtreme
 Research target `T-bbs-pospos-counterexample` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N62
 § 1), for `bbsprop:hyphyp` and the first sentence of `bbsrem:pospos`
 (`papers/bbs/legacy/labeled/colI_v1.tex` l.2056–2063, l.2160–2172). **No label is marked**: this file
-does not prove `bbsprop:hyphyp`, and which finding it gives on either label waits on OQ-179. 0
+does not prove `bbsprop:hyphyp`; what it gives is an example for l.2162 (OQ-179, DEC-388). 0
 `sorry`, standard axioms only.
 
 > Let $\Sigma$ be a positive, causal singular HS-surface. Let $T$ be a de Sitter component of
@@ -25,10 +25,10 @@ does not prove `bbsprop:hyphyp`, and which finding it gives on either label wait
 
 > In Proposition~\ref{pro.hyphyp} the positivity hypothesis is necessary. (l.2162)
 
-## The two readings of « positive » (OQ-179, open)
+## The two readings of « positive » (OQ-179)
 
-The two facts proved, on one surface, are `A.IsPositive` and `¬ A.IsPositiveGlue`. The author has
-not said which convention is meant, and this file takes no side (evidence: SCOPE (g)).
+The two facts proved, on one surface, are `A.IsPositive` and `¬ A.IsPositiveGlue`. The author means
+the second (DEC-388); this file was written before, and takes no side (evidence: SCOPE (g)).
 * If « positive » is `IsPositiveGlue`, the convention of record (DEC-232, DEC-250 (b): holonomy =
   gluing map; l.1445–1447), the surface lacks that hypothesis alone: it would be an example of what
   l.2162 asserts.
@@ -80,7 +80,7 @@ not said which convention is meant, and this file takes no side (evidence: SCOPE
   `T` over `dS²` of degree `2` of non-trivial holonomy added to `HyphypHyps A T H C`, `HyphypConcl A T C`
   is `GX.HyphypTachyon.hyphypConcl_of_hyps`.
 * **(b)** The remark's surface has the surgery in one de Sitter component (l.2165); `S̄₂` has it in both
-  (DEC-297). Which sign of `λ` is the printed « negative way » (l.2169) is not decided.
+  (DEC-297). The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)).
 * **(c)** Causality is the library's: a causal curve stays off the singular set by definition
   (`GX.BBS.HSPosposBothAssembly` SCOPE (c)).
 * **(d)** The homeomorphism type of the de Sitter regions `T` of `S̄₂` is not determined. It is not
@@ -90,7 +90,7 @@ not said which convention is meant, and this file takes no side (evidence: SCOPE
   pass through one singular point, light-like of degree `2`. The paper allows it: a photon may be
   singular (l.1867–1868), « $C$ contains light-like singularities » (l.1896), « every light-like
   singularity in $C$ » (l.2074).
-* **(g) Evidence on OQ-179, not a decision.** *Lean:* on `S̄₂`, `IsPositiveGlue` iff `0 < λ`,
+* **(g) Evidence on OQ-179** (answered since, DEC-388). *Lean:* on `S̄₂`, `IsPositiveGlue` iff `0 < λ`,
   `IsPositive` iff `λ < 0`, causal iff `λ < −tanh(ζ/4)`
   (`GX.PosposBothAssembly.Assembled.isPositiveGlue_iff`, `.isPositive_iff`, `.isCausal_iff`). So the
   parameters that destroy the closed causal curves are all `IsPositive` and none is

@@ -9,7 +9,7 @@ Target `T-bbs-link-remarks` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx, DE
 `GX.GammaLinkCircle.HasType`) and `GX.BBS.HSRemarkReadings` (the l.908–913 form of
 positivity), over the sorry-free scaffold `GXScaffold.BBS.{HSSingularities, HSDegree, HSPositive}`.
 
-* `bbsrem:cuttachyon2` — `colI_v1.tex:1299` — partial (unmarked: the two printed clauses cannot
+* `bbsrem:cuttachyon2` — `colI_v1.tex:1299` — not marked here but in `GX.BBS.CutTachyonDisk` (the two printed clauses cannot
   both hold under any single side-of-line gluing rule, a finding, SCOPE (c); which one fails
   depends on the holonomy sign convention; the surgery is read on the link, SCOPE (a)): the link of the surgery `GX.GammaLinkCircle.IsCutGlueLink`, built by
   `GX.exists_isCutGlueLink`; space-like of degree `2` `GX.GammaLinkCircle.IsCutGlueLink.hasType`;
@@ -105,8 +105,8 @@ positivity), over the sorry-free scaffold `GXScaffold.BBS.{HSSingularities, HSDe
   (`GX.not_cuttachyon2_future_printed`) and the past-oriented one holds. In the convention of the
   paper's worked examples (the holonomy is the gluing map: `T_m`, l.1229–1233;
   `bbsrem:positive_negative`, l.1239–1246; the AdS sentence l.1290–1293, `GX.CutGlueAdS.IsCutLine.criterion`), every sign flips, and it
-  is the past-oriented clause that fails. Which convention is of record is an open question
-  (extending OQ-120 (c)); no restatement should follow before it is ruled.
+  is the past-oriented clause that fails. The latter is the convention of the author (OQ-179, DEC-388):
+  l.1310 is to read « future ».
 * **(d) « No positive/negative dichotomy »** is read: every circle of these types (indeed every
   `(Γ_p, ℓ(p))`-circle of degree `0`, `f` with a fixed point) is positive in the sense of
   `GX.GammaLinkCircle.IsPositive` (its clauses are about degree `≥ 2`), and none is positive or

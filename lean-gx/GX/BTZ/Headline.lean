@@ -6,7 +6,11 @@ import GX.BTZ.DeformationSpace
 
 Targets `T-btz-hol-map`, `T-btz-surjective`, `T-btz-headline` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`. 0 `sorry`, standard axioms.
 
-No row is marked: `btzprop:hol_map`, `btzprop:surjective`, `btzthm:princ` and `btzthm:princ_intro` wait on the author.
+* **`btzprop:hol_map`** — l.1172–1176: `btzprop_hol_map`.
+* **`btzprop:surjective`** — l.1250–1253: `btzprop_surjective`, the orientation fixed (first clause).
+* **`btzthm:princ`** — l.1648, **`btzthm:princ_intro`** — l.291, the same sentence: `btzthm_princ`, the orientation fixed (first clause), with « `s ≥ 1` » added (DEC-394).
+
+The reading of the two spaces is DEC-393.
 
 > The deformation space of globally hyperbolic Cauchy-maximal `𝔼₀`-manifolds homeomorphic to `Σ × ℝ` with exactly `s` marked singular lines can be identified
 > to the tangent bundle of the Teichmüller space of `Σ*`. (l.291, l.1648)
@@ -28,10 +32,11 @@ No row is marked: `btzprop:hol_map`, `btzprop:surjective`, `btzthm:princ` and `b
 | « deformation space » | ⚠ definition: `DefSpace g s`, the marked manifolds up to isomorphism; its choices are in the table of `DeformationSpace.lean` |
 | homeomorphic to `Σ × ℝ`, exactly `s` marked singular lines | ✓ `MarkedMfd.exists_product`; that the genus of `Σ` is `g` is by hand |
 | « Cauchy-compact » | ⚠ a field of `MarkedMfd`; l.184, l.313 and l.1124 say it, l.291 and l.1648 do not. By hand it follows from `Σ × ℝ`, `Σ` closed, a smooth Cauchy surface (l.227) being granted |
-| `T𝒯_{g,s}` | ⚠ the classes of admissible representations under `Isom₀(𝕄)`, or their direct part. That this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166; it is not a hypothesis and not a theorem here |
+| an orientation of `Σ*` (not named) | ⚠ fixed in the first clauses: each `cⱼ` goes once around its line in the direct sense (DEC-393). In Lean the holonomy `ρ(cⱼ)` is then conjugate to `θ ↦ θ − 2π`, the reverse of l.1242, because of the order of the products in `π₁`: a convention. The second clauses leave it free |
+| `T𝒯_{g,s}` | ⚠ the direct classes of admissible representations under `Isom₀(𝕄)` (DEC-393); all the classes in the second clauses. That this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166; it is not a hypothesis and not a theorem here |
 | « can be identified » | ⚠ a bijection, the holonomy, as in the proof (l.1652–1655); no topology |
 | `2 − 2g − s < 0` | ✓ |
-| `s = 0` | allowed in `btzprop_hol_map`: there is no `cⱼ`, the direct part is everything, and the two orientations are together. Excluded in `btzprop_surjective`, as at l.1181; ⚠ excluded in `btzthm_princ`, where l.291 and l.1648 allow it: by hand the holonomy is then not injective (OQ-223; on representatives, for one closed surface, `GX.CocompactFuchsian.hol_not_injective`) |
+| `s = 0` | allowed in `btzprop_hol_map`: there is no `cⱼ`, the direct part is everything, and the two orientations are together. Excluded in `btzprop_surjective`, as at l.1181; ⚠ excluded in `btzthm_princ`, where l.291 and l.1648 allow it: « `s ≥ 1` » is added by the author (DEC-394). By hand the holonomy is then not injective (on representatives, for one closed surface, `GX.CocompactFuchsian.hol_not_injective`) |
 
 ## SCOPE (disclosed)
 

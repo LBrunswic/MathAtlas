@@ -85,7 +85,7 @@ For `A : GX.SingularHSStructure M` (regions: `GX.SingularHSStructure.hypRegions`
 | (2) « a disk with an extreme BTZ-like singularity removed » | ⚠ reading: `U = D ∖ {x}`, `D` an open disc, `x ∉ U` with a link of type `.extremeBTZ b` (l.886–891) |
 | (3) « only one hyperbolic region, which is a singular hyperbolic sphere » | ✓ one region in all (`hypRegions b = {V}`, `hypRegions (!b) = ∅`); « singular hyperbolic sphere »: every point outside `V` is singular, proved (`IsBigBangCrunch.compl_subset_sing`), not assumed |
 | (3) Big Bang / Big Crunch | ✓ `b = true` (future region) / `b = false` |
-| (4) « one past … and one future BTZ-like singularity, extreme or not » | ⚠ reading: at least one of each (the most inclusive, so the stronger exclusivity result but the weaker conclusion for a classification; exact-one is OQ-176); past: `.btzPast` or `.extremeBTZ false`, future: `.btzFuture` or `.extremeBTZ true` (l.872–891) |
+| (4) « one past … and one future BTZ-like singularity, extreme or not » | ⚠ reading: at least one of each (the most inclusive, so the stronger exclusivity result but the weaker conclusion for a classification; exact-one is the form of record of the theorem, DEC-388 (f)); past: `.btzPast` or `.extremeBTZ false`, future: `.btzFuture` or `.extremeBTZ true` (l.872–891) |
 | « mutually exclusive » | ✓ `thierry_cases_pairwise_exclusive`, for every singular HS-structure |
 
 ## SCOPE (disclosed)

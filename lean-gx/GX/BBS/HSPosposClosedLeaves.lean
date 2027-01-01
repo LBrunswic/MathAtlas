@@ -6,8 +6,8 @@ import GX.BBS.HSPosposLeafEvery
 Research target `T-bbs-pospos-closed-leaves` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N62
 § 2), on DEC-296's surgered surface (`GX.PosposCausal.Surf hζ λ`, `u₀ = baseU`,
 `P = PosposGlue.parab λ`) of `bbsrem:pospos` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2160–2172).
-**No label is marked**: `bbsrem:pospos` makes other claims, and which sign of `λ` is the printed
-« positive way » (l.2168) or « negative way » (l.2169) is not decided here. 0 `sorry`, standard axioms
+**No label is marked**: `bbsrem:pospos` makes other claims. The printed « positive way »
+(l.2168) is `λ > 0`, the « negative way » (l.2169) `λ < 0` (DEC-388 (h)). 0 `sorry`, standard axioms
 only.
 
 > The main argument in the proof above is that if this surgery is performed in the positive way, so
@@ -54,7 +54,7 @@ it is `GX.PosposLeafEvery.cutPt`), `B_ζ = HS.boost 1 ζ`, and the return map is
 | `S_v` compact, the range of a closed causal curve | ✓ |
 | distinct fixed labels, disjoint leaves | ✓ `disjoint_leafSet` |
 | « still admits two CCC, leaves of the foliation `𝓕₂` » (l.2169) | ✓ `exists_two_closed_leaves`, in the regime `λ > −tanh(ζ/4)` |
-| « in the positive way » (l.2168) | not decided; the regime is stated in `λ`, and contains `λ = 0` (no surgery) and every `λ > 0` |
+| « in the positive way » (l.2168) | it is `λ > 0` (DEC-388 (h)); the regime is stated in `λ`, and contains `λ = 0` (no surgery) and every `λ > 0` |
 | `λ = −tanh(ζ/4)`: at least one | ✓ exactly one compact leaf (`compactLeaves_eq_singleton`) |
 | the completed surface, `λ ≠ 0` | ✓ `completed_exists_two_closed_leaves` |
 | optional: every compact `1`-leaf of the region is one of these | ✓ `compact_leaf_eq_leafSet` |

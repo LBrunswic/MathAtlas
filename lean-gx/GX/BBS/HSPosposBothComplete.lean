@@ -60,7 +60,7 @@ which this file proves. 0 `sorry`, standard axioms only.
   (4) proves that off its four apices it is DEC-297's surface.
 * **(b) The cut chart.** `S̄₂` depends on the cut chart `D`; for each `λ ≠ 0` one is given, and two
   different `D` are not compared. `λ = 0` is excluded: `pospos_complete_iso` assumes `λ ≠ 0`.
-* **(c) The sign.** Which sign of `λ` is the printed « negative way » (l.2169) is not decided.
+* **(c) The sign.** The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)).
 * **(d) Not here.** The causality, the regions and the positivity of `S̄₂`
   (T-bbs-pospos-both-assembly), and the necessity claim of `bbsprop:hyphyp`.
 * **(e) Nothing printed is asserted or refuted.**

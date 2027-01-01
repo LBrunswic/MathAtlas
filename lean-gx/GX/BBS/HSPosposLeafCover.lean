@@ -8,8 +8,8 @@ N61 § 5), a step towards « every leaf » in the sentence of `bbsrem:pospos`
 (`papers/bbs/legacy/labeled/colI_v1.tex` l.2169–2171), read on DEC-296's surgered surface
 (`GX.PosposCausal.Surf hζ λ`, `u₀ = baseU = [1 : 0]`, `P = PosposGlue.parab λ`), for **every**
 `ζ > 0` and **every** `λ`. **No label is marked**: this file only says that each point of the region
-is joined to the cut leaf along the future `1`-leaf relation; the ends of the leaves are not here,
-and which sign of `λ` is the printed « negative way » (l.2169) is not decided. 0 `sorry`, standard
+is joined to the cut leaf along the future `1`-leaf relation; the ends of the leaves are not here.
+The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)). 0 `sorry`, standard
 axioms only.
 
 > But if the surgery is performed in the negative way, with a sufficiently big parabolic
@@ -72,7 +72,7 @@ is the point of the cut leaf with `ι₋₁ = v`, `bdPt t` the photon of angle `
   `GX.PosposLeafPast.leafEnds_past`) and their assembly with this file (T-bbs-pospos-leaf-every); the
   other de Sitter region; the doubly surgered surface; « the two boundary components » (l.2170–2171)
   as circles.
-* **(c) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169).
+* **(c) The sign.** The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)).
 * **(d) Nothing printed is asserted or refuted.**
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;

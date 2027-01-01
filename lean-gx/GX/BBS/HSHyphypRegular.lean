@@ -823,7 +823,7 @@ theorem ccc_needed {ζ : ℝ} (hζ : 0 < ζ) (b : Bool) :
 
 /-- **« No singular point on `C` » cannot be dropped** from `disc_or_concl`, nor its form in (2): on the completed double `S̄₂` of `GX.HyphypNonPositive.exists_conclusionFails_one` all the other
 hypotheses hold, for every pair of adjacent regions, with connected and « positive » in the convention of `GX.SingularHSStructure.IsPositive`; and the conclusion fails for every such pair. `S̄₂` is not
-`IsPositiveGlue`: which of the two is the printed « positive » is OQ-179, not decided here. -/
+`IsPositiveGlue`, which is the printed « positive » (the author, OQ-179, DEC-388). -/
 theorem regular_needed : ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularHSStructure M),
     IsClosedCausalHSSurface A ∧ A.IsPositive ∧ ¬ A.IsPositiveGlue ∧ (∀ x ∈ A.sing, x ∈ A.dsPart → A.IsBTZLikeAt x) ∧
       (∀ b, ∀ H ∈ A.hypRegions b, AnglesLe A H) ∧ A.dsRegions.Nonempty ∧ (∀ b, (A.hypRegions b).Nonempty) ∧

@@ -37,7 +37,7 @@ That of `GX.HyphypTachyon.disc_or_concl`, stopped before its last line. `T` is a
 
 | N5, G0 | here |
 |---|---|
-| « positive » | ⚠ **a reading**: `A.IsPositiveGlue` (OQ-179); for `IsPositive` it is false, `isPositive_not_enough` |
+| « positive » | ✓ `A.IsPositiveGlue` (the author, OQ-179, DEC-388); for `IsPositive` it is false, `isPositive_not_enough` |
 | « causal » | ✓ `A.IsCausal`; used, `causal_needed` |
 | closed, connected (l.1862) | ✓; connected is used in `whole_surface` only |
 | « hyperbolic of degree 0 from the hyperbolic side » | ⚠ weakened: `D` not onto; parabolic of degree `0` too |
@@ -421,7 +421,7 @@ theorem causal_needed {ζ : ℝ} (hζ : 0 < ζ) (b : Bool) :
     not_hyphypConcl (fun x => ⟨fun ⟨L, _, K, hK, _⟩ => hs' x hK.mem_sing, fun ⟨L, _, K, hK, _⟩ => hs' x hK.mem_sing⟩) _ _,
     (HypDegreeLightlike.instance_torus hζ (!b)).2.2.2.2.1, TorusAdjacent.isAdjacentAlong hζ true (!b)⟩
 
-/-- **With `A.IsPositive` in place of `A.IsPositiveGlue` the statement is false**: the completed double `S̄₂` of `GX.HyphypTachyon.isPositive_not_enough`, closed, connected, causal, without point of `S₂`; `C` is hyperbolic of degree `0` from the side of `H`, and the conclusion fails. Which convention l.906–921 mean is the object of OQ-179. -/
+/-- **With `A.IsPositive` in place of `A.IsPositiveGlue` the statement is false**: the completed double `S̄₂` of `GX.HyphypTachyon.isPositive_not_enough`, closed, connected, causal, without point of `S₂`; `C` is hyperbolic of degree `0` from the side of `H`, and the conclusion fails. The author means `A.IsPositiveGlue` (OQ-179, DEC-388). -/
 theorem isPositive_not_enough : ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularHSStructure M) (T H C : Set M) (b : Bool),
     IsClosedCausalHSSurface A ∧ A.IsPositive ∧ ¬ A.IsPositiveGlue ∧ sTwo A = ∅ ∧ T ∈ A.dsRegions ∧ H ∈ A.hypRegions b ∧ IsAdjacentAlong A T H C ∧
       (∃ E D, ∃ f : GTilde, IsHypSidePair A C H b E D ∧ (∀ s, D (s + 1) = f (D s)) ∧ (∃ y, f y = y) ∧ GTilde.IsHyperbolic f ∧ ¬ Function.Surjective D) ∧

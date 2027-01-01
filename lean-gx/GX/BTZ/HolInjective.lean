@@ -9,7 +9,7 @@ import Causal.Flat.Abel
 
 Target `T-btz-hol-injective` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md`, N77 § 6).
 `papers/btz/legacy/labeled/BTZ_1.tex`, the proof of the main theorem, l.1650–1655. The row
-`btzthm:princ` is not marked: this file has one step of its proof, « the holonomy map […] is
+`btzthm:princ` is certified in `GX/BTZ/Headline.lean`; this file has one step of its proof, « the holonomy map […] is
 injective », for which the paper cites Remark 4.19 of Barbot 2004. The remark is not used here.
 
 * **§ 2, the injectivity.** `GX.BTZHolInj.hol_injective`: two `𝔼₀`-manifolds `M`, `N` (connected,

@@ -61,8 +61,8 @@ Every `φ₁` and `ζ > 0`; `𝒯 = GX.AdSTachyonSpace φ₁ ζ`, `c = pastLine`
 The flag `false` of `.spacelike false 2` is the sign in the literal convention (`g x ≤ x` on `I⁺`, `g` the
 factor of the holonomy of the developing map); in the convention of record (DEC-232, `IsPositiveGlue`: the
 gluing map, `g⁻¹`) the same circles are positive. The two lines have the same signs, in each convention.
-Which convention the paper means is OQ-179, and which of its two paragraphs on the signs (l.1229–1233,
-l.1235–1237) is to be corrected is OQ-187. Nothing here decides either.
+The author means the convention of record (OQ-179, DEC-388): of the two paragraphs on the signs, l.1229–1233
+stands and l.1235–1237 is to be corrected (OQ-187).
 
 ## Hypothesis checklist
 

@@ -7,10 +7,10 @@ Target `T-bbs-tachyon-links` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx).
 `papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms. Imports the strict
 `GX.BBS.HolonomyBridge` only (and through it `HSCheminsing`, `HSDegree`, `HSRemarkReadings`,
 `HSPositive`, `HSSingularities`, `IPm`). Every surgery is read on its link (DEC-250 (a)) and
-positivity is that of record, `GX.GammaLinkCircle.IsPositiveGlue` (DEC-250 (b), DEC-232): the
+« positive » means attracting, by the author's answer to OQ-179 (DEC-388): `GX.GammaLinkCircle.IsPositiveGlue`; the
 paper's holonomy is `g⁻¹` for the factor `g` of the library's lifted holonomy `f = δᵏ g`.
 
-* **`bbsrem:positive_negative`** (marked under DEC-250 (a), (b)) — `colI_v1.tex:1240` — « the
+* **`bbsrem:positive_negative`** (marked under DEC-388, with DEC-250 (a), (b), DEC-258 (a)) — `colI_v1.tex:1240` — « the
   direction of `ℓ′` is closer to `L₂` than was `ℓ` », for every space-like circle with
   non-trivial holonomy and every oriented lifted pair: positive iff `g⁻¹` moves every direction of
   `I⁺` strictly towards the right extremity of its component
@@ -20,7 +20,7 @@ paper's holonomy is `g⁻¹` for the factor `g` of the library's lifted holonomy
   `…bbsrem_positive_negative`; the instance, the tachyon link of `T_m` (a wedge of future
   time-like directions glued by `h`, `g⁻¹` sending `Q₁` onto `Q₂`) `GX.exists_tachyon_link`, and a
   negative tachyon deflecting the other way `GX.exists_negative_tachyon_link`.
-* **`bbsrem:positive_negative2`** (marked under DEC-250 (a), (b)) — `colI_v1.tex:1474` — the photon
+* **`bbsrem:positive_negative2`** (marked under DEC-388, with DEC-250 (a), (b), DEC-258 (a)) — `colI_v1.tex:1474` — the photon
   twin: positive iff `g⁻¹` moves every direction it does not fix strictly to the right, inside its
   component of moved directions `…isPositiveGlue_iff_deflect_of_null`, not positive iff to the left
   `…not_isPositiveGlue_iff_deflect_of_null`; instances `GX.exists_photon_links`.
@@ -71,7 +71,7 @@ paper's holonomy is `g⁻¹` for the factor `g` of the library's lifted holonomy
 * **(b) The base of the cover.** The degree-`2` link covered by the `k`-turn wedge link is the wedge
   `[a₁, b] ⊆ [a, b]` turning once glued by `ρ₁`, `ρ₁ᵏ = h`, not by `h` itself (the `k`-fold cover of
   the wedge glued by `h` has holonomy `hᵏ`).
-* **(c) Not claimed.** `c₊`'s negativity (l.1235–1237) is outside the labels' spans. In the space `𝒯` of
+* **(c) Not claimed.** The sign of `c₊` (l.1235–1237) is outside the labels' spans; the printed « negative » is corrected to « positive » (DEC-388 (b)). In the space `𝒯` of
   `GX.BBS.AdSTachyonSpace` the links of `c` and of `c₊` have the same sign in each convention: `IsPositiveGlue`, and
   not `IsPositive` (`GX.adsTachyon_lines_signs`, `GX.BBS.AdSTachyonLine`).
   `bbsrem:degk`'s first sentence for an arbitrary degree-`2k` singularity is `GX.bbsrem_degk_link_hs`

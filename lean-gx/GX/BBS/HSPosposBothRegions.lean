@@ -64,7 +64,7 @@ claims on the leaves of `𝓕₂`, on causality and on the necessity of positivi
   contained in both closures); that is not proved here.
 * **(b) Not here**: that `D′_I` is an annulus; the completed surface; the causality of `S₂`
   (`GX.PosposBothCausal`); the leaves of `𝓕₂`.
-* **(c) Not decided**: which sign of `λ` is the printed « negative way » (l.2169).
+* **(c) The sign**: the printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)).
 * **(d) Nothing printed is asserted or refuted.** The printed surgery is made in one de Sitter
   component (l.2165); `S₂` has it in both, by DEC-297. The surface quoted above is the regular torus
   before surgery; after the surgery the regions `D′_I`, `D′_J` are HS-isomorphic to the surgered

@@ -11,8 +11,8 @@ N61 § 5): « every leaf » in the sentence of `bbsrem:pospos`
 (`papers/bbs/legacy/labeled/colI_v1.tex` l.2169–2171), read on DEC-296's surgered surface
 (`GX.PosposCausal.Surf hζ λ`, `u₀ = baseU = [1 : 0]`, `P_λ = PosposGlue.parab λ`), for every `ζ > 0`
 and every `λ < −tanh(ζ/4)`. **No label is marked**: `bbsrem:pospos` claims more (the necessity of
-positivity in `bbsprop:hyphyp`), and which sign of `λ` is the printed « negative way » (l.2169) is
-not decided here. 0 `sorry`, standard axioms only.
+positivity in `bbsprop:hyphyp`). The printed « negative way » (l.2169) is `λ < 0`
+(DEC-388 (h)). 0 `sorry`, standard axioms only.
 
 > But if the surgery is performed in the negative way, with a sufficiently big parabolic
 > element, the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new
@@ -94,7 +94,7 @@ leaf with fixed label `ι₋₁ = v ≠ u₀`; `→⁺` is `IsoFutLeafRel 1`; `b
 * **(d) Not here.** That a leaf has no other accumulation point (`GX.PosposLeafClosure.leaf_closure`, on the
   completed surface and on the surgered one); the other de Sitter region; the doubly
   surgered surface; the causality (`GX.PosposCausal.isCausal_region`).
-* **(e) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169).
+* **(e) The sign.** The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h)).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `tendsto_nhds_of_unique_mapClusterPt`, `IsPreconnected.subset_left_of_subset_union`,

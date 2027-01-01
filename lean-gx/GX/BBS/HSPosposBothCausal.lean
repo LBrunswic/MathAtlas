@@ -46,7 +46,7 @@ label is marked**: `bbsrem:pospos` also claims that the two CCC of the positive 
 
 ## SCOPE (disclosed)
 
-* **(a) The sign.** Which sign of `λ` is the printed « negative way » (l.2169) is not decided:
+* **(a) The sign.** The printed « negative way » (l.2169) is `λ < 0` (DEC-388 (h));
   everything is stated in the parameter `λ` of `GX.PosposGlue.parab λ`.
 * **(b) The surface** is DEC-297's (delegated), off its four apices: `S₂` is regular
   (`GX.PosposBoth.S₂_sing`), so the degree clause of `bbsdef:Hcausal` is empty here. The completed

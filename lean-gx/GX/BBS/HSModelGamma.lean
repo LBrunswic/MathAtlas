@@ -7,7 +7,12 @@ Research targets `T-bbs-pospos-gamma-general` (namespace `ModelGamma`), `T-bbs-p
 `T-bbs-pospos-other-component` (namespace `PosposRule`) (`roadmap/roadmap.toml`;
 `papers/bbs/NOTES-3+1.md` N64 § 5, N71 § 3), for `` `bbsrem:pospos` `` and the proof of
 `` `bbsprop:hyphyp` `` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2099–2128, l.2160–2172).
-**No label is marked.** 0 `sorry`, standard axioms only.
+0 `sorry`, standard axioms only.
+
+* **`bbsrem:pospos`** — `colI_v1.tex:2160` — `GX.PosposRule.surgery_every_photon`, with
+  `GX.TorusAdjacent.regularTorus` and `GX.ModelGamma.model_gamma` for the surface of l.2162–2166, and
+  `GX.HyphypNonPositive.hyphyp_statement_of_record` for the first sentence; readings of DEC-388 (h), DEC-296,
+  DEC-297, DEC-316.
 
 > it is the quotient of an interval $I$ of $\R\PP^1$ by a hyperbolic element $\gamma_{0}$, with no fixed
 > point inside $I$. (l.2099–2100) […] Hence $T'$ is isometric to the quotient of $W$ by $\gamma_{0}$
@@ -72,9 +77,9 @@ Research targets `T-bbs-pospos-gamma-general` (namespace `ModelGamma`), `T-bbs-p
 
 ## SCOPE (disclosed)
 
-* **(a) Two conventions of positivity** (OQ-179). `isPositiveGlue_iff`: in the one of record
-  (DEC-250 (b)), iff `0 < λ`; `isPositive_iff`: in the literal one, iff `λ < 0`. Which is the printed
-  « positive way » (l.2168) is not decided; all is stated in `λ`.
+* **(a) Positivity.** The author means `IsPositiveGlue` (OQ-179, DEC-388): `isPositiveGlue_iff`, iff `0 < λ`. So
+  the printed « positive way » (l.2168) is `λ > 0`, the « negative way » (l.2169) `λ < 0`, and « sufficiently
+  big » is `λ < −tanh(ζ/4)`. `isPositive_iff` is the other convention, iff `λ < 0`.
 * **(b) Readings**, those of the strict files: `𝓕₂` is the `1`-isotropic foliation; « closed leaf » is
   « compact leaf »; adjacency is DEC-314 (a); « joins the two boundary components » is DEC-316's.
 * **(c) The completed surface** is the one built at `baseU` and `P_λ`, read through an HS-isomorphism; no

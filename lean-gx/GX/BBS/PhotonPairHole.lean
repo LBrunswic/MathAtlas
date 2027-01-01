@@ -18,7 +18,7 @@ Research target `T-bbs-photon-pair-hole` (`roadmap/roadmap.toml`); `papers/bbs/N
 * **`PhotonTriangle.collision`** (`IsCollision`). In `e(Σ)` the vertex `x` is an interaction. The singular set is `x` and three half-lines, for every `κ`. For `κ = −1` two of them, light-like, are in `J⁻(x) ∖ I⁻(x)`; the third is future BTZ-like and space-like, in neither `J⁺(x)` nor `J⁻(x)`. `I⁺(x) = ∅`, `J⁺(x) = {x}`. No closed causal curve in the regular part.
   `I⁻(x)` is the cone over `H`, without singular point, and the domain of one chart into `X_κ`, onto `e(ℍ²₋) ∖ {p₀}` (`exists_past_chart`): for `κ = −1` this is, by hand, `I⁻(p₀)` in the part `x₀ > −1` of `AdS₃` (`kE`), not in the whole of `AdS₃`, whose closed time-like curves put every point in the past of `p₀`.
   `I±(x)`, `J±(x)` are for the own curves of `e(Σ)` (`ownChronPast`, …, DEC-331 (a)), which may pass through singular points.
-* **The signs** of the two light-like lines, both: `IsPositiveGlue`, the gluing-map convention, holds; `IsPositive`, the holonomy convention, fails. Which one the « positive » of the text is, is OQ-179; nothing here presumes its answer.
+* **The signs** of the two light-like lines, both: `IsPositiveGlue`, the gluing-map convention, holds; `IsPositive`, the holonomy convention, fails. The first is the « positive » of the text (the author, OQ-179, DEC-388).
 * **The instance** `pair_hole`: `v₀ = (0, 1, 0)`, `v₁ = (−√2, 1, −1)`, `v₂ = (−√2, 1, 1)`, `cosh ℓ = 3`, all the conclusions on one object.
 
 ## What « black hole » means here, and what changes from two massive particles

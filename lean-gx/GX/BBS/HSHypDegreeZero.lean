@@ -89,7 +89,7 @@ an HS-map with values in `H` inside, takes the point of `∂ℍ²_b` over `D a�
 * **(h) `bbsprop:hyphyp`** is not proved here: `isOpenDisk_of_adjacent` treats a `T` without singular point in its closure, `HyphypHolds` is not stated here. For a circle without singular point, and
   `T` with BTZ-like points only: `GX.HyphypRegular.disc_or_concl`, `hyphypHolds_of_regular_circles`; for the same `T` and a circle with light-like points, positive in the convention of record:
   `GX.HyphypNoTachyon.disc_or_concl`; with tachyons in `T`, on a closed connected causal surface, `IsPositiveGlue`, the points of `T` over `dS²` of degree `2` of non-trivial holonomy: `GX.HyphypTachyon.hyphypConcl_of_hyps`.
-* **(i)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
+* **(i)** Nothing printed is refuted, and OQ-175, OQ-176, OQ-179 and OQ-187, answered since (DEC-340, DEC-388), are not used.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSConeRecutCircle` and `GX.BBS.HSHypFirstCone`, and on `GX.BBS.HSLeafExtended` for
 `declareAt` (last instance only); §§ 2–3 come from a source compiled in the audit of T-bbs-cone-recut-circle; lean-causal only through them (DEC-33).

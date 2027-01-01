@@ -7,7 +7,7 @@ import GX.Lorentz.SmoothSlices
 
 Target `T-bbs-s7-surgery-cor` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N69 § 3); `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms only.
 
-`bbscor:hs_sphere_lemma_surgery_key_spacetime` — `colI_v1.tex:3042`, **not marked**: the singular lines of `M` are particles only (OQ-211), and « cylindrical » at `p₀` is a reading, not ruled. See SCOPE.
+`bbscor:hs_sphere_lemma_surgery_key_spacetime` — `colI_v1.tex:3042`, marked in `GX/BBS/AcausalSlice.lean`, for an acausal slice (DEC-389); here the slice is a Cauchy surface, and so are `S₋`, `S₊`. See SCOPE.
 
 > Let $\Sigma$ be a HS-sphere as in Lemma \ref{surgery-key}. Given an $AdS$ spacetime $M$ homeomorphic to $S\times\mathbb R$ containing a particle of angle $\theta$, let us fix a point $p$ on it and suppose that a spacelike slice through $p$ exists.
 > There is a cylindrical neighborhood $C$ of $p$ and a cylindrical neighborhood $C_0$ of the interaction point $p_0$ in $e(\Sigma)$ such that $C\setminus ( I^+(p)\cup I^-(p))$ is isometric to $C_0\setminus(I^+(p_0)\cup I^-(p_0))$. (l.3043–3050)
@@ -36,7 +36,7 @@ Target `T-bbs-s7-surgery-cor` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md`
 |---|---|
 | `Σ` as in Lemma surgery-key, `C₊` of elliptic structure of angle `θ` | ✓ the terms of `GX.SurgeryKey.surgery_key` (DEC-330, DEC-335) |
 | the interaction point `p₀` of `e(Σ)` | ⚠ weakened: the vertex, for every lifted structure `B` of `Σ`; that it is an interaction is not asked |
-| `M` an AdS spacetime | ⚠ strengthened, not ruled (OQ-211): a Hausdorff particle structure at `κ = −1` with its Causality of record |
+| `M` an AdS spacetime | ⚠ read (DEC-389 (c)): a Hausdorff particle structure at `κ = −1` with its Causality of record |
 | `M` homeomorphic to `S × ℝ` | ⚠ read: `T ≃ₜ S₀`, `T` is the printed `S`, `S₀` the slice (DEC-292), see SCOPE (f); `M ≃ₜ T × ℝ` is neither assumed nor claimed |
 | `p` on a particle of angle `θ` | ✓ `p` is on a time-like singular line of cone angle `θ`, every `θ > 0` |
 | a space-like slice through `p` | ⚠ read: a Cauchy surface `S₀ ∋ p` (DEC-292), which is more than a space-like surface; then weakened: smooth or not (`GX.CauchySmoothing.IsTopCauchySurfaceFor`, DEC-337 (a)) |
@@ -46,8 +46,8 @@ Target `T-bbs-s7-surgery-cor` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md`
 
 ## SCOPE (disclosed)
 
-* **(a) The class of `M`**: no line of `M` but particles, that is time-like lines, of any cone angle, `≥ 2π` included (OQ-211).
-* **(b) « Cylindrical » at `p₀`.** The text defines the word in a spacetime `≃ S × ℝ` and uses it in `e(Σ)`, where `p₀` has no chart. Here the clauses are the printed ones, the relation is `ownLt B`, the curves of DEC-331 (a), and `S = ℂ`; by hand, no other surface `S` has `S × ℝ ≃ e(Σ)`. This is a reading, not ruled.
+* **(a) The class of `M`**: no line of `M` but particles, that is time-like lines, of any cone angle, `≥ 2π` included (DEC-389 (c)).
+* **(b) « Cylindrical » at `p₀`.** The text defines the word in a spacetime `≃ S × ℝ` and uses it in `e(Σ)`, where `p₀` has no chart. Here the clauses are the printed ones, the relation is `ownLt B`, the curves of DEC-331 (a), and `S = ℂ`; by hand, no other surface `S` has `S × ℝ ≃ e(Σ)`. This is the reading of DEC-389 (g).
 * **(c) « Smooth »** is `C^∞` off the lines; at the points of the lines the slices have the clauses of l.2368 only (DEC-337 (d)).
 * **(d) Nothing at the vertex** is said by « isometric », but that the map is a topological embedding and that `p₀`, `p` are both singular (DEC-335 (a)).
 * **(e) Not here**: the glued spacetime of l.3053–3060; any property in the large of the slices `S±⁰` of `e(Σ)`, which are not said to be Cauchy surfaces; that the isometry sends the light cone of `p₀` to that of `p`.

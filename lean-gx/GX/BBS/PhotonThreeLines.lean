@@ -23,7 +23,7 @@ This is `GX.BTZExtension.three_lines` (`GX.BBS.ThreeLinesCCC`, two massive parti
 * **`PhotonTriangle.three_lines`**, for every triangle: there is a lifted structure `B` of `Σ`, and for every one there are `N`, `i : kept → N`, a point `p` and `ℓ : Fin 3 → Set N` with **`IsThreeLines`**: `N` a connected singular AdS spacetime, `i` an isometric embedding; the singular set is the interaction `p` and three disjoint singular lines, and every singular line is in one of them;
   `ℓ 1`, `ℓ 2` light-like of degree `2`, `ℓ 0` future BTZ-like, the three causal (`IsCausalLine`, a condition on the link, below); no closed causal curve without singular point stays in `i(kept)`; a closed time-like curve off `i(kept)`. For the same `B`, `IsCollision`, and `J⁻(x) ⊆ kept` (`causalPast_subset_kept`).
 * **« Causal »** is the word of `bbsdef:Hcausal`, not the character of the line: the suspension `𝔢(L)` of the link `L` has no singularity of degree `≥ 4` and no closed causal curve, that is, the line is not a Misner line and is not of degree `≥ 4` (`isCausalLine_iff`). So `ℓ 0`, whose link is at a point of `dS²`, is space-like and « causal » at once, in `N` as in `e(Σ)`; and « causal » says nothing of the closed curves of `N`, which is the point of l.1400–1402.
-* **The signs** of the two light-like lines, both: `IsPositiveGlue`, the gluing-map convention, holds; `IsPositive`, the holonomy convention, fails. Which of them is the « positive » of the text is OQ-179; nothing here presumes its answer.
+* **The signs** of the two light-like lines, both: `IsPositiveGlue`, the gluing-map convention, holds; `IsPositive`, the holonomy convention, fails. The first is the « positive » of the text (the author, OQ-179, DEC-388).
 * **The instance** `pair_three_lines`: the triangle of `pair_sphere`, `cosh ℓ = 3`, all the conclusions on one object.
 * `isCausalLine_of_lightlike`.
 
@@ -36,7 +36,7 @@ This is `GX.BTZExtension.three_lines` (`GX.BBS.ThreeLinesCCC`, two massive parti
 | l.1399–1402 | here |
 |---|---|
 | « a pair of light-like […] singular lines » | ✓ two, whole, `IsThreeLines.lightlike` |
-| « positive » | ⚠ true for `IsPositiveGlue`, false for `IsPositive`: OQ-179 |
+| « positive » | ✓ `IsPositiveGlue` (the author, OQ-179, DEC-388); false for `IsPositive` |
 | « and a BTZ-like future singularity » | ✓ one line, of which `N` has the part `r < 1` |
 | « all the singular lines are causal, in the sense of Definition » | ✓ `GX.GammaLinkCircle.IsCausalLine`, the three; a condition on the links, true of the space-like `ℓ 0` |
 | « a singular spacetime may exhibit […] CCC » | ✓ a closed time-like curve of the regular part |

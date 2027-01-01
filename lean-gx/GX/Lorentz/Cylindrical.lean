@@ -11,7 +11,7 @@ N47 §§ 2–4, 6; DEC-213, DEC-284, DEC-288, DEC-289, DEC-290, DEC-291).
 record `GX.SingularChartStructure.IsCylindrical` (a definitional choice, DEC-213), with its instance
 `GX.HypPlaneCone.isCylindrical_self`.
 
-`bbsrem:itemize_spacelike_slice_through` — `colI_v1.tex:3031` (not marked: the first bullet is
+`bbsrem:itemize_spacelike_slice_through` — `colI_v1.tex:3031` (marked in `GX.Lorentz.SmoothSlices`, DEC-389; here the first bullet is
 proved at every point of a cone line, and at a regular point under the disc hypothesis that
 T-bbs-s7-regular-ball discharges; the second bullet is proved in its form of record, DEC-291, at
 every point).

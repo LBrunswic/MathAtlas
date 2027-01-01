@@ -16,9 +16,9 @@ through it the sorry-free scaffold `HSSingularities`, `HSPositive`, `HSDegree`, 
   `θ > 2π` `GX.GammaLinkCircle.mass_neg_iff`, positive iff `θ < 2π` `…mass_pos_iff`, a non-regular
   time-like singularity is positive iff its mass is `GX.GammaLinkCircle.isPositive_iff_mass_pos`,
   a negative mass `GX.HSCheminsing.exists_mass_neg` (`θ = 3π`), regular points have mass `0`.
-* `bbsrem:cheminsing` — `colI_v1.tex:1493` — partial (unmarked: the light-like and space-like
+* `bbsrem:cheminsing` — `colI_v1.tex:1493` — not marked here but in `GX.BBS.HolonomyBridge` (the light-like and space-like
   clauses are **false in the library's holonomy convention and true in the gluing-map
-  convention**, OQ-144; « positive mass » of a space-like singularity and « continuous
+  convention**, OQ-144, the one the author means, DEC-388; « positive mass » of a space-like singularity and « continuous
   deformation » are readings; the surgery is read on its link): the wedge link
   `GX.GammaLinkCircle.IsWedgeLink`, `GX.HSCheminsing.exists_isWedgeLink`; time-like: cone angle `< 2π`, mass in
   `]0, 1[`, positive `…IsWedgeLink.timelike`; light-like: negative, positive in the gluing-map
@@ -71,7 +71,7 @@ through it the sorry-free scaffold `HSSingularities`, `HSPositive`, `HSDegree`, 
   `IsSpacelikePositiveGlue`, equivalent to the library's negative ones). In the library's
   convention the time-like clause of `IsPositive` (`f < δ²`) and its light-like clause (`f ≥ δ²`)
   point opposite ways along this deformation; in the gluing-map convention positivity is `f ≤ δ²`
-  throughout. Evidence for OQ-144, not a ruling.
+  throughout. The author means the latter (OQ-179, DEC-388).
 * **(b) Readings.** « Continuous deformation »: continuity of `x ↦ γ_x` (coefficients), not of
   the lifted holonomy in `G̃` nor of the circles. « Positive mass » of a tachyon: positive in the
   sense of l.906–915 (l.1291 says « positive mass » of a tachyon; the tachyon mass of l.1328 is

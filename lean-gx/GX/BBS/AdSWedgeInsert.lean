@@ -48,7 +48,7 @@ inverse: `.spacelike true 2`. So « negative » of l.1275 and « positive » of 
 * **(a) Normalisation.** `c̃` and the side `|t| < y₂`. A general `c` and the other side follow by isometries, not stated. By hand, the space depends on `ζ = a₂ − a₁` only.
 * **(b) The space**, of record by DEC-375 (a). The rule says nothing of the neighbourhoods of the points of `c`. Here they are those of `e(𝔢(L))` (`tendsto_line_iff`). By hand, the space is the quotient of the disjoint union of `ũAdS₃` cut open along `S` and of the
   closure of `V` by the two gluings and the identification of the two copies of `c̃`.
-* **(c) « Positive ».** Which convention the paper means is OQ-179, open; nothing here answers it. That insertion and removal have opposite signs depends on no convention.
+* **(c) « Positive ».** The author means the convention of record (OQ-179, DEC-388), so « positive », l.1278, is right as printed. That insertion and removal have opposite signs depends on no convention.
 * **(d) Not here**: a time orientation or a causality on the space, its homeomorphism type, second countability, the insertion of `W` in `ũAdS₃` cut along a time-like annulus (commented out in the source, l.1252–1260). The boosts fix `c̃₊` too; its points are regular here.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; `StrictMono.orderIsoOfSurjective`, `isProperMap_of_comp_of_t2`.

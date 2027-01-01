@@ -6,10 +6,12 @@ import GX.BBS.HSHyphypNoTachyon
 /-!
 # `bbsprop:hyphyp` with tachyons in the de Sitter region, in the convention of sign of record
 
-Research target `T-bbs-hyphyp-tachyon` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N66 § 5). `papers/bbs/legacy/labeled/colI_v1.tex` l.2056–2063. **No label is marked.** 0 `sorry`, standard axioms only.
+Research target `T-bbs-hyphyp-tachyon` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N66 § 5). 0 `sorry`, standard axioms only.
 
-**What is proved.** The printed statement, for `Σ` closed, connected and causal, with two provisos:
-* **the sign**: « positive » is read in the convention of record, `GX.SingularHSStructure.IsPositiveGlue` (DEC-232, DEC-250 (b)). Which convention l.906–921 mean is the open question OQ-179, not decided here. In the literal reading, `GX.SingularHSStructure.IsPositive`, the statement fails on a surface with all its other
+* **`bbsprop:hyphyp`** — `colI_v1.tex:2056` — `GX.HyphypTachyon.hyphypConcl_of_hyps`, in the readings of DEC-388, DEC-314 and DEC-323 (b).
+
+**What is proved.** The printed statement, for `Σ` closed, connected and causal, with:
+* **the sign**: « positive » means attracting, by the author's answer to OQ-179 (DEC-388): `GX.SingularHSStructure.IsPositiveGlue`. With l.906–921 read on the factor of `ρ(γ₀)`, `GX.SingularHSStructure.IsPositive`, which he does not mean, the statement fails on a surface with all its other
   hypotheses (`isPositive_not_enough`), orientation (l.949) being argued and not formalized, SCOPE (e);
 * **one hypothesis that is not printed**: no point of `T` with a link based at a point of `dS²`, of degree `2`, has trivial holonomy. By DEC-323 (a), (b) such a point is a regular point declared singular, and the statement of record is for the surfaces without such a point in `dS²(Σ)`; it is asked here of the points of `T` only.
 
@@ -58,7 +60,7 @@ This is not the printed proof: the regularization (l.2074–2096), the model `T�
 
 | BBS | here |
 |---|---|
-| « positive » (l.2058, l.1862; l.1509–1511, l.2022–2023) | ⚠ **a reading**: `A.IsPositiveGlue`, the convention of record (OQ-179 open). In the literal reading the statement fails: `isPositive_not_enough`, orientation being argued |
+| « positive » (l.2058, l.1862; l.1509–1511, l.2022–2023) | ✓ `A.IsPositiveGlue` (DEC-388, the author's answer to OQ-179). With `A.IsPositive` the statement fails: `isPositive_not_enough`, orientation being argued |
 | « causal » (l.2058, l.1862; l.1116) | ✓ `HyphypHyps.surface.isCausal`: no singular point of degree `≥ 4`, no closed causal curve; the latter is one of the regular part (DEC-231 (a)) |
 | « singular HS-surface » (l.2058) | ✓ `HyphypHyps.surface.isSingularHSSurface`; « oriented » (l.949) is not asked |
 | « closed (compact without boundary) connected » (l.1862) | ✓ `HyphypHyps.surface`, `compactSpace` and `connectedSpace`; without boundary in `IsSingularHSSurface`. Connected is not used |
@@ -75,7 +77,7 @@ No cited input is a hypothesis: `GX.CompactOneManifoldInput` (DEC-295) is not us
 
 ## SCOPE (disclosed)
 
-* **(a) What is left of the printed statement**: the reading of « positive » (OQ-179) and the added hypothesis on the holonomies, which is the statement of record by DEC-323. Nothing else is added to `HyphypHyps`.
+* **(a) What separates the theorem from the printed text**: the added hypothesis on the holonomies, which is the statement of record by DEC-323. Nothing else is added to `HyphypHyps`.
 * **(b) Trivial holonomy.** If `T ∩ S₂` has points of trivial holonomy, the conclusion is proved under « no closed continued leaf in `T` » only. Whether it holds without this is not decided here, nor whether the hypothesis is needed on a compact surface.
 * **(c) Positive.** `isPositive_not_enough` is no counterexample in the convention of record. Of the sign, `disc_or_concl` uses: the cone angles of `H` `≤ 2π`, a clause of both conventions, and the convention of record at the points of `T ∩ S₂` and at the singular points of `C`.
 * **(d) What the instances do not have.** No instance here has a tachyon in `T` together with an `H̄` that is not a disc; one is described by hand, not compiled, in `lean-gx/campaign/T-bbs-hyphyp-tachyon/AUDIT-1.json`, `hand_instance`. With tachyons, the hypotheses proved to hold together are those of `forall_disc_or_concl`, not those of `hyphypConcl_of_hyps`. The singular point `σ` on `C` has trivial holonomy (type `.trivialHolonomy 2`): it is a singular point of the library, not a light-like singularity of
@@ -265,7 +267,7 @@ theorem hyphypConcl_of_hyps_of_noClosedExtLeaf (h : HyphypHyps A T H C) (hp : A.
   exact fun hD => h.completion_not_disk (hD.2.2.symm ▸ hD.1.2)
 
 /-- **In the literal reading of « positive » the statement fails**: on the completed double `S̄₂` (`GX.HyphypNoTachyon.isPositiveGlue_needed`) there are `T`, `H`, `C` with all the hypotheses of `hyphypConcl_of_hyps` but `A.IsPositiveGlue`, and `A.IsPositive` in
-its place, for which the printed conclusion fails; `S₂` is empty there. « Oriented » (l.949) is not a clause: that `S̄₂` is orientable is argued, SCOPE (e). Which of the two is the printed « positive » is OQ-179, not decided here. -/
+its place, for which the printed conclusion fails; `S₂` is empty there. « Oriented » (l.949) is not a clause: that `S̄₂` is orientable is argued, SCOPE (e). The author means `A.IsPositiveGlue` (OQ-179, DEC-388). -/
 theorem isPositive_not_enough : ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularHSStructure M) (T H C : Set M),
     HyphypHyps A T H C ∧ A.IsPositive ∧ ¬ A.IsPositiveGlue ∧ sTwo A = ∅ ∧ ¬ HyphypConcl A T C := by
   obtain ⟨M, _, A, hS, hs, -, -, hp, hng, hn, -⟩ := HyphypNoTachyon.isPositiveGlue_needed

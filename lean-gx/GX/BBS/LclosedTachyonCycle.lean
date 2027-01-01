@@ -69,7 +69,7 @@ half-leaf with this limit set does not come from one point.
 
 ## SCOPE (disclosed)
 
-* **(a) Nothing printed is refuted.** Which curves « CCC » means at l.1116 and l.2044 is OQ-193, and which sign l.906–921 means is OQ-179. With the curves of `bbslem:CTC` the
+* **(a) Nothing printed is refuted.** The author means the sign of record (OQ-179, DEC-388), which is not the one of this surface; which curves « CCC » means at l.1116 and l.2044 is OQ-193, closed without an answer. With the curves of `bbslem:CTC` the
   corollary is `GX.ExtLeafCCC.leaves_limitSets`; with positivity of record it is `GX.Thierry.leaves_limitSets` (no point of trivial holonomy in `S₂`).
 * **(b)** Of the two printed clauses for `α`-limits, both fail at `p`. Nothing is said here of the `ω`-limit set of this leaf, nor of `𝓕₂`.
 * **(c)** The first corollary (`bbscor:de_sitter_region_homeomorphic`) is not studied here. It holds on the surface (`GX.DSShapesRegular.dsRegions_shapes`); by hand the two de Sitter regions are annuli.

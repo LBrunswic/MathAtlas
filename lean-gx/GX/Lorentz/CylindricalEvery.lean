@@ -8,7 +8,7 @@ Target `T-bbs-s7-itemize-every` (`roadmap/roadmap.toml`, paper `bbs`; route
 `papers/bbs/NOTES-3+1.md` N48 § 1, N47; DEC-213, DEC-284, DEC-288, DEC-289, DEC-290, DEC-291,
 DEC-292).
 
-`bbsrem:itemize_spacelike_slice_through` — `colI_v1.tex:3031` (not marked: by DEC-292 the
+`bbsrem:itemize_spacelike_slice_through` — `colI_v1.tex:3031` (marked in `GX.Lorentz.SmoothSlices`, DEC-389: by DEC-292 the
 statement of record is the paper's general one, for a singular spacetime homeomorphic to
 `S × ℝ` in which a space-like slice through `p` exists; the `M(S)` form proved here is an
 instance of it and does not mark the row; for every particle structure see

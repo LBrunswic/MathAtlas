@@ -11,7 +11,9 @@ N63 § 1; DEC-318). `papers/bbs/legacy/labeled/colI_v1.tex` l.2175–2195 and it
 **`bbsthm:thierry` is not proved here, and no label is marked.** The theorem of this file is an
 implication. Its hypotheses (I1), (I2), (I3) are the paper's own statements
 `bbscor:de_sitter_region_homeomorphic`, `bbsprop:hyphyp` and `bbscor:Lclosed`, or consequences of them.
-None of the three is proved in full in the hub. Its case (1) is for the completions `H̄` (l.1941–1942)
+They are not proved here; in the readings of record they are `GX.DSShapesRegular.dsRegions_shapes`,
+`GX.HyphypTachyon.hyphypConcl_of_hyps`, `GX.Thierry.leaves_limitSets`, and the theorem is
+`GX.Thierry.thierry_printed` (DEC-347, DEC-388). Its case (1) is for the completions `H̄` (l.1941–1942)
 and **is not the printed case (1)**, which speaks of the hyperbolic regions themselves (l.2181–2182).
 
 > Let $\Sigma$ be a singular causal positive HS-surface, homeomorphic to the sphere. Then, it admits at
@@ -88,14 +90,14 @@ Cases (2) and (3) (l.2184–2189) are quoted in `GX.BBS.HSThierryCases`, whose p
 | « singular HS-surface » | ✓ `IsSingularHSSurface M A` |
 | « causal » (`bbsdef:Hcausal`, l.1116) | ⚠ weakened: no photon of degree `≥ 4`; the clause on closed causal curves is not used in `thierry_of_inputs` (the paper uses it for (I3), l.2044). `thierry_of_printed_inputs` carries `A.IsCausal` |
 | « positive » | ✗ not a hypothesis; it enters only through (I2): SCOPE (c) |
-| (I1), (I2), (I3) | ✗ **added**: the paper's own statements, not proved in full in the hub (DEC-318) |
+| (I1), (I2), (I3) | ✗ **added** here: the paper's own statements, proved elsewhere in the readings of record (DEC-347, DEC-388) |
 | classification of compact 1-manifolds | ✗ **added**: named cited input (DEC-295) |
 | « at most one past […] at most one future hyperbolic component » | ✓ `AtMostOneHypRegion` |
 | « one of the following mutually exclusive situations » | ✓ `∃! i, situation A i` |
 | (1) « hyperbolic region homeomorphic to the disk » | ✗ **not the printed form**: `IsOpenDisk H̄`, not `IsOpenDisk H` (DEC-318 (b)) |
 | (1) « connecting » | ⚠ reading of `ThierryRegular`: the closures meet |
 | (2), (3) | ⚠ readings of DEC-293 |
-| (4) « one past […] and one future » | ✓ both forms (OQ-176, not decided) |
+| (4) « one past […] and one future » | ✓ both forms (OQ-176; of record, exactly one of each, DEC-388 (f)) |
 
 ## SCOPE (disclosed)
 
@@ -104,8 +106,8 @@ Cases (2) and (3) (l.2184–2189) are quoted in `GX.BBS.HSThierryCases`, whose p
   in `closure H`; whether that occurs in case (1) is not decided here. For `Σ` closed,
   connected, causal and `IsPositiveGlue`, every point over `dS²` of degree `2` of which has a link of non-trivial holonomy, and whose
   components of the non-isolated photons are circles, the situations hold with the discs `H` themselves (`GX.Thierry.thierry_of_circles`).
-* **(b)** OQ-176 is not decided: `thierry_of_inputs` concludes the stronger form.
-* **(c) OQ-179 is not decided.** « Positive » is used only to have (I2). In the convention of record,
+* **(b)** `thierry_of_inputs` concludes the stronger form, which is the one of record (OQ-176, DEC-388 (f)).
+* **(c) OQ-179 is not used here** (it is answered since, DEC-388). « Positive » is used only to have (I2). In the convention of record,
   `IsPositiveGlue`, (I2) is what `bbsprop:hyphyp` asserts of a closed connected causal positive surface.
   In the literal reading, `IsPositive`, the hypotheses of `bbsprop:hyphyp` do not give (I2):
   `exists_isPositive_no_situation` is a closed connected causal surface, `IsPositive` and not
@@ -572,7 +574,7 @@ theorem thierryWhiteBlackOne_of_no_hyp [CompactSpace M] [ConnectedSpace M]
 
 /-- **An implication towards `bbsthm:thierry` (l.2175–2195), not that theorem.** The hypotheses `h1` (I1),
 `h2` (I2), `h3` (I3) are the paper's own statements (l.2036–2038, l.2058–2062, and a consequence of
-l.2047–2052), **not proved in full in the hub** (DEC-318); `hI` is the cited classification of compact
+l.2047–2052), **not proved here** (DEC-318); `hI` is the cited classification of compact
 1-manifolds (DEC-295). Situation `0` is for the completions `H̄`, **not the printed case (1)**.
 
 On a compact connected singular HS-surface no photon of which has degree `≥ 4`, they give: at most one
@@ -618,7 +620,7 @@ theorem thierry_of_inputs [CompactSpace M] [ConnectedSpace M] (hA : IsSingularHS
     · rw [hp]; exact subsingleton_singleton
 
 /-- **The two forms of case (4)** (OQ-176) are equivalent under (I1) and (I3), on a compact connected
-singular HS-surface no photon of which has degree `≥ 4`. Which one is printed is not decided. -/
+singular HS-surface no photon of which has degree `≥ 4`. The form of record is « exactly one of each » (DEC-388 (f)). -/
 theorem whiteBlack_iff_one [CompactSpace M] [ConnectedSpace M] (hA : IsSingularHSSurface M A)
     (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (h1 : DSShapes A)
     (h3 : DSEnds A) : A.ThierryWhiteBlack ↔ ThierryWhiteBlackOne A :=
@@ -700,7 +702,7 @@ theorem hyphypHolds_iff (hS : IsClosedCausalHSSurface A) :
     · exact Or.inr (h T H C ⟨hS, hT, ⟨b, hH⟩, hadj, hD⟩)
 
 /-- **The same implication, not `bbsthm:thierry`**, with (I1) and (I2) as printed. The hypotheses `h1`, `h2`,
-`h3` are the paper's own statements, or a consequence for `h3`, **not proved in full in the hub**
+`h3` are the paper's own statements, or a consequence for `h3`, **not proved here**
 (DEC-318), and `hI` is a cited input (DEC-295). `Σ` is closed, connected and causal (l.1862), `h1` is the
 text of l.2036–2038, `h2` is `bbsprop:hyphyp` (l.2058–2062) for all `T`, `H`, `C` of `Σ`. Situation `0` is
 for `H̄`, **not the printed case (1)**. -/
@@ -771,7 +773,7 @@ theorem dsEnds_of_no_sing [CompactSpace M] (hA : IsSingularHSSurface M A)
 
 /-- **The special case where every singular point is in `ℍ²(Σ)`**, (I3) being then a theorem. It is still an
 implication: `h2` is (I2), `h1` is the first sentence of l.2036 (annulus, disc or sphere), both
-statements of the paper not proved in full in the hub, and `hI` is the cited input. On a compact connected
+statements of the paper not proved here, and `hI` is the cited input. On a compact connected
 singular HS-surface without closed causal curve: at most one hyperbolic region of each sign, and exactly
 one of the printed case (1) (as `ThierryRegular`; `H̄ = H` here) and case (3). -/
 theorem thierry_of_timelike_sing [CompactSpace M] [ConnectedSpace M]
@@ -1089,7 +1091,7 @@ theorem dsEnds_of_conclusionFails {M : Type*} [TopologicalSpace M] {A : Singular
       (singleton_subset_iff.2 (hZ.subset hyZ).1) rfl, hS.sign hyZ⟩
   exact ⟨Or.inr (key false), Or.inr (key true)⟩
 
-/-- **(I2) and the two readings of « positive »** (OQ-179, not decided): a closed connected causal singular
+/-- **(I2) and the two readings of « positive »** (OQ-179, answered since, DEC-388): a closed connected causal singular
 HS-surface, `IsPositive` and not `IsPositiveGlue`, on which (I3) holds, (I2) fails and none of the
 four situations holds. (I1) holds on it too
 (`GX.RegionShapes.dsShapes_of_assembled`). Nothing is claimed on its homeomorphism type (l.2176 asks for a sphere). -/

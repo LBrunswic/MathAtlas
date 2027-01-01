@@ -65,8 +65,8 @@ light-like point of `HS²` (`GX.adsPhotonRay_mem`); `n(u) = u_t − u₁` (`GX.a
 ## Which « holonomy »
 
 As in `GX.BBS.AdSTachyonLine`: `GX.GammaLinkCircle.IsLiftedDev` has `D (s + 1) = f (D s)`, `f = δ² g`; l.919 is read on `g` by
-`GX.GammaLinkCircle.IsPositive`, and on `g⁻¹`, the gluing map, by `GX.GammaLinkCircle.IsPositiveGlue` (DEC-232). The choice between the
-two is OQ-179, for the author; nothing here takes a side. « Negative » is `GX.GammaLinkCircle.IsLightlikeNegative` (`g x ≤ x`) in the
+`GX.GammaLinkCircle.IsPositive`, and on `g⁻¹`, the gluing map, by `GX.GammaLinkCircle.IsPositiveGlue` (DEC-232). The author
+means the second (OQ-179, DEC-388), so both lines are positive. « Negative » is `GX.GammaLinkCircle.IsLightlikeNegative` (`g x ≤ x`) in the
 literal convention and `GX.GammaLinkCircle.IsLightlikeNegativeGlue` (`g⁻¹ x ≤ x`) in that of record.
 
 Argued, not formalized: the printed pair comes out if the one isometry `P₁ → P₂` is taken at both lines, `c` and `c₊` being

@@ -6,9 +6,9 @@ import GX.BBS.HSModel
 
 Target `T-btz-cocompact-fuchsian` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md`, N77).
 `papers/btz/legacy/labeled/BTZ_1.tex`, the main theorem and its proof, l.1648–1655. No row is marked:
-the row `btzthm:princ` is a theorem for all `(g, s)`; this file has a counterexample to one sentence
-of its proof, for `s = 0`. Whether « `s ≥ 1` » is to be added to the theorem is OQ-223; nothing here
-answers it. **0 `sorry`**.
+the row `btzthm:princ` is printed for all `(g, s)`; this file has a counterexample to one sentence
+of its proof, for `s = 0`. The author has added « `s ≥ 1` » to the theorem (DEC-394), which is
+certified in `GX/BTZ/Headline.lean`. **0 `sorry`**.
 
 > Let `Σ*` be a surface of genus `g` with exactly `s` marked points such that `2 − 2g − s < 0`. The
 > deformation space of globally hyperbolic Cauchy-maximal `𝔼₀`-manifolds homeomorphic to `Σ × ℝ`

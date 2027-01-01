@@ -78,7 +78,7 @@ removed, and the charts are changed in a sector.
 * **(f) The chart at `x`.** That `x` is regular for `A′` is in `sing_eq`, and `x ∈ A′.hypPart b` in `hypPart_eq`; its chart, which sends `x` to
   `X`, is built in `exists_recut` and not recorded in `IsConeRecut`.
 * **(g)** « Regularization » (l.2074–2096) is for the de Sitter side: tachyons and light-like points. That process is not formalized here.
-* **(h)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
+* **(h)** Nothing printed is refuted, and OQ-175, OQ-176, OQ-179 and OQ-187, answered since (DEC-340, DEC-388), are not used.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSRegions` and
 `GX.BBS.EllipticAngle`, and on `GX.BBS.HSHypExpDisc` for `IsHSMap`; lean-causal only through them (DEC-33).

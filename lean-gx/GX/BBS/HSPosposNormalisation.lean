@@ -9,8 +9,8 @@ import GX.BBS.PSL2NormalForms
 Research target `T-bbs-pospos-normalisation` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N63
 § 2), on DEC-296's surgered surface `GX.PosposGlue.surgered hζ hu hP` of `` `bbsrem:pospos` ``
 (`papers/bbs/legacy/labeled/colI_v1.tex` l.2160–2172). **No label is marked**: `bbsrem:pospos` makes
-other claims, and which sign of `λ` is the printed « positive way » (l.2168) or « negative way »
-(l.2169) is not decided here. 0 `sorry`, standard axioms only.
+other claims. The printed « positive way » (l.2168) is `λ > 0`, the « negative way » (l.2169) `λ < 0`
+(DEC-388 (h)). 0 `sorry`, standard axioms only.
 
 > Pick up a photon $x$ in the past boundary of one of these de Sitter components $T$, and let $L$ be
 > the leaf of $\cF_{1}$ accumulating in the past to $x$. Then $L$ accumulates in the future to a
@@ -98,7 +98,7 @@ the past boundary of the component `D_I` and every parabolic fixing it.
   On a completed surface at `(u, P)`: the threshold, the causality and the two closed leaves (strict at
   `baseU`: `completed_ccc_meets_iff`, `completed_ccc_avoids`, `completed_exists_two_closed_leaves`). The
   closed causal curve of the other component (`hasCCC_otherComponent`, at `baseU`).
-* **(f) Nothing printed is refuted**, and the sign of l.2168–2169 is not decided.
+* **(f) Nothing printed is refuted.**
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `Homeomorph.image_connectedComponentIn`, `Topology.IsEmbedding.closure_eq_preimage_closure_image`,

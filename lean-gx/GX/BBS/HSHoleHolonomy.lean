@@ -37,7 +37,7 @@ Used with `X = ℝ × ]0, t₀[`, `c (σ, t) = φ⁻¹ [E_L σ, t]`, `τ (σ, t)
 | (a) « `Δ.hol` or its inverse » | ✓ stronger: both |
 | (b) « `T ∩ 𝒮 = ∅`, `x ∉ Z` », « `c = !b` » | ⚠ weakened: none is asked, and nothing is lost: `T ∩ 𝒮 = ∅` is a conclusion; `x ∉ Z` and `c = !b` follow from the hypotheses too (`x` is an isolated photon, and a sink of the half-leaves of sign `c`, while those of sign `b` end on `Z`), but are not stated |
 | (c) « the hypotheses of `black_hole`, `T` without point of `sTwo`, `Z` without singular point » | ✓ |
-| « positive » | ⚠ a reading, `A.IsPositiveGlue` (OQ-179), in (c) only |
+| « positive » | ✓ `A.IsPositiveGlue` (the author, OQ-179, DEC-388), in (c) only |
 | « `Δ.hol ≠ 1`: to be drawn from the type » | ✓ `hol_ne_one` |
 
 ## SCOPE (disclosed)

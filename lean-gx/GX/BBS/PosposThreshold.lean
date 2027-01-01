@@ -8,7 +8,7 @@ N57 § 2), a piece of (d) of T-bbs-pospos-surgery: the exact threshold of the re
 the last sentence of `bbsrem:pospos` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2169–2171), in pure
 `SL(2,ℝ)` acting on `ℝP¹`. `GX.BBS.PosposReturnMap` proved destruction above `coth(ζ/4)` and
 survival below `tanh(ζ/4)`; this file closes the elliptic range and both parabolic values: the
-threshold is `tanh(ζ/4)`, sharp. No label is marked: `bbsrem:pospos` (unmarked) claims the
+threshold is `tanh(ζ/4)`, sharp. No label is marked: `bbsrem:pospos` (marked in `GX.BBS.HSModelGamma`) claims the
 surgered surface, which this file does not build. 0 `sorry`, standard axioms only.
 
 > But if the surgery is performed in the negative way, with a sufficiently big parabolic
@@ -55,8 +55,10 @@ Data as `GX.BBS.PosposReturnMap`: `ζ > 0`, `z₀ > 0`, `λ ∈ ℝ`, `GX.Pospos
 
 * **(a) Not here.** The surgered surface, its foliation `𝓕₂` and the reading of the return map on
   it (T-bbs-pospos-leaf-return), and the causality of the surgered region (N57 § 6).
-* **(b) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169): every statement
-  is in `λ`, both signs covered (for `λ ≤ 0` survival always holds).
+* **(b) The sign.** Every statement is in `λ`, both signs covered (for `λ ≤ 0` survival always
+  holds). `λ` here is the opposite of that of the surgery `GX.PosposGlue.parab`
+  (`GX.BBS.HSPosposLeafReturn`, SCOPE (b)), for which the printed « negative way » (l.2169) is `λ < 0`
+  (DEC-388 (h)): here it is `λ > 0`.
 * **(c) Nothing printed is asserted or refuted**: « sufficiently big » is read, in this frame, as
   `λz₀ > tanh(ζ/4)`, and proved sharp.
 

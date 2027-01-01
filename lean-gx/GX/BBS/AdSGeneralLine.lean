@@ -57,7 +57,7 @@ Target `T-bbs-ads-general-line` (`roadmap/roadmap.toml`, kind `research`, no led
 * **(a) The structures.** At `c̃`, on the side `y₂ > 0`, they are those of DEC-320 (a), DEC-371 and DEC-372. For the other data they are those of DEC-374: the quotient, with a structure that has
   `IsGluedStr`; the images of the structures at `c̃` have it, and it leaves no freedom.
 * **(b) The signs** are those of the theorems at `c̃`; the transport does not change them: an isomorphism of structures is read in `G₋₁`, which keeps the
-  orientation and the time orientation of `ũAdS₃` (`GX.kGroup`), also when it reverses `c`. OQ-179 and OQ-187 are untouched: no sentence of the paper on « positive » or « negative » is decided.
+  orientation and the time orientation of `ũAdS₃` (`GX.kGroup`), also when it reverses `c`. The author means the convention of record (OQ-179, DEC-388), so `c₊` is positive too, where l.1235 prints « negative » (OQ-187), and « negative », l.1275, is right as printed.
 * **(c) Opposite sides of `c`.** The text's words give nothing there: neither half-plane is above the other, `V` is empty, and no lift of an element of `G₋₁` fixes `c` pointwise and takes one to the other. By hand,
   an isometry that reverses the time or the orientation does: `(t, y₂) ↦ (−t, −y₂)`, or `y₂ ↦ −y₂`, followed by a boost. So l.1270–1271 forces one side.
 * **(d) Not here**: `L₁⁺` (l.1283–1293) for a general `c`; the insertion of `V` (l.1276–1278); the explicit line charts, for which only existence is stated; the glued `W` of l.1370–1377 (`GX.BBS.AdSGeneralBTZ`).

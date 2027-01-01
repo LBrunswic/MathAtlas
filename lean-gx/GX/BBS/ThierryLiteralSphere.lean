@@ -6,7 +6,7 @@ import GX.BBS.HSThierry
 /-!
 # A causal sphere positive in the literal reading of l.906–921, with two future hyperbolic regions
 
-Research target `T-bbs-thierry-literal-sphere` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N67 § 6), for `bbsthm:thierry` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2175–2195) and OQ-179, which is open and is not decided here. **No label is marked** (SCOPE (a)). 0 `sorry`, standard axioms only.
+Research target `T-bbs-thierry-literal-sphere` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N67 § 6), for `bbsthm:thierry` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2175–2195) and OQ-179, which the author has answered: he means the other sign (DEC-388), so this file is no counterexample to the theorem. **No label is marked** (SCOPE (a)). 0 `sorry`, standard axioms only.
 
 > Let $\Sigma$ be a singular causal positive HS-surface, homeomorphic to the sphere. Then, it admits at most one past hyperbolic
 > component, and at most one future hyperbolic component. Moreover, we are in one of the following mutually exclusive situations (l.2176–2177)
@@ -48,7 +48,7 @@ Research target `T-bbs-thierry-literal-sphere` (`roadmap/roadmap.toml`; `papers/
 
 ## SCOPE (disclosed)
 
-* **(a) What this is not.** The statement of `bbsthm:thierry` is refuted here in one reading of « positive » only; which sign is meant is OQ-179, not decided. In the convention of record the printed conclusion is proved, `GX.Thierry.thierry_printed` (`GX.BBS.HSThierryFull`, not imported here), under its hypotheses, and the surfaces of this file are not positive there.
+* **(a) What this is not.** The statement of `bbsthm:thierry` is refuted here in one reading of « positive » only; the author means the other one (OQ-179, DEC-388). In the convention of record the printed conclusion is proved, `GX.Thierry.thierry_printed` (`GX.BBS.HSThierryFull`, not imported here), under its hypotheses, and the surfaces of this file are not positive there.
 * **(b)** « Oriented » (l.949) is not a clause of `IsSingularHSSurface`, nor of `IsLiteralSphere`; the orientation is the one that the HS-structure induces off the singular set (DEC-225 (a)). That there is one is argued, not formalized: the chart changes are in `SO₀(1,2)`, which preserves an orientation of `HS²`.
 * **(c)** A causal curve stays off the singular set by the library's definition (`GX.BBS.HSCausal` SCOPE (a)).
 * **(d)** Nothing is said of `bbsprop:hyphyp`, nor of the uniqueness of these spheres.
@@ -3119,7 +3119,7 @@ theorem IsLiteralSphere.no_situation (h : IsLiteralSphere B θ) (i : Fin 4) :
 
 end Consequences
 
-/-- **The printed theorem with « positive » read as `IsPositive`, clause by clause, fails**: neither its first sentence nor its list of situations follows from « singular causal positive HS-surface, homeomorphic to the sphere ». Which reading is meant is not decided here. -/
+/-- **The printed theorem with « positive » read as `IsPositive`, clause by clause, fails**: neither its first sentence nor its list of situations follows from « singular causal positive HS-surface, homeomorphic to the sphere ». The author does not mean this reading (OQ-179, DEC-388). -/
 theorem literal_reading_fails : (¬ ∀ (M : Type) (_ : TopologicalSpace M) (A : SingularHSStructure M), IsSingularHSSurface M A → A.IsCausal → A.IsPositive → Nonempty (M ≃ₜ Sph2) → A.AtMostOneHypRegion) ∧
     ¬ ∀ (M : Type) (_ : TopologicalSpace M) (A : SingularHSStructure M), IsSingularHSSurface M A → A.IsCausal → A.IsPositive → Nonempty (M ≃ₜ Sph2) → ∃ i, Thierry.printedSituation A i := by
   obtain ⟨X, _, B, h⟩ := exists_isLiteralSphere_one

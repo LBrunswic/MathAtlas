@@ -62,7 +62,7 @@ by `GX.CauchyPrinted.isCurve_concat`, which needs `κ ≤ 0`.
 | « closed », « connected » (l.1862), « singular HS-surface » | ✓ carried by the corollaries |
 | « positive » (l.1862, l.2022–2023) | ⚠ weakened: not used |
 | non-trivial holonomy (DEC-323) | ⚠ weakened: not used |
-| « causal » (l.1116), « By assumption, `T` contains no CCC » (l.2044) | ⚠ **a reading**: (E) (OQ-193 open) |
+| « causal » (l.1116), « By assumption, `T` contains no CCC » (l.2044) | ⚠ **a reading**: (E) (OQ-193, closed without an answer, DEC-388) |
 | « homeomorphic to the annulus, the disk or the sphere […] » (l.2036–2038) | ✓ `DSShapesPrinted`, and `DSShapes` |
 | « For every leaf `L` […] » (l.2047–2052) | ✓ `LimitPrinted` (DEC-323 (c), DEC-325), for every point not BTZ-like of `T` |
 
