@@ -1,0 +1,214 @@
+{
+ "target": "T-lor-osgood-waves-dimension-n",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "The Lean of the three targets is right and may graduate as it is: no finding on a statement or a proof. What is left is in the texts: six sentences of the new theorem of chapter 16, four places of the catalogue (three edits of AUDIT-1 were not applied), three cells of the README and one row of a docstring. Exact replacements below, tested together on a copy.",
+ "labels": [],
+ "closed": [
+  {
+   "finding": 1,
+   "closed": true,
+   "notes": "Lorentz/OsgoodWavesN/Instance.lean is the module of AUDIT-1, with the imports changed and nothing else. Row in the root, limit in SCOPE."
+  },
+  {
+   "finding": 2,
+   "closed": true,
+   "notes": "The option is gone from the eleven files; omit in its place. Diff with the audited files: omit lines, the docstring of exists_ae_eq_zero_of_isWeakOn, and the two lemmas below. Nothing else."
+  },
+  {
+   "finding": 3,
+   "closed": true,
+   "notes": "SCOPE: the equality with the □_g of the library is in Lean in dimension 2 only."
+  },
+  {
+   "finding": 4,
+   "closed": true,
+   "notes": "Path of HAND-0 given."
+  }
+ ],
+ "statements": {
+  "weakened": "none",
+  "method": "OsgoodWavesN: eleven files compared with the copies of AUDIT-1; Bridge, Coordinates, Examples, Flux have the same number of lines and the size expected after the change of the imports. Main theorems of the three directories elaborated again, read against the audits: unchanged. For OsgoodDuality and OsgoodClassical I had no copy of the audited files: only their main statements were compared.",
+  "aemeasurable_source": "was IsChange.aemeasurable: the hypothesis IsChange and seven instances are gone, same conclusion. More general.",
+  "contDiffOn_gradField": "no longer asks that W be open. More general; right, each point of W has the two regularities at the point.",
+  "omit": "each omit removes a hypothesis of a lemma: more general."
+ },
+ "halfSpace": {
+  "name": "Lorentz.OsgoodClassical.exists_nhds_forall_eq_zero_of_halfSpace",
+  "verbatim": "the text of T-lor-osgood-classical/AUDIT-2.json, optional_lemma, unchanged",
+  "statement": "H = {τ >= τ(p)}; G on H near p of modulus Cϖ with Osgood's condition, symmetric, Lorentzian at p with τ time-like; τ(e) ≠ 0; Ω a neighbourhood of p. There is a neighbourhood Ω' of p such that each w which is C² within H at each point of Ω ∩ H, satisfies near each of these points |G·d²w| <= B(|dw|+|w|) for some B which may depend on the point and on w, and has w = 0 and ∂_e w = 0 on {τ = τ(p)} ∩ Ω, is 0 on Ω' ∩ H. Ω' is chosen before w. Faithful to its docstring; derivatives within H only.",
+  "docstrings": "The lemma and the module name it; the table of the root does not (finding)."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard: collectAxioms on all the constants of the three roots, 589 (OsgoodWavesN), 150 (OsgoodClassical), 191 (OsgoodDuality)",
+  "warningAsError": "the sixteen modules and the root of OsgoodWavesN, and OneSided, pass with -DwarningAsError=true, no output",
+  "leftovers": "no import of LorentzScaffold, no linter option; maxHeartbeats for eq_zero_of_lt only, disclosed",
+  "lake_build": "not run, as asked; the oleans present were used"
+ },
+ "catalogue": {
+  "tools": "pde_atlas.py check: 17 results, 25 equations, 139 Lean names, 38 sources cited, all resolve; lecture.py check: 197 statements, 706 Lean names, all found and strict",
+  "applied": "R16 and R17 in both files, R14, the table of Q1, the sources. The author of the merge reworded R16 (necessity, half space, novelty): read, true.",
+  "not_applied": "section 3 of QUESTIONS.md; argument and lesson of wave-low-regularity in atlas.toml"
+ },
+ "lecture": {
+  "text": "identical to HEAD with the four edits of AUDIT-1. I wrote that text, so this reading is not independent; a reader who has not written it should look at the proof of (1) before it is final.",
+  "mathematics": "Read line by line again. Both proofs hold: the scale, the constants A1, A2, A_h independent of K, Λ, ε and V, the signs of J_0 and of E', the identity of the pairing. The six findings are on things not said, or said with the wrong reference; the first one is the only one which would stop a reader."
+ },
+ "novelty": "No sentence of the lectures, the catalogue, the README or the Lean files claims novelty, or says that an open problem is solved. The remark of Del Santo and Prizzi is quoted as theirs, with « names no class of solutions », and with what was not read. One sentence of Q1 is made safer (finding).",
+ "scope": "git status: the three directories and their campaigns, Lorentz.lean, README.md, chapter 16 and notes.pdf, programme/pde, programme/roadmap.toml. This file is the only one written by the audit.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lectures/ett/16-dominating.tex, paragraph before thm:osgood-waves",
+   "what": "The words which are given a new reading are in Definition def:determined (chapter 15), not in def:dominating. And these classes are not maps, while Definition def:equation asks for maps: the reader has to be told that restriction and gluing hold.",
+   "fix": {
+    "file": "lectures/ett/16-dominating.tex",
+    "replace": "For these classes, in Definition \\ref{def:dominating}, \\enquote{$v=u$ on a neighbourhood of $y$} is read \\enquote{$v=u$ almost everywhere on a neighbourhood of $y$}.",
+    "by": "These classes are not maps, but they can be restricted and glued as in Definition \\ref{def:equation}. For them, in Definition \\ref{def:determined}, a neighbourhood \\enquote{on which $v=u$} is a neighbourhood on which $v=u$ almost everywhere, and domination is defined as before."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/16-dominating.tex, after the statement",
+   "what": "« Nothing is asked across e »: g is still continuous.",
+   "fix": {
+    "file": "lectures/ett/16-dominating.tex",
+    "replace": "Nothing is asked across $e$. So a continuous metric which does not depend on the time is allowed.",
+    "by": "Across $e$, nothing more than the continuity of $g$ is asked. So a continuous metric which does not depend on the time is allowed."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/16-dominating.tex, proof of (1), Coordinates",
+   "what": "Why l(e) = 1 may be assumed is not said: dividing e by l(e) would change the modulus. It is φ which is multiplied. And the chart is only C¹, so φ is only C¹ in it.",
+   "fix": {
+    "file": "lectures/ett/16-dominating.tex",
+    "replace": "Since $e$ or $-e$ is in $C_g(p)$, $l(e)\\neq0$; we may assume that $l(e)=1$.",
+    "by": "In the chart of the hypothesis, $\\varphi$ is only of class $C^1$; we use only that it is differentiable at $p$. Since $e$ or $-e$ is in $C_g(p)$, $l(e)\\neq0$. We may assume that $l(e)=1$: we replace $e$ by $-e$ if needed, and $\\varphi$ by a positive multiple."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/16-dominating.tex, proof of (1), Coordinates",
+   "what": "The number A is not the same after the change of coordinates.",
+   "fix": {
+    "file": "lectures/ett/16-dominating.tex",
+    "replace": "satisfy $\\abs{G(t,x)-G(t',x)}\\leq A\\,\\omega(\\abs{t-t'})$; we put $A$ into $\\omega$.",
+    "by": "satisfy $\\abs{G(t,x)-G(t',x)}\\leq A\\,\\omega(\\abs{t-t'})$, with another number $A$; we put it into $\\omega$."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/16-dominating.tex, proof of (1), The pairing",
+   "what": "∫G(dw,dψ) = 0 was obtained for ψ of class C¹ with compact support: ψ has to be extended after T, and cut for t < 0.",
+   "fix": {
+    "file": "lectures/ett/16-dominating.tex",
+    "replace": "With $\\int G(dw,d\\psi)=0$,",
+    "by": "We extend $\\psi$ by $0$ for $t\\geq T$: it is of class $C^1$, and for $t\\leq0$, where $w=0$, it may be cut off. So $\\int G(dw,d\\psi)=0$, and"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/16-dominating.tex, end of the proof of (1)",
+   "what": "The conclusion « w = 0 near p » is not said; p is at the time 2X after the translation.",
+   "fix": {
+    "file": "lectures/ett/16-dominating.tex",
+    "replace": "So $\\int hw=0$ for all $h$, and $w=0$ for $t\\leq T$.",
+    "by": "So $\\int hw=0$ for all $h$, and $w=0$ for $t\\leq T$. As $p$ is at the time $2X<T$, $w=0$ near $p$."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "programme/pde/atlas.toml, wave-low-regularity, argument",
+   "what": "The edit of R16/R17 was not applied: the sentence leaves the sufficiency as open without the answers.",
+   "fix": {
+    "file": "programme/pde/atlas.toml",
+    "replace": "Whether Osgood's condition is sufficient is called « an open problem » in the same Remark 3.\n",
+    "by": "Whether Osgood's condition is sufficient is called « an open problem » in the same Remark 3, which names no class of solutions. It is sufficient for the solutions of class C^2 and the form of R16, and for the wave equation of a metric in H^1 (R17). Whether R16 and R17 are known was not settled: see « On the novelty » in R16 and « On the literature » in R17.\n"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "programme/pde/atlas.toml, wave-low-regularity, lesson",
+   "what": "Stale: « For n >= 2 this is question Q1 ».",
+   "fix": {
+    "file": "programme/pde/atlas.toml",
+    "replace": "For n >= 2 this is question Q1.'''",
+    "by": "For n >= 2, Osgood's condition is sufficient among the solutions of class C^2 (R16, in Lean) and, for the wave equation of a metric, among those in H^1 (R17, in Lean). What is left is in Q1.'''"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "programme/pde/atlas.toml, R16, argument",
+   "what": "With Kc > C' and Λc > C_1 only, the coefficient −1 of the next bound is not obtained.",
+   "fix": {
+    "file": "programme/pde/atlas.toml",
+    "replace": "With Kc > C' and Λc > C_1 this is at most",
+    "by": "With Kc >= C' + 1 and Λc >= C_1 + 1 this is at most"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "programme/pde/QUESTIONS.md, Q1",
+   "what": "« Answered: yes », beside the table which quotes the open problem of [DSP1], may be read as a claim on that problem. It answers the question Q1 as we wrote it.",
+   "fix": {
+    "file": "programme/pde/QUESTIONS.md",
+    "replace": "**Answered: yes**, R17 (H¹, divergence form) and R16 (C², not in divergence form, bounded lower order terms). What the table still calls open is the rest.\n",
+    "by": "**Answered, as written here: yes**, R17 (H¹, divergence form) and R16 (C², not in divergence form, bounded lower order terms). This says nothing on whether it was known: see the remarks on the literature in R16 and R17. What the table still calls open is the rest.\n"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "programme/pde/QUESTIONS.md, section 3",
+   "what": "The edit of R16/R17 was not applied.",
+   "fix": {
+    "file": "programme/pde/QUESTIONS.md",
+    "replace": "coefficients independent of t, R14.\n",
+    "by": "coefficients independent of t, R14; all n, for the solutions of class C², R16, and in H¹, R17.\n"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/README.md, row OsgoodClassical",
+   "what": "It sends the reader to dimension 1+1 only for H¹ and the divergence form, and does not name the last lemma.",
+   "fix": {
+    "file": "lean-lorentz/README.md",
+    "replace": "`u` of class `C²` up to the boundary (`eventually_eq_zero_of_halfSpace`);",
+    "by": "`u` of class `C²` up to the boundary (`eventually_eq_zero_of_halfSpace`, with one neighbourhood for all the solutions `exists_nhds_forall_eq_zero_of_halfSpace`);"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/README.md, row OsgoodClassical",
+   "what": "The same.",
+   "fix": {
+    "file": "lean-lorentz/README.md",
+    "replace": "nor of the divergence form (`Lorentz.RoughWaves` in dimension `1+1`). 2027-01-01 |",
+    "by": "nor of the divergence form (for these, `Lorentz.OsgoodWavesN`, and `Lorentz.RoughWaves` in dimension `1+1`). 2027-01-01 |"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/README.md, row OsgoodWavesN",
+   "what": "The instance of fix round 1 is not named, and « existence of solutions » is not quite true of it.",
+   "fix": {
+    "file": "lean-lorentz/README.md",
+    "replace": "if `∫₀ ds/ω² < ∞` (`osgood_contrast`). Not here: terms of lower order, coefficients only measurable across the direction, moduli with `∫₀ ds/ω < ∞ = ∫₀ ds/ω²`, existence of solutions |",
+    "by": "if `∫₀ ds/ω² < ∞` (`osgood_contrast`); an instance in dimension `1+2`, not Lipschitz in the time, with explicit solutions (`wMetric_dominatesAE`). Not here: terms of lower order, coefficients only measurable across the direction, moduli with `∫₀ ds/ω < ∞ = ∫₀ ds/ω²`, existence of solutions in general |"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/OsgoodClassical.lean, table",
+   "what": "The last lemma of OneSided is not in the table.",
+   "fix": {
+    "file": "lean-lorentz/Lorentz/OsgoodClassical.lean",
+    "replace": "everything given on one side | `eventually_eq_zero_of_halfSpace` |",
+    "by": "everything given on one side; on one neighbourhood for all the solutions | `eventually_eq_zero_of_halfSpace`, `exists_nhds_forall_eq_zero_of_halfSpace` |"
+   }
+  }
+ ],
+ "tested": "All the replacements except that of Q1 applied to a copy of the hub: each string occurs once; pde_atlas.py and lecture.py pass; notes.pdf compiles, no undefined reference. That of Q1: one occurrence, no Lean name and no source in it. notes.pdf has to be rebuilt after the edits of chapter 16."
+}

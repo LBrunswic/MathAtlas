@@ -1,0 +1,130 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-osgood-duality",
+ "files": [
+  "scaffold/LorentzScaffold/OsgoodDuality.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/Statement.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/Scale.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/MollifyTime.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/LinearOde.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/Galerkin.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/Energy.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/Reduction.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/Pairing.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/TimeApprox.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/Main.lean",
+  "scaffold/LorentzScaffold/OsgoodDuality/Examples.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (#print axioms on the main theorems). Each file typechecks with -DwarningAsError=true.",
+ "labels": [],
+ "statements": [
+  {
+   "part": "1. scale",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodDuality.exists_scale",
+    "Lorentz.OsgoodDuality.integral_div_le_log"
+   ],
+   "note": "δ is C¹ and positive on ℝ; on [0,T]: δ ≤ r and Kω(δ) ≤ δ' ≤ Kω(δ) + r. The form « ≥ » of the dispatch was chosen, so the integral of ω(δ)/δ is ≤ log(δt/δs)/K, not equal."
+  },
+  {
+   "part": "2. mollification in time",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodDuality.movingMean",
+    "Lorentz.OsgoodDuality.contDiff_movingMean",
+    "Lorentz.OsgoodDuality.hasDerivAt_movingMean",
+    "Lorentz.OsgoodDuality.norm_movingMean_sub_le_modulus",
+    "Lorentz.OsgoodDuality.norm_deriv_movingMean_le",
+    "Lorentz.OsgoodDuality.apply_movingMean_le",
+    "Lorentz.OsgoodDuality.apply_movingMean_eq",
+    "Lorentz.OsgoodDuality.clampTime",
+    "Lorentz.OsgoodDuality.norm_comp_clampTime_sub_le",
+    "Lorentz.OsgoodDuality.continuous_of_modulus"
+   ],
+   "note": "The plain mean on a segment of length δ(t), for a curve in any Banach space: |ã-a| ≤ ω(δ), |ã'| ≤ (1+|δ'|)ω(δ)/δ. No smooth kernel, no doubling of ω. Signs and symmetry are kept."
+  },
+  {
+   "part": "3. Galerkin backward",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodDuality.exists_linearOde",
+    "Lorentz.OsgoodDuality.exists_linearOde_backward",
+    "Lorentz.OsgoodDuality.exists_galerkin",
+    "Lorentz.OsgoodDuality.hasDerivAt_energy",
+    "Lorentz.OsgoodDuality.energy_bound",
+    "Lorentz.OsgoodDuality.energyConst"
+   ],
+   "note": "The constant depends on c, sup|B|, sup|C|, sup|h| and T, and not on the finite dimensional space."
+  },
+  {
+   "part": "4. conclusion",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodDuality.Coefficients",
+    "Lorentz.OsgoodDuality.IsWeakSolution",
+    "Lorentz.OsgoodDuality.IsEnergyLimit",
+    "Lorentz.OsgoodDuality.weak_curve",
+    "Lorentz.OsgoodDuality.integral_scale_le",
+    "Lorentz.OsgoodDuality.integral_dual_eq_zero",
+    "Lorentz.OsgoodDuality.integral_inner_eq_zero",
+    "Lorentz.OsgoodDuality.ae_eq_zero"
+   ],
+   "note": "Stronger than asked: the conclusion is w = 0 a.e. on [0,T], for every T, not only for T small."
+  },
+  {
+   "part": "extra: terms of lower order",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodDuality.LowerOrder",
+    "Lorentz.OsgoodDuality.IsWeakSolutionLower",
+    "Lorentz.OsgoodDuality.exists_timeApprox",
+    "Lorentz.OsgoodDuality.memLp_timeApprox",
+    "Lorentz.OsgoodDuality.integral_inner_eq_zero_lower",
+    "Lorentz.OsgoodDuality.ae_eq_zero_lower"
+   ],
+   "note": "b^i ∂_i w with b of modulus ω in time; k w with k bounded, strongly measurable in time. Not covered: b only bounded; terms ∂_i(b^i w)."
+  },
+  {
+   "part": "instances",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodDuality.coefficients_osc",
+    "Lorentz.OsgoodDuality.isWeakSolution_osc",
+    "Lorentz.OsgoodDuality.osc_eq_zero",
+    "Lorentz.OsgoodDuality.cos_isWeakSolution",
+    "Lorentz.OsgoodDuality.not_isEnergyLimit_cos",
+    "Lorentz.OsgoodDuality.coefficients_operator"
+   ],
+   "note": "H = ℂ, one degree of freedom, coefficient 1 + logModulus|t|: a test of the definitions and not of the strength, as uniqueness holds there for every bounded coefficient. coefficients_operator (from AUDIT-1): the hypotheses on the coefficients for 1 + logModulus|t|·M, M symmetric, 0 ≤ M ≤ 1, infinitely many degrees of freedom; only Coefficients is proved for it."
+  }
+ ],
+ "findings": [
+  "Steps 1, 2', 3' of HAND-0.md are correct; no step fails. They are now proved in Lean in the abstract form.",
+  "HAND-0.md leaves implicit that C₁ in |∂_sG̃| ≤ C₁ω(δ)/δ uses |δ'| ≤ 1, hence the order c, K, then r small depending on K. In Lean K = 32/c, the constant of the derivative is 2, r is such that Kω(r) + r ≤ 1.",
+  "The equality δ' = Kω(δ) and the concavity of ω are not needed. T small is not needed.",
+  "The conditions at t = 0 are divided between two hypotheses: the weak equation (test functions which do not vanish at 0) contains the condition on the time derivative, and the energy limit (approximations which vanish at 0) contains w = 0. Each consumer must supply both; cos shows that the second cannot be dropped.",
+  "No regularity in x is used beyond the modulus in time uniform in x (the norm of a multiplication operator is the essential supremum)."
+ ],
+ "questions": [
+  "« Weak solution » is read on the slices: W t in H = L²(B;ℝ^{1+n}), as a square integrable curve in H, tests c(t)e with c of class C² vanishing outside ]-τ,T[. The consumer must pass from L²(]0,T[×B) to L²(0,T;L²(B)).",
+  "« Limit » is read as: finite sums Σ c_i(t)e_i, c_i of class C¹, c_i(0) = 0, close in L²(0,T;H) together with their gradients. The number of terms is free and no fixed increasing sequence of spaces is asked."
+ ],
+ "extra_decls": [
+  "Lorentz.OsgoodDuality.exists_linearOde",
+  "Lorentz.OsgoodDuality.exists_linearOde_backward",
+  "Lorentz.OsgoodDuality.exists_linearSystem_backward",
+  "Lorentz.OsgoodDuality.ae_tendsto_rightMean",
+  "Lorentz.OsgoodDuality.exists_operatorMean",
+  "Lorentz.OsgoodDuality.exists_chart"
+ ],
+ "kb_proposals": [
+  "mathlib has no global existence for linear differential equations; OsgoodDuality.LinearOde has it in finite dimension (truncation on a cube and Grönwall).",
+  "∫ t, f t + ∫ t, g t parses as one integral: write (∫ t, f t) + ∫ t, g t.",
+  "LocallyIntegrable.ae_hasDerivAt_integral is for real functions only; for vector values use the Vitali family (ae_tendsto_rightMean)."
+ ],
+ "notes": "HAND.md has the proof, with section 5 for the terms of lower order. The modulus is exactly ω: a consumer with Cω(Ls)+Cs must take this function as the modulus and prove Osgood's condition for it (ATTACK.md section 0 has the lemma). The novelty of the result is not claimed by this report.",
+ "fix_round": "After AUDIT-1 (minor): checklist, SCOPE and provenance in the root, provenance in each file; the docstrings of Statement, Main, Pairing and Examples corrected; coefficients_operator added; HAND.md and ATTACK.md reworded. No existing name or type changed."
+}

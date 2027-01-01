@@ -121,3 +121,6 @@ import Lorentz.WavesSlowest
 import Lorentz.MaxwellGauge
 import Lorentz.RoughWaves
 import Lorentz.QuasilinearCones
+import Lorentz.OsgoodDuality
+import Lorentz.OsgoodClassical
+import Lorentz.OsgoodWavesN

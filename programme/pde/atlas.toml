@@ -142,9 +142,11 @@ id = "R14"
 statement = '''For a continuous metric independent of t, with d_t time-like, the light cones dominate the wave equation in H^1, without a modulus of continuity.'''
 argument = '''
 Mollify u in t: u_ε is a solution, 0 for φ < φ(p) − Kε, and smooth in t with values in H¹ in x. For such a solution the current of energy of the Killing field ∂_t is integrable, has divergence 0, and is in the light cone. Test this against χ(φ + |y−p|² − φ(p)), χ decreasing and 0 for large values: the energy is 0, so du_ε = 0 near p, in a neighbourhood which does not depend on ε. So u is constant near p, and it is 0. Lower order terms are not treated.
+It is also the case C = 0 of R17.
 '''
-checked_by = '''second reader'''
-lean = "no"
+checked_by = "lean"
+checked_note = "Lean: as a case of R17, on a vector space, modulo null sets. The second reader only: the proof above."
+lean = '''Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_invariant'''
 [[result]]
 id = "R15"
 statement = "Transport by a continuous divergence-free velocity of class C^{0,b}, solutions of class C^{0,a}: the half-line dominates if 2a + b > 1."
@@ -157,6 +159,35 @@ For a > 0, a solution bounded in time with values in C^{0,a} is continuous in (t
 checked_by = "lean"
 checked_note = "Lean: f and u continuous in (t,x), with Hoelder bounds locally uniform in (t,x). The second reader only: the remark on w bounded and f in W^{1,1}. By hand, in an audit: the continuity in t."
 lean = '''Causal.HolderTransport.dominatesEquation_weakTransport_of_divFree; with a term cu and div f = g, c and g measurable and locally bounded: Causal.HolderTransport.dominatesEquation_weakTransport. The equation: Causal.HolderTransport.weakTransport, Causal.HolderTransport.weakTransport_zero_isSolution_iff. The equation of w^2: Causal.HolderTransport.IsWeakTransport.exists_sq. The example: Causal.HolderTransport.dominates_sol, Causal.HolderTransport.sol_notMem_invariants.'''
+[[result]]
+id = "R16"
+statement = '''Under Osgood's condition on the modulus of continuity, in all the variables, of the real principal coefficients, the closed light cones dominate a^{ij} d_i d_j u + b^i d_i u + c u = f among the solutions of class C^2, in every dimension, with b and c only locally bounded.'''
+argument = '''
+Let w, of class C^2 near p, satisfy |a^{ij} d_i d_j w| <= B(|w| + |dw|), and w = 0 where φ < φ(p), dφ_p time-like. Let s = φ − φ(p) + |x−p|^2, and u = χw with a cut-off χ: s >= 0 on supp u, and the inequality holds for u where s < σ, σ > 0.
+Scale: δ' = Kω(δ) + ε, δ(0) small; by Osgood's lemma δ -> 0 uniformly on bounded intervals as ε -> 0, for K fixed. Let ã(x) be the mean value of a at the scale δ(s(x)) around x: |ã − a| <= Cω(δ) and |dã| <= C'ω(δ)/δ, where C' does not depend on K, since δ' <= 1.
+Current: J = e^{−Λs} δ(s)^{−1} A(U,U), U = (du,u), A the energy form of ã with the multiplier X = a(p)dφ_p, ds(A(U,U)) >= c|U|^2. Where s < σ,
+div J <= e^{−Λs} δ^{−1} ( −(Kω(δ)/δ + Λ)c|U|^2 + C'ω(δ)/δ |U|^2 + C_1|U|^2 + C_2 ω(δ)|U||d^2 u| ).
+With Kc >= C' + 1 and Λc >= C_1 + 1 this is at most −e^{−Λs}δ^{−1}|U|^2 + C_3 e^{−Λs} ω(δ)|d^2 u|^2. Where s >= σ it is at most E e^{−Λσ}/δ(σ). The integral of div J is 0. Multiply by δ(σ)e^{Λσ}, let ε -> 0, then Λ -> infinity: U = 0 where s < σ. Then R1.
+No inequality of Gronwall, no trace on slices, no coordinates.
+'''
+checked_by = "lean"
+checked_note = "Lean: everything for u of class C^2. By hand, in an audit: the last estimate needs only d^2 u in L^2, so the argument gives the same for u in H^2_loc."
+lean = '''Lorentz.OsgoodClassical.linear_dominatesEquation; semilinear: Lorentz.OsgoodClassical.metricWave_dominates; quasilinear: Lorentz.OsgoodClassical.dominates, Lorentz.OsgoodClassical.dominates_of_coefficients. The local estimate: Lorentz.OsgoodClassical.eventuallyEq_zero_of_norm_contract_le; in coordinates: Lorentz.OsgoodClassical.eventually_eq_zero_of_coordinates. One neighbourhood for all the solutions, complex coefficients b and c: Lorentz.OsgoodClassical.exists_nhds_forall_eq_zero_of_coordinates. Data on the hypersurface: Lorentz.OsgoodClassical.eventuallyEq_zero_of_data, Lorentz.OsgoodClassical.eventually_eq_zero_of_halfSpace. Instances which are not locally Lipschitz: Lorentz.OsgoodClassical.logMetric_dominates, Lorentz.OsgoodClassical.exists_nhds_forall_eq_zero_logWave.'''
+
+[[result]]
+id = "R17"
+statement = '''If near each point a continuous Lorentzian metric has, along one constant time-like direction of a C^1 chart, a modulus of continuity C.omega with int_0 ds/omega = infinity, the closed light cones dominate d_i(sqrt|g| g^{ij} d_j u) = 0 among the functions of H^1_loc modulo null sets, in every dimension; it is the hypothesis of R5 (1).'''
+argument = '''
+By R1, read modulo null sets, let u = 0 a.e. where φ < φ(p), l = dφ_p > 0 on the light cone, l(T) = 1.
+Coordinates: y = p + (t − η|x|^2)T + Lx, L onto the kernel of l. The lines x = const are lines of T run with speed 1 and the differential does not depend on t, so the coefficients G of sqrt|g| g^{-1} have the modulus Cω in t, with no more term. With η = c/X, c small and then X small, on the box |t|, |x| <= X: G^{00} <= −c_0, (G^{ab}) >= c_0, and u = 0 for t <= −X/2, and for |x| >= X/2 and t <= cX/16. Only the differentiability of φ at p is used. After a translation of the time and a cut-off: w in H^1, compact support in x, 0 near t = 0, and int G(dw,dψ) = 0 for the tests ψ with support in t <= T.
+Scale: δ' = Kω(δ) + ε, δ(0) = ε; δ -> 0 uniformly on [0,T] as ε -> 0, by Osgood's lemma. G_δ = the mean of G in the time on [t − δ/2, t + δ/2]: |G − G_δ| <= Cω(δ), |d_t G_δ| <= 2Cω(δ)/δ.
+Dual problem: for h with h = 0 for t >= T, solve d_i(G_δ^{ij} d_j ψ) = h, ψ = 0 for t >= T, in a space of finite dimension of functions of x (Galerkin). The energy E of ψ satisfies E' >= −(δ'/2δ)E − E − C|h|^2 if K is large, so |dψ(t)|^2 <= C(δ(T)/δ(t))^{1/2}, with C independent of the space and of ε.
+Pairing: with v = a finite sum of k_i(t)e_i(x) near w in H^1, int hw = int h(w − v) + int G_δ(dψ, dw − dv) + int (G − G_δ)(dw, dψ). The first two are small for ε fixed. The third is at most |dw| (int ω(δ)^2|dψ|^2)^{1/2}, and int ω(δ)^2|dψ|^2 <= C δ(T)ω(δ(T)), since ω(δ) <= δ'/K. Let ε -> 0: int hw = 0. So w = 0 for t <= T.
+No density is used: A^{ij} continuous, symmetric, of Lorentzian type, is enough for the local uniqueness.
+'''
+checked_by = "lean"
+checked_note = "Lean: everything for u in H^1_loc modulo null sets, with the past and the future. The metric is continuous in all the directions. Not in Lean: terms of lower order for metrics, and coefficients only measurable across T. Not found in the literature read (lean-lorentz/campaign/T-lor-osgood-duality/LITERATURE.md): this is no claim that it is new."
+lean = '''Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_osgood; the continuous functions of H^1_loc: Lorentz.OsgoodWavesN.coneCausality_dominates_of_osgood; with push-up: Lorentz.OsgoodWavesN.osgood_pushUp_and_dominates. The equation: Lorentz.OsgoodWavesN.waveEquation, in every C^1 chart Lorentz.OsgoodWavesN.waveNear_of_maximalAtlas; for g C^1 and u C^2 Lorentz.OsgoodWavesN.waveNear_iff_waveDiv. The local uniqueness: Lorentz.OsgoodWavesN.WaveNear.eventually_eq_zero, Lorentz.OsgoodWavesN.exists_ae_eq_zero_of_isWeakOn. R1 modulo null sets, one half: Lorentz.OsgoodWavesN.UniqueAcrossAE.dominatesAE. The estimate: Lorentz.OsgoodDuality.ae_eq_zero, with lower order terms Lorentz.OsgoodDuality.ae_eq_zero_lower. Instances: Lorentz.OsgoodWavesN.cuspTime_dominatesAE. In dimension 1+1, below the condition: Lorentz.OsgoodWavesN.osgood_contrast.'''
 
 [[pde]]
 id = "wave-constant"
@@ -408,18 +439,18 @@ id = "wave-low-regularity"
 name = "Waves with coefficients of low regularity"
 equation = '''\partial_j(a_{jk}\partial_k u) + lower order = 0, strictly hyperbolic, a_{jk} with modulus of continuity \omega'''
 solutions = '''u in H^1 or W^{1,1}; in [CM]: u in H^s with s > 1 - a, principal coefficients log-Lipschitz, b_j and c_j of class C^a, 1/2 < a < 1, d bounded'''
-dominated_by = '''The closed light cones: if omega(s) = s log(1/s), in every dimension [CM]; if n = 1 and Osgood's condition holds, for the wave equation of a metric (R13); if n = 1, for the wave equation of every continuous metric, among the locally Lipschitz solutions (R13); if the metric is continuous and independent of t, d_t time-like (R14).'''
+dominated_by = '''The closed light cones: if omega(s) = s log(1/s), in every dimension [CM]; if n = 1 and Osgood's condition holds, for the wave equation of a metric (R13); if n = 1, for the wave equation of every continuous metric, among the locally Lipschitz solutions (R13); if the metric is continuous and independent of t, d_t time-like (R14); in every dimension under Osgood's condition, for the operator not in divergence form, a^{jk} d_j d_k u + bounded lower order terms, among the solutions of class C^2 (R16); in every dimension, for the wave equation of a metric in divergence form, in H^1, if Osgood's condition holds along one time-like direction (R17).'''
 not_dominated_by = '''For each concave omega which fails Osgood's condition there is a metric of modulus omega and a solution in W^{1,1} for which no t-increasing causality dominates; in H^1 if omega^{-2} is integrable at 0.'''
 slowest = '''contains the light cones when the coefficients are smooth (R4); not studied below'''
 directions = "past and future"
 proof = "cited"
 argument = '''[CM, Theorem 1.4 and Remark 1.6]: if u is 0 on one side of a space-like hypersurface, it is 0 near it; so R1 applies in the class of this theorem.
 Elementary counterexample: f(x) = sgn(x) min(omega(|x|),1), Phi(r) = int_0^r ds/min(omega,1) < infinity, h(s) = exp(-1/s) for s > 0 and 0 for s <= 0, u = h(t - Phi(|x|)). Then u_t + f u_x = 0, so u solves the wave equation of each metric with the null directions (1,f), (1,f-2). u = 0 for t <= 0 and not after. u is in W^{1,1}_loc since 1/omega is integrable at 0. For n > 1, add flat variables.
-With other lower order terms or classes: Colombini and Del Santo, quoted in [DSP1, Remark 3] (not opened). Whether Osgood's condition is sufficient is called « an open problem » in the same Remark 3.
+With other lower order terms or classes: Colombini and Del Santo, quoted in [DSP1, Remark 3] (not opened). Whether Osgood's condition is sufficient is called « an open problem » in the same Remark 3, which names no class of solutions. It is sufficient for the solutions of class C^2 and the form of R16, and for the wave equation of a metric in H^1 (R17). Whether R16 and R17 are known was not settled: see « On the novelty » in R16 and « On the literature » in R17.
 The cones themselves behave well exactly under Osgood's condition: R5.'''
 checked_by = '''second reader'''
-lean = '''the cones: R5, Lorentz.osgood_tfae. For n = 1 and the wave equation of a metric: the elementary counterexample, Lorentz.RoughWaves.exists_wave_not_dominated; the locally Lipschitz solutions, Lorentz.RoughWaves.coneCausality_dominates_lipschitz. under Osgood's condition, all the continuous solutions in W^{1,1}, Lorentz.RoughWaves.coneCausality_dominates_of_osgood, and the equivalence Lorentz.RoughWaves.osgood_iff_dominates. Not in Lean: the flat variables, and for n > 1 every positive result for solutions which are not of class C^2'''
-lesson = '''The causal side has a sharp threshold, Osgood (R5). In dimension 1+1 the wave equation of a metric has the same one, in W^{1,1} (R13, in Lean). For n >= 2 this is question Q1.'''
+lean = '''the cones: R5, Lorentz.osgood_tfae. For n = 1 and the wave equation of a metric: the elementary counterexample, Lorentz.RoughWaves.exists_wave_not_dominated; the locally Lipschitz solutions, Lorentz.RoughWaves.coneCausality_dominates_lipschitz. under Osgood's condition, all the continuous solutions in W^{1,1}, Lorentz.RoughWaves.coneCausality_dominates_of_osgood, and the equivalence Lorentz.RoughWaves.osgood_iff_dominates. For every n: R16 for the solutions of class C^2, and R17 for those in H^1, Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_osgood. Not in Lean: the flat variables'''
+lesson = '''The causal side has a sharp threshold, Osgood (R5). In dimension 1+1 the wave equation of a metric has the same one, in W^{1,1} (R13, in Lean). For n >= 2, Osgood's condition is sufficient among the solutions of class C^2 (R16, in Lean) and, for the wave equation of a metric, among those in H^1 (R17, in Lean). What is left is in Q1.'''
 
 [[pde]]
 id = "null-transport-bubble"

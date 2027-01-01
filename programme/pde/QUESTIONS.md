@@ -1,6 +1,6 @@
 # Uniqueness questions seen by causality
 
-Vocabulary of `15-determination.tex` and `16-dominating.tex`. Keys [XX]: `SOURCES.md`; a star means « not opened ». Examples, and the full proofs of R3 to R6 and R11 to R15 (field `argument` of each `[[result]]`): `atlas.toml`. « checked_by » says who has checked the mathematics: the author of this file, a second reader, or Lean. Lean names are in the strict libraries.
+Vocabulary of `15-determination.tex` and `16-dominating.tex`. Keys [XX]: `SOURCES.md`; a star means « not opened ». Examples, and the full proofs of R3 to R6 and R11 to R17 (field `argument` of each `[[result]]`): `atlas.toml`. « checked_by » says who has checked the mathematics: the author of this file, a second reader, or Lean. Lean names are in the strict libraries.
 
 Domination by a cone field is a statement on *covectors*: which hypersurfaces can stop a solution (R1). So each question of uniqueness has two halves: *order and convexity* (which cones, which domains) and *analysis* (which covectors are bad, for a given class of solutions).
 
@@ -101,7 +101,8 @@ What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) n
 *g continuous, independent of t, with ∂_t time-like. The light cones dominate □_g u = 0 for u ∈ H¹ (weak solutions).*
 
 *Idea*: mollify in t, and use the current of energy of ∂_t. Lower order terms are not treated.
-**checked_by: second reader.**
+It is also the case C = 0 of R17, by another proof.
+**checked_by: lean**, on a vector space: `Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_invariant`; the proof by mollification: second reader.
 
 ### R15. Transport: 2a + b > 1
 *f continuous, div f = 0, f bounded in time with values in C^{0,b}, u bounded in time with values in C^{0,a}, ∂_t u + div(fu) = 0. If 2a + b > 1, the half-line (1,f) dominates.*
@@ -109,6 +110,29 @@ What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) n
 *Idea*: the commutator of Constantin, E and Titi gives the conservation of w²; so uniqueness across the hypersurfaces of (1,f), and R1. The flow is not used, and w may not be constant along the curves of f. For w bounded, renormalisation gives the same if f is continuous and W^{1,1} in x. The threshold is that of Obukhov and Corrsin [CCS].
 *Constancy does fail*, with a = b = 1/2 and div f = 0: an explicit f on ℝ × ℝ², homogeneous of degree 1/2, and u = t − x₁|x|^(−1/2); the curve x = 0 is one of f, and u(t,0) = t.
 **checked_by: lean**, for f and u continuous in (t,x): `Causal.HolderTransport.dominatesEquation_weakTransport_of_divFree`; the example: `Causal.HolderTransport.sol_notMem_invariants`. The case of W^{1,1}: second reader.
+
+### R16. Under Osgood's condition the light cones dominate, among the solutions of class C², in every dimension
+*a^{ij} real, symmetric, of Lorentzian type, of modulus Cω in all the variables near each point, ∫₀ ds/ω = ∞; Pu = a^{ij}∂_i∂_j u + b^i∂_i u + cu, b and c only locally bounded, real or complex. The closed light cones dominate Pu = f among the solutions of class C².*
+
+The operator is not in divergence form. No ω has to be concave, and b, c need not be measurable. Quasilinear: a(x,u,du) with such a modulus in x, and Lipschitz in (u,du).
+
+*Idea*: mollify a at the scale δ(s), s = φ − φ(p) + |x−p|², where δ' = Kω(δ) + ε. By Osgood's condition δ → 0 with ε, K fixed. Take the current of energy with the weight e^{−Λs}/δ(s). The derivative of 1/δ absorbs ∂ã = O(ω(δ)/δ) if K is large, and the error (a−ã)∂²u contributes only O(ω(δ)), since ∂²u is bounded. Then ε → 0, and Λ → ∞.
+Necessity in this class: not in Lean, and the counterexample of R13 is not in this class, since it is not Lipschitz. By [DSP1, Remark 3], Colombini and Del Santo have a counterexample when the condition fails; we have not read it.
+One neighbourhood serves for all the solutions. The Cauchy problem on a half space, with u of class C² up to the boundary and everything given on that side, follows: the equation gives ∂_t²u = 0 on the boundary, so the extension by 0 is of class C².
+*On the novelty*: [DSP1, Remark 3] calls the question open in 2004, and names no class of solutions. The abstract of Colombini and Del Santo (2002), which it cites there, defines uniqueness with solutions of class C² and bounded complex coefficients; for a real principal part of this modulus, not in divergence form, R16 gives that uniqueness. We found no earlier proof, but we searched titles and abstracts only, and did not open their paper, nor the full text of Colombini-Lerner (1995), nor Del Santo-Jäh (2013). The proof is short, and it may be known: a specialist has to be asked before it is called new.
+**checked_by: lean**: `Lorentz.OsgoodClassical.linear_dominatesEquation`, `Lorentz.OsgoodClassical.dominates_of_coefficients`, `Lorentz.OsgoodClassical.exists_nhds_forall_eq_zero_of_coordinates`, `Lorentz.OsgoodClassical.eventually_eq_zero_of_halfSpace`.
+
+### R17. Under Osgood's condition the light cones dominate the wave equation in H¹, in every dimension
+*g a continuous Lorentzian metric with a time orientation on a manifold. Near each point, in a chart of class C¹, |g_{y+rT} − g_y| ≤ C ω(|r|) for one constant time-like vector T, with ∫₀ ds/ω = ∞, ω nondecreasing. The closed light cones dominate ∂_i(√|g| g^{ij} ∂_j u) = 0 among the functions u of H¹_loc, modulo null sets.*
+
+The hypothesis is that of R5 (1): the same condition on g gives push-up, no bubble, and domination. Nothing is asked across T: R14 is the case C = 0. « Modulo null sets »: « v = u near y » is read « almost everywhere near y ». Among the continuous functions of H¹_loc the domination is the usual one.
+
+*Idea*: coordinates (t,x) whose lines x = const are lines of T, so that the coefficients keep the modulus ω in t. Replace them by their mean in t at the scale δ(t), δ' = Kω(δ) + ε. Solve the dual problem backward, in spaces of finite dimension in x, for these coefficients: the energy of ψ is at most C(δ(T)/δ(t))^{1/2}. The error in the pairing is ∫ω(δ)²|dψ|² ≤ Cδ(T)ω(δ(T)), which tends to 0 with ε. No regularity in x is used, and no localisation in frequency.
+
+The local uniqueness holds for ∂_i(A^{ij}∂_j u) = 0, A continuous, symmetric, of Lorentzian type, with the modulus along T: no density is needed, so n = 1 with det(A) not constant is included.
+*Not treated*: terms of lower order in the theorem on metrics (the estimate has them, `Lorentz.OsgoodDuality.ae_eq_zero_lower`: b of modulus ω in t, c bounded); b only bounded, with u in H¹ only; coefficients only measurable in x. Necessity: R13, and only for ∫₀ ds/ω² < ∞.
+*On the literature*: not found in what was read, which is titles and abstracts for a large part; the list, and what was not read, are in `lean-lorentz/campaign/T-lor-osgood-duality/LITERATURE.md`. A specialist has to be asked before it is called new.
+**checked_by: lean**: `Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_osgood`, `Lorentz.OsgoodWavesN.coneCausality_dominates_of_osgood`, `Lorentz.OsgoodWavesN.osgood_pushUp_and_dominates`; the local uniqueness, `Lorentz.OsgoodWavesN.WaveNear.eventually_eq_zero`, `Lorentz.OsgoodWavesN.exists_ae_eq_zero_of_isWeakOn`; the estimate, `Lorentz.OsgoodDuality.ae_eq_zero`.
 
 ---
 
@@ -119,21 +143,26 @@ What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) n
 ### Q1. Does the wave equation follow its light cones under Osgood's condition, for n ≥ 2?
 *g of modulus ω in all the variables, ∫₀ ds/ω = ∞, u ∈ H¹. Do the light cones dominate □_g u = 0?*
 
+**Answered, as written here: yes**, R17 (H¹, divergence form) and R16 (C², not in divergence form, bounded lower order terms). This says nothing on whether it was known: see the remarks on the literature in R16 and R17. What the table still calls open is the rest.
+
 | case | answer | proof or source |
 |---|---|---|
 | ω(s) = s log(1/s), all n, lower order terms of [CM] | yes | [CM, Theorem 1.4, Remark 1.6], b_j, c_j ∈ C^α, 1/2 < α < 1 |
 | n = 1, wave equation of a metric, Osgood, u continuous in W^{1,1} | yes | R13, Lean: `Lorentz.RoughWaves.coneCausality_dominates_of_osgood` |
 | n = 1, wave equation of a metric, only continuous, u locally Lipschitz | yes, without Osgood | R13, Lean: `Lorentz.RoughWaves.coneCausality_dominates_lipschitz` |
-| n = 1, ∂_j(a_jk ∂_k u) with det(a) not constant | open | does not split into two transports |
-| independent of t, ∂_t time-like, all n | yes, without Osgood | R14 |
+| n = 1, ∂_j(a_jk ∂_k u) with det(a) not constant, Osgood, u ∈ H¹ | yes | R17, the local uniqueness in Lean: `Lorentz.OsgoodWavesN.exists_ae_eq_zero_of_isWeakOn`, then R1; for u only in W^{1,1}: open |
+| independent of t, ∂_t time-like, all n | yes, without Osgood | R14, Lean: `Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_invariant` |
+| all n, Osgood, u of class C², lower order terms only bounded, not in divergence form | yes | R16, Lean: `Lorentz.OsgoodClassical.linear_dominatesEquation` |
 | depending on t only, Hölder | expected yes, without Osgood | duality with the Gevrey theory [CM, p. 2, on Colombini, De Giorgi, Spagnolo]; finite speed for the dual problem to be verified |
-| n ≥ 2, depending on t and rough in x, Osgood | **open** | « an open problem » in [DSP1, Remark 3] (2004) |
+| all n, wave equation of a metric, Osgood along one time-like direction, continuous in x, u ∈ H¹ | yes | R17, Lean: `Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_osgood` |
+| the same with b^i∂_i u, b only bounded, u ∈ H¹ | **open** in our sources | for u ∈ C²: R16. [DSP1, Remark 3] (2004) calls the sufficiency of Osgood's condition « an open problem », and names no class of solutions |
+| u less regular than H¹, Osgood, n ≥ 2 | **open** in our sources | log-Lipschitz: [CM, Theorem 1.4], H^s, s > 1 − α |
 | Osgood fails, all n, class W^{1,1} | no | R13, the counterexample, with flat variables; n = 1 in Lean: `Lorentz.RoughWaves.exists_wave_not_dominated` |
 | Osgood fails, ∫₀ ds/ω² < ∞, all n, H¹ | no | the same; n = 1 in Lean: `Lorentz.RoughWaves.exists_wave_not_dominated_sobolev` |
 
 *Order*: everything else; under Osgood the cones have no bubble (R5). *Analysis*: uniqueness across one space-like hypersurface.
-*First step*: n = 1 with det(a) = −ρ², ρ of modulus ω: two transports coupled by dρ, which is not a function. The proof of R13 is an estimate in L¹ in x; for n ≥ 2 the wave equation has no such estimate, and the choice of a scale which depends on the time has to be tried in the norms of [CM]. Then n = 2 with one rough space variable.
-**checked_by: second reader** for the statement; the rows as in R13, R14.
+*First step*, for what remains: b bounded and u ∈ H¹. The dual operator contains ∂_i(b^iψ), which the energy of ψ does not control; R16 avoids duality, but needs ∂²u.
+**checked_by: second reader** for the statement; the rows as in R13, R14, R16, R17.
 
 ### Q2. Is there a sideways causality for analytic semilinear waves?
 *F analytic, n ≥ 2, □u = F(u), smooth solutions. Do the sideways cones dominate?*
@@ -203,7 +232,7 @@ For two transports, n = 1, there is none: the function of Riemann Σ (αβξη)^
 - **Do the sideways cones resist real potentials?** Called « a challenging open problem » in [LRR, p. 6], and an « open question » in [Ler]. A preprint gives a negative answer; its proof has not been checked by us: [LQZ, v1, Theorem 2.2], and [LQZ, v3, Proposition 4.1] in each Gevrey class s > 1. If it is right, analyticity in t is what matters, not reality. For potentials independent of t the answer is yes, by [LRR, Theorem 1.14].
 - **Does causality explain the envelope of an open set?** Yes, for the envelope of Strohmaier: R11. It contains the « timelike envelope » of [SW], which is made of homotopies only, in one step. The holes and the « doldrums » of [LRR] do no harm, since R11 describes both sides by the same local moves.
 - **Does a ball distinguish coupled and uncoupled waves?** No: for a convex S the domain of the hull is the intersection of the domains. The right question is on the influence of a point: R12.
-- **First steps under Osgood**: n = 1 is R13, now in Lean with its converse (`Lorentz.RoughWaves.osgood_iff_dominates`); coefficients independent of t, R14.
+- **First steps under Osgood**: n = 1 is R13, now in Lean with its converse (`Lorentz.RoughWaves.osgood_iff_dominates`); coefficients independent of t, R14; all n, for the solutions of class C², R16, and in H¹, R17.
 - **Transport for 1 − b < 2a**: R15 (Lean: `Causal.HolderTransport.dominatesEquation_weakTransport`).
 - **Is the dual of the hyperbolicity cone the slowest causality?** Yes: R3.
 - **Do the cones of a smooth solution of Burgers' equation control its entropy competitors?** No: u = 0 and a shock. Without a common bound on the values, no cone field with dt > 0 determines u = 0 by the past (Lean: `Causal.PdeNegative.not_determinedByPastAE_entropy_of_cone`). At a constant c, for states in [a,b], the smallest cone is given by the speeds [(a+c)/2, (b+c)/2].

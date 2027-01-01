@@ -1,0 +1,119 @@
+{
+ "target": "T-lor-osgood-duality",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "statements": [
+  {
+   "name": "ae_eq_zero",
+   "faithful": true,
+   "notes": "Elaborated. H real Hilbert space; V real vector space, no topology; J, D : V -> H linear, J injective. omega a modulus (continuous, nondecreasing on [0,inf[, 0 at 0, positive after), 1/omega not integrable on ]0,1]; T >= 0, c > 0, tau > 0. G : R -> L(H), on [0,T]: |G(t)-G(s)| <= omega(|t-s|) in operator norm, G(t) symmetric, <G Je,Je> <= -c|Je|^2, <G De,De> >= c|De|^2. w, W in L^2(0,T;H). (weak) int_0^T <G W, k' Je + k De> dt = 0 for each e in V and k in C^2(R), k = 0 for t <= -tau and for t >= T. (limit) for each eps, finite sums v = sum k_i e_i, k_i in C^1, k_i(0) = 0, with |w - Jv|^2 and |W - (Jv' + Dv)|^2 of integral <= eps on [0,T]. Conclusion: w = 0 for a.e. t in ]0,T]. T is arbitrary. The constant C of a modulus C omega is absorbed by omega."
+  },
+  {
+   "name": "ae_eq_zero_lower",
+   "faithful": true,
+   "notes": "In addition B : R -> L(H), |B(t)-B(s)| <= omega(|t-s|) on [0,T]; |C(t)| <= gamma on ]0,T], t -> C(t)x measurable for each x; weak equation with - <W, B(k Je)> - <C w, k Je>. Sign checked: it is the weak form of d_i(G^{ij} d_j w) + b^i d_i w + k w = 0, B(e,.) = (b^0 e, b^a e). Bound of B: follows from the modulus. b only bounded, and d_i(b^i w): disclosed as not covered."
+  },
+  {
+   "name": "integral_inner_eq_zero, integral_inner_eq_zero_lower",
+   "faithful": true,
+   "notes": "int_0^T <h,w> = 0 for each continuous h : R -> H with h = 0 for t >= T. h need not vanish at 0."
+  },
+  {
+   "name": "exists_scale, integral_div_le_log",
+   "faithful": true,
+   "notes": "delta C^1 and positive on R; on [0,T]: delta <= r and K omega(delta) <= delta' <= K omega(delta) + r, for all K, T, r. Uses Lorentz.Osgood.solutions_tendsto with the same IsModulus and Osgood. No concavity, no doubling of omega. This is the only use of Osgood's condition."
+  },
+  {
+   "name": "movingMean and its lemmas",
+   "faithful": true,
+   "notes": "Mean on [t - delta/2, t + delta/2] of the coefficients clamped to [0,T]; |mean - a| <= omega(delta), |mean'| <= (1 + |delta'|) omega(delta)/delta; affine inequalities and symmetry kept. Derivative formula redone by hand."
+  },
+  {
+   "name": "exists_galerkin, energy_bound",
+   "faithful": true,
+   "notes": "energyConst depends on c, beta = sup|B|, gamma, T, sup|h| and not on U; in Main it is fixed before the scale and before the approximation. Identity redone by hand: the mixed terms cancel by symmetry, only A' and B' occur."
+  }
+ ],
+ "dictionary": {
+  "general": "B open in R^n, H = L^2(B; R^{1+n}), V = C_c^inf(B), Je = (e,0), De = (0, grad e). Every hypothesis holds for w in H^1(]-tau,T[ x B), of compact support in x, zero for t < 0, weak solution, G bounded, measurable in x, symmetric, G^{00} <= -c, G^{ab} >= c, |G(t,x) - G(s,x)| <= omega(|t-s|) for a.e. x.",
+  "operator norm": "The norm of the multiplication by G(t,.) - G(s,.) is the essential supremum in x of the norm of the matrix, <= omega(|t-s|). So continuity in norm holds because the modulus is uniform in x. For a local hypothesis: on a compact neighbourhood. With only pointwise continuity in t it would fail; it is not claimed.",
+  "signs": "G^{00} <= -c is « dt time-like », G^{ab} >= c is « d_t time-like ». Asked on Je and De only, less than pointwise.",
+  "gradient": "W(t) = (d_t w, grad w)(t,.) is in L^2(0,T;H) by Fubini, strongly measurable since H is separable. Nothing ties W to w but the limit condition.",
+  "weak equation": "k(t)e(x) with k in C^2, zero for t <= -tau and t >= T, is in H^1_0(]-tau,T[ x B): a limit of test functions. Since W = 0 for t < 0 the integral begins at 0.",
+  "limit": "w(t - a, x) is zero for t < a and defined up to T + a, in H^1; mollify in (t,x) at a scale < a and smaller than the distance of the support to the boundary, cut off, approximate in C^1 by finite sums k_i(t)e_i(x) with k_i(0) = 0. So the condition holds and is a consequence of w in H^1, w = 0 for t < 0, compact support in x. It does not use the equation."
+ },
+ "emptiness": {
+  "no hypothesis contains the conclusion": "The limit condition alone holds for every function of H^1 that is zero for t < 0, with compact support in x: an infinite dimensional space. The weak equation alone holds for cos t (Lean) and, on the circle with a = 1, for cos(kt) sin(kx), every k.",
+  "instance with infinitely many degrees of freedom": "Circle, H = L^2(S^1; R^2), V = C^inf(S^1), Je = (e,0), De = (0,e'), G = diag(-1, a), a(t,x) = 1 + m(x) lambda(|t|), 0 <= m <= 1 not constant, lambda = logModulus: the modes are coupled and a is not Lipschitz in t at 0. Coefficients proved by a probe of this audit, compiled, standard axioms, text in the field probe: for every real Hilbert space H0, any linear J0, D0 : V -> H0 and any symmetric M with 0 <= M, |M| <= 1. A weak solution in H^1 of d_t^2 w = d_x(a d_x w), zero for t < 0, satisfies the other hypotheses by the dictionary; that it vanishes is the theorem. There a is Osgood and not Lipschitz, so the classical energy estimate does not apply.",
+  "without the limit condition": "False: cos_isWeakSolution, not_isEnergyLimit_cos.",
+  "without the condition on the time derivative": "False: u = sin t is an energy limit, and is a weak solution if the functions k are asked to vanish at 0. Since k(0) is free, sin is excluded.",
+  "without Osgood": "False, by hand, from the example of Lorentz.RoughWaves. omega concave, int_0 ds/omega^2 < inf (s^a, a < 1/2), f(x) = sgn(x) omega(|x|), null directions (1,f), (1,f-2), u = h(t - Phi(|x|)), Phi' = 1/omega, h smooth, h = 0 on ]-inf,0]. u is in H^1, du is proportional to one null form, so *du = du up to sign and the equation holds weakly. With x = y - t the field d_t is time-like, G depends on y - t with the modulus C omega, the support in y for t <= T is compact, T small. All the hypotheses hold but Osgood's, and u is not 0. For moduli with int ds/omega < inf and int ds/omega^2 = inf this gives nothing, and no file claims it."
+ },
+ "constants": "Order in Main: E (independent of the space), l, r0, then r and delta, then S0, a0, M which depend on delta, then epsilon, the approximation and its space, then psi. The bound eta is reached with the scale fixed before the space: right order. K = 32/c; r such that K omega(r) + r <= 1. T arbitrary: f is solved on [0,T+1] and shifted.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard (179 constants of the twelve modules, all checked)",
+  "warningAsError": "the twelve files pass with -DwarningAsError=true, no output"
+ },
+ "scope": "git status: besides the files of this target and of the two other closers, only programme/roadmap.toml, of the loop. No label marked. The only file of this audit is AUDIT-1.json; the probe was deleted.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/OsgoodDuality.lean:13-30",
+   "what": "The docstring contract (lean-causal kb 0006) is not met: no « Hypothesis checklist », no « SCOPE (disclosed) », no provenance, in any of the twelve files. The limits are in REPORT.json only.",
+   "fix": "Add them to the root. SCOPE: abstract form, the passage from L^2(]0,T[ x B) to curves is the consumer's; the condition is sufficient, its necessity is not claimed (in finite dimension it is not needed); b only bounded and d_i(b^i w) not covered; the instances of Examples have one degree of freedom; the definitions IsWeakSolution and IsEnergyLimit use the Bochner integral and mean something with w, W in L^2, which the theorems assume; the modulus is exactly omega."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/OsgoodDuality/Statement.lean:22-24 and Main.lean:10",
+   "what": "« that is, the equation with zero data at t = 0 » is not true of IsWeakSolution alone: cos satisfies it with w(0) = 1 (cos_isWeakSolution, same library). For a given W on ]0,T] it contains the equation on ]0,T[ and the condition on the time derivative at 0.",
+   "fix": "Say: « the equation on ]0,T[ and the vanishing of the conormal derivative at t = 0; the condition w = 0 at t = 0 is in IsEnergyLimit ». In Main: « a weak solution in the sense of IsWeakSolution which is an energy limit »."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/OsgoodDuality/Pairing.lean:13",
+   "what": "The docstring names `pairing_bound`, which does not exist. The theorem is `pointwise_bound`, and it is a bound at one time, not an identity of integrals.",
+   "fix": "`pointwise_bound`: at one time, the bound of the comparison."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/OsgoodDuality/Examples.lean",
+   "what": "The only instances have one degree of freedom, where uniqueness holds for every bounded coefficient, so they do not test the strength. The docstring does not say so.",
+   "fix": "Say it, and add the instance of the field probe (it compiles; adapt the names), which allows D unbounded and coupled modes."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-lor-osgood-duality/ATTACK.md:5-7, 103",
+   "what": "« Theorem B below, new here », « So the problem of Remark 3 is answered », « Theorem B, which is what answers Remark 3 »: claims of novelty and of an answer, which the dispatch excludes from every file. Section 7 says that the literature was not read in full. No Lean file and not the REPORT has such a claim.",
+   "fix": "« proved below; whether it is known was not checked »; « it has the hypotheses of Remark 3 in the class of [6] »."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-lor-osgood-duality/HAND.md, last line",
+   "what": "Cites /tmp/ett-dominating/osgood/ATTACK.md, a temporary path.",
+   "fix": "Cite ATTACK.md of this directory."
+  }
+ ],
+ "duplicates": "No full name clash in Lorentz/, in the scaffold or in the pinned Causal. Same short names in other namespaces: LowerOrder and lowerOrder_zero (SymmetricHyperbolic, Dominating/Wave.lean), continuous_of_modulus (RoughWaves/OsgoodTransport.lean, real functions with a constant C), exists_scale (OsgoodWavesN/Mollify.lean). Do not open these namespaces together. Linear equations: nothing global in mathlib v4.31.0 nor in Causal/Ode.",
+ "graduation": {
+  "moves": [
+   "scaffold/LorentzScaffold/OsgoodDuality.lean -> Lorentz/OsgoodDuality.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/Statement.lean -> Lorentz/OsgoodDuality/Statement.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/Scale.lean -> Lorentz/OsgoodDuality/Scale.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/MollifyTime.lean -> Lorentz/OsgoodDuality/MollifyTime.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/LinearOde.lean -> Lorentz/OsgoodDuality/LinearOde.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/Galerkin.lean -> Lorentz/OsgoodDuality/Galerkin.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/Energy.lean -> Lorentz/OsgoodDuality/Energy.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/Reduction.lean -> Lorentz/OsgoodDuality/Reduction.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/Pairing.lean -> Lorentz/OsgoodDuality/Pairing.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/TimeApprox.lean -> Lorentz/OsgoodDuality/TimeApprox.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/Main.lean -> Lorentz/OsgoodDuality/Main.lean",
+   "scaffold/LorentzScaffold/OsgoodDuality/Examples.lean -> Lorentz/OsgoodDuality/Examples.lean"
+  ],
+  "imports": "LorentzScaffold.OsgoodDuality -> Lorentz.OsgoodDuality in the twelve files; `import Lorentz.OsgoodDuality` in Lorentz.lean. The scaffold files OsgoodWavesN/Slab.lean (Statement) and OsgoodClassical/Energy.lean (Scale) import the old paths: change them in the same commit, when their closers are at rest.",
+  "readme_row": "| `Lorentz.OsgoodDuality.*` | pure analysis, no metric (T-lor-osgood-duality): uniqueness for `∂_i(G^{ij} ∂_j w) = 0` in an abstract form, in a Hilbert space, when `G` has in time a modulus `ω` with `∫₀ ds/ω = ∞`, uniform in `x`; no regularity in `x`. A weak solution of finite energy, zero at the time `0` with its time derivative, is `0` on `[0, T]`, every `T` (`ae_eq_zero`); with `b^i ∂_i w`, `b` of modulus `ω` in time, and `k w`, `k` bounded (`ae_eq_zero_lower`). By duality with solutions in finite dimension, for the coefficients replaced by their mean in time at a scale `δ` with `δ' ≥ K ω(δ)` (`exists_scale`, `movingMean`, `exists_galerkin`, `energy_bound`); global solutions of linear differential equations (`exists_linearOde`). Not here: the passage from functions of `(t, x)` to curves in `L²`; `b` only bounded; the necessity of the condition |"
+ },
+ "probe": "noncomputable section\nvariable {𝒱 H₀ : Type*} [AddCommGroup 𝒱] [Module ℝ 𝒱] [NormedAddCommGroup H₀] [InnerProductSpace ℝ H₀] [CompleteSpace H₀]\n\nabbrev HH (H₀ : Type*) := WithLp 2 (H₀ × H₀)\ndef P1 : HH H₀ →L[ℝ] H₀ := ContinuousLinearMap.fst ℝ H₀ H₀ ∘L (WithLp.prodContinuousLinearEquiv 2 ℝ H₀ H₀ : HH H₀ →L[ℝ] H₀ × H₀)\ndef P2 : HH H₀ →L[ℝ] H₀ := ContinuousLinearMap.snd ℝ H₀ H₀ ∘L (WithLp.prodContinuousLinearEquiv 2 ℝ H₀ H₀ : HH H₀ →L[ℝ] H₀ × H₀)\ndef JJ (J₀ : 𝒱 →ₗ[ℝ] H₀) : 𝒱 →ₗ[ℝ] HH H₀ := (WithLp.linearEquiv 2 ℝ (H₀ × H₀)).symm.toLinearMap ∘ₗ LinearMap.inl ℝ H₀ H₀ ∘ₗ J₀\ndef DD (D₀ : 𝒱 →ₗ[ℝ] H₀) : 𝒱 →ₗ[ℝ] HH H₀ := (WithLp.linearEquiv 2 ℝ (H₀ × H₀)).symm.toLinearMap ∘ₗ LinearMap.inr ℝ H₀ H₀ ∘ₗ D₀\ndef diagOp (A B : H₀ →L[ℝ] H₀) : HH H₀ →L[ℝ] HH H₀ :=\n  ((WithLp.prodContinuousLinearEquiv 2 ℝ H₀ H₀).symm : H₀ × H₀ →L[ℝ] HH H₀) ∘L ((A ∘L P1).prod (B ∘L P2))\ntheorem diagOp_inner (A B : H₀ →L[ℝ] H₀) (x y : HH H₀) : ⟪diagOp A B x, y⟫ = ⟪A x.fst, y.fst⟫ + ⟪B x.snd, y.snd⟫ := by\n  rw [WithLp.prod_inner_apply]; rfl\n\n/-- `a(t,x) = 1 + logModulus|t| M`, `M` any bounded positive operator of norm ≤ 1 (multiplication by `m(x)`), `J₀`, `D₀` any linear maps\n(`D₀ = ∂_x` unbounded). -/\ntheorem inst (J₀ D₀ : 𝒱 →ₗ[ℝ] H₀) (M : H₀ →L[ℝ] H₀) (hM : ‖M‖ ≤ 1) (hs : ∀ x y, ⟪M x, y⟫ = ⟪x, M y⟫) (hp : ∀ x, 0 ≤ ⟪M x, x⟫) (T : ℝ) :\n    Coefficients logModulus T 1 (JJ J₀) (DD D₀) (fun t ↦ diagOp (-1) (1 + logModulus |t| • M)) where\n  modulus s _ t _ := by\n    have h1 : ∀ x : HH H₀, (diagOp (-1 : H₀ →L[ℝ] H₀) (1 + logModulus |t| • M) - diagOp (-1 : H₀ →L[ℝ] H₀) (1 + logModulus |s| • M) : HH H₀ →L[ℝ] HH H₀) x =\n        WithLp.toLp 2 (0, (logModulus |t| - logModulus |s|) • M x.snd) := by\n      intro x\n      have : ∀ A B : H₀ →L[ℝ] H₀, diagOp A B x = WithLp.toLp 2 (A x.fst, B x.snd) := fun _ _ ↦ rfl\n      rw [sub_apply, this, this, ← WithLp.toLp_sub, Prod.mk_sub_mk]\n      congr 2\n      · simp\n      · simp [sub_smul]\n    refine (ContinuousLinearMap.opNorm_le_bound _ (abs_nonneg (logModulus |t| - logModulus |s|)) fun x ↦ ?_).trans (isConcaveModulus_logModulus.abs_sub_le t s)\n    rw [h1, WithLp.prod_norm_eq_of_L2]\n    change √(‖(0 : H₀)‖ ^ 2 + ‖(logModulus |t| - logModulus |s|) • M x.snd‖ ^ 2) ≤ _\n    rw [norm_zero, norm_smul, Real.norm_eq_abs]\n    have h2 : ‖M x.snd‖ ≤ ‖x‖ := by\n      refine (M.le_of_opNorm_le hM _).trans ?_\n      rw [one_mul, WithLp.prod_norm_eq_of_L2]\n      exact Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg ‖x.fst‖])\n    rw [zero_pow two_ne_zero, zero_add, Real.sqrt_sq (by positivity)]\n    gcongr\n  symm t _ x y := by\n    rw [diagOp_inner, ← real_inner_comm x (diagOp (-1) (1 + logModulus |t| • M) y), diagOp_inner]\n    simp only [add_apply, smul_apply, inner_add_left, inner_smul_left, neg_apply, ContinuousLinearMap.one_apply, inner_neg_left]\n    rw [hs, real_inner_comm y.fst, real_inner_comm y.snd, real_inner_comm (M y.snd) x.snd]\n  time t _ e := by\n    rw [diagOp_inner]\n    have h : ‖JJ J₀ e‖ ^ 2 = ‖J₀ e‖ ^ 2 := by rw [WithLp.prod_norm_sq_eq_of_L2]; simp [JJ]\n    rw [h]; simp [JJ]\n  space t _ e := by\n    rw [diagOp_inner]\n    have h : ‖DD D₀ e‖ ^ 2 = ‖D₀ e‖ ^ 2 := by rw [WithLp.prod_norm_sq_eq_of_L2]; simp [DD]\n    have h1 := mul_nonneg (isConcaveModulus_logModulus.isModulus.nonneg (abs_nonneg t)) (hp (D₀ e))\n    rw [h]; simp [DD, inner_add_left, inner_smul_left]\n    exact h1\n"
+}

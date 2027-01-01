@@ -1,0 +1,150 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-osgood-classical",
+ "files": [
+  "scaffold/LorentzScaffold/OsgoodClassical.lean",
+  "scaffold/LorentzScaffold/OsgoodClassical/Modulus.lean",
+  "scaffold/LorentzScaffold/OsgoodClassical/Mollify.lean",
+  "scaffold/LorentzScaffold/OsgoodClassical/Energy.lean",
+  "scaffold/LorentzScaffold/OsgoodClassical/Equation.lean",
+  "scaffold/LorentzScaffold/OsgoodClassical/Examples.lean",
+  "scaffold/LorentzScaffold/OsgoodClassical/Uniform.lean",
+  "scaffold/LorentzScaffold/OsgoodClassical/OneSided.lean"
+ ],
+ "depends_on_scaffold": [
+  "scaffold/LorentzScaffold/OsgoodDuality/Scale.lean (OsgoodDuality.exists_scale), of T-lor-osgood-duality: it has no sorry and has to be graduated first or together"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (#print axioms on the main theorems of every file). The files typecheck with -DwarningAsError=true. Imported together with the root Lorentz: no name clash.",
+ "labels": [],
+ "statements": [
+  {
+   "part": "1. analytic form",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodClassical.eventuallyEq_zero_of_norm_contract_le",
+    "Lorentz.OsgoodClassical.eventually_eq_zero_of_coordinates",
+    "Lorentz.OsgoodClassical.eq_zero_of_lt"
+   ],
+   "hypotheses": [
+    {
+     "paper": "R^{1+n}, dt and d_t timelike near p",
+     "here": "weakened",
+     "note": "any real normed space of finite dimension; the signature at p only; the coordinate form is eventually_eq_zero_of_coordinates, for any basis"
+    },
+    {
+     "paper": "modulus C omega in all the variables, omega nondecreasing, Osgood",
+     "here": "carried",
+     "note": "OsgoodAt G p; omega is an IsModulus: continuous, 0 at 0, positive after"
+    },
+    {
+     "paper": "support in {t <= T0} compact in x, u = 0 for t < 0",
+     "here": "weakened",
+     "note": "u = 0 where phi < phi(p) near p, phi of class C1 with d phi_p timelike; no compactness"
+    },
+    {
+     "paper": "u real or with values in Z of finite dimension, of class C2 near p",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "|a^{ij} d_i d_j u| <= B (|u| + |du|)",
+     "here": "carried",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "part": "1 ter. one neighbourhood for all the solutions, and Cauchy data (AUDIT-1)",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodClassical.exists_nhds_forall_eq_zero",
+    "Lorentz.OsgoodClassical.exists_nhds_forall_eq_zero_of_coordinates",
+    "Lorentz.OsgoodClassical.eventually_pos_imp",
+    "Lorentz.OsgoodClassical.eventuallyEq_zero_of_data",
+    "Lorentz.OsgoodClassical.exists_nhds_forall_eq_zero_logWave",
+    "Lorentz.OsgoodClassical.eventually_eq_zero_of_halfSpace"
+   ],
+   "note": "Uniform.lean is the module of the auditor; signature_of_coordinates and osgoodAt_tensorOf were moved to Examples.lean, where they shorten eventually_eq_zero_of_coordinates. OneSided.lean: u of class C2 on a half space up to the boundary, with the coefficients and the inequality given there only. Its neighbourhood may depend on u, and its hypersurface is flat."
+  },
+  {
+   "part": "1 bis. divergence form with a modulus along d_t only",
+   "status": "not-attempted",
+   "note": "The dispatch leaves it to the other closers. The current here uses the derivative of the coefficients in all directions."
+  },
+  {
+   "part": "2. geometric form and domination",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodClassical.uniqueAcross",
+    "Lorentz.OsgoodClassical.dominates",
+    "Lorentz.OsgoodClassical.dominates_of_coefficients",
+    "Lorentz.OsgoodClassical.metricWave_dominates",
+    "Lorentz.OsgoodClassical.linear_dominatesEquation",
+    "Lorentz.OsgoodClassical.eventuallyEq_of_mem_domain"
+   ],
+   "hypotheses": [
+    {
+     "paper": "F locally Lipschitz in (u, du)",
+     "here": "weakened",
+     "note": "LipschitzNear at the jets of the solution, locally uniformly in x; nothing in x"
+    },
+    {
+     "paper": "quasilinear: G(x,u,du) of Osgood modulus in x",
+     "here": "carried",
+     "note": "and Lipschitz in (u, du), locally uniformly in x (LipschitzNear); the modulus along u is omega(r) + r, which keeps Osgood's condition (Osgood.add_id)"
+    },
+    {
+     "paper": "a manifold",
+     "here": "added",
+     "note": "O is an open set of a vector space, as in Lorentz.WaveSystem"
+    }
+   ]
+  },
+  {
+   "part": "3. corollaries",
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodClassical.metricWave_dominates_of_isLocallyLipschitz",
+    "Lorentz.OsgoodClassical.metricWave_dominates_of_logLipschitz",
+    "Lorentz.OsgoodClassical.logMetric_dominates",
+    "Lorentz.OsgoodClassical.logMetric_isSolution",
+    "Lorentz.OsgoodClassical.logMetric_not_isLocallyLipschitz"
+   ],
+   "note": "Instance: -dt^2 + (1 + s log(1/s) at s = |t|) |dx|^2 on R x X, X Euclidean of any finite dimension >= 1, not locally Lipschitz; u = c t are solutions for F = 0. The contrast is stated in the docstring of Equation.lean."
+  }
+ ],
+ "findings": [
+  "Theorem B of ATTACK.md stands. HAND.md has the proof with the constants. Order of choice: c; u and its bounds; C1, which does not depend on K because delta' <= 1; K = (C1+1)/c; Lambda; then the size r of the scale.",
+  "Simplification 1: the weight 1/delta on the squared energy is enough (theta = 1/2 for the square root, which ATTACK.md excludes). For u of class C2 the error is pointwise O(omega(delta)). By hand only, the same weight gives the theorem for u in H2_loc, since the error is then at most omega(delta)|d²u|²/4 (AUDIT-1; the first version of this report said the contrary). No square root, no derivative under an integral, no Gronwall: one current with compact support, whose divergence has integral 0.",
+  "Simplification 2: the mollification is isotropic in space-time at the scale delta(s(x)), with s = phi - phi(p) + |x-p|^2. So step 0 (coordinates, the lens for phi of class C1) is not needed for this theorem.",
+  "omega(r) + r satisfies Osgood's condition if omega does: a proof without the dyadic sums of ATTACK.md section 0 (Osgood.add_id). It needs no concavity.",
+  "Lorentz.WaveSystem.dominates asks for a metric of class C1; an Osgood modulus is enough. Lorentz.WaveSystem.eventuallyEq_zero_of_norm_contract_le is the C1 case of the new lemma.",
+  "Lorentz.RoughWaves.exists_wave_not_dominated is not a counterexample in this class: it is in W^{1,1}, not Lipschitz, in divergence form, and the cones of the same metric dominate among the C1 solutions. Nothing in these files says that Osgood's condition is necessary for C2 solutions.",
+  "No novelty was checked here; the caveat of ATTACK.md section 7 stands."
+ ],
+ "questions": [
+  "« u = 0 for t < 0 »: read as u = 0 at the points near p where phi < phi(p), strictly. Cauchy data on the hypersurface only, and the one-sided Cauchy problem, are separate theorems (eventuallyEq_zero_of_data, eventually_eq_zero_of_halfSpace).",
+  "« The equation of a continuous metric »: read as sum g^{ab} d_a d_b u = F(x,u,du), in the given linear coordinates. For g of Osgood modulus only, the first order terms of box_g contain dg, which is not a function: box_g is not covered."
+ ],
+ "extra_decls": [
+  "Lorentz.Osgood.add_id",
+  "Lorentz.IsModulus.add_id",
+  "Lorentz.OsgoodAt (and congr, comp_lipschitz, continuousAt, osgoodAt_of_lipschitz, osgoodAt_of_contDiffAt, osgoodAt_comp_of_lipschitz)",
+  "Lorentz.Metric.LocallyOsgood",
+  "Lorentz.OsgoodClassical.mollify, contDiffOn_mollify, exists_norm_fderiv_mollify_le",
+  "Lorentz.OsgoodClassical.traceL_fderiv_current_scale",
+  "Lorentz.OsgoodClassical.exists_coercive_near",
+  "Lorentz.Osgood.comp_mul_left",
+  "Lorentz.OsgoodClassical.hasFDerivAt_indicator_halfSpace"
+ ],
+ "kb_proposals": [
+  "Mollification at a variable scale g(x): take H(d,x) jointly of class C1 (contDiffOn_convolution_right_with_param), compose with (g(x), x), and bound the derivative by norm_fderiv_le_of_lip' on the difference of the kernels (OsgoodClassical.Mollify).",
+  "A file which opens the scope ContDiff cannot use the name ω for a modulus: it is the analytic exponent there.",
+  "From « zero near p » to one neighbourhood for all the solutions: a minimum of s on the support, and the local theorem at this point (exists_nhds_forall_eq_zero)."
+ ],
+ "notes": "Metric.LocallyOsgood is Metric.IsLocallyOsgood of RoughWaves.Osgood in any dimension: the master may generalise the old one and drop the new. eventuallyEq_of_lt and uniqueAcross repeat the proofs of Lorentz.WaveSystem with the new energy lemma; at graduation the old theorems could be derived from the new ones. maxHeartbeats 400000 for eq_zero_of_lt.",
+ "round": 2,
+ "audit_1": "All the findings are addressed, except the last (IsLocallyOsgood in every dimension at one place; derive the C1 theorems of Lorentz.WaveSystem), which touches the strict library."
+}

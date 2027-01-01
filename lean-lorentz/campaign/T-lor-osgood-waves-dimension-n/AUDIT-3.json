@@ -1,0 +1,69 @@
+{
+ "target": "T-lor-osgood-waves-dimension-n",
+ "auditor_round": 3,
+ "verdict": "minor",
+ "object": "thm:osgood-waves, statement, proof and remarks, lectures/ett/16-dominating.tex:297-364, read by a reader who did not write it; proof re-derived before any AUDIT, REPORT, HAND or Lean file was opened",
+ "labels": [
+  {
+   "label": "thm:osgood-waves",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The theorem claims nothing more than the Lean. (1): coneCausality_dominatesAE_of_osgood and coneCausality_dominates_of_osgood, hypothesis HasTimeModulusAt (chart of the C^1 maximal atlas, constant vector time-like at the point, omega and constant dependent on the point), class modulo null sets through IsLebesgueClass, which exists by exists_isLebesgueClass. Charts: waveNear_of_maximalAtlas. (2): linear_dominatesEquation with k=2 and Z=R, LocallyOsgood, b and c locally bounded, right-hand side arbitrary."
+  }
+ ],
+ "rederived": {
+  "scale": "ok: separation of variables, Fatou, uniform on [0,S] for K fixed",
+  "reduction": "ok: bridge through the open set of good points; difference of two solutions; other side by -phi",
+  "(2)": "ok: mollification bounds with A'' independent of K since delta'<=1; cancellation of second derivatives in div J_0; l(J_0)=m^2 alpha^2+m a(q,q)+m u^2 in signature (-,+,...,+); -(Lambda+delta'/delta) ds(J_0) in div J; absorption with K kappa >= A_1+1, Lambda kappa >= A_1+1; AM-GM cancels 1/d; region s>=sigma; constants independent of Lambda and epsilon; order of limits epsilon then Lambda",
+  "(1) coordinates": "ok: l(e)=1 by scaling phi; dt=l+2 eta x.dx, c then X small; r<=-X/2 and r<=-3cX/16 on the two regions; T in ]2X, 2X+cX/16[; cut-off and clamped extension of G keep the modulus and c_0",
+  "(1) time average": "ok: |d_t G_delta|<=2 omega(delta)/delta from delta'<=1",
+  "(1) energy": "ok: mixed terms cancel, E'=1/2 int d_tG_delta(dpsi,dpsi)-int h d_t psi; with K=4/c_0 the loss is delta'/(2 delta) E; bound independent of V and epsilon",
+  "(1) pairing": "ok: boundary terms vanish, sign int G_delta(dpsi,dv)=-int hv, extension by 0 after T is C^1, cut-off for t<=0, density of finite sums, choice v then V for epsilon fixed, third term <= (2A_h/K)|dw|^2 delta(T) omega(delta(T)), w=0 near p (time 2X<T)",
+  "domination": "ok: unique across both ways gives domination by thm:bridge; its proof was read, not re-derived in detail"
+ },
+ "not_checked": [
+  "no lake build and no #print axioms, by the dispatch; sorry, axiom and native_decide were searched in OsgoodWavesN, OsgoodClassical and OsgoodDuality: none",
+  "the Lean proofs, and the theorems cited (thm:bridge, thm:osgood), were not re-derived",
+  "invariance of the H^1 weak equation under a C^1 change of chart was checked in outline only; it is waveNear_of_maximalAtlas in Lean",
+  "the cited papers were not opened; the quotation of Del Santo and Prizzi agrees with programme/pde/SOURCES.md",
+  "working-tree scope: other loops share the checkout"
+ ],
+ "novelty": "No sentence of the theorem, proof or remarks claims novelty or that an open problem is solved. The notes for the author report the open problem, say that neither assertion was found in a limited search, and that a specialist should be asked first.",
+ "build": {
+  "ok": null,
+  "sorry": 0,
+  "axioms": "not run"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lectures/ett/16-dominating.tex:313",
+   "what": "« So a continuous metric which does not depend on the time is allowed » is false as it stands: the constant direction has to be time-like. The metric of Theorem thm:rough-waves (3), g = -dt^2 + (dx-(f(x)-1)dt)^2, is continuous and does not depend on t, t increases strictly along its causal curves, and if the integral of 1/omega^2 converges its light cones do not dominate among the continuous solutions of class H^1. There g(d_t,d_t) = -1+(f-1)^2 is 0 at x=0, so the hypothesis of (1) fails for e = d_t. Lean asks for it: hT in hasTimeModulusAt_of_invariant and coneCausality_dominatesAE_of_invariant.",
+   "fix": {
+    "file": "lectures/ett/16-dominating.tex",
+    "replace": "So a continuous metric which does not depend on the time is allowed.",
+    "by": "So a continuous metric whose coefficients do not depend on $t$ is allowed, if $\\partial_t$ is time-like. This last condition is needed: the metric of Theorem \\ref{thm:rough-waves} (3) does not depend on $t$, but there $\\partial_t$ is light-like at the origin."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/16-dominating.tex:313",
+   "what": "« The hypothesis of (1) is that of Theorem thm:osgood (1) »: as printed it is a little weaker. Here the chart is only of class C^1 and omega may depend on the point; there it is a chart of M and one omega. So « one condition gives both » does not follow from the two printed statements. It is true, and in Lean under exactly the hypothesis of (1): osgood_pushUp_and_dominates.",
+   "fix": {
+    "file": "lectures/ett/16-dominating.tex",
+    "replace": "The hypothesis of (1) is that of Theorem \\ref{thm:osgood} (1): one condition,",
+    "by": "The hypothesis of (1) is that of Theorem \\ref{thm:osgood} (1), except that the chart may be only of class $C^1$ and that $\\omega$ may depend on the point; the proof of that theorem allows both. So one condition,"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/16-dominating.tex:323",
+   "what": "S is « a bound of s », without the set, and delta(sigma) is used in the end, while delta is given by the equation on [0,S] only: sigma <= S is needed.",
+   "fix": {
+    "file": "lectures/ett/16-dominating.tex",
+    "replace": "and let $S$ be a bound of $s$.",
+    "by": "and let $S\\geq\\sigma$ be a bound of $s$ on the support of $u$."
+   }
+  }
+ ]
+}

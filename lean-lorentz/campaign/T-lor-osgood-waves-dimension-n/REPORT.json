@@ -1,0 +1,127 @@
+{
+ "target": "T-lor-osgood-waves-dimension-n",
+ "package": "lean-lorentz",
+ "files": [
+  "scaffold/LorentzScaffold/OsgoodWavesN.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Coordinates.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Weak.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Mollify.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Curves.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Slab.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Change.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Flux.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Local.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Bridge.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Equation.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Classical.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Theorems.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Corollaries.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Examples.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Plane.lean",
+  "scaffold/LorentzScaffold/OsgoodWavesN/Instance.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "T-lor-osgood-waves-dimension-n (no ledger label)",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Lorentz.OsgoodWavesN.WaveNear",
+    "Lorentz.OsgoodWavesN.waveEquation",
+    "Lorentz.OsgoodWavesN.WaveNear.eventually_eq_zero",
+    "Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_osgood",
+    "Lorentz.OsgoodWavesN.coneCausality_dominates_of_osgood",
+    "Lorentz.OsgoodWavesN.osgood_pushUp_and_dominates",
+    "Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_invariant",
+    "Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_lipschitz_time",
+    "Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_hasLocalModulus",
+    "Lorentz.OsgoodWavesN.coneCausality_dominatesAE_of_isLocallyLipschitz",
+    "Lorentz.OsgoodWavesN.osgood_contrast",
+    "Lorentz.OsgoodWavesN.exists_wave_not_dominatedAE",
+    "Lorentz.OsgoodWavesN.cuspTime_dominatesAE",
+    "Lorentz.OsgoodWavesN.cuspMetric_not_isLocallyLipschitz",
+    "Lorentz.OsgoodWavesN.wMetric_dominatesAE",
+    "Lorentz.OsgoodWavesN.exists_ae_eq_zero_of_isWeakOn"
+   ],
+   "hypotheses": [
+    {
+     "paper": "continuous metric, modulus along one time-like direction, Osgood",
+     "here": "carried",
+     "note": "Metric.HasTimeModulusAt near each point, the hypothesis of coneCausality_pushUp_of_osgood unchanged; omega nondecreasing, not concave"
+    },
+    {
+     "paper": "solutions in H^1",
+     "here": "carried",
+     "note": "u and its weak derivative in L^2 near each point, modulo null sets, not asked to be continuous"
+    },
+    {
+     "paper": "hypersurface phi = phi(p)",
+     "here": "weakened",
+     "note": "phi only differentiable at p in WaveNear.eventually_eq_zero; C^infinity in the bridge"
+    },
+    {
+     "paper": "manifold",
+     "here": "carried",
+     "note": "C^infinity, Hausdorff, sigma-compact for the domination, as in the bridge; C^1 for the uniqueness across hypersurfaces"
+    },
+    {
+     "paper": "measure",
+     "here": "carried",
+     "note": "any measure of the class of Lebesgue (IsLebesgueClass); exists_isLebesgueClass gives one"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "campaign/T-lor-osgood-duality/HAND-0.md, step 0: t = phi - phi(p) + eta|y-p|^2 is not usable in general. The chart in which the metric has a modulus is only in the C^1 maximal atlas, so phi read in it is only C^1. Used instead: t = l(y-p) + eta|x|^2, x constant along T, with eta = c/X, c fixed before the size X of the box.",
+    "The differential of this chart does not depend on t, and a line x = const is run with speed one. So the modulus in the new time is a multiple of omega: the modulus omega(Lr) + r of campaign/T-lor-osgood-duality/ATTACK.md, section 0, and its dyadic lemma are not needed.",
+    "The bridge (Causal.UniqueAcross.dominates) is deduced modulo null sets from the theorem for maps, without doing its proof again, for any equation and any measure: UniqueAcrossAE.dominatesAE. It could move to lean-causal.",
+    "exists_ae_eq_zero_of_isWeakOn asks no density: A^{ij} continuous, symmetric, of Lorentzian type. In dimension 1+1 it covers d_j(a_jk d_k u) = 0 with det(a) not constant, in H^1. For n >= 2 each such A is the density of a metric."
+   ],
+   "questions": [
+    "Class of functions. An H^1 function in dimension n >= 2 has no continuous representative in general. Reading taken: the main theorem is modulo null sets, with DeterminedByPastAE of Causal.Model.PdeNegative.BurgersEntropy (past and future); the continuous solutions are a second equation, for which Causal.Causality.DominatesEquation is used as it is. Should DominatesAE become the definition for classes of functions in lean-causal?"
+   ]
+  }
+ ],
+ "extra_decls": [
+  "Lorentz.OsgoodWavesN.UniqueAcrossAE.dominatesAE",
+  "Lorentz.OsgoodWavesN.DominatesAE.of_faster",
+  "Lorentz.OsgoodWavesN.waveNear_of_maximalAtlas",
+  "Lorentz.OsgoodWavesN.waveNear_iff_waveDiv",
+  "Lorentz.OsgoodWavesN.waveEquationC_sol_eq",
+  "Lorentz.OsgoodWavesN.exists_isLebesgueClass",
+  "Lorentz.OsgoodWavesN.isLebesgueClass_self",
+  "Lorentz.OsgoodWavesN.IsChange.isH1On",
+  "Lorentz.OsgoodWavesN.IsChange.isWeakOn",
+  "Lorentz.OsgoodWavesN.IsKernel.eLpNorm_moll_le",
+  "Lorentz.OsgoodWavesN.exists_eLpNorm_moll_sub_le",
+  "Lorentz.OsgoodWavesN.IsH1On.exists_translates",
+  "Lorentz.OsgoodWavesN.IsH1On.exists_separated",
+  "Lorentz.OsgoodWavesN.memLp_curve",
+  "Lorentz.OsgoodWavesN.mulOp",
+  "Lorentz.OsgoodWavesN.exists_lens",
+  "Lorentz.OsgoodWavesN.exists_ae_eq_zero_of_isWeakOn",
+  "Lorentz.OsgoodWavesN.fluxOp_comp",
+  "Lorentz.OsgoodWavesN.waveNear_of_flux",
+  "Lorentz.OsgoodWavesN.wave_solution",
+  "Lorentz.OsgoodWavesN.exists_mode"
+ ],
+ "kb_proposals": [
+  "Equations for classes of functions modulo null sets: DominatesAE and UniqueAcrossAE.dominatesAE; the set of the points near which v = u a.e. turns a class into a map.",
+  "Weak equations in H^1 on a manifold: WaveNear, independent of the C^1 chart; change of variables by approximation, without Piola's identity (IsChange).",
+  "Coordinates for a modulus along T only: lens, whose differential does not depend on the time."
+ ],
+ "notes": "Axioms of the main statements: propext, Classical.choice, Quot.sound. Theorems.lean imports LorentzScaffold.OsgoodDuality.Main (T-lor-osgood-duality), which had no sorry when this was built; Slab.lean imports its Statement. They must graduate first or together. Building Bridge compiled Causal.Model.PdeNegative.Burgers and .BurgersEntropy in .lake/packages/Causal for the first time. Instance.lean imports LorentzScaffold.OsgoodDuality.LinearOde. Not done: terms of lower order (OsgoodDuality.ae_eq_zero_lower exists, and it would need a weak equation with these terms and their transfer to the chart); coefficients only measurable across T; the contrast for moduli with int ds/omega finite and int ds/omega^2 infinite; a counterexample in dimension 1+n, n >= 2; an explicit discontinuous solution.",
+ "fix_round_1": {
+  "audit": "AUDIT-1.json (minor)",
+  "done": [
+   "Instance.lean: the module of the audit, imported in the root, with its row and its limit in SCOPE.",
+   "linter.unusedSectionVars removed from the eleven files; unused instances omitted. Two lemmas lost an unused hypothesis: IsChange.aemeasurable is now aemeasurable_source, without IsChange; contDiffOn_gradField no longer asks W open. No statement is weaker.",
+   "SCOPE: the equality with the library's box_g is in Lean in dimension 2 only.",
+   "HAND.md and REPORT.json: the path of HAND-0.",
+   "Docstring of exists_ae_eq_zero_of_isWeakOn, and the root: no density is asked."
+  ]
+ }
+}
