@@ -38,9 +38,9 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 ### Part III. The whole spacetime
 | ch. | structural points | material |
 |---|---|---|
-| 9. Surfaces and spears | three global adjectives; spears; a disc or a cusp | dossier 4, P1 to P3 |
-| 10. Maximality | a compact initial surface leaves no room; the regular part determines the spacetime; completing destroys nothing | dossier 4, P4 to P6 |
-| 11. From a spacetime to a group | uniformization; markings, admissible representations; the holonomy is injective | dossier 4, P7, P8 |
+| 9. Surfaces and spears (`09-surfaces`) | `def:initial`, `def:spear`, `thm:spears`, `thm:graph`, `thm:cusp`, `thm:cap` | dossier 4, P1 to P3 |
+| 10. Maximality (`10-maximality`) | `def:absolute`, `thm:no-room`, `thm:star-maximal`, `thm:regular-part`, `thm:lines-free` | dossier 4, P4 to P6 |
+| 11. From a spacetime to a group (`11-to-a-group`) | `thm:uniform`, `def:marking`, `def:deformation`, `def:admissible`, `thm:holonomy-map`, `thm:hol-injective` | dossier 4, P7, P8 |
 | 12. From a group to a spacetime | horoballs, counting triangles, the surface κx + f(x), filling; the main theorem | dossier 4, P9 |
 | 13. Particles in anti-de Sitter space | clock, one maximal extension; two when collisions are allowed; surgery | dossier 4, P10 |
 
@@ -73,7 +73,10 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | 2 | written 2027-01-02 | `audit/02.json`, `audit/02-second.json` |
 | 3 | written 2027-01-02 | `audit/03.json`, `audit/03-second.json` |
 | 4 | written 2027-01-02 | `audit/04.json`, `audit/04-second.json` |
-| 5 | written 2027-01-02 | not yet |
-| 6 | written 2027-01-02 | not yet |
-| 7 | written 2027-01-02 | not yet |
-| 8 | written 2027-01-02 | not yet |
+| 5 | written 2027-01-02 | `audit/05.json` |
+| 6 | written 2027-01-02 | `audit/06.json` |
+| 7 | written 2027-01-02 | `audit/07.json`, `audit/07-second.json` |
+| 8 | written 2027-01-02 | `audit/08.json` |
+| 9 | written 2027-01-02 | `audit/09.json` |
+| 10 | written 2027-01-02 | `audit/10.json` |
+| 11 | written 2027-01-02 | `audit/11.json` |

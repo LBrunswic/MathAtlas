@@ -1,0 +1,194 @@
+\section{Maximality}\label{ch:maximality}
+
+\begin{spine}{When is a spacetime as large as it can be, and what does one lose when one forgets the particles?}
+\item There are several ways to be maximal (Definition \ref{def:absolute}). A compact initial surface leaves no room: if nothing can be added from it, nothing can be added at all (Theorem \ref{thm:no-room}).
+\item One can also remove the BTZ lines, and what is left is as large as it can be without them (Theorem \ref{thm:star-maximal}).
+\item The regular part determines the spacetime: there is one way to put the particles back (Theorem \ref{thm:regular-part}).
+\item To complete a spacetime with BTZ lines destroys nothing: it was complete and maximal before if and only if it is after (Theorem \ref{thm:lines-free}).
+\end{spine}
+
+\noindent We keep the conventions of Chapter \ref{ch:surfaces}: the spacetimes are flat, of dimension $2+1$, with massive particles of any angle and BTZ lines, and $M^*$ is $M$ without its BTZ lines. \textbf{All the theorems of this chapter are in strict Lean in this generality}, connected or not. The massive particles are never removed, except in Section \ref{sec:regular-part}. We quote from the first course the maximal Cauchy extension (Theorem \Iref{thm:singular-cbg}) and the maximal BTZ-extension (Definition \Iref{def:btz-extension}, Theorem \Iref{thm:btz-max}). Reference: \cite{Bru3}.
+
+\subsection{Three ways to be maximal}\label{sec:three-maximal}
+
+We begin with the model $\mathbb E_0$, its line $\Delta=\{r=0\}$, and four of its open sets. The first two are in Example \Iref{ex:tube}. Recall that there are two ways to be complete near $\Delta$: a surface can contain a point of $\Delta$, or go to infinity along $\Delta$ fast enough (Chapter \ref{ch:surfaces}).
+
+\begin{lecfigure}[The four open sets of $\mathbb E_0$, in the half-plane $(r,\tau)$, and a Cauchy surface of each one. A dashed line is not in the open set. In the first one the surface arrives at $\Delta$, which is missing. In the third one it goes to infinity.]
+\begin{tikzpicture}[scale=0.8,every node/.style={font=\small}]
+\foreach \k in {0,1} {\begin{scope}[xshift=\k*4.1cm] \fill[blue!12] (0,-1.5)--(0,0)--(2.7,1.35)--(2.7,-1.5)--cycle; \draw[dashed] (0,0)--(2.7,1.35); \draw[thick] (0,-0.8)--(2.7,-0.8); \end{scope}}
+\foreach \k in {2,3} {\begin{scope}[xshift=\k*4.1cm] \fill[blue!12] (0,-1.5) rectangle (2.7,1.8); \end{scope}}
+\draw[dashed,thick] (0,-1.5)--(0,1.8); \draw[line width=1.5pt,red!75!black] (4.1,-1.5)--(4.1,0); \draw[dashed,thick] (4.1,0)--(4.1,1.8); \draw[dashed,thick] (8.2,-1.5)--(8.2,1.8); \draw[line width=1.5pt,red!75!black] (12.3,-1.5)--(12.3,1.8);
+\draw[thick] (8.3,1.75)..controls(8.4,-0.4)and(8.7,-0.8)..(9.3,-0.8)--(10.9,-0.8); \draw[thick] (12.3,-0.8)--(15,-0.8);
+\node at (1.35,-1.9) {$\{\tau<\frac r2,\ r>0\}$}; \node at (5.45,-1.9) {$\{\tau<\frac r2\}$}; \node at (9.55,-1.9) {$\mathbb E_0^*$}; \node at (13.65,-1.9) {$\mathbb E_0$};
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{center}
+\begin{tabular}{lccc}
+ & Cauchy-complete & Cauchy-maximal & BTZ-maximal\\\hline
+\rule{0pt}{2.6ex}$\{\tau<\frac r2,\ r>0\}$ & no & yes & no\\
+$\{\tau<\frac r2\}$ & yes & no & yes\\
+$\mathbb E_0^*$ & yes & yes & no\\
+$\mathbb E_0$ & yes & yes & yes
+\end{tabular}
+\end{center}
+The three properties are different. The first \enquote{no} is Exercise \ref{ex:complete-maximal}; the surfaces $\{\tau=-1\}$, $\{\tau=\frac1r\}$ and $\{\tau=0\}$ give the three \enquote{yes} below it. And $\mathbb E_0^*$ cannot be continued from its surface, but it is an open set of a larger spacetime. Here the initial surfaces are not compact, and the line is added at the end of the surface. There is a simpler example without any particle: the \emph{diamond} of the points of $\R^{1,2}$ which are in the future of $(-1,0,0)$ and in the past of $(1,0,0)$. Its Cauchy surface is the open unit disc of $\{t=0\}$. The disc determines the diamond and nothing more; but the diamond is a small piece of $\R^{1,2}$.
+
+To forbid all this, we compare $M$ with every larger spacetime which is globally hyperbolic, and not only with those which have the same initial surface.
+
+\begin{structural}
+\begin{definition}[Absolutely maximal]\label{def:absolute}
+Let $M$ be a globally hyperbolic flat spacetime with particles.
+\begin{assertions}
+\item $M$ is \defn[absolutely maximal]{absolutely maximal} if every injective local isometry $\phi:M\to N$, where $N$ is a globally hyperbolic flat spacetime with particles each component of which meets $\phi(M)$, is onto.
+\item If $M$ has no BTZ line, it is \emph{absolutely maximal without BTZ lines} if this is true for those $N$ which have no BTZ line.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+The condition on the components is necessary: without it one could always add a second universe, and no spacetime would be maximal (this is in Lean: \texttt{GX.\allowbreak EGeZeroAbsMax.\allowbreak false\_of\_\allowbreak isEAMaximalLetter}). In a Cauchy extension, or a BTZ-extension, each component meets the image of $M$. So \emph{an absolutely maximal spacetime is Cauchy-maximal and BTZ-maximal}. The diamond and $\mathbb E_0^*$ are Cauchy-maximal, and not absolutely maximal.
+
+\subsection{A compact surface leaves no room}\label{sec:no-room}
+
+Take now a finite universe: the quotient of $\R^{1,2}$ by the translations of $\{0\}\times\Z^2$. Its surface $\{t=0\}$ is a flat torus. Suppose that it is an open set of a larger spacetime $N$. In $N$ the torus is a compact surface, without edge, which is a Cauchy surface of a neighbourhood of each of its points. We show that this is enough: it is a Cauchy surface of $N$.
+
+\begin{lemma}[Compact and locally Cauchy]\label{lem:locally-cauchy}\lean{Causal.Causality.isCauchySurface_of_isLocallyCauchy_of_pushUp_of_isOpen_Jplus, GX.EGeZeroAbsMax.isCauchySurface_image}
+Let $N$ be a connected and globally hyperbolic flat spacetime with particles, and $S\subset N$ a compact, connected and non-empty subset. Suppose that every point of $S$ has an open neighbourhood $U$, causally convex in $N$, such that $S\cap U$ is a Cauchy surface of $U$. Then $S$ is a Cauchy surface of $N$.
+\end{lemma}
+\begin{proof} By Theorem \Iref{thm:singular-smooth} we may suppose that $N=S_N\times\R$, where the vertical curves $\{x\}\times\R$ are causal, and where the levels of the second coordinate $T$ are Cauchy surfaces. So $T$ increases strictly along the causal curves, and takes all the values along those which are inextensible.
+
+\emph{$S$ is a graph.} Let $x\in S$, and $U$ as in the statement. A vertical line which meets $U$ meets it along an interval, because $U$ is causally convex, and this is an inextensible causal curve of $U$. So it meets $S\cap U$ exactly once. The set $U\wo S$ is the union of two open sets, the points before $S\cap U$ in $U$ and the points after it. The vertical line of $x$ goes from the first one to the second one at $x$. As the two sets are open, the neighbouring lines do the same, at a height which is close to that of $x$. Hence the vertical projection $\pi:S\to S_N$ is a local homeomorphism. As $S$ is compact and $S_N$ is connected, $\pi$ is a covering with finitely many sheets. On each vertical line, take the lowest point of $S$. These points form a part of $S$ which is open and closed, because near each point the sheets are continuous and do not cross. As $S$ is connected, this part is $S$. So $\pi$ is a homeomorphism, $S_N$ is compact, and $S$ is the graph of a continuous function.
+
+\emph{$S$ is a Cauchy surface.} In $U$, the points before $S\cap U$ are those below the graph, and the points after it are those above. So when a causal curve meets $S$ at a point, it is below $S$ just before and above $S$ just after. So it meets $S$ at most once. If an inextensible causal curve did not meet $S$, it would stay on one side, for instance below. Then $T$ would be bounded above along it, because $S$ is compact, and this is false.
+\end{proof}
+
+\begin{lecfigure}[In $N=S_N\times\R$, the compact surface $S$ crosses each vertical line from below to above. If it had two sheets over some point, the lowest points of $S$ would form a part of $S$ which is open and closed: so there is only one sheet.]
+\begin{tikzpicture}[scale=0.95,every node/.style={font=\small}]
+\draw[black!40] (0,0)--(7,0) node[right]{$S_N$}; \foreach \x in {0.7,1.9,3.1,4.3,5.5} \draw[black!30,-{Stealth}] (\x,0)--(\x,2.9);
+\draw[very thick,blue!70!black] (0,1.0)..controls(1.5,1.5)and(2.5,0.6)..(3.8,1.0)..controls(5,1.3)and(6,0.8)..(7,1.0) node[right]{$S$}; \draw[thick,dashed,blue!50!black] (0,2.0)..controls(1.5,2.5)and(2.5,1.7)..(3.8,2.1)..controls(5,2.4)and(6,1.8)..(7,2.0) node[right]{a second sheet?};
+\fill (3.1,0.89) circle(1.7pt) node[below right=-1pt]{lowest}; \node[left] at (0,2.7) {time};
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{structural}
+\begin{theorem}[No room]\label{thm:no-room}\lean{GX.EGeZeroAbsMax.cauchy_abs_max_over, GX.EGeZeroAbsMax.btzprop_cauchy_abs_max, GX.EGeZeroAbsMax.isBTZMaximal_of_isCauchyMaximal}
+Let $M$ be a globally hyperbolic flat spacetime with particles, which has a compact Cauchy surface. Then $M$ is Cauchy-maximal if and only if it is absolutely maximal. In this case it is also BTZ-maximal.
+\end{theorem}
+\end{structural}
+\begin{proof} We saw that \enquote{absolutely maximal} implies the two other properties. Conversely, let $M$ be Cauchy-maximal, $\phi:M\to N$ as in Definition \ref{def:absolute}, and $S$ a compact Cauchy surface of $M$.
+
+\emph{If $M$ is connected.} Then $N$ is connected, and $S$ is connected by Theorem \Iref{thm:singular-geroch}~(2). Let $x\in S$, and let $W\subset\phi(M)$ be a neighbourhood of $\phi(x)$ which is causally convex in $N$. Let $O$ be an open neighbourhood of $x$, contained in an interval $J(a,b)$ of $M$, with $\phi(O)\subset W$. Let $U$ be the set of the $y\in O$ such that $O$ contains all the points of $M$ which are between $y$ and $S$, on one side or on the other. It contains $x$. It is open, because $F=(J^-(b)\cap J^+(S))\wo O$ is compact, so $J^+(F)$ is closed, and the same for the past. It is causally convex, by its definition. And $S\cap U$ is a Cauchy surface of $U$: the inextensible curve of $M$ which extends a curve of $U$ meets $S$ at a point which is in $U$. A causal curve of $N$ between two points of $\phi(U)$ stays in $W$, hence in $\phi(M)$, hence in $\phi(U)$. So $\phi(S)$ satisfies the hypothesis of Lemma \ref{lem:locally-cauchy}, and it is a Cauchy surface of $N$. Then $N$ is a Cauchy extension of $M$, and $\phi$ is onto.
+
+\emph{In general}, each component $M_i$ of $M$ is Cauchy-maximal and has the compact Cauchy surface $S\cap M_i$. So $\phi$ sends each $M_i$ onto a component of $N$; and each component of $N$ meets $\phi(M)$.
+\end{proof}
+
+So for the finite universes, one word is enough: \emph{maximal}. The maximal Cauchy extension of a universe with a compact initial surface cannot be continued at all, if the larger spacetime has to be globally hyperbolic. Without this condition it is sometimes possible. Let $M$ be the quotient of $\{t>\abs x\}\subset\R^{1,2}$ by a boost of the plane $(t,x)$ and a translation of $y$. It has a compact initial surface, the image of $\{t^2-x^2=1\}$, and it is absolutely maximal. But it is an open set of the quotient of $\{t+x>0\}$ by the same group, where there are closed causal curves.
+
+\begin{illustration}[Massive particles on a pillow]{A finite universe with four massive particles, and a piece of it.}\label{ex:pillow-time}\lean{GX.EGeZeroAbsMax.exists_instance_true, GX.EGeZeroAbsMax.exists_instance_false}
+Let $P$ be the flat sphere with four conical points of angle $\pi$ of Exercise \ref{ex:torus}. In $\R\times P$, with the metric $-dt^2+ds_P^2$, there are four massive particles at rest. The surface $\{0\}\times P$ is compact, and the maximal Cauchy extension of this spacetime is absolutely maximal and BTZ-maximal. The part $\{t<0\}$ has compact Cauchy surfaces too, and it is neither Cauchy-maximal nor absolutely maximal.
+\end{illustration}
+
+\subsection{Without the BTZ lines}\label{sec:without-lines}
+
+Let $M$ be a finite universe, maximal, with BTZ lines: for instance the one of Example \ref{ex:level-four}, which has six. We remove the lines. Of course $M^*$ is not absolutely maximal, since it is contained in $M$. But can one continue $M^*$ in another way, \emph{in the place of the lines}? By Theorem \ref{thm:cusp}, $M^*$ has an initial surface which is complete, and goes to infinity along each line. It leaves no room either, except for the lines themselves.
+
+\begin{structural}
+\begin{theorem}[The part without lines is maximal]\label{thm:star-maximal}\lean{GX.EGeZeroRegMax.btzprop_abs_max, GX.AbsMaxPrinted.abs_max_e0_printed}
+Let $M$ be a flat spacetime with particles, globally hyperbolic, Cauchy-compact and Cauchy-maximal. Then $M^*$ is globally hyperbolic, Cauchy-complete, and absolutely maximal without BTZ lines.
+\end{theorem}
+\end{structural}
+\begin{proof} $M^*$ is globally hyperbolic (Exercise \Iref{ex:remove-btz}), and it is Cauchy-complete by Theorem \ref{thm:cusp}. Let $j:M^*\to N$ be an injective local isometry, where $N$ is as in Definition \ref{def:absolute}~(2). We glue $M$ and $N$ along $M^*$, and we obtain a space $\overline M$. Suppose that $\overline M$ is a globally hyperbolic flat spacetime with particles. Then $M\to\overline M$ is an injective local isometry, and $M$ is absolutely maximal by Theorem \ref{thm:no-room}. So $\overline M=M$, and $N$ is the image of $M^*$.
+
+What has to be proved is that $\overline M$ is Hausdorff and globally hyperbolic, and the difficult point is this one. Let $p$ be on a BTZ line of $M$, and $q\in N$. Is the interval $J(p,q)$ compact? By Theorem \ref{thm:spears}, $p$ is the vertex of a spear $V$ of radius $R$, and we take $R$ so small that $q\notin V$. So a causal curve from $p$ to $q$ leaves $V$ through its shaft. Let $K$ be the set of the points of the shaft which are before $q$. \emph{$K$ is bounded: no signal from high on the line arrives at $q$.} Suppose the contrary. There are points $(\tau_n,z_n)\leq q$ with $\abs{z_n}=R$ and $\tau_n\to+\infty$, and we may suppose that $z_n$ tends to some $z$. A point of a vertical line is before the higher ones; so $(\tau,z_n)\leq q$ when $\tau\leq\tau_n$. The relation $\leq$ of $N$ is closed, so $(\tau,z)\leq q$ for every $\tau$ which is large enough for $(\tau,z)$ to be on the shaft. Then this vertical line, which is causal, would stay in an interval of $N$, which is compact, and it would converge in $N$ when $\tau\to+\infty$. As $N$ has no BTZ line, this contradicts Lemma \ref{lem:vertical}. So $K$ is bounded, and it is closed since $\leq$ is closed: it is compact. And $J(p,q)$ is the union of two compact sets: the points of $M$ between $p$ and $K$, and the points of $N$ between $K$ and $q$. The rest is in Lean.
+\end{proof}
+
+If $M$ has no massive particle, $M^*$ is a flat spacetime in the usual sense, and the theorem says that it is absolutely maximal among those, as in \cite{Bru3}.
+
+\begin{lecfigure}[An interval which begins on a line of $M$ and ends at a point $q$ of $N$. The causal curves leave the spear through the part $K$ of the shaft. If they could leave as high as one wants, a whole vertical line would be before $q$.]
+\begin{tikzpicture}[scale=1,every node/.style={font=\small}]
+\fill[blue!12] (0,0)--(1.5,0.75)--(1.5,3.3)--(0,3.3)--cycle; \draw[line width=1.6pt,red!75!black] (0,-0.4)--(0,3.4); \draw[thick] (0,0)--(1.5,0.75)--(1.5,3.3); \fill (0,0) circle(2pt) node[left]{$p$}; \draw[line width=3pt,blue!60!black] (1.5,0.75)--(1.5,1.7); \node[right] at (1.55,0.95) {$K$};
+\fill (4.3,2.75) circle(2pt) node[right]{$q$}; \draw[thick,black!65,-{Stealth}] (0,0)..controls(0.5,0.7)and(0.9,0.9)..(1.5,1.15)..controls(2.6,1.7)and(3.4,2.1)..(4.25,2.7); \draw[thick,black!65] (0,0)..controls(0.2,0.9)and(0.8,1.3)..(1.5,1.6)..controls(2.5,2.1)and(3.3,2.4)..(4.25,2.73);
+\draw[dashed,-{Stealth}] (1.5,2.1)--(1.5,3.25); \node[right] at (1.55,3.05) {$\tau\to+\infty$}; \node[red!75!black,left] at (0,2.6) {BTZ line}; \node at (0.75,2.5) {$V$}; \node at (3.6,0.9) {$N$};
+\end{tikzpicture}
+\end{lecfigure}
+
+\subsection{The regular part determines the spacetime}\label{sec:regular-part}
+
+Now we forget all the particles, the massive ones too. What is left is $\Reg(M)$, a flat spacetime in the usual sense. Two different spacetimes can have the same regular part: $\mathbb E_0$ and $\mathbb E_0^*$. But this is the only kind of example.
+
+\begin{structural}
+\begin{theorem}[The regular part determines the spacetime]\label{thm:regular-part}\lean{GX.EGeZeroExtensions.CommonReg.existsUnique_iso_of_reg, GX.EGeZeroExtensions.CommonReg.btzcor_common_reg, GX.EGeZeroExtensions.CommonReg.btzcor_common_reg_tfae}
+Let $M$ and $N$ be globally hyperbolic flat spacetimes with particles, which are BTZ-maximal. For instance, they have compact Cauchy surfaces and are Cauchy-maximal. Every isometry $\Reg(M)\to\Reg(N)$ is the restriction of one and only one isometry $M\to N$.
+\end{theorem}
+\end{structural}
+\begin{proof} The second sentence is Theorem \ref{thm:no-room}. Let $\phi:\Reg(M)\to\Reg(N)$ be an isometry. The uniqueness is clear, since $\Reg(M)$ is dense.
+
+\emph{The massive particles.} For two regular points $a$ and $b$, let us write $a\ll b$ if this is true in $\Reg(M)$, or in $\Reg(N)$. Between regular points, this is the same as the relation $\ll$ of $M^*$, or of $N^*$: a strict signal can go round a massive particle (proof of Theorem \Iref{thm:particles-ideal}). So $\phi$ respects it. For a point $x$ which is not on a BTZ line, let $F(x)$ be the set of the regular points $b$ such that $x$ is in the interior of the past of $b$. By the same theorem, $F(x)$ determines $x$. Let $x$ be on a massive particle of $M$, and let $(x_n)$ be regular points which tend to $x$. Choose regular points $a$ and $b$, strictly before and strictly after $x$. For $n$ large $a\ll x_n\ll b$, so $\phi(x_n)$ is in the interval of $N$ between $\phi(a)$ and $\phi(b)$, which is compact. Let $y$ be a limit point of $(\phi(x_n))$. 
+\begin{itemize}
+\item \emph{$y$ is not on a BTZ line}, because $\phi(a)\leq y$ and $\phi(a)$ is not on such a line.
+\item \emph{$y$ is not regular.} If it were, $x_n=\phi^{-1}(\phi(x_n))$ would have the limit point $\phi^{-1}(y)\neq x$.
+\item \emph{$y$ depends only on $x$.} If $b\in F(x)$, there is $b'\in F(x)$ with $b'\ll b$. Then $\phi(x_n)\ll\phi(b')$ for $n$ large, so $y\leq\phi(b')\ll\phi(b)$, and $\phi(b)\in F(y)$. Now $y$ is a limit of regular points $\phi(x_{n_k})$, whose images by $\phi^{-1}$ tend to $x$. So the same argument for $\phi^{-1}$ gives the other inclusion, and $F(y)=\phi(F(x))$.
+\end{itemize}
+So $y$ is the only limit point, and $\phi(x_n)$ tends to $y$. Hence $\phi$ extends by $x\mapsto y$ to a continuous map $M^*\to N^*$, and $\phi^{-1}$ also. We obtain a homeomorphism which is an isometry on the regular parts: it is an isomorphism of singular manifolds (Definition \ref{def:morphism}), and it preserves the types by Theorem \ref{thm:type}.
+
+\emph{The BTZ lines.} $M$ and $N$ are now two BTZ-maximal BTZ-extensions of the same spacetime $M^*$. By Theorem \Iref{thm:btz-max}, there is one and only one isometry $M\to N$ which extends $\phi$.
+\end{proof}
+
+\emph{So nothing is lost when one forgets the particles of a finite maximal universe.} They come back for two different reasons. A massive particle leaves a hole: an interval of $\Reg(M)$ around it is not compact. The hole says where the particle is, and what its angle is. A BTZ line leaves no hole, since $M^*$ is globally hyperbolic as $M$ is. What brings it back is maximality: where a line can be, there must be one. For $\mathbb E_0^*$ this condition is not satisfied, and two answers are possible.
+
+We can now study $\Reg(M)$ only. It has no singular point, so it has a developing map to $\R^{1,2}$ and a holonomy (Chapter \ref{ch:developing}). This is the subject of the next chapter.
+
+\subsection{Completing destroys nothing}\label{sec:completing}
+
+Conversely, start from a spacetime $M$ which has places for lines, and take its maximal BTZ-extension $\widehat M$. If $M$ was Cauchy-complete and Cauchy-maximal, is $\widehat M$ also? This is not clear: when one adds a point, a new signal can come from it, and the old surface is not a Cauchy surface any more. And maximality alone can be lost. The table of Section \ref{sec:three-maximal} shows it: the first line is Cauchy-maximal, its maximal BTZ-extension is the second line, and this one is not Cauchy-maximal. But the first line is not Cauchy-complete.
+
+\begin{structural}
+\begin{theorem}[Completing destroys nothing]\label{thm:lines-free}\lean{GX.EGeZeroConservation.btzthm_BTZ_Cauchy_completness, GX.EGeZeroConservation.btzthm_BTZ_Cauchy_completness', GX.EGeZeroRegComplete.btzprop_reg_complete, GX.EGeZeroRegComplete.isCauchyMaximal_reg, GX.EGeZeroConservation.surjective_of_cauchy}
+Let $M$ be a globally hyperbolic flat spacetime with particles. The following are equivalent.
+\begin{assertions}
+\item $M^*$ is Cauchy-complete and Cauchy-maximal.
+\item Some BTZ-extension of $M$ is Cauchy-complete and Cauchy-maximal.
+\item The maximal BTZ-extension $\widehat M$ of $M$ is Cauchy-complete and Cauchy-maximal.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (3) implies (2).
+
+(2) implies (1). Let $N$ be a BTZ-extension of $M$ as in \assertion{2}. Only points of BTZ lines have been added, so $N^*=M^*$. By Theorem \ref{thm:cusp}, $N^*$ is Cauchy-complete. Let $E$ be a Cauchy extension of $N^*$. It has no BTZ line: such a line would meet a Cauchy surface which is contained in $N^*$. As in the proof of Theorem \ref{thm:star-maximal}, we glue $N$ and $E$ along $N^*$, and the result is a globally hyperbolic spacetime, which is a Cauchy extension of $N$. So it is $N$, and $E=N^*$, since $E$ has no BTZ line. That the glued space is a Cauchy extension of $N$ is in Lean.
+
+(1) implies (3). Let $\Sigma_0$ be a complete initial surface of $M^*$; note that $\widehat M$ is the maximal BTZ-extension of $M^*$. By Theorem \ref{thm:cap}, there is a complete initial surface $\Sigma_1$ of $\widehat M$ which is equal to $\Sigma_0$ outside spears: $\widehat M$ is Cauchy-complete. Let $E$ be a Cauchy extension of $\widehat M$. Then $\Sigma_1$ is a Cauchy surface of $E$ (Lemma \Iref{lem:convex}), and each BTZ line of $E$ cuts it, in one of the spears. This spear contains all the points of the line which come after. In these spears we put $\Sigma_0$ in the place of $\Sigma_1$: by the construction of the cap, it is a graph which is not below $\Sigma_1$, and goes to infinity along the line. The argument of Theorem \ref{thm:cusp}, with $\Sigma_1$ and $\Sigma_0$ for $\Sigma$ and $\Sigma^*$, shows that $\Sigma_0$ meets every inextensible causal curve of $E^*$ once. So $E^*$ is a Cauchy extension of $M^*$, which is Cauchy-maximal, and $E^*=M^*$. Hence $E$ is a BTZ-extension of $M^*$, and it contains $\widehat M$, which is BTZ-maximal: $E=\widehat M$.
+\end{proof}
+
+In the first course, a spacetime is completed in three steps: one continues it from its surface, one adds the lines, and one continues again (Theorem \Iref{thm:three-steps}). Here is when two steps are enough: \emph{if the first one gives a Cauchy-complete spacetime, the third one adds nothing}. Indeed the first one gives a Cauchy-maximal spacetime $M_1$; so \assertion{2} is true for it, and \assertion{3} also. This is why one can go from a surface with cusps to a closed surface, and back, in the next two chapters.
+
+\subsection*{Exercises}
+
+\begin{exercise}[The torus]\label{ex:torus-max}
+Show that the quotient of $\R^{1,2}$ by the translations of $\{0\}\times\Z^2$ is absolutely maximal. What about its part $\{0<t<1\}$? Where does the proof of Lemma \ref{lem:locally-cauchy} fail for the diamond in $\R^{1,2}$?
+\end{exercise}
+\begin{exercise}[The same regular part]\label{ex:same-regular}
+Let $\Delta$ be the line of $\mathbb E_0$, and $F\subset\Delta$ a closed set. For which $F$ is $\mathbb E_0\wo F$ globally hyperbolic? Show that these spacetimes have the same regular part, and that one of them only is BTZ-maximal.
+\end{exercise}
+\begin{exercise}[One direction is easier]\label{ex:one-direction}
+Let $M$ be globally hyperbolic and Cauchy-maximal, without other hypothesis. Show that $M^*$ is Cauchy-maximal. Give a spacetime $M$ such that $M^*$ is Cauchy-maximal and $M$ is not.
+\end{exercise}
+
+\solution{ex:torus-max} Let $M$ be this quotient, and $E$ a Cauchy extension of $M$. It has no particle, since a particle would meet the torus $S=\{t=0\}$. Suppose that there is $y\in E\wo M$, for instance after $S$. Let $c$ be an inextensible time-like geodesic of $E$ through $y$. It meets $S$, at a point before $y$. From this point towards the future, $c$ is a time-like geodesic of $M$, and it leaves $M$ at $y$ or before, after a finite time. But the time-like geodesics of $M$ are complete. So $E=M$, and Theorem \ref{thm:no-room} applies. The part $\{0<t<1\}$ has the Cauchy extension $M$, so it is not maximal. For the diamond, $S$ is the open disc, which is not compact: it is a graph over the disc only, and the projection to the plane is not a covering.
+
+\solution{ex:same-regular} The answer: $F=\varnothing$, $F=\Delta$, or $F=\{(\tau,0):\tau\leq\tau_0\}$. Suppose that $x\in\Delta\wo F$ is before a point $f\in F$; we may take for $f$ the first one after $x$. Let $y=(\tau,z)$ with $z\neq0$ and $\tau$ large. In $\mathbb E_0$, $J(x,y)$ contains the segment of $\Delta$ from $x$ to beyond $f$. The points of this segment between $x$ and $f$ are in the interval of $\mathbb E_0\wo F$: one goes up on $\Delta$, and leaves it before $f$. They tend to $f$, which is missing, so the interval is not compact. Hence $F$ contains, with each of its points, all those of $\Delta$ before it. As $F$ is closed, this leaves the three cases. Conversely, in these cases a causal curve of $\mathbb E_0$ which starts outside $F$ does not meet $F$: a point before a point of $F$ is in $F$. So the intervals are those of $\mathbb E_0$, and they are compact. In the three cases the regular part is $\mathbb E_0^*$, and $\mathbb E_0$ is a BTZ-extension; so only $F=\varnothing$ gives a BTZ-maximal spacetime.
+
+\solution{ex:one-direction} This is the second half of the proof that \assertion{2} implies \assertion{1}. Cauchy-completeness is not used there. It is also one of the Lean statements of Theorem \ref{thm:lines-free}. For the second question, take $M=\{\tau<\frac r2\}$, the second line of the table.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:maximality}}
+
+\begin{forauthor} This page is not part of the notes. The chapter is the part of your paper on absolute maximality, on the common regular part, and your theorem on BTZ-extensions and completeness.
+\begin{itemize}
+\item \emph{More general than the paper.} Massive particles of any angle are allowed everywhere, and the spacetimes need not be connected. The set of the angles which are allowed in the larger spacetime plays no role; in Lean the theorems are for every set of angles.
+\item \emph{What is corrected.} In the definition of an absolutely maximal spacetime, the components of the larger one must meet the image (DEC-364); without this no spacetime is maximal. In the proof of Theorem \ref{thm:star-maximal}, the compactness of the part $K$ of the shaft has to be proved, and the vertical light-like ray does it (Lemma \ref{lem:vertical}).
+\item \emph{What is only an idea in the text}, and proved in Lean: that the glued spaces of Theorems \ref{thm:star-maximal} and \ref{thm:lines-free} are Hausdorff and globally hyperbolic; that the spears of $\widehat M$ exist (it is in Theorem \ref{thm:cap}). Lemma \ref{lem:locally-cauchy} and Theorems \ref{thm:no-room} and \ref{thm:regular-part} are proved in the text, from the first course.
+\item \emph{What is by hand.} That the diamond is Cauchy-maximal, the example of Misner after Theorem \ref{thm:no-room}, and the exercises. In the table, only that the second and the last rows are Cauchy-complete. The rest is in Lean: \texttt{Causal.\allowbreak SingularBTZExample.\allowbreak e0\_example} gives the two other columns, except for $\mathbb E_0^*$, and $\mathbb E_0^*$ comes from $\mathbb E_0$ by \texttt{GX.\allowbreak EGeZeroRegComplete.\allowbreak btzprop\_\allowbreak reg\_\allowbreak complete}; the first \enquote{no} follows from Theorem \ref{thm:lines-free}.
+\item \emph{Proofs of the text which are not those of Lean.} The massive particles in Theorem \ref{thm:regular-part}, and \assertion{1} implies \assertion{3} in Theorem \ref{thm:lines-free}. An independent reader has checked them.
+\item \emph{What has no example in Lean.} A spacetime with a compact initial surface which has massive particles and BTZ lines together. The theorems allow it.
+\item \emph{What is used later.} Theorems \ref{thm:star-maximal} and \ref{thm:regular-part}, in the next chapter. Theorem \ref{thm:lines-free} is not used in the proof of the main theorem: it is a result for itself.
+\end{itemize}
+\end{forauthor}

@@ -1,0 +1,166 @@
+{
+ "chapter": "10-maximality.tex",
+ "date": "2027-01-02",
+ "reader": "independent reader; wrote neither the chapter nor its Lean",
+ "verdict": "Minor corrections. The lemma, the four theorems, the table, the examples and the exercises are right, and the strict Lean says at least what they say. The two proofs written without Lean are right; each used two facts which it did not say. Three sentences outside the theorems are false as written.",
+ "summary": "Proofs redone by hand first. 16 edits, 8 major. With them the gate passes (104 statements, 336 names, all strict), the document builds without undefined reference, 109 pages, and the pages were looked at.",
+ "truth": {
+  "thm:regular-part, massive particles": "Right. Said nowhere: that phi respects << of M between regular points. It is true, because between regular points << is the same in Reg(M) and in M* (proof of thm:particles-ideal (1) of the first course). Then: limit points exist by compactness; they are massive; F(y) = phi(F(x)), the second inclusion on a subsequence; hence one limit point. That the extension is an isometry at the massive points is not a consequence of « isometry on the regular parts » by the holonomy (the angle is known only modulo 2 pi); it is one by Part I, since a homeomorphism regular on a portly set is an isomorphism. Edits.",
+  "thm:lines-free, (1) => (3)": "Right. Not said: Sigma_0 is not below Sigma_1 in the spears and goes to infinity there (in the proof of thm:cap, not in its statement); and the spear contains the whole line of E after Sigma_1, which serves for the curves that start from the line there. The repeated argument is that of thm:cusp: cut.",
+  "thm:lines-free, (2) => (1)": "Right. The gluing uses the spears of N, which is Cauchy-maximal, and that E has no BTZ line.",
+  "lem:locally-cauchy": "Right. Local graph, covering with finitely many sheets, lowest sheet open and closed, crossing from below to above, T bounded on the compact S.",
+  "thm:no-room": "Right, connected or not. The neighbourhood U was not constructed. The domain D(O) does not serve at a BTZ point: it contains the whole line after the surface. A set which serves is in the edit.",
+  "thm:star-maximal": "Right. One takes the spear so small that q is not in it. The step which the text leaves to Lean (Hausdorff, and the other intervals) is said.",
+  "table": "All twelve cells right. Row 1: no (thm:lines-free), yes, no. Row 2: yes ({tau = -1}), no, yes. Row 3: yes ({tau = 1/r}), yes, no. Row 4: yes, yes, yes.",
+  "diamond": "Right, by hand: an extension develops into R^{1,2}, and the compact past of each of its points ends in the open disc.",
+  "def:absolute": "Right. « Each component meets the image » is needed.",
+  "exercises": "Right with their solutions. ex:same-regular: the three cases are right; note that E_0 without the lower half of its line is globally hyperbolic."
+ },
+ "false_as_written": [
+  "« can be continued in no way at all » after thm:no-room: a larger spacetime which is not globally hyperbolic can exist. Example: {t > |x|} modulo a boost and a translation, in {t + x > 0} modulo the same group.",
+  "Spine, « then they are the same »: with a compact surface, BTZ-maximal does not imply Cauchy-maximal (the part t < 0 of R times a flat torus).",
+  "« complete near Delta if it goes to infinity along Delta »: not for -log r (Exercise ex:height)."
+ ],
+ "lean_check": {
+  "generality": "True: every theorem is for IsSpacetime C, massive particles of any angle and BTZ lines, connected or not.",
+  "lem:locally-cauchy": "IsLocallyCauchy is the hypothesis of the text; the general form asks local properties which every flat spacetime with particles has.",
+  "thm:no-room": "cauchy_abs_max_over, for every set A of angles and any compact Cauchy surface; isBTZMaximal_of_isCauchyMaximal. At least.",
+  "thm:star-maximal": "btzprop_abs_max: IsEAMaximalOver for A without 0, smooth complete surface. At least. abs_max_e0_printed for BTZ lines only.",
+  "thm:regular-part": "existsUnique_iso_of_reg: BTZ-maximal and globally hyperbolic are enough, as in the text. At least.",
+  "thm:lines-free": "btzthm_BTZ_Cauchy_completness and its second form without a given extension. At least.",
+  "table": "e0_example gives the Cauchy-maximal and BTZ-maximal columns of rows 1, 2 and 4; btzprop_reg_complete gives row 3. By hand only: rows 2 and 4 are Cauchy-complete. The note for the author said more by hand than there is: edit.",
+  "two proofs of the text": "The massive step of Lean has the same idea (a limit point, its future). For (1) => (3), surjective_of_cauchy shows that M_0 is a Cauchy part of the lineless part of E with any two Cauchy surfaces, and no cap; the proof of the text is shorter for a reader."
+ },
+ "paper_check": "btz l.1041-1118, 1274-1283, 1566-1643: what is meant is here, with the components of the targets, the compactness of K, and the massive particles added.",
+ "pedagogy": {
+  "opening": "The four open sets of E_0 with their table are very good: each property is tried at once.",
+  "story": "Clear. The two reasons for which the particles come back (a hole; maximality) are the best paragraph of the chapter.",
+  "language": "Plain."
+ },
+ "use": {
+  "Chapter 11": "thm:star-maximal (without massive particle: absolutely maximal among the flat spacetimes, to fill the quotient) and thm:regular-part (the holonomy is injective). Both are ready in the form which is needed.",
+  "Chapter 12": "thm:no-room, to say that the universe made from a group cannot be enlarged. The construction itself uses thm:cap.",
+  "used by nobody": "thm:lines-free, as announced: a goal."
+ },
+ "edits_note": "One file, any order. Tested after /tmp/lec9_edits.py and /tmp/lec10_edits.py.",
+ "edits": [
+  {
+   "file": "10-maximality.tex",
+   "old": "\\item There are several ways to be maximal (Definition \\ref{def:absolute}). A compact initial surface leaves no room: then they are the same (Theorem \\ref{thm:no-room}).",
+   "new": "\\item There are several ways to be maximal (Definition \\ref{def:absolute}). A compact initial surface leaves no room: if nothing can be added from it, nothing can be added at all (Theorem \\ref{thm:no-room}).",
+   "why": "« They are the same » is false for BTZ-maximal: the part t < 0 of a flat torus times R has a compact surface, is BTZ-maximal, and is not Cauchy-maximal.",
+   "gravity": "major"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "Recall that a surface $\\{\\tau=T(z)\\}$ is complete near $\\Delta$ if it is there as far as $\\Delta$, or if it goes to infinity along $\\Delta$ (Chapter \\ref{ch:surfaces}).",
+   "new": "Recall that there are two ways to be complete near $\\Delta$: a surface can contain a point of $\\Delta$, or go to infinity along $\\Delta$ fast enough (Chapter \\ref{ch:surfaces}).",
+   "why": "As written it is false: T = -log r goes to infinity and is not complete (Exercise ex:height). And « as far as Delta » is also what the first surface of the figure does.",
+   "gravity": "major"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "The first \\enquote{no} is Exercise \\ref{ex:complete-maximal}.",
+   "new": "The first \\enquote{no} is Exercise \\ref{ex:complete-maximal}; the surfaces $\\{\\tau=-1\\}$, $\\{\\tau=\\frac1r\\}$ and $\\{\\tau=0\\}$ give the three \\enquote{yes} below it.",
+   "why": "The column on completeness had no surface.",
+   "gravity": "minor"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "To forbid all this, we compare $M$ with every larger spacetime, and not only",
+   "new": "To forbid all this, we compare $M$ with every larger spacetime which is globally hyperbolic, and not only",
+   "why": "This condition is in the definition, and it counts (next edit).",
+   "gravity": "minor"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "The maximal Cauchy extension of a universe with a compact initial surface can be continued in no way at all.",
+   "new": "The maximal Cauchy extension of a universe with a compact initial surface cannot be continued at all, if the larger spacetime has to be globally hyperbolic. Without this condition it is sometimes possible. Let $M$ be the quotient of $\\{t>\\abs x\\}\\subset\\R^{1,2}$ by a boost of the plane $(t,x)$ and a translation of $y$. It has a compact initial surface, the image of $\\{t^2-x^2=1\\}$, and it is absolutely maximal. But it is an open set of the quotient of $\\{t+x>0\\}$ by the same group, where there are closed causal curves.",
+   "why": "« In no way at all » is false: this is the example of Misner. By hand; not in Lean.",
+   "gravity": "major"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "The vertical line of $x$ goes from the first one to the second one at $x$; so do the neighbouring lines, at a height which is close to that of $x$. Hence",
+   "new": "The vertical line of $x$ goes from the first one to the second one at $x$. As the two sets are open, the neighbouring lines do the same, at a height which is close to that of $x$. Hence",
+   "why": "The reason.",
+   "gravity": "minor"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "Let $x\\in S$. We choose a neighbourhood $W\\subset\\phi(M)$ of $\\phi(x)$ which is causally convex in $N$, and in $W$ a neighbourhood $U$ which is read in $M$ as a causally convex open set where $S$ is a Cauchy surface. A causal curve of $N$ between two points of $U$ stays in $W$, hence in $\\phi(M)$, hence in $U$.",
+   "new": "Let $x\\in S$, and let $W\\subset\\phi(M)$ be a neighbourhood of $\\phi(x)$ which is causally convex in $N$. Let $O$ be an open neighbourhood of $x$, contained in an interval $J(a,b)$ of $M$, with $\\phi(O)\\subset W$. Let $U$ be the set of the $y\\in O$ such that $O$ contains all the points of $M$ which are between $y$ and $S$, on one side or on the other. It contains $x$. It is open, because $F=(J^-(b)\\cap J^+(S))\\wo O$ is compact, so $J^+(F)$ is closed, and the same for the past. It is causally convex, by its definition. And $S\\cap U$ is a Cauchy surface of $U$: the inextensible curve of $M$ which extends a curve of $U$ meets $S$ at a point which is in $U$. A causal curve of $N$ between two points of $\\phi(U)$ stays in $W$, hence in $\\phi(M)$, hence in $\\phi(U)$.",
+   "why": "The existence of U was said and not shown. The domain D(O) of Chapter 9 does not serve: near a BTZ line it contains the whole line after the surface, so it is not small. In Lean: E0AbsMax.exists_small_cauchyChart_abstract. And U was at the same time in M and in N.",
+   "gravity": "major"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "By Theorem \\ref{thm:spears}, $p$ is the vertex of a spear $V$ of radius $R$. \\emph{No signal from high on the line arrives at $q$.} Suppose the contrary: there are points of the shaft, as high as one wants, before $q$. They are points",
+   "new": "By Theorem \\ref{thm:spears}, $p$ is the vertex of a spear $V$ of radius $R$, and we take $R$ so small that $q\\notin V$. So a causal curve from $p$ to $q$ leaves $V$ through its shaft. Let $K$ be the set of the points of the shaft which are before $q$. \\emph{$K$ is bounded: no signal from high on the line arrives at $q$.} Suppose the contrary. There are points",
+   "why": "q could be in the spear; and the sentence in italics was on the line while the proof is on the shaft.",
+   "gravity": "major"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "So the causal curves from $p$ to $q$ leave the spear through a compact part $K$ of the shaft, and $J(p,q)$ is contained in the union of a compact part of the spear and of the intervals of $N$ between $K$ and $q$.",
+   "new": "So $K$ is bounded, and it is closed since $\\leq$ is closed: it is compact. And $J(p,q)$ is the union of two compact sets: the points of $M$ between $p$ and $K$, and the points of $N$ between $K$ and $q$.",
+   "why": "Shorter, and the two sets are named.",
+   "gravity": "minor"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "By Theorem \\Iref{thm:particles-ideal}, a point $x$ which is not on a BTZ line is determined by the set $F(x)$ of the regular points $b$ which are strictly after it: that is, $x$ is in the interior of the past of $b$.",
+   "new": "Between regular points, this is the same as the relation $\\ll$ of $M^*$, or of $N^*$: a strict signal can go round a massive particle (proof of Theorem \\Iref{thm:particles-ideal}). So $\\phi$ respects it. For a point $x$ which is not on a BTZ line, let $F(x)$ be the set of the regular points $b$ such that $x$ is in the interior of the past of $b$. By the same theorem, $F(x)$ determines $x$.",
+   "why": "Used three times and not said: phi respects the relation of Reg(M), and the proof uses the one of M.",
+   "gravity": "major"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "So $\\phi$ extends by $x\\mapsto y$ to a continuous map $M^*\\to N^*$, and $\\phi^{-1}$ also. It is a homeomorphism which is an isometry on the regular parts, so it is an isometry.",
+   "new": "So $y$ is the only limit point, and $\\phi(x_n)$ tends to $y$. Hence $\\phi$ extends by $x\\mapsto y$ to a continuous map $M^*\\to N^*$, and $\\phi^{-1}$ also. We obtain a homeomorphism which is an isometry on the regular parts: it is an isomorphism of singular manifolds (Definition \\ref{def:morphism}), and it preserves the types by Theorem \\ref{thm:type}.",
+   "why": "« So it is an isometry » is not clear at a massive particle: the holonomy gives the angle only modulo 2 pi. Part I gives it at once.",
+   "gravity": "major"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "The same argument for $\\phi^{-1}$ shows that $F(y)=\\phi(F(x))$.",
+   "new": "Now $y$ is a limit of regular points $\\phi(x_{n_k})$, whose images by $\\phi^{-1}$ tend to $x$. So the same argument for $\\phi^{-1}$ gives the other inclusion, and $F(y)=\\phi(F(x))$.",
+   "why": "How the argument is reversed.",
+   "gravity": "minor"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "Then $\\Sigma_1$ is a Cauchy surface of $E$, and each BTZ line of $E$ cuts it, in one of the spears. In these spears we put $\\Sigma_0$ in the place of $\\Sigma_1$.",
+   "new": "Then $\\Sigma_1$ is a Cauchy surface of $E$ (Lemma \\Iref{lem:convex}), and each BTZ line of $E$ cuts it, in one of the spears. This spear contains all the points of the line which come after. In these spears we put $\\Sigma_0$ in the place of $\\Sigma_1$: by the construction of the cap, it is a graph which is not below $\\Sigma_1$, and goes to infinity along the line.",
+   "why": "Two facts used and not said. The second is in the proof of thm:cap and not in its statement. The first serves for the curves which start from a line after Sigma_1.",
+   "gravity": "major"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "The argument of Theorem \\ref{thm:cusp} shows that $\\Sigma_0$ is a Cauchy surface of $E^*$: if a causal curve crosses $\\Sigma_1$ in a spear, it is then below $\\Sigma_0$ or on it. Afterwards it leaves the spear through the shaft, where the two surfaces are the same, or it goes up in the spear for ever, where $\\Sigma_0$ has a bounded height away from the line. In both cases it crosses $\\Sigma_0$. So $E^*$",
+   "new": "The argument of Theorem \\ref{thm:cusp}, with $\\Sigma_1$ and $\\Sigma_0$ for $\\Sigma$ and $\\Sigma^*$, shows that $\\Sigma_0$ meets every inextensible causal curve of $E^*$ once. So $E^*$",
+   "why": "It is word for word the proof of thm:cusp; said twice, and here without the curves which start from a line.",
+   "gravity": "minor"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "So it is $N$, and $E=N^*$.",
+   "new": "So it is $N$, and $E=N^*$, since $E$ has no BTZ line.",
+   "why": "The reason.",
+   "gravity": "minor"
+  },
+  {
+   "file": "10-maximality.tex",
+   "old": "\\item \\emph{What is by hand.} That the diamond is Cauchy-maximal, the two columns on completeness and BTZ-maximality of the table (the column on Cauchy-maximality of its first, second and last rows is in the first course), and the exercises.",
+   "new": "\\item \\emph{What is by hand.} That the diamond is Cauchy-maximal, the example of Misner after Theorem \\ref{thm:no-room}, and the exercises. In the table, only that the second and the last rows are Cauchy-complete. The rest is in Lean: \\texttt{Causal.\\allowbreak SingularBTZExample.\\allowbreak e0\\_example} gives the two other columns, except for $\\mathbb E_0^*$, and $\\mathbb E_0^*$ comes from $\\mathbb E_0$ by \\texttt{GX.\\allowbreak EGeZeroRegComplete.\\allowbreak btzprop\\_\\allowbreak reg\\_\\allowbreak complete}; the first \\enquote{no} follows from Theorem \\ref{thm:lines-free}.\n\\item \\emph{Proofs of the text which are not those of Lean.} The massive particles in Theorem \\ref{thm:regular-part}, and \\assertion{1} implies \\assertion{3} in Theorem \\ref{thm:lines-free}. An independent reader has checked them.",
+   "why": "The note says by hand what is in Lean.",
+   "gravity": "minor"
+  }
+ ],
+ "cuts": [
+  "In the proof of (1) => (3) of thm:lines-free, the argument of thm:cusp said a second time (in the edits)."
+ ],
+ "questions_for_author": [
+  "The example of Misner after thm:no-room is by hand. Keep it there, or make it an exercise with its proof? It shows why « globally hyperbolic » is in the definition of « absolutely maximal »."
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "chapter": "09-surfaces.tex, and the opening page of Part III in /tmp/lec9_edits.py",
+ "date": "2027-01-02",
+ "reader": "independent reader; wrote neither the chapter nor its Lean",
+ "verdict": "Minor corrections. All the theorems, definitions, examples and exercises are right, and the strict Lean says at least what they say. Five sentences outside the statements are false as written, the proof of thm:cusp misses one step, and the opening page drops a condition (at least one BTZ line) in its second sentence.",
+ "summary": "Proofs redone by hand before opening the Lean. Two steps which were « in Lean » have short complete proofs, now in the edits: the regularity of T at the line (thm:graph), and T -> +infinity (thm:cap). With the 40 edits the document builds without undefined reference, no line of the gate concerns Chapter 9, and the pages were looked at. Length: one page more in the document.",
+ "truth": {
+  "metric (9.1), (9.2)": "Right, recomputed from a = 2 tau - r + r theta^2, b = r, y = -r theta.",
+  "def:initial": "Right. Cauchy-maximal does not depend on the set of angles allowed in the extensions (isCauchyMaximal_iff_of_subset).",
+  "def:spear": "Right. The head is light-like rays. The spear is not a neighbourhood of its vertex: to be said, since the name says the contrary.",
+  "{tau < 0}": "Right: globally hyperbolic, {tau = -1} a complete Cauchy surface, not maximal, no spear (types and d tau are preserved, and tau is not bounded on a spear).",
+  "thm:spears": "Right. The idea of the proof is the one of Lean (an extension of D(O), then a smaller O'). (2): the D(O_b) are disjoint because a curve meets Sigma once; the spears are in them because r does not increase towards the past.",
+  "thm:graph": "Right, for every Cauchy surface and every n >= 1, without « space-like », because R is small after Sigma is given. (For a fixed R it is false: {r - 1 = -(tau - 1)^3}, smoothed elsewhere, is a smooth acausal surface whose T is not C^1 at r = 1.) At z = 0: if the tangent plane contained the vertical, Sigma would contain (T(0)+s, z_s) with |z_s| = o(s), which is after b; Sigma is acausal. This is the whole proof. The sentence on the limit of the vertical half-line did not treat z = 0 nor a limit on a BTZ line.",
+  "thm:cusp": "Right, compact or complete, several lines, infinitely many, massive particles of any angle on Sigma, M connected or not. Space-like: delta* = delta - 2g' >= delta. Complete: a path which goes down the cusp has length >= sqrt2 |log|; and d(x_n,b) -> 0 implies r(x_n) -> 0, since each ring has a positive width. Cauchy: « at most once in each spear » is not « at most once »; one needs the set of the points above Sigma*, which a causal curve does not leave. That a curve which stays in the spear has tau -> +infinity needs that it has no limit in M. Edits.",
+  "thm:cap": "Right. Concavity in u: right. phi o T stays above the head since phi o T >= A there where T is changed. T -> +infinity has a short proof with one ray: d theta = 0, length = integral of sqrt(1 - 2 dT/dr), finite by Cauchy and Schwarz as soon as T is bounded above on the ray; and the slope 1/2 gives such a ray. No spiral is needed.",
+  "ex:level-four": "Right: the principal congruence group of level 4 has index 24 in PSL2(Z), genus 0, six cusps, no torsion. « All the finite universes with BTZ lines only » needs at least one line.",
+  "section 9.5": "« The distance is that of a cone up to a small error » is false for a surface which is not horizontal at the particle. The two other sentences are right, also for angles greater than 2 pi.",
+  "exercises": "Right, with their solutions. ex:height: infinite if and only if s >= 1: right. ex:complete-maximal (1) is already done in Section 9.2.",
+  "opening page": "Sentence 1 is right as said (flat, compact, nothing can be added; both kinds of particles). Sentence 2 needs at least one BTZ line, as sentence 3."
+ },
+ "false_as_written": [
+  "« in every spacetime » (end of the first page of Section 9.1): only if it cannot be continued.",
+  "« the distances can only become smaller in the spears » (proof of thm:cap): where T increases with r they become larger.",
+  "« the distance is that of a cone up to a small error » (9.5).",
+  "« a BTZ line is at a finite distance in the spacetime, and at an infinite distance along the surface »: no sense for the first part, and the second is for Sigma* and not for Sigma.",
+  "Opening page, sentence 2, without « at least one BTZ line »."
+ ],
+ "lean_check": {
+  "strict for massive particles and BTZ lines together": "Yes. All the theorems named are for IsSpacetime C, that is every flat spacetime with particles of any angles >= 0, connected or not, any number of lines. thm:cap: M_0 without BTZ line, massive particles allowed.",
+  "ex:level-four": "exists_level_four_maximal: connected, globally hyperbolic, compact smooth space-like Cauchy surface, six lines, Cauchy-maximal. The star says what is missing (the group, the sphere). Right.",
+  "thm:spears": "(1) btzlem_tube, and exists_spear_chart for the chart on a neighbourhood; closed: isClosed_img, and the frontier in IsSpearNbhd. (2) exists_spears: graph, b in the interior, disjoint, locally finite. At least the text. pastHalf_no_spearNbhd is not a clause of the theorem: moved to its sentence.",
+  "thm:graph": "add_BTZ_param: every R <= rho, T > v + 2R, continuous, C^n for every n >= 1 and analytic. Hypothesis p in I^-(Sigma): it follows from « before the point of Sigma » by mem_Iminus_of_le_of_mem. Names added.",
+  "thm:cusp": "The clause « equal to Sigma outside disjoint spears » is in no single declaration: EGeZeroSpearFamily.exists_star does not say it; exists_spears gives the family and CuspCauchy.exists_star the surface. Name added; no star is needed.",
+  "thm:cap": "exists_capped: each clause, and more (locally finite, horizontal near each line, equal to Sigma_0 near each massive point).",
+  "examples with both kinds": "Every Lean example with a complete Cauchy surface, a massive particle and a BTZ line is a disjoint union (EGeZeroRegComplete.exists_instance, CuspCauchy.exists_instance); EGeZeroTube.exists_instance is connected but says nothing of complete. By hand: the cone over a sphere with a hyperbolic metric with conical points and cusps, with a line added in each cusp, is connected and Cauchy-compact.",
+  "proofs": "The two new proofs of the text are not those of Lean. The statements are the same."
+ },
+ "paper_check": "btz l.611-713, 1090-1093, 1566-1640: the theorems are what is meant, with the corrections which the notes for the author list (head of the spear, locally finite, smooth on the line, no crease).",
+ "pedagogy": {
+  "question 3": "The opening page named the deformation space only in its last paragraph, as if it were the tangent vector. Edit: the name in the question, the answer in one sentence, and for which particles each of the three sentences holds.",
+  "first picture of a spear": "It came after the definition. Edit: it comes with the first sentence of Section 9.2, before the definition, and shows at the same time the disc and the cusp.",
+  "simplest case first": "Yes: the two surfaces tau = 1 and tau = 1/r are a very good beginning.",
+  "first course": "Repetitions are few and useful: the caution on « complete » should stay.",
+  "language": "Plain. The long sentence of the proof of thm:cusp is cut in the edits."
+ },
+ "use": {
+  "Chapter 10 (P4, P5, P6)": "Needs thm:spears, thm:graph, thm:cusp (the complete surface of M*), thm:cap, and that a vertical ray has no limit off the BTZ lines: this last point was hidden in a proof. Edit: Lemma lem:vertical, with its Lean name. It is the key of the mixed intervals J(p,q).",
+  "Chapter 11 (P7, P8)": "Needs the complete surface of M*: thm:cusp.",
+  "Chapter 12 (P9)": "Needs the cap in a tube (step S5): the proof of thm:cap serves; ex:hyperbolic-cusp is exactly this tube, tau = r/2 + kappa^2/2r.",
+  "Chapter 13 (P10)": "Uses nothing of this chapter.",
+  "used by nobody": "Exercise ex:complete-maximal (1). Nothing structural."
+ },
+ "edits_note": "Apply in the order given: edit 13 takes the figure away and edit 14 puts it back before the definition. Edits 1 to 5 are on /tmp/lec9_edits.py, to do before it is run. Tested on a copy of the repository with Chapters 7 and 8 applied.",
+ "gate_note": "The gate still fails for names of Chapters 5, 6 and 8 which are in the scaffold and not in the strict library (sectors, adjoin, pair table, two into two). Nothing for Chapter 9, before or after the edits.",
+ "edits": [
+  {
+   "file": "/tmp/lec9_edits.py",
+   "old": "Now we look at a whole spacetime, and at the third question: \\emph{which spacetimes have given particles, and what describes one of them completely?}",
+   "new": "Now we look at a whole spacetime, and at the third question: \\emph{what are all the spacetimes which have given particles, and what describes one of them completely?} The set of all these spacetimes is called the \\emph{deformation space}. We look for this space.",
+   "why": "The author's name for question 3 came only in the last paragraph, for a tangent vector, as if it were something else.",
+   "gravity": "major"
+  },
+  {
+   "file": "/tmp/lec9_edits.py",
+   "old": "The particles are not an additional datum: one removes them, and there is one way to put them back. This is proved",
+   "new": "The particles are not an additional datum: if one removes them, there is one way to put them back. This is proved",
+   "why": "Plainer.",
+   "gravity": "minor"
+  },
+  {
+   "file": "/tmp/lec9_edits.py",
+   "old": "This is proved when all the particles are BTZ lines, in Chapter 11.",
+   "new": "This is proved when all the particles are BTZ lines, and when there is at least one, in Chapter 11.",
+   "why": "Sentence 2 is false without a BTZ line: two spacetimes, one which expands and one which contracts, have the same group (GX.BTZHolInj.hol_not_injective_of_cocompact). The condition was on sentence 3 only.",
+   "gravity": "major"
+  },
+  {
+   "file": "/tmp/lec9_edits.py",
+   "old": "\\item \\emph{Every group which satisfies the necessary conditions is obtained}, if all the particles are BTZ lines, and if there is at least one. This is Chapter 12.",
+   "new": "\\item \\emph{Every group which satisfies the necessary conditions is obtained}, under the same hypotheses. This is Chapter 12.",
+   "why": "Follows the edit of sentence 2.",
+   "gravity": "minor"
+  },
+  {
+   "file": "/tmp/lec9_edits.py",
+   "old": "So the spacetimes are as many as these groups. And by a classical theorem, such a group is a hyperbolic surface with cusps, together with a tangent vector to the space of these surfaces: this is the \\emph{deformation space}. For massive particles there is no theorem of this kind here.",
+   "new": "So, if all the particles are BTZ lines, the deformation space is a space of groups. By a classical theorem, which we quote, such a group is a hyperbolic surface with one cusp for each line, together with a tangent vector to the space of these surfaces. So \\emph{the deformation space is the tangent bundle of a Teichm\\\"uller space}, the space of these surfaces with their loops marked. If there are massive particles, only the first sentence is proved here.",
+   "why": "The answer in one sentence, and for which particles each sentence holds. « As many as » is not what is proved: it is a bijection given by the holonomy.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "\\item A Cauchy surface has a distance. So we can say that it is compact, or complete, and that a spacetime has a surface of this kind (Definition \\ref{def:initial}).",
+   "new": "\\item A smooth space-like surface has a distance. So we can ask for a Cauchy surface which is compact, or complete (Definition \\ref{def:initial}).",
+   "why": "A Cauchy surface which is only topological has no distance here.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "and its particles are massive, of any angle, or are BTZ lines: this is",
+   "new": "and its particles are massive, of any angle, or are BTZ lines; they do not meet. This is",
+   "why": "No collision in this part: nothing said it.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "Only the spears are around BTZ lines alone: around a massive particle nothing of this kind is needed, as we shall see at the end.",
+   "new": "The spears are around the BTZ lines only: nothing of this kind is needed around a massive particle, as we shall see at the end.",
+   "why": "« Only the spears are around BTZ lines alone » can be read as a restriction on the theorems.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "where nothing is to be seen. A surface can have a hole in its geometry, or not see the particle at all: it depends on the surface. Near a massive particle of angle $\\alpha$, the surface $\\{t=0\\}$ of $\\mathbb E_\\alpha$ is the cone $\\mathbb C_\\alpha$, and the particle is seen.",
+   "new": "where nothing is to be seen. This is not so for a massive particle of angle $\\alpha$: the surface $\\{t=0\\}$ of $\\mathbb E_\\alpha$ is the cone $\\mathbb C_\\alpha$, and its vertex is seen.",
+   "why": "« A hole in its geometry » is not explained, and is not what a cone has.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "This chapter says that one can pass from the first surface to the second one, and back, in every spacetime.",
+   "new": "This chapter says that one can pass from the first surface to the second one, and back, in every spacetime which cannot be continued.",
+   "why": "« In every spacetime » is false: see the part tau < 0, and Exercise E.24 (2).",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "If $M$ is connected and Cauchy-compact, all its Cauchy surfaces are compact, since they are homeomorphic. To be Cauchy-complete, one complete surface is enough. In $\\mathbb E_0$, $\\{\\tau=1\\}$ is complete. So $\\mathbb E_0$ is Cauchy-complete. It is not Cauchy-compact.",
+   "new": "If $M$ is Cauchy-compact, all its Cauchy surfaces are compact, since they are homeomorphic (Theorem \\Iref{thm:singular-geroch}). But a Cauchy-complete spacetime has also surfaces which are not complete (Exercise \\ref{ex:height}). In $\\mathbb E_0$, $\\{\\tau=1\\}$ is complete, so $\\mathbb E_0$ is Cauchy-complete. It is not Cauchy-compact.",
+   "why": "« Connected » is not needed (Theorem I.12.5 (3)). « One complete surface is enough » repeats the definition; what a reader does not see is that the others need not be complete.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "We shall see in Chapter 12 that all the finite universes with BTZ lines only are of this kind, after a deformation.",
+   "new": "We shall see in Chapter 12 that all the finite universes with BTZ lines only, and at least one, are made from a hyperbolic surface with cusps, by a deformation of this construction.",
+   "why": "« At least one » is needed; and the genus and the number of cusps are not those of this group.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "\\begin{lecfigure}[The half-plane $\\theta=0$ of $\\mathbb E_0$, with a spear of vertex $p$. Left: a Cauchy surface $\\Sigma$ crosses it as a graph. Right: the same surface, changed in the spear. The cusp goes up along the line and does not meet it; the surface is the same near the shaft.]\n\\begin{tikzpicture}[scale=1,every node/.style={font=\\small}]\n\\begin{scope}\n\\fill[blue!12] (0,0)--(1.8,0.9)--(1.8,3.4)--(0,3.4)--cycle; \\draw[line width=1.6pt,red!75!black] (0,-0.7)--(0,3.5) node[above]{BTZ line};\n\\draw[thick] (0,0)--(1.8,0.9); \\draw[thick] (1.8,0.9)--(1.8,3.4); \\fill (0,0) circle(2pt) node[left]{$p$}; \\node[below right] at (0.9,0.45) {head}; \\node[right] at (1.8,2.9) {shaft};\n\\draw[very thick,blue!70!black] (0,1.75)..controls(0.8,1.9)and(1.2,1.65)..(3.4,1.5) node[right]{$\\Sigma$}; \\draw[black!50,-{Stealth}] (1.1,0.55)--(1.1,3.2); \\node[black!60] at (1.38,2.45) {$z$};\n\\draw[->] (-0.9,-0.6)--(-0.9,0.3) node[left]{$\\tau$}; \\draw[->] (-0.9,-0.6)--(-0.1,-0.6) node[below]{$r$};\n\\end{scope}\n\\begin{scope}[xshift=6.2cm]\n\\fill[blue!12] (0,0)--(1.8,0.9)--(1.8,3.4)--(0,3.4)--cycle; \\draw[line width=1.6pt,red!75!black] (0,-0.7)--(0,3.5);\n\\draw[thick] (0,0)--(1.8,0.9); \\draw[thick] (1.8,0.9)--(1.8,3.4); \\fill (0,0) circle(2pt) node[left]{$p$};\n\\draw[dashed,blue!70!black] (0,1.75)..controls(0.5,1.84)and(0.9,1.78)..(1.25,1.7) node[pos=0.35,below]{disc}; \\draw[very thick,blue!70!black] (0.13,3.4)..controls(0.25,2.3)and(0.55,1.85)..(1.25,1.7)--(3.4,1.5) node[right]{$\\Sigma^*$}; \\node[blue!70!black] at (0.75,2.75) {cusp};\n\\end{scope}\n\\end{tikzpicture}\n\\end{lecfigure}\n\n",
+   "new": "",
+   "why": "The figure goes before the definition (rule 9 of STYLE.md); see the next edit.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "To work near a BTZ line, we need room around it. In $\\mathbb E_0$, take the future of a point of the line, and cut it at the radius $R$.",
+   "new": "To work near a BTZ line, we need room around it. In $\\mathbb E_0$, take the future of a point $p$ of the line, and cut it at the radius $R$: this is the blue region below.\n\n\\begin{lecfigure}[The half-plane $\\theta=0$ of $\\mathbb E_0$, with a spear of vertex $p$. Left: a Cauchy surface $\\Sigma$ crosses it as a graph. Right: the same surface, changed in the spear. The cusp goes up along the line and does not meet it; the surface is the same near the shaft.]\n\\begin{tikzpicture}[scale=1,every node/.style={font=\\small}]\n\\begin{scope}\n\\fill[blue!12] (0,0)--(1.8,0.9)--(1.8,3.4)--(0,3.4)--cycle; \\draw[line width=1.6pt,red!75!black] (0,-0.7)--(0,3.5) node[above]{BTZ line};\n\\draw[thick] (0,0)--(1.8,0.9); \\draw[thick] (1.8,0.9)--(1.8,3.4); \\fill (0,0) circle(2pt) node[left]{$p$}; \\node[below right] at (0.9,0.45) {head}; \\node[right] at (1.8,2.9) {shaft};\n\\draw[very thick,blue!70!black] (0,1.75)..controls(0.8,1.9)and(1.2,1.65)..(3.4,1.5) node[right]{$\\Sigma$}; \\draw[black!50,-{Stealth}] (1.1,0.55)--(1.1,3.2); \\node[black!60] at (1.38,2.45) {$z$};\n\\draw[->] (-0.9,-0.6)--(-0.9,0.3) node[left]{$\\tau$}; \\draw[->] (-0.9,-0.6)--(-0.1,-0.6) node[below]{$r$};\n\\end{scope}\n\\begin{scope}[xshift=6.2cm]\n\\fill[blue!12] (0,0)--(1.8,0.9)--(1.8,3.4)--(0,3.4)--cycle; \\draw[line width=1.6pt,red!75!black] (0,-0.7)--(0,3.5);\n\\draw[thick] (0,0)--(1.8,0.9); \\draw[thick] (1.8,0.9)--(1.8,3.4); \\fill (0,0) circle(2pt) node[left]{$p$};\n\\draw[dashed,blue!70!black] (0,1.75)..controls(0.5,1.84)and(0.9,1.78)..(1.25,1.7) node[pos=0.35,below]{disc}; \\draw[very thick,blue!70!black] (0.13,3.4)..controls(0.25,2.3)and(0.55,1.85)..(1.25,1.7)--(3.4,1.5) node[right]{$\\Sigma^*$}; \\node[blue!70!black] at (0.75,2.75) {cusp};\n\\end{scope}\n\\end{tikzpicture}\n\\end{lecfigure}",
+   "why": "The first picture of a spear comes with its first sentence.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "where $\\phi$ is an injective local isometry from a neighbourhood of $V(v,R)$ in $\\mathbb E_0$ to $M$, with $\\phi(v,0)=p$.",
+   "new": "where $\\phi$ is an injective local isometry from an open neighbourhood of $V(v,R)$ in $\\mathbb E_0$ to $M$, with $\\phi(v,0)=p$.",
+   "why": "A local isometry is defined on an open set.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "The second equality is Proposition \\Iref{prop:btz-past}. The head",
+   "new": "The second equality is Proposition \\Iref{prop:btz-past}. A spear neighbourhood of vertex $p$ is a neighbourhood of all the points of the line after $p$, but not of $p$. The head",
+   "why": "The name says neighbourhood, and the vertex is on the boundary. Lean: the clause mem_nhdsSet of IsSpearNbhd.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "because the line stops at $\\tau=0$. What is wrong",
+   "new": "because the line stops at $\\tau=0$ (\\texttt{GX.EGeZeroSpears.\\allowbreak pastHalf\\_no\\_spearNbhd}). What is wrong",
+   "why": "The name belongs to this sentence and not to the theorem.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "GX.EGeZeroSpearFamily.exists_spears, GX.EGeZeroSpears.pastHalf_no_spearNbhd}",
+   "new": "GX.EGeZeroSpearFamily.exists_spears}",
+   "why": "The same.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "This is not clear in advance: particles could fall towards the line and meet it. They cannot, because $r$ does not decrease.",
+   "new": "This is not clear in advance: the other particles could come closer and closer to the line. They cannot, because $r$ does not decrease.",
+   "why": "In this class particles do not meet; what one fears is that there is no tube of constant radius.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "By \\eqref{eq:e0-metric} it is light-like, and it is causal to the future.\n",
+   "new": "By \\eqref{eq:e0-metric} it is light-like, and it is causal to the future.\n\n\\begin{lemma}[A vertical ray goes for ever]\\label{lem:vertical}\\lean{GX.EGeZeroRegMax.vertical_noLimit}\nLet $M$ be a flat spacetime with particles, $z\\neq0$, and $\\phi$ an injective local isometry from an open set of $\\mathbb E_0$ which contains $\\{(\\tau,z):\\tau\\geq\\tau_0\\}$ to $M$. When $\\tau\\to+\\infty$, $\\phi(\\tau,z)$ does not tend to a point which is outside the BTZ lines.\n\\end{lemma}\n\\begin{proof} The ray is a straight line for the flat charts of $M$, and $\\tau$ is an affine parameter of it: its velocity is constant, and not zero. Suppose that it tends to a regular point. Then it stays in one chart, where it moves at constant speed, and it cannot tend to a point. Near a point of a massive particle, we use the coordinate $t$ of $\\mathbb E_\\alpha$ in the same way: the changes of charts preserve $dt$, so $t$ is an affine function of $\\tau$, which is not constant.\n\\end{proof}\n",
+   "why": "The step was in the middle of the proof of Theorem 9.5, in one long sentence. It is the key of Chapter 10 too (the mixed intervals J(p,q), dossier 4, 2.3), and it has a Lean name which was not given.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "The vertical half-line over $z$ has no limit in $M$ when $\\tau\\to+\\infty$. Indeed $\\tau$ is an affine parameter of this light-like line: near a regular point, or a point of a massive particle, such a line is crossed in a bounded interval of its parameter; and it does not tend to a point of a BTZ line, unless it is in this line, where $\\tau$ is bounded too near each point. So the vertical",
+   "new": "The vertical half-line over $z$ has no limit in $M$ when $\\tau\\to+\\infty$. Suppose that it has one, $q$. If $z\\neq0$, $q$ is on a BTZ line by Lemma \\ref{lem:vertical}. And $q$ is after the points of the half-line, so they are on BTZ lines too (Theorem \\Iref{thm:singular-local}): this is false. If $z=0$, $q$ is on a BTZ line, and in a chart at $q$ the coordinate $\\tau$ would be bounded on the half-line: this is false too. So the vertical",
+   "why": "The case of a limit on a BTZ line had no reason.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "If $\\Sigma$ is smooth and space-like at a regular point, its tangent plane does not contain the vertical direction, which is light-like. So $T$ is smooth there. The general case, and the point $z=0$, are in Lean.\n\\end{proof}\n\nHere \\enquote{smooth} is asked of $\\Sigma$, and it is necessary: the set",
+   "new": "\\emph{$T$ is of class $C^n$.} Let $\\Sigma$ be of class $C^n$, and let $b=(T(0),0)$. \\emph{The tangent plane of $\\Sigma$ at $b$ does not contain the vertical direction.} If it does, there are points $(T(0)+s,z_s)$ of $\\Sigma$, for $s>0$ small, with $\\frac{\\abs{z_s}}s\\to0$ when $s\\to0$. So $\\abs{z_s}\\leq2s$ for $s$ small, and these points are after $b$, by Proposition \\Iref{prop:btz-past}. But $\\Sigma$ is acausal (Theorem \\Iref{thm:cauchy}). As the tangent plane is a continuous function of the point, it does not contain the vertical direction near $b$ either. If $R$ is small, $T$ is of class $C^n$ by the implicit function theorem.\n\\end{proof}\n\nThat $\\Sigma$ is of class $C^n$ has to be asked: the set",
+   "why": "A complete proof in five lines, in place of « are in Lean ». It serves for every n >= 1 and does not ask that Sigma be space-like, as in the statement.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "\\lean{GX.EGeZeroAddParam.add_BTZ_param}",
+   "new": "\\lean{GX.EGeZeroAddParam.add_BTZ_param, GX.EGeZeroAddParam.add_BTZ_param_chart, GX.EGeZeroSpearFamily.mem_Iminus_of_le_of_mem}",
+   "why": "add_BTZ_param has an isomorphism of the spear only; the chart on a neighbourhood, which Definition 9.3 asks, is in the second; the third turns « p is before the point of Sigma » into the hypothesis of Lean.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "\\lean{GX.EGeZeroSpearFamily.exists_star, GX.CuspCauchy.exists_star,",
+   "new": "\\lean{GX.EGeZeroSpearFamily.exists_star, GX.EGeZeroSpearFamily.exists_spears, GX.CuspCauchy.exists_star,",
+   "why": "That Sigma* is Sigma outside disjoint spears is in CuspCauchy.exists_star for a given family, and exists_spears gives the family; EGeZeroSpearFamily.exists_star alone does not say it.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "Its projection is a Cauchy sequence of $\\Sigma$, which is complete, so it converges",
+   "new": "Its projection is a Cauchy sequence of $\\Sigma$, which is complete, also if it is only said to be compact; so it converges",
+   "why": "The compact case was not treated.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "So a causal curve crosses $\\Sigma^*$ at most once in each spear, and always from below to above, like $\\Sigma$ elsewhere. Let $c$",
+   "new": "We say that a point of $M^*$ is \\emph{above} $\\Sigma^*$ if it is in a spear and $h>0$, or if it is outside the spears and strictly after $\\Sigma$. A causal curve which is above $\\Sigma^*$, or on it, is above it afterwards: in a spear because $h$ increases, outside because $\\Sigma$ is acausal, and it enters a spear only through the head, which is before $\\Sigma$. So it meets $\\Sigma^*$ at most once. Let $c$",
+   "why": "« At most once in each spear » does not give « at most once »: a curve could cross in two spears, or in one and outside.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "In both cases, outside the spears it meets $\\Sigma^*=\\Sigma$; and if it meets $\\Sigma$ in a spear, it is then below $\\Sigma^*$ or on it, and it either leaves the spear through the shaft, above $\\Sigma$, where $T^*=T$, or stays in it with $\\tau\\to+\\infty$ and $r$ not tending to $0$. So it crosses $\\Sigma^*$.",
+   "new": "If it meets $\\Sigma$ outside the spears, it meets $\\Sigma^*$. If it meets $\\Sigma$ in a spear, it is then below $\\Sigma^*$ or on it. Afterwards, either it leaves the spear through the shaft, where $T^*=T$, and it is above $\\Sigma$ or on it. Or it stays in the spear; then $\\tau\\to+\\infty$, since it has no limit in $M$, and $T^*$ is bounded along it, since $r$ does not decrease. In both cases it meets $\\Sigma^*$.",
+   "why": "One sentence of four lines; and the reason of tau -> +infinity, and why T* is bounded, were missing.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "So \\emph{a BTZ line is at a finite distance in the spacetime, and at an infinite distance along the surface}. In the finite universe of Example \\ref{ex:level-four}, one goes from the compact sphere to the sphere with six cusps.",
+   "new": "So \\emph{the same BTZ line is at a finite distance along $\\Sigma$, and at an infinite distance along $\\Sigma^*$}. In the finite universe of Example \\ref{ex:level-four}, one goes from a compact sphere to a sphere with six cusps.",
+   "why": "« At a finite distance in the spacetime » has no sense here (the line is light-like), and « the surface » was one of two.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "\\emph{$T$ tends to $+\\infty$ at the line.} Here one uses again that $\\Sigma_0$ is complete. If not, $T$ would be bounded on points which tend to the line. By $\\delta>0$, $T$ cannot increase faster than at slope $\\frac12$ when $r$ increases, and one finds on $\\Sigma_0$ a path of finite length, which turns around the line and tends to a point of it. But this point is not in $M_0$.",
+   "new": "\\emph{$T$ tends to $+\\infty$ at the line.} If not, there are $A'\\in\\R$ and points $z_k=r_ke^{i\\theta_k}$ which tend to $0$, with $T(z_k)\\leq A'$. By $\\delta>0$, $\\partial_rT<\\frac12$. So $T\\leq A'+\\frac R2$ at the points of angle $\\theta_k$ and of radius $r\\geq r_k$. Let $\\theta$ be a limit of a subsequence of the $\\theta_k$. As $T$ is continuous, $T\\leq A'+\\frac R2$ on the whole ray of angle $\\theta$. By \\eqref{eq:graph}, the length on $\\Sigma_0$ of this ray is $\\int_0^R\\sqrt{1-2\\,\\partial_rT}\\,dr$. It is finite, because $1-2\\,\\partial_rT$ is positive and is the derivative of $r-2T$, which is bounded below. And $T-\\frac r2$ decreases when $r$ increases, so it has a finite limit at $r=0$. So this path of finite length tends to a point of the BTZ line. This point is not in $M_0$, and $\\Sigma_0$ is not complete.",
+   "why": "A complete proof with one ray, in place of a path « which turns around the line » whose existence is not shown. The ray is enough: on it d theta = 0, and the length is the integral of the square root of 1 - 2 dT/dr. The Lean proof uses spirals.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "where $A$ is greater than the values of $T$ near $\\{r=R\\}$. Let $\\Sigma_1$",
+   "new": "where $A$ is greater than the values of $T$ near $\\{r=R\\}$. In particular the graph of $\\varphi\\circ T$ is still in the spear. Let $\\Sigma_1$",
+   "why": "Nothing said that the cap does not go below the head.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "That it is a Cauchy surface is proved as in Theorem \\ref{thm:cusp}. That it is complete is in Lean: the distances can only become smaller in the spears, but the cusps",
+   "new": "That it is a Cauchy surface is proved as in Theorem \\ref{thm:cusp}, where we follow the curves towards the past: they leave the spear through the head, before $\\Sigma_1$. That it is complete is in Lean: some distances become smaller in the spears, but the cusps",
+   "why": "« Can only become smaller » is false: where T increases with r, 1 - 2u dT/dr is greater than 1 - 2 dT/dr for u < 1. And the curves are followed in the other direction of time.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "\\emph{A cusp, or a disc around a BTZ line: this is the same thing}, as soon as the spacetime cannot be continued. It is why BTZ lines are added to a spacetime as one adds points to a hyperbolic surface with cusps. And it is why in Chapter 11",
+   "new": "\\emph{A cusp can be exchanged for a disc around a BTZ line}, as soon as the spacetime cannot be continued. This is why in Chapter 11",
+   "why": "« This is the same thing » is too strong, and the next sentence repeats it.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "Around a massive particle there is no spear, and no cusp. A smooth space-like surface which meets it is there a small disc with a conical point: this is an ordinary surface for the smooth structure, and the distance is that of a cone up to a small error. One cannot",
+   "new": "Around a massive particle there is no spear, and no cusp. A smooth space-like Cauchy surface is there a small disc, and the particle is at a finite distance along it. For instance, $\\{t=0\\}$ is a cone. One cannot",
+   "why": "« The distance is that of a cone up to a small error » is false if the surface is not horizontal at the particle: for T = a r cos(2 pi theta/alpha), the metric is homogeneous and is not close to that of a round cone.",
+   "gravity": "major"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "they only come from a BTZ line}.",
+   "new": "they come from a BTZ line, and never go to it}.",
+   "why": "Two readings of « only ».",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "Show that it is the image of the surface $\\{Q=-\\kappa^2\\}$ of $\\R^{1,2}$. Deduce a cap of it, by hand.",
+   "new": "Show that it is the image of the future part of the surface $\\{Q=-\\kappa^2\\}$ of $\\R^{1,2}$. Give a cap of it.",
+   "why": "{Q = -kappa^2} has two parts.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "\\begin{exercise}[Complete, maximal]\\label{ex:complete-maximal}\n\\begin{assertions}\n\\item Show that the part $\\{\\tau<0\\}$ of $\\mathbb E_0$ is Cauchy-complete, and is not Cauchy-maximal.\n\\item Let $M=\\{\\tau<\\frac r2,\\ r>0\\}\\subset\\mathbb E_0$.",
+   "new": "\\begin{exercise}[Maximal, and not complete]\\label{ex:complete-maximal}\nLet $M=\\{\\tau<\\frac r2,\\ r>0\\}\\subset\\mathbb E_0$.",
+   "why": "Question (1) is done, with its answer, in Section 9.2.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "Is $M$ Cauchy-complete?\n\\end{assertions}\n\\end{exercise}",
+   "new": "Is $M$ Cauchy-complete?\n\\end{exercise}",
+   "why": "The same.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "(1) The surface $\\{\\tau=-1\\}$ is a Cauchy surface of it, and a Euclidean plane. It is also a Cauchy surface of $\\mathbb E_0$, which is a larger spacetime. (2) The maximal",
+   "new": "The maximal",
+   "why": "The same.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "the surface is not complete. For $g=\\frac1{\\sqrt r}$",
+   "new": "the surface is a Cauchy surface of $M^*$, but it is not complete. For $g=\\frac1{\\sqrt r}$",
+   "why": "What remains true, and the use made of the exercise after Definition 9.1.",
+   "gravity": "minor"
+  },
+  {
+   "file": "09-surfaces.tex",
+   "old": "the gluing in Theorem \\ref{thm:spears}; in Theorem \\ref{thm:graph}, the regularity at the line; in Theorem \\ref{thm:cap}, the spears in $M_1$, that $T$ tends to $+\\infty$, and that $\\Sigma_1$ is complete.",
+   "new": "the gluing in Theorem \\ref{thm:spears}; in Theorem \\ref{thm:cap}, the spears in $M_1$, and that $\\Sigma_1$ is complete.\n\\item \\emph{Two proofs which are not those of Lean.} In Theorem \\ref{thm:graph}, the regularity at the line comes from the acausality, in five lines. In Theorem \\ref{thm:cap}, a ray of finite length replaces the spirals.\n\\item \\emph{An example which is missing.} In Lean there is no connected spacetime with a complete Cauchy surface, a massive particle and a BTZ line: the examples are disjoint unions. By hand, take a sphere with a hyperbolic metric which has conical points and cusps, the cone over it, and add a line in each cusp.",
+   "why": "Follows the edits of the two proofs. The example: the dossier says that no Cauchy-compact example with both kinds exists in Lean.",
+   "gravity": "minor"
+  }
+ ],
+ "cuts": [
+  "ex:complete-maximal (1), done in the text of Section 9.2 (in the edits).",
+  "« It is why BTZ lines are added to a spacetime as one adds points to a hyperbolic surface with cusps »: says again the sentence before (in the edits).",
+  "Optional, not in the edits: in Example 9.2, « So this universe is finite, and a part of its surface looks infinite if one avoids the lines »."
+ ],
+ "questions_for_author": [
+  "Do you want the example with both kinds of particles in a finite universe (the cone over a sphere with conical points and cusps) as an example of the course? It is by hand; in Lean there is no connected one. It would show that the class of Chapters 9 and 10 is not empty for both kinds together.",
+  "« Spear neighbourhood » is your word, and it is not a neighbourhood of its vertex. Keep it, with the sentence which says so, or say « spear of vertex p »?"
+ ]
+}

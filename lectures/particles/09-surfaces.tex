@@ -1,0 +1,201 @@
+\section{Surfaces and spears}\label{ch:surfaces}
+
+\begin{spine}{What does a surface which cuts all the histories say of a spacetime, and what does such a surface look like near a particle?}
+\item A smooth space-like surface has a distance. So we can ask for a Cauchy surface which is compact, or complete (Definition \ref{def:initial}).
+\item Around a BTZ line there is a tube, the \emph{spear}. In a spacetime which cannot be continued, each point of each BTZ line has one (Definition \ref{def:spear}, Theorem \ref{thm:spears}).
+\item In a spear, every Cauchy surface is a graph over a disc (Theorem \ref{thm:graph}).
+\item So one can change the surface there, and only there: a disc around a BTZ line can be replaced by a cusp which avoids the line, and a cusp by a disc (Theorems \ref{thm:cusp} and \ref{thm:cap}).
+\end{spine}
+
+\noindent\textbf{In this chapter}, and up to Chapter 12, a \emph{flat spacetime with particles} has the dimension $2+1$, and its particles are massive, of any angle, or are BTZ lines; they do not meet. This is the class of the first course (Definition \Iref{def:singular}), by Example \ref{ex:btz}. Its causality is the one of the first course. We use from there, without proof: Cauchy surfaces (Definition \Iref{def:cauchy}), globally hyperbolic spacetimes (Definition \Iref{def:hyperbolic}), and that they are the spacetimes which have a Cauchy surface (Corollary \Iref{cor:singular-converse}); their product structure (Theorem \Iref{thm:singular-geroch}); their maximal Cauchy extension (Theorem \Iref{thm:singular-cbg}). References: \cite{Bru3}, and \cite{Mes} for the spacetimes without particle.
+
+\smallskip
+\noindent\textbf{What is proved for which particles.} All the theorems of this chapter are in strict Lean for these spacetimes in general: massive particles of any angle and BTZ lines together, in any number, finite or not. The spears are around the BTZ lines only: nothing of this kind is needed around a massive particle, as we shall see at the end.
+
+\subsection{A surface, and its distance}\label{sec:initial}
+
+We begin with the simplest universe which has a BTZ line: the model $\mathbb E_0=\R\times\C$ itself. Its points are $(\tau,z)$, with $z=re^{i\theta}$, and the line is $\{r=0\}$. Outside the line the metric is
+\begin{equation}\label{eq:e0-metric}
+-2\,d\tau\,dr+dr^2+r^2d\theta^2 .
+\end{equation}
+Consider the surface $\{\tau=1\}$. It cuts all the histories once: it is a Cauchy surface. We put $d\tau=0$ in \eqref{eq:e0-metric}, and find $dr^2+r^2d\theta^2$. This is the Euclidean plane, and the BTZ line cuts it at the point $z=0$, where nothing is to be seen. This is not so for a massive particle of angle $\alpha$: the surface $\{t=0\}$ of $\mathbb E_\alpha$ is the cone $\mathbb C_\alpha$, and its vertex is seen.
+
+More generally, let $\Sigma$ be the graph $\{\tau=T(r,\theta)\}$ of a smooth function, off the line. Its metric is
+\begin{equation}\label{eq:graph}
+\delta\,dr^2+\Bigl(r\,d\theta-\frac{\partial_\theta T}r\,dr\Bigr)^2,\qquad\delta=1-2\,\partial_rT-\Bigl(\frac{\partial_\theta T}r\Bigr)^2 .
+\end{equation}
+So it is space-like if and only if $\delta>0$: the graph can go down as fast as one wants when $r$ increases, but it cannot go up faster than at slope $\frac12$.
+
+Here is another surface: $\tau=\frac1r$, over $\{r>0\}$. Now $\delta=1+\frac2{r^2}$. The distance to the line is the integral of $\sqrt{1+2/r^2}$ near $0$, which is infinite, and the circles $\{r=\text{constant}\}$ of length $2\pi r$ are smaller and smaller. The surface goes up along the line for ever, and never meets it. It is a \emph{cusp}. This chapter says that one can pass from the first surface to the second one, and back, in every spacetime which cannot be continued.
+
+\begin{structural}
+\begin{definition}[Initial surfaces]\label{def:initial}
+Let $M$ be a globally hyperbolic flat spacetime with particles, with its smooth structure (Proposition \Iref{prop:singular-type}).
+\begin{assertions}
+\item A \defn{smooth space-like Cauchy surface} of $M$ is a Cauchy surface which is a surface of class $C^\infty$ of $M$, also at the singular points, and whose tangent planes at the regular points are space-like.
+\item The \emph{distance} of two points of such a surface $\Sigma$ is the infimum of the lengths of the paths from one to the other in $\Sigma$ which are Lipschitz in the charts. The length of a path is computed on the times when it is at a regular point.
+\item $M$ is \defn{Cauchy-compact} if it has a smooth space-like Cauchy surface which is compact, and \defn{Cauchy-complete} if it has one whose distance is complete.
+\item $M$ is \defn{Cauchy-maximal} if it has no Cauchy extension other than itself (Theorem \Iref{thm:singular-cbg}).
+\end{assertions}
+\end{definition}
+\end{structural}
+
+If $M$ is Cauchy-compact, all its Cauchy surfaces are compact, since they are homeomorphic (Theorem \Iref{thm:singular-geroch}). But a Cauchy-complete spacetime has also surfaces which are not complete (Exercise \ref{ex:height}). In $\mathbb E_0$, $\{\tau=1\}$ is complete, so $\mathbb E_0$ is Cauchy-complete. It is not Cauchy-compact.
+
+\begin{caution}
+In the first course \enquote{complete} is said of causal curves (Definition \Iref{def:complete}), and every globally hyperbolic spacetime is complete in this sense. So we always say \enquote{Cauchy-complete} here.
+\end{caution}
+
+\begin{illustration}[A finite universe]{A flat spacetime with a compact initial surface and six BTZ lines.}\label{ex:level-four}\lean{GX.LevelFour.exists_level_four_maximal, GX.LevelFour.exists_level_four_conclusions}\admitted{The Lean statement is that there is a spacetime with a compact initial surface and six BTZ lines. It is made from this group in the proof; that the surface is a sphere is in the text only}
+Let $\Gamma\subset\mathrm{SO}_0(1,2)$ be the group of the isometries of the hyperbolic plane $\mathcal S_+$ given by the matrices of $\mathrm{SL}_2(\Z)$ which are $\pm1$ modulo $4$. It acts on the cone $I^+(0)$ of the future time-like vectors of $\R^{1,2}$. The quotient $\Gamma\backslash I^+(0)$ is a flat spacetime without particle, and the surfaces $\{Q=-\kappa^2\}$ give the Cauchy surfaces $\kappa\,(\Gamma\backslash\mathcal S_+)$: a sphere with six cusps, of finite area, complete and not compact. In each cusp there is a place for a BTZ line, and when the six lines are added, one has a spacetime with a compact Cauchy surface, a sphere. So this universe is finite, and a part of its surface looks infinite if one avoids the lines. We shall see in Chapter 12 that all the finite universes with BTZ lines only, and at least one, are made from a hyperbolic surface with cusps, by a deformation of this construction.
+\end{illustration}
+
+\subsection{The spear}\label{sec:spear}
+
+To work near a BTZ line, we need room around it. In $\mathbb E_0$, take the future of a point $p$ of the line, and cut it at the radius $R$: this is the blue region below.
+
+\begin{lecfigure}[The half-plane $\theta=0$ of $\mathbb E_0$, with a spear of vertex $p$. Left: a Cauchy surface $\Sigma$ crosses it as a graph. Right: the same surface, changed in the spear. The cusp goes up along the line and does not meet it; the surface is the same near the shaft.]
+\begin{tikzpicture}[scale=1,every node/.style={font=\small}]
+\begin{scope}
+\fill[blue!12] (0,0)--(1.8,0.9)--(1.8,3.4)--(0,3.4)--cycle; \draw[line width=1.6pt,red!75!black] (0,-0.7)--(0,3.5) node[above]{BTZ line};
+\draw[thick] (0,0)--(1.8,0.9); \draw[thick] (1.8,0.9)--(1.8,3.4); \fill (0,0) circle(2pt) node[left]{$p$}; \node[below right] at (0.9,0.45) {head}; \node[right] at (1.8,2.9) {shaft};
+\draw[very thick,blue!70!black] (0,1.75)..controls(0.8,1.9)and(1.2,1.65)..(3.4,1.5) node[right]{$\Sigma$}; \draw[black!50,-{Stealth}] (1.1,0.55)--(1.1,3.2); \node[black!60] at (1.38,2.45) {$z$};
+\draw[->] (-0.9,-0.6)--(-0.9,0.3) node[left]{$\tau$}; \draw[->] (-0.9,-0.6)--(-0.1,-0.6) node[below]{$r$};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\fill[blue!12] (0,0)--(1.8,0.9)--(1.8,3.4)--(0,3.4)--cycle; \draw[line width=1.6pt,red!75!black] (0,-0.7)--(0,3.5);
+\draw[thick] (0,0)--(1.8,0.9); \draw[thick] (1.8,0.9)--(1.8,3.4); \fill (0,0) circle(2pt) node[left]{$p$};
+\draw[dashed,blue!70!black] (0,1.75)..controls(0.5,1.84)and(0.9,1.78)..(1.25,1.7) node[pos=0.35,below]{disc}; \draw[very thick,blue!70!black] (0.13,3.4)..controls(0.25,2.3)and(0.55,1.85)..(1.25,1.7)--(3.4,1.5) node[right]{$\Sigma^*$}; \node[blue!70!black] at (0.75,2.75) {cusp};
+\end{scope}
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{structural}
+\begin{definition}[Spear]\label{def:spear}
+Let $v\in\R$ and $R>0$. The \defn{spear} of $\mathbb E_0$ of vertex $(v,0)$ and radius $R$ is
+$$V(v,R)=\{(\tau,z):r\leq R,\ r\leq2(\tau-v)\}=J^+\bigl((v,0)\bigr)\cap\{r\leq R\}.$$
+Its \emph{head} is $\{r=2(\tau-v),\ r\leq R\}$, and its \emph{shaft} is $\{r=R,\ \tau\geq v+\frac R2\}$. Let $M$ be a flat spacetime with particles, and $p$ a point of a BTZ line of $M$. A \defn{spear neighbourhood} of vertex $p$ is a closed set $\phi(V(v,R))$ of $M$, where $\phi$ is an injective local isometry from an open neighbourhood of $V(v,R)$ in $\mathbb E_0$ to $M$, with $\phi(v,0)=p$.
+\end{definition}
+\end{structural}
+
+The second equality is Proposition \Iref{prop:btz-past}. A spear neighbourhood of vertex $p$ is a neighbourhood of all the points of the line after $p$, but not of $p$. The head is made of light rays which start from the vertex. The radius does not decrease along a causal curve. So \emph{a causal curve which enters a spear enters through its head, and leaves it through its shaft}.
+
+In $\mathbb E_0$ each point of the line has a spear neighbourhood, of any radius. But let $M=\{\tau<0\}\subset\mathbb E_0$. It is globally hyperbolic, and the surface $\{\tau=-1\}$ is a Euclidean plane, so $M$ is Cauchy-complete. No point of its line has a spear neighbourhood, because the line stops at $\tau=0$ (\texttt{GX.EGeZeroSpears.\allowbreak pastHalf\_no\_spearNbhd}). What is wrong with $M$ is that it can be continued: it has the Cauchy extension $\mathbb E_0$.
+
+\begin{structural}
+\begin{theorem}[Spears exist]\label{thm:spears}\lean{GX.EGeZeroTube.btzlem_tube, GX.EGeZeroTube.exists_spear_chart, GX.EGeZeroSpearFamily.exists_spears}
+Let $M$ be a flat spacetime with particles, globally hyperbolic and Cauchy-maximal.
+\begin{assertions}
+\item Every point of every BTZ line of $M$ is the vertex of a spear neighbourhood.
+\item Let $\Sigma$ be a Cauchy surface of $M$. The points $b$ of $\Sigma$ which are on BTZ lines have spear neighbourhoods $U_b$, around their lines, with $b$ in the interior of $U_b$, which are two by two disjoint, and such that every point of $M$ has a neighbourhood which meets finitely many of them.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} This is proved in Lean. Here is the idea of \assertion{1}. Let $S$ be a Cauchy surface through $p$, and $O\subset S$ a small neighbourhood of $p$, contained in the domain of a chart to $\mathbb E_0$. Let $D(O)$ be the set of the points $x$ of $M$ such that every inextensible causal curve through $x$ meets $O$. It is a small spacetime with the Cauchy surface $O$, and it does not know what is far from $p$. In it, we cut out the future of a small disc around the line, and we glue in its place the corresponding part of $\mathbb E_0$, which contains a whole spear. The result is a Cauchy extension of $D(O)$. So the maximal Cauchy extension of $D(O)$ contains a spear at $p$. A spear of smaller radius is contained in the part which is determined by a smaller disc $O'\subset O$, and this part can be glued to $M$ along $D(O')$. We obtain a Cauchy extension of $M$; as $M$ is Cauchy-maximal, it is $M$.
+
+For \assertion{2}, we do this with disjoint sets $O_b$: the spears are in the sets $D(O_b)$, which are disjoint too.
+\end{proof}
+
+So in a spacetime which cannot be continued, \emph{a BTZ line goes to infinity in the future, with a tube of constant radius around it}. This is not clear in advance: the other particles could come closer and closer to the line. They cannot, because $r$ does not decrease.
+
+\subsection{In a spear, a surface is a graph}\label{sec:graph}
+
+Through each point of $\mathbb E_0$ there is the \emph{vertical} curve $\tau\mapsto(\tau,z)$, with $z$ constant. By \eqref{eq:e0-metric} it is light-like, and it is causal to the future.
+
+\begin{lemma}[A vertical ray goes for ever]\label{lem:vertical}\lean{GX.EGeZeroRegMax.vertical_noLimit}
+Let $M$ be a flat spacetime with particles, $z\neq0$, and $\phi$ an injective local isometry from an open set of $\mathbb E_0$ which contains $\{(\tau,z):\tau\geq\tau_0\}$ to $M$. When $\tau\to+\infty$, $\phi(\tau,z)$ does not tend to a point which is outside the BTZ lines.
+\end{lemma}
+\begin{proof} The ray is a straight line for the flat charts of $M$, and $\tau$ is an affine parameter of it: its velocity is constant, and not zero. Suppose that it tends to a regular point. Then it stays in one chart, where it moves at constant speed, and it cannot tend to a point. Near a point of a massive particle, we use the coordinate $t$ of $\mathbb E_\alpha$ in the same way: the changes of charts preserve $dt$, so $t$ is an affine function of $\tau$, which is not constant.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[The surface in a spear]\label{thm:graph}\lean{GX.EGeZeroAddParam.add_BTZ_param, GX.EGeZeroAddParam.add_BTZ_param_chart, GX.EGeZeroSpearFamily.mem_Iminus_of_le_of_mem}
+Let $M$ be a globally hyperbolic flat spacetime with particles, $\Sigma$ a Cauchy surface of $M$, and $\Delta$ a BTZ line which has a spear neighbourhood. Let $p\in\Delta$ be before the point where $\Delta$ meets $\Sigma$. For every $R>0$ small enough, there is a spear neighbourhood $\phi(V(v,R))$ of vertex $p$ such that
+$$\Sigma\cap\phi(V(v,R))=\phi\bigl(\{(T(z),z):\abs z\leq R\}\bigr)$$
+for a continuous function $T$ on the disc $\{\abs z\leq R\}$, with $T(z)>v+2R$. If $\Sigma$ is a surface of class $C^n$ of $M$, $n\geq1$, then $T$ is of class $C^n$, also at $z=0$.
+\end{theorem}
+\end{structural}
+\begin{proof} The set of the points which are strictly before $\Sigma$ is open, and it contains $p$. So if $R$ is small, it contains the points of the spear with $\tau\leq v+2R$.
+
+Let $\abs z\leq R$. The vertical half-line over $z$ has no limit in $M$ when $\tau\to+\infty$. Suppose that it has one, $q$. If $z\neq0$, $q$ is on a BTZ line by Lemma \ref{lem:vertical}. And $q$ is after the points of the half-line, so they are on BTZ lines too (Theorem \Iref{thm:singular-local}): this is false. If $z=0$, $q$ is on a BTZ line, and in a chart at $q$ the coordinate $\tau$ would be bounded on the half-line: this is false too. So the vertical half-line is the end of an inextensible causal curve, and this curve meets $\Sigma$ once. At $\tau=v+2R$ it is still before $\Sigma$. So it meets $\Sigma$ at one point $(T(z),z)$ of the spear, with $T(z)>v+2R$.
+
+\emph{$T$ is continuous.} If $\tau>T(z)$, the point $(\tau,z)$ is strictly after $\Sigma$. This is an open condition, so $T(z')<\tau$ for $z'$ near $z$. In the same way $T(z')>\tau$ for $z'$ near $z$ if $\tau<T(z)$.
+
+\emph{$T$ is of class $C^n$.} Let $\Sigma$ be of class $C^n$, and let $b=(T(0),0)$. \emph{The tangent plane of $\Sigma$ at $b$ does not contain the vertical direction.} If it does, there are points $(T(0)+s,z_s)$ of $\Sigma$, for $s>0$ small, with $\frac{\abs{z_s}}s\to0$ when $s\to0$. So $\abs{z_s}\leq2s$ for $s$ small, and these points are after $b$, by Proposition \Iref{prop:btz-past}. But $\Sigma$ is acausal (Theorem \Iref{thm:cauchy}). As the tangent plane is a continuous function of the point, it does not contain the vertical direction near $b$ either. If $R$ is small, $T$ is of class $C^n$ by the implicit function theorem.
+\end{proof}
+
+That $\Sigma$ is of class $C^n$ has to be asked: the set $\{\tau=1-\frac14\abs{\operatorname{Re}z}\}$ is a Cauchy surface of $\mathbb E_0$, and its $T$ has a crease which arrives at the line (\texttt{GX.EGeZeroAddParam.\allowbreak exists\_nonsmooth}).
+
+\subsection{A disc or a cusp}\label{sec:cusp}
+
+Let $M$ be a flat spacetime with particles, and $M^*$ the open set $M$ without its BTZ lines. If $M$ is globally hyperbolic, $M^*$ is too (Exercise \Iref{ex:remove-btz}), because no signal goes from outside to a BTZ line. But if $\Sigma$ is a Cauchy surface of $M$, $\Sigma$ without its points on the lines is \emph{not} a Cauchy surface of $M^*$: a causal curve which starts from the line above $\Sigma$ does not meet it. One has to go above all these points.
+
+\begin{structural}
+\begin{theorem}[From a disc to a cusp]\label{thm:cusp}\lean{GX.EGeZeroSpearFamily.exists_star, GX.EGeZeroSpearFamily.exists_spears, GX.CuspCauchy.exists_star, GX.CuspCauchy.SpearFamily.isSmoothCauchySurface_star, GX.BTZCuspCap.cusp_in_spear, GX.EGeZeroSpearFamily.isSmoothCauchyComplete_reg_of_compact}
+Let $M$ be a flat spacetime with particles, globally hyperbolic and Cauchy-maximal, and let $\Sigma$ be a smooth space-like Cauchy surface of $M$ which is compact or complete. Then $M^*$ has a smooth space-like Cauchy surface $\Sigma^*$ which is \emph{complete}, and which is equal to $\Sigma$ outside disjoint spear neighbourhoods around the BTZ lines.
+\end{theorem}
+\end{structural}
+\begin{proof} By Theorems \ref{thm:spears} and \ref{thm:graph}, $\Sigma$ is the graph of a smooth function $T$ in disjoint spears $U_b$, one around each BTZ line, and every point of $M$ has a neighbourhood which meets finitely many of them. In the spear of radius $R$, let $g:{]0,R]}\to[0,+\infty[$ be smooth and non-increasing, with $g(r)=\frac1r$ near $0$ and $g(r)=0$ near $R$. Let $\Sigma^*$ be the graph of $T^*=T+g$ over $\{0<r\leq R\}$, in each spear, and let it be $\Sigma$ elsewhere.
+
+\emph{It is space-like.} By \eqref{eq:graph}, $\delta^*=\delta-2g'\geq\delta>0$.
+
+\emph{It is complete.} The metric of $\Sigma^*$ is that of $\Sigma$ plus $-2g'\,dr^2$. So the vertical projection $\Sigma^*\to\Sigma$ does not increase the lengths, and near the line $\delta^*\geq\frac2{r^2}$: a path along which $r$ goes from $r_1$ to $r_2$ has a length at least $\sqrt2\,\abs{\log\frac{r_1}{r_2}}$. Let $(x_n)$ be a Cauchy sequence of $\Sigma^*$. Its projection is a Cauchy sequence of $\Sigma$, which is complete, also if it is only said to be compact; so it converges to a point $x$ of $\Sigma$. And $x$ is not on a BTZ line, because $\log r(x_n)$ is bounded. So $(x_n)$ converges in $\Sigma^*$.
+
+\emph{It is a Cauchy surface of $M^*$.} In a spear, the function $h=\tau-T^*(z)$ increases strictly along the causal curves, since the graphs of $T^*+\text{constant}$ are space-like. We say that a point of $M^*$ is \emph{above} $\Sigma^*$ if it is in a spear and $h>0$, or if it is outside the spears and strictly after $\Sigma$. A causal curve which is above $\Sigma^*$, or on it, is above it afterwards: in a spear because $h$ increases, outside because $\Sigma$ is acausal, and it enters a spear only through the head, which is before $\Sigma$. So it meets $\Sigma^*$ at most once. Let $c$ be an inextensible causal curve of $M^*$. If it does not start from a BTZ line, it is inextensible in $M$, and it meets $\Sigma$. If it starts from a BTZ line at a point below $\Sigma$, we extend it by the past of this point on the line, and the extended curve meets $\Sigma$ too. If it meets $\Sigma$ outside the spears, it meets $\Sigma^*$. If it meets $\Sigma$ in a spear, it is then below $\Sigma^*$ or on it. Afterwards, either it leaves the spear through the shaft, where $T^*=T$, and it is above $\Sigma$ or on it. Or it stays in the spear; then $\tau\to+\infty$, since it has no limit in $M$, and $T^*$ is bounded along it, since $r$ does not decrease. In both cases it meets $\Sigma^*$. If $c$ starts from a BTZ line at a point of $\Sigma$ or above it, it is below $\Sigma^*$ at the beginning, because $T^*$ tends to $+\infty$ at the line, and we conclude in the same way.
+\end{proof}
+
+So \emph{the same BTZ line is at a finite distance along $\Sigma$, and at an infinite distance along $\Sigma^*$}. In the finite universe of Example \ref{ex:level-four}, one goes from a compact sphere to a sphere with six cusps.
+
+The opposite operation fills a cusp. It is more delicate: we start from a spacetime without BTZ line, we add the lines, and we want a surface which goes through them.
+
+\begin{structural}
+\begin{theorem}[From a cusp to a disc]\label{thm:cap}\lean{GX.EGeZeroCaps.exists_capped, GX.EGeZeroBluntInside.exists_cuspSpears, GX.EGeZeroBluntInside.tendsto_atTop_of_complete, GX.BTZCuspCap.cap_in_spear}
+Let $M_0$ be a flat spacetime with massive particles only, globally hyperbolic and Cauchy-maximal, with a smooth space-like Cauchy surface $\Sigma_0$ which is complete. Let $M_1$ be its maximal BTZ-extension (Theorem \Iref{thm:btz-max}), and $\varepsilon>0$. There are disjoint spear neighbourhoods in $M_1$, of radii at most $\varepsilon$, one around each BTZ line, and a smooth space-like Cauchy surface $\Sigma_1$ of $M_1$, complete, which is equal to $\Sigma_0$ outside these spears, is compact in each of them, and cuts each BTZ line at one point.
+\end{theorem}
+\end{structural}
+\begin{proof} We admit that there are such spears in $M_1$, and that $\Sigma_0$ is in each of them the graph of a smooth function $T$ over $\{0<r\leq R\}$: this is in Lean, and it uses that $M_0$ is Cauchy-maximal and that $\Sigma_0$ is complete.
+
+\emph{$T$ tends to $+\infty$ at the line.} If not, there are $A'\in\R$ and points $z_k=r_ke^{i\theta_k}$ which tend to $0$, with $T(z_k)\leq A'$. By $\delta>0$, $\partial_rT<\frac12$. So $T\leq A'+\frac R2$ at the points of angle $\theta_k$ and of radius $r\geq r_k$. Let $\theta$ be a limit of a subsequence of the $\theta_k$. As $T$ is continuous, $T\leq A'+\frac R2$ on the whole ray of angle $\theta$. By \eqref{eq:graph}, the length on $\Sigma_0$ of this ray is $\int_0^R\sqrt{1-2\,\partial_rT}\,dr$. It is finite, because $1-2\,\partial_rT$ is positive and is the derivative of $r-2T$, which is bounded below. And $T-\frac r2$ decreases when $r$ increases, so it has a finite limit at $r=0$. So this path of finite length tends to a point of the BTZ line. This point is not in $M_0$, and $\Sigma_0$ is not complete.
+
+\emph{The cap.} Let $\varphi:\R\to\R$ be smooth, with $0\leq\varphi'\leq1$, $\varphi(s)=s$ for $s\leq A$, and $\varphi$ constant for $s\geq A+2$, where $A$ is greater than the values of $T$ near $\{r=R\}$. In particular the graph of $\varphi\circ T$ is still in the spear. Let $\Sigma_1$ be the graph of $\varphi\circ T$ in the spear, and $\Sigma_0$ elsewhere. Near the line, $\varphi\circ T$ is constant: the surface is horizontal there, and it is smooth on the line. For $u=\varphi'(T)\in[0,1]$, the number $\delta$ of $\varphi\circ T$ is
+$$1-2u\,\partial_rT-u^2\Bigl(\frac{\partial_\theta T}r\Bigr)^2 .$$
+This is a concave function of $u$, positive for $u=0$ and for $u=1$, so it is positive. Hence $\Sigma_1$ is space-like. That it is a Cauchy surface is proved as in Theorem \ref{thm:cusp}, where we follow the curves towards the past: they leave the spear through the head, before $\Sigma_1$. That it is complete is in Lean: some distances become smaller in the spears, but the cusps of a complete surface are long, so a Cauchy sequence ends in one spear, where $\Sigma_1$ is compact, or outside of all of them.
+\end{proof}
+
+\emph{A cusp can be exchanged for a disc around a BTZ line}, as soon as the spacetime cannot be continued. This is why in Chapter 11 we can forget the lines, work on a complete surface without singular point, and put them back at the end.
+
+\subsection{And near a massive particle?}\label{sec:massive-surface}
+
+Around a massive particle there is no spear, and no cusp. A smooth space-like Cauchy surface is there a small disc, and the particle is at a finite distance along it. For instance, $\{t=0\}$ is a cone. One cannot avoid the particle with a surface which goes up along it. Signals arrive at the particle from outside, and they would be lost: $M$ without a massive particle is not globally hyperbolic. This is the difference between the two kinds of particles: \emph{signals go to a massive particle and come from it; they come from a BTZ line, and never go to it}.
+
+\subsection*{Exercises}
+
+\begin{exercise}[A hyperbolic cusp]\label{ex:hyperbolic-cusp}
+For $\kappa>0$, let $\Sigma$ be the graph of $T(r)=\frac r2+\frac{\kappa^2}{2r}$ in $\mathbb E_0$ without its line. Show that its metric is $\kappa^2\frac{dr^2}{r^2}+r^2d\theta^2$, and that it has the curvature $-\frac1{\kappa^2}$. Show that it is the image of the future part of the surface $\{Q=-\kappa^2\}$ of $\R^{1,2}$. Give a cap of it.
+\end{exercise}
+\begin{exercise}[Maximal, and not complete]\label{ex:complete-maximal}
+Let $M=\{\tau<\frac r2,\ r>0\}\subset\mathbb E_0$. It is globally hyperbolic and Cauchy-maximal (Example \Iref{ex:tube}). Show that the conclusion of Theorem \ref{thm:cap} is false for it. Is $M$ Cauchy-complete?
+\end{exercise}
+\begin{exercise}[How high is the cusp?]\label{ex:height}
+In the proof of Theorem \ref{thm:cusp}, can one replace $g(r)=\frac1r$ by $g(r)=-\log r$ near $0$? By $g(r)=\frac1{\sqrt r}$?
+\end{exercise}
+
+\solution{ex:hyperbolic-cusp} $\partial_rT=\frac12-\frac{\kappa^2}{2r^2}$, so $\delta=\frac{\kappa^2}{r^2}$. With $r=\kappa e^{-\rho}$ the metric is $\kappa^2(d\rho^2+e^{-2\rho}d\theta^2)$, which is $\kappa^2$ times the metric of a cusp of the hyperbolic plane. By the formula of the developing map, $a=2\tau-r+r\theta^2$, $b=r$ and $y=-r\theta$, we have $Q=-ab+y^2=-2\tau r+r^2$, and $Q=-\kappa^2$ gives $\tau=T(r)$. For a cap, take $\varphi\circ T$ as in the proof of Theorem \ref{thm:cap}: here $T$ depends on $r$ only, and $T$ decreases for $r<\kappa$, so $\delta=1-2\varphi'(T)\partial_rT\geq1$ for these $r$.
+
+\solution{ex:complete-maximal} The maximal BTZ-extension of $M$ is $M_1=\{\tau<\frac r2\}$, where the line stops at $\tau=0$, so there is no spear around it. So the hypotheses of Theorem \ref{thm:cap} are not true: $M$ is not Cauchy-complete.
+
+\solution{ex:height} For $g=-\log r$, $\delta^*=\delta+\frac2r$, and the integral of $\sqrt{2/r}$ near $0$ is finite: the surface is a Cauchy surface of $M^*$, but it is not complete. For $g=\frac1{\sqrt r}$, $-2g'=r^{-3/2}$, and the integral of $r^{-3/4}$ is finite too. With $g=r^{-s}$, the integral of $r^{-(s+1)/2}$ is infinite if and only if $s\geq1$.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:surfaces}}
+
+\begin{forauthor} This page is not part of the notes. The chapter is the first half of your paper on Cauchy-compact spacetimes with BTZ lines, for the surfaces.
+\begin{itemize}
+\item \emph{More general than the paper.} Everything is for flat spacetimes with massive particles and BTZ lines, connected or not, with any number of lines. The theorem of this kind for BTZ lines only comes in Chapters 11 and 12.
+\item \emph{What is corrected.} The spears of a complete surface can be infinitely many: \enquote{disjoint} is \enquote{disjoint and locally finite}. The cusp is made with a smooth function in place of an extension by a circle, which gives a crease; and there is no sum over the spears. \enquote{Smooth} is asked of $\Sigma$ on the lines too. The head of a spear is $\{r=2(\tau-v)\}$.
+\item \emph{What is only an idea in the text}, and proved in Lean: the gluing in Theorem \ref{thm:spears}; in Theorem \ref{thm:cap}, the spears in $M_1$, and that $\Sigma_1$ is complete.
+\item \emph{Two proofs which are not those of Lean.} In Theorem \ref{thm:graph}, the regularity at the line comes from the acausality, in five lines. In Theorem \ref{thm:cap}, a ray of finite length replaces the spirals.
+\item \emph{An example which is missing.} In Lean there is no connected spacetime with a complete Cauchy surface, a massive particle and a BTZ line: the examples are disjoint unions. By hand, take a sphere with a hyperbolic metric which has conical points and cusps, the cone over it, and add a line in each cusp.
+\item \emph{Words.} \enquote{Cauchy-complete} is about the distance of a surface. A Cauchy-complete spacetime need not be complete towards the future in the sense of light rays: $\{\tau<0\}$ is an example.
+\item \emph{Not said.} That the causality of the first course and the curves of Section \ref{sec:future} define the same relations is not proved in Lean. This part uses only the first one.
+\end{itemize}
+\end{forauthor}
