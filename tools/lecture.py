@@ -9,7 +9,7 @@ Only the chapters that notes.tex inputs are read: a draft beside them breaks not
 
 What it refuses:
   - a theorem, proposition, lemma or corollary with none of \\lean{...}, \\scaffold{...}{OQ-n}, \\admitted{...};
-  - a \\lean name which no strict file of lean-causal or lean-lorentz declares under that full name, or
+  - a \\lean name which no strict file of the `libraries` of lecture.toml (lean-causal and lean-lorentz if it does not say) declares under that full name, or
     whose file contains a `sorry`;
   - a \\scaffold name declared nowhere, or already strict, or a question which is not OPEN;
   - a \\question{OQ-n} which is not OPEN in registers/DECISIONS.md: an answered question leaves the notes;
@@ -30,8 +30,8 @@ import ledger            # declared_names, strip_lean_comments
 import no_legacy_prose   # normalise, shingles
 
 STATEMENTS = ("theorem", "proposition", "lemma", "corollary", "illustration")   # these name their Lean
-STRICT = {"lean-causal": "Causal", "lean-lorentz": "Lorentz"}
-SCAFFOLD = {"lean-causal": "scaffold/CausalScaffold", "lean-lorentz": "scaffold/LorentzScaffold"}
+STRICT = {"lean-causal": "Causal", "lean-lorentz": "Lorentz", "lean-gx": "GX"}
+SCAFFOLD = {"lean-causal": "scaffold/CausalScaffold", "lean-lorentz": "scaffold/LorentzScaffold", "lean-gx": "scaffold/GXScaffold"}
 
 
 def sources(table):
@@ -46,9 +46,18 @@ def sources(table):
     return out
 
 
+NAMES = {}      # file -> what it declares
+
+
 def declares(src, name):
-    word = name.split(".")[-1]
-    return [f for f in sorted(src) if word in src[f] and name in ledger.declared_names(src[f])]
+    word, out = name.split(".")[-1], []
+    for f in sorted(src):
+        if word in src[f]:
+            if f not in NAMES:
+                NAMES[f] = ledger.declared_names(src[f])
+            if name in NAMES[f]:
+                out.append(f)
+    return out
 
 
 def uncomment(t):
@@ -175,7 +184,8 @@ def main(argv):
     if not files:
         print("lecture: FAIL no chapter in %s" % course); return 1
     conf = tomllib.load(open(os.path.join(course, "lecture.toml"), "rb"))
-    bad, strict = [], sources(STRICT)
+    libs = conf.get("libraries", ["lean-causal", "lean-lorentz"])      # the packages whose theorems the course names
+    bad, strict = [], sources({k: STRICT[k] for k in libs})
     scaff, oq, seen, nst = None, questions(), {}, 0
     for f, ln, env, lab, body in statements(files):
         nst += 1
@@ -196,7 +206,7 @@ def main(argv):
             if argv[0] == "names":
                 print("%s\n    %s  %s" % (where, n, ", ".join(seen[n])))
         for n, a in S:
-            scaff = scaff if scaff is not None else sources(SCAFFOLD)
+            scaff = scaff if scaff is not None else sources({k: SCAFFOLD[k] for k in libs})
             if declares(strict, n):
                 bad.append("%s: %s is strict now, use \\lean" % (where, n))
             elif not declares(scaff, n):

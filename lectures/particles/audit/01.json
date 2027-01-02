@@ -1,0 +1,378 @@
+{
+ "verdict": "minor corrections, then a second reading: no statement of Chapter 1 is false; one step of a proof fails, two comments are false, and the introduction says too much in several places",
+ "summary": "Chapter 1: every statement is true with the hypotheses written. The local test, Lemma lem:one, the maximal atlas, Proposition prop:cylinder in both directions of (2), 'regular if and only if', the quotient (uniqueness, conditions (1) to (3)) and the gluing theorem were checked line by line and hold; one step (density in prop:portly (1)) is wrong and repaired, and the gluing proof omits that σ_i is an isomorphism. The three solutions are right, with two missing reasons. Two comments are false (the sphere against the angle 4π; the fixed points of a quotient). Lean: atlas near each point against components, and maximality by inclusion against the order, are trivialities, checked in Lean. lem:one names the wrong declaration, the right one exists. prop:cylinder (2) is in the library in neither direction; a complete proof is in lean_proof. Introduction: false or excessive sentences on tachyons in the fourth case, Δ=1, trivial holonomy, Misner, 'attracts', and the cited tangent bundle.",
+ "major": [
+  "Proposition prop:portly (1): density of the intersection is deduced from non-emptiness on CONNECTED open sets; in an arbitrary topological space this does not follow. The statement is true; exact pair given.",
+  "Text after Example ex:sphere: 'σ has one value at each point' does not distinguish this singularity from the cone of angle 4π, where D also has one value at each point. The difference is that σ has no limit at N. Exact pair given.",
+  "Text after Theorem thm:quotient: 'those which remain singular' is wrong. A fixed regular point always becomes singular; a fixed singular point may become regular (cone of angle 4π modulo the turn 2π). Exact pair given, with its two-line proof; Example ex:roots and Exercise ex:torus use it.",
+  "Proposition prop:cylinder (2): the sentence of \\admitted says that only the converse is missing in Lean. The direct implication is missing too: quotientBase_support_eq_univ is for a homeomorphism of the whole space onto X. I proved both directions in a scratch file, without sorry (field lean_proof, axioms propext, Classical.choice, Quot.sound; about 130 lines with the lemmas on atlases). It can enter the library as it is.",
+  "The structure of an open set O of M is used in two numbered statements (Definition def:type (1) and (3), Theorem thm:glue) and is defined in the prose after Definition def:morphism only. STYLE asks for a numbered definition. Add to the structural block of Definition def:singular: 'Let O be an open set of a singular manifold M. The charts of M whose domains are contained in O form a maximal almost everywhere atlas of O; O with this atlas is a singular manifold.' (True: a chart of O compatible with them is compatible with every chart of M.) In Lean: GX.opensSingularGXStructure.",
+  "Introduction, the collisions: 'One white hole and one black hole, and nothing else' is false (there is always a tachyon); the hypothesis that no line has degree at least 4 is missing; 'if and only if Δ>1' is false at Δ=1 (extreme hole). Exact pairs given.",
+  "Introduction, the lines: trivial holonomy is not in the description; 'an end of the spacetime' contradicts the Misner case and forgets the beginnings; 'h(t)≥t' is the definition of 'attracts' for photons only. That sign and number of turns are the complete invariants of a photon is by hand (dossier 2, S5). Exact pairs given.",
+  "Introduction, the whole spacetime: the hyperbolic surface with a tangent vector is a cited theorem, not one of the library; 'largest' and 'no longer unique' say too much. Exact pairs given."
+ ],
+ "edits": [
+  {
+   "file": "01-singular.tex",
+   "old": "so $(W\\cap U)\\cap U'$ is connected. It is not empty, so $U\\cap U'$ is dense.",
+   "new": "so $(W\\cap U)\\cap U'$ is connected. And $U\\cap U'$ is dense, since $U$ is open and dense and $U'$ is dense.",
+   "why": "The step fails as written: M is any topological space here, a non-empty open set need not contain a connected open one, so 'not empty for W connected' does not give density."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "(3) Let $W$ be open and connected in $M$.",
+   "new": "(3) The set $U$ is open and dense in $M$. Let $W$ be open and connected in $M$.",
+   "why": "Two of the three conditions are not mentioned."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "\\label{lem:one}\\lean{GX.exists_smul_eq_on_of_isPreconnected}",
+   "new": "\\label{lem:one}\\lean{GX.exists_smul_eq_on_of_isLocalHomeomorphOn, GX.exists_smul_eq_on_of_isPreconnected}",
+   "why": "The declaration named has a chart in place of the local homeomorphism u. The other one is the lemma of the notes, word for word, and the proof of Proposition prop:cylinder (2) needs it (u = D)."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "If $\\bigcup O_\\varphi=M$, this is the usual notion of a $(G,X)$-atlas. The next lemma contains everything which rigidity gives.",
+   "new": "If $\\bigcup O_\\varphi=M$, this is the usual notion of a $(G,X)$-atlas. We say that two maps $u$ and $v$ with values in $X$ \\emph{differ by an element of} $G$ on a set if there is $g\\in G$ with $v=gu$ on this set.",
+   "why": "'Differ by an element of G' is used in six proofs and never defined. The sentence on the lemma announces, and is false: rigidity is used again, directly, in the proof of Theorem thm:rigidity (2)."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "To define a singular manifold, it is thus enough to give charts on a portly set, and this is what we do from now on.",
+   "new": "To define a structure of singular manifold on $M$, it is thus enough to give charts, two by two compatible, whose domains have a portly union.",
+   "why": "Compatibility was forgotten; 'this is what we do from now on' says nothing."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "\\lean{GX.quotientBase_of_holonomy, GX.quotientBase_sing_subset, GX.cylHomeomorph, GX.quotientBase_support_eq_univ}\\admitted{The converse in (2) is proved in the text only.}",
+   "new": "\\lean{GX.quotientBase_of_holonomy, GX.quotientBase_sing_subset, GX.quotientBase_chart_eq, GX.quotientBase_topology, GX.cylHomeomorph, GX.quotientBase_support_eq_univ}\\admitted{(2) is proved in the text only. In Lean: the case where $\\psi$ is a homeomorphism of $\\C\\times Z$ onto $X$.}",
+   "why": "The library does not have the other direction of (2) either: quotientBase_support_eq_univ asks for a homeomorphism of the whole space onto the whole of X. The two names added are those which give (1) as it is stated. If the proof in the field lean_proof of this file enters the library, \\admitted goes."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "In (2), the map $D$ has to take the same value after one turn, so $\\rho$ acts as the identity; and it has to take different values before the end of the turn. The second condition is not a condition on $\\rho$.",
+   "new": "Two things happen near a regular point of the axis. The map $D$ takes the same value after one turn, so $\\rho$ acts as the identity, since the action is rigid; and $D$ takes different values before the end of the turn. The second condition is not a condition on $\\rho$.",
+   "why": "The subject (a regular point) was not said, and rigidity is the reason."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "Let $Z$ be as in Proposition \\ref{prop:cylinder}, and let $G$ have a rigid action on $X=\\C\\times Z$ which contains, for every $\\alpha\\in\\R$, an element $R_\\alpha$ with $R_\\alpha(w,z)=(e^{i\\alpha}w,z)$.",
+   "new": "Let $Z$ be as in Proposition \\ref{prop:cylinder}, and $X=\\C\\times Z$. Suppose that $G$ contains, for every $\\alpha\\in\\R$, an element $R_\\alpha$ with $R_\\alpha(w,z)=(e^{i\\alpha}w,z)$ for all $(w,z)\\in X$.",
+   "why": "An action does not contain an element. That G has a rigid action on X is the standing hypothesis."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "it has no singular point, and it is $\\C\\times Z$ with its own geometry.",
+   "new": "it has no singular point, and the identity of $\\C\\times Z$ is a chart.",
+   "why": "'Its own geometry' is not defined."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "as the group of the isometries. Let $N$",
+   "new": "for instance the group of the isometries. Let $N$",
+   "why": "English."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "On this sphere, a turn around $N$ brings nothing: $\\sigma$ has one value at each point. This is a singularity of another kind than that of the cones. The chapter on developing maps will call it \\emph{wild}.",
+   "new": "On this sphere a turn around $N$ brings nothing, as for the angle $4\\pi$. But the formula $D_{4\\pi}$ has a limit at each point of the axis, and $\\sigma$ has none at $N$. This is a singularity of another kind than that of the cones. The chapter on developing maps will call it \\emph{wild}.",
+   "why": "The reason given does not separate the two kinds: for 4π, D also has one value at each point, since D(r,θ+1,z)=D(r,θ,z). What separates them is the limit."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "In the coordinate $w=se^{i\\beta}$ of $\\C$, let $f(w)=se^{ik\\beta}$, with $k\\geq2$. It is a morphism from $\\C=\\mathbb C_{2\\pi}$ to the cone $\\mathbb C_{2\\pi/k}$: near a point with $w\\neq0$, with $\\beta=\\frac{2\\pi}k\\theta$, the chart $D_{2\\pi/k}$ sends $f(w)=se^{2i\\pi\\theta}$ to $w$.",
+   "new": "Take a point for $Z$ in Proposition \\ref{prop:cone}, and write $\\mathbb C_\\alpha$ for $\\mathbb C_\\alpha\\times Z$. Let $k\\geq2$ and, for $w=se^{i\\beta}$ in $\\C$, let $f(w)=se^{ik\\beta}$. It is a morphism from $\\C=\\mathbb C_{2\\pi}$ to the cone $\\mathbb C_{2\\pi/k}$: near a point with $w\\neq0$, with $\\beta=\\frac{2\\pi}k\\theta$, a chart of the cone sends $f(w)=p(s,\\theta)$ to $D_{2\\pi/k}(s,\\theta)=w$.",
+   "why": "Only the product with Z was defined; and D is not a chart of the cone, it is defined above it."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "\\item there is a portly set of $M$ at the points of which only the neutral element of $\\Gamma$ has a fixed point.",
+   "new": "\\item there is a portly set $P$ of $M$ such that, for all $x\\in P$ and $\\gamma\\in\\Gamma$, if $\\gamma x=x$ then $\\gamma$ is the neutral element.",
+   "why": "The sentence cannot be parsed."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "Let $U$ be the intersection of the portly set of \\assertion{3} with $\\Reg(M)$. By \\assertion{1}, each point of $U$",
+   "new": "Let $U=P\\cap\\Reg(M)$. By \\assertion{1} and \\assertion{3}, each point of $U$",
+   "why": "(3) is used: (1) alone gives γx=x."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "In the theorem, the fixed points need not be known in advance. Those which remain singular in the quotient are found by it, as in the next example.",
+   "new": "The image $\\pi(x)$ of a regular point $x$ which is fixed by an element $\\gamma$ of $\\Gamma$, other than the neutral one, is singular. Indeed, if $\\psi$ were a chart at $\\pi(x)$, then $\\psi\\circ\\pi$ would differ from a chart at $x$ by an element of $G$ on a neighbourhood of $x$, by Theorem \\ref{thm:rigidity}~(1), and $\\pi$ would be injective near $x$; but $\\pi(\\gamma y)=\\pi(y)$, and $\\gamma y\\neq y$ for $y\\in P$.",
+   "why": "As written the sentence is wrong in its words: a fixed point which is regular does not 'remain' singular, it always becomes singular, and a singular one may become regular (the cone of angle 4π modulo a turn of 2π is the plane). This fact is what the next example and Exercise ex:torus use."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "{A quotient by a finite group is a cone, and the axis becomes singular.}",
+   "new": "{A quotient by a finite group of rotations is a cone, and the axis becomes singular.}",
+   "why": "False for a finite group."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "let $\\Gamma$ be the group of order $k$ generated by $R_{2\\pi/k}$, acting on $\\C\\times Z$. It has no fixed point off the axis,",
+   "new": "let $\\Gamma$ be the group, of order $k$, of the homeomorphisms $(w,z)\\mapsto(e^{2i\\pi j/k}w,z)$ of $\\C\\times Z$, $j\\in\\Z$. Its elements other than the identity have no fixed point off the axis,",
+   "why": "The action is not assumed faithful, so R_{2π/k} may have another order in G; and the identity has fixed points."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "Theorem \\ref{thm:maximal} gives the structure. For another structure",
+   "new": "Theorem \\ref{thm:maximal} gives the structure. For it, $\\sigma_i$ is regular at the points of $U\\cap O_i$, so it is an isomorphism onto its image. For another structure",
+   "why": "The property which the theorem claims was not proved."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "\\lean{Causal.isPortly_of_charts, Causal.exists_singularGXStructure_of_charts_family, Causal.singularGXStructure_ext_of_charts, GX.EGeZeroBridge.strEquiv}",
+   "new": "\\lean{Causal.isPortly_of_charts, Causal.exists_singularGXStructure_of_charts_family, Causal.singularGXStructure_ext_of_charts, Causal.IsAEChart.mem_reg_iff, GX.EGeZeroBridge.strEquiv}",
+   "why": "The last sentence of the theorem is IsAEChart.mem_reg_iff."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "They come from Proposition \\ref{prop:cylinder}, with one formula and one element of the group, or from a list of all the possibilities, which is the subject of Part II.",
+   "new": "Proposition \\ref{prop:cylinder} gives some, with one formula and one element of the group.",
+   "why": "A chapter of [theory] does not refer to a later part."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "Show that the axis $\\{0\\}\\times\\R$ is skeletal in $\\C\\times\\R$, and that a half-plane $\\{(x,z):x\\geq0\\}$ of the plane $\\{(x+0i,z)\\}$ is not.",
+   "new": "Show that the axis $\\{0\\}\\times\\R$ is skeletal in $\\C\\times\\R$, and that the closed half-plane $\\{(w,z):w\\in[0,+\\infty[\\,\\}$ is not.",
+   "why": "The set is not written as a subset of C×R."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "and that it has four singular points, of type $\\pi$.",
+   "new": "and that it has four singular points, whose type, in the family of Exercise \\ref{ex:distinct}, is $\\pi$.",
+   "why": "'Of type π' has a sense only in a family."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "Each chart of the cones gives the length of a curve which avoids the vertex, and $f$ preserves it. In $\\mathbb C_\\alpha$, the distance of a point to the vertex, that is, the infimum of the lengths of the curves which go from this point towards the vertex, is $r$.",
+   "new": "The charts of the cones give a length to each curve which avoids the vertex, and $f$ preserves it, by Theorem \\ref{thm:rigidity}~(1). In $\\mathbb C_\\alpha$, the infimum of the lengths of the curves which go from the point $p(r,\\theta)$ to the vertex, and avoid it before their end, is $r$.",
+   "why": "The reason was missing; r was not introduced; a distance to the vertex cannot be said with curves which avoid it, without the last words."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "So near such a point the quotient is the cone of angle $\\pi$, by Example \\ref{ex:roots}.",
+   "new": "So near the image of such a point the quotient is the cone of angle $\\pi$, by Example \\ref{ex:roots}. Near the other points the projection is a local homeomorphism, so their images are regular by Theorem \\ref{thm:rigidity}~(1).",
+   "why": "'Four singular points' needs that the others are regular."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "and some lines are the edge of a black hole.",
+   "new": "and some lines are the singularity of a black hole.",
+   "why": "The edge of a black hole is its horizon, where the metric is regular. Here the line is the singularity."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "treats \\enquote{can act on} for its own sake.",
+   "new": "treats the relation \\enquote{$x$ can act on $y$} between events for its own sake.",
+   "why": "A reader who begins here cannot understand 'can act on'."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "So nothing has to be chosen there, and a theorem on singular spaces is a theorem on ordinary ones, followed by a passage to the limit.",
+   "new": "So no geometry has to be chosen there, and many proofs are the proof for an ordinary space, followed by a passage to the limit.",
+   "why": "Too much: the theorems on collisions, on maximality and on gluing are not of this form; and the topology at the singular points is a datum."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "A chart on one side then continues on the other side in one way only.",
+   "new": "A chart on one side then continues on the other side in at most one way.",
+   "why": "It need not continue: that is what a singular point is."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "& \\textbf{and it is described by}\\\\",
+   "new": "& \\textbf{and one studies}\\\\",
+   "why": "True of the first row only. The graph does not describe the surface of a collision, it gives its case; and a group describes the spacetime only in the flat case of the last paragraph of the answers."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "At each step, what one sees has one dimension less, and the singular points of the next object have been classified by the previous one.",
+   "new": "The singular points of each object have been classified by the previous one.",
+   "why": "The first half is false of the third row, and unclear for the first."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "To say that a particle attracts is to say that a homeomorphism $h$ of this line satisfies $h(t)\\geq t$.",
+   "new": "To say that a photon attracts is to say that a homeomorphism $h$ of this line satisfies $h(t)\\geq t$ for all $t$.",
+   "why": "IsPositiveGlue: for a tachyon the inequality holds on the future time-like directions only (the space-like ones go the other way), and for a massive particle 'attracts' is 'angle < 2π'."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "And when the whole space is compact, a surface which is locally a good initial surface is a good one. Curvature enters almost nowhere:",
+   "new": "And a compact connected surface which is locally a good initial surface is a good one. Around a line or a collision, curvature enters almost nowhere:",
+   "why": "Lemma K: it is the surface which is compact; the spacetime never is. The second sentence is true of Part II only."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "\\noindent Here they are in words; each of them will be a theorem, with its hypotheses. We take all the chapters which are planned, also those which are not written yet.",
+   "new": "\\noindent Here they are in words, without all the hypotheses. Some of the chapters are not written yet.",
+   "why": "'Each of them will be a theorem' is too much: the complete invariants of a line, the table of Δ at Δ=1 and the tangent vector are by hand or cited."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "The first kind is described by one positive number, the angle. For the two other kinds, one turns around the line a certain number of times. If one sees all the directions, the line is a particle which attracts or which repels; for a photon, the number of turns and this sign are all that there is to know. If some of the directions are missing, the line is an end of the spacetime. Such are the singularities of the black holes of Bañados, Teitelboim and Zanelli. In one case, that of Misner, closed causal curves surround the line.",
+   "new": "The first kind is described by one positive number, the angle. For the two other kinds, either one sees all the directions, or some are missing. If one sees them all, one may see each of them several times; the line is a particle which attracts or which repels, except when nothing is changed after the turns. For a photon, the number of turns and this sign are all that there is to know. If some of the directions are missing, the line is a beginning or an end of the spacetime, or, in the case of Misner, closed causal curves surround it. The singularities of the black holes of Bañados, Teitelboim and Zanelli, without rotation, are a beginning and an end.",
+   "why": "Three errors: trivial holonomy (f=T^m) is in the list and has no sign; degree 0 gives a beginning or an end, and for Misner neither, so 'an end' contradicts the last sentence; the lines of the BTZ holes with rotation are not in the list."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "Suppose that all the particles attract, and that there is no closed causal curve near the collision.",
+   "new": "Suppose that all the particles attract, that around no line one turns more than once, and that there is no closed causal curve near the collision.",
+   "why": "IsCausal also excludes the degrees at least 4; without it the theorem is not proved."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "\\item \\emph{One white hole and one black hole}, and nothing else.",
+   "new": "\\item \\emph{One white hole and one black hole}: nothing is before the collision, and nothing is after it.",
+   "why": "False: there is always at least one tachyon as well (GX.RegionShapes.not_whiteBlack)."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "For two incoming particles, one number decides. Let the particles have the angles",
+   "new": "For two incoming massive particles, one number decides in the simplest collision which they can make, a sphere made of two copies of one triangle. Let the particles have the angles",
+   "why": "The formula is for massive particles; 'simplest collision' has to be said."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "In the simplest collision which they can make, a black hole forms if and only if $\\Delta>1$.",
+   "new": "A black hole forms if $\\Delta>1$, and none if $\\Delta<1$.",
+   "why": "'Only if' is false at Δ=1 when β1+β2>π: the third vertex is light-like, and it is an extreme hole, which the classification counts as a black hole. HoleTriangle has its third vertex in dS², so GX.GottHole.exists_iff does not say more."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "and its regular part by a group of isometries of Minkowski space. Every group which satisfies the obvious conditions is obtained. So these spacetimes are described by a hyperbolic surface with $s$ cusps, and by a tangent vector to the space of these surfaces.",
+   "new": "and its regular part by a group of isometries of Minkowski space. Every group which satisfies the necessary conditions is obtained. By a classical theorem, which we quote, such a group is a hyperbolic surface with $s$ cusps, and a tangent vector to the space of these surfaces.",
+   "why": "The identification with the tangent bundle is cited, and is not in Lean. 'Obvious': the condition of tangency is not."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "a spacetime with an initial surface has a largest extension, unique as long as no collision is allowed in it, and no longer unique if collisions are allowed.",
+   "new": "a spacetime with an initial surface has a maximal extension. It is unique if no collision is allowed in it, and it may not be unique if collisions are allowed.",
+   "why": "A largest one would be unique. The theorem gives spacetimes for which uniqueness fails, not that it fails for all."
+  },
+  {
+   "file": "00-introduction.tex",
+   "old": "The small \\textsf{L} after a number leads to this table.",
+   "new": "The small \\textsf{L} after a number leads to this table; a star says that the statement, or a part of it, is not proved in Lean.",
+   "why": "The star is used (Proposition prop:cylinder) and not explained; the first course explains it."
+  }
+ ],
+ "cuts": [
+  {
+   "file": "01-singular.tex",
+   "old": "Here is the first family of examples. One turns around an axis",
+   "new": "One turns around an axis",
+   "why": "It announces, and it gives the rank of an example to a structural proposition."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "The structures come back along maps.\n\n",
+   "new": "",
+   "why": "It says what the theorem says."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": " For an angle which is not $2\\pi/k$, there is no such group.",
+   "new": "",
+   "why": "'Such' is not defined, nothing proves it, and the example is complete without it."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": "The translations form a subgroup $\\Lambda$ of index $2$. The action",
+   "new": "The action",
+   "why": "Not used."
+  },
+  {
+   "file": "01-singular.tex",
+   "old": " This is a condition on the connected sets, and not on the size of $S$.",
+   "new": "",
+   "why": "The title of Example ex:thin says it, and there it can be understood."
+  }
+ ],
+ "lean": [
+  {
+   "label": "ex:thin",
+   "status": "less",
+   "missing": "'A plane of R^3 is not skeletal' has no Lean. bowtie_counterexample is about the 0-skeleton (the five vertices), not {v}; its proof uses only v, but the statement for {v} is not there. The rest: at least. It is an example: a sentence in the table is enough."
+  },
+  {
+   "label": "prop:portly",
+   "status": "at least",
+   "missing": "Nothing. 'Connected = not empty' agrees: isSkeletal_of_local asks non-empty and preconnected; IsLocallyConnectedIn is with IsPreconnected, and isLocallyConnectedIn_iff_isConnected gives the equivalence for U open and dense."
+  },
+  {
+   "label": "lem:one",
+   "status": "less",
+   "missing": "u is a chart in the declaration named, a local homeomorphism in the notes. GX.exists_smul_eq_on_of_isLocalHomeomorphOn is the lemma of the notes exactly; the pair puts it in \\lean."
+  },
+  {
+   "label": "thm:maximal",
+   "status": "at least",
+   "missing": "Nothing, and the passage is a triviality, checked in Lean (field lean_proof): isAE'_iff (near each point = by components; the two implications are GX.isGXAtlas_of_eventually, by rigidity, and GX.IsGXAtlas.eventually_smul_eq, as X is locally connected), hat_eq (the set of the charts compatible with the elements of A is maximalAEAtlas), max_iff (maximal for the inclusion = IsMaximalAEAtlas). No single declaration of the library says hat_eq: mem_of_compatible asks for compatibility with the MAXIMAL atlas. Also harmless: a Lean chart has values outside its domain."
+  },
+  {
+   "label": "prop:cylinder (1)",
+   "status": "at least",
+   "missing": "After a short passage, not word for word. Lean: on the orbits of DInfty × Z, unique maximal atlas for which the projection is a morphism; the notes: on C×Z, unique structure which contains the charts p(Ω)→D(Ω). quotientBase_chart_eq and IsMaximalAEAtlas.mem_of_compatible give that these charts are in B; conversely, if they are in a structure, the projection is a morphism for it. cylHomeomorph, quotientBase_topology for the space. ρ^k from ρ: induction. Cite quotientBase_chart_eq and quotientBase_topology (pair given)."
+  },
+  {
+   "label": "prop:cylinder (2)",
+   "status": "less",
+   "missing": "Both implications, for ψ defined near the point only. Proved in lean_proof (reg_iff), on the orbits."
+  },
+  {
+   "label": "prop:cone",
+   "status": "at least",
+   "missing": "Nothing for the singular set (one ρ is enough, for the given α). 'The identity is a chart for α=2π' is not in the statement of conical, which says only that there is no singular point; it is one line from Proposition prop:cylinder (2)."
+  },
+  {
+   "label": "ex:fourpi",
+   "status": "at least",
+   "missing": ""
+  },
+  {
+   "label": "ex:sphere",
+   "status": "at least",
+   "missing": ""
+  },
+  {
+   "label": "thm:rigidity",
+   "status": "at least",
+   "missing": "Nothing. Definition: the notes ask for one pair of charts at each point, Lean for all pairs on an open portly set sent into a portly part of Reg(N) (take Reg(N)); GX.IsRegularOn.of_exists is the passage."
+  },
+  {
+   "label": "thm:pullback",
+   "status": "at least",
+   "missing": "Nothing. In IsAELocalHomeomorph take P = Reg(N). aePullback_comp says more than the notes, which do not state it: remove the name or state it."
+  },
+  {
+   "label": "thm:quotient",
+   "status": "at least",
+   "missing": "Nothing. orbits_topology asks (1) and (2), existsUnique_aeGXQuotient (1) and (3)."
+  },
+  {
+   "label": "ex:roots",
+   "status": "less",
+   "missing": "conical_quotient_rotations asks Z locally compact, which the notes do not. Nothing in Lean for 'for another angle there is no such group' (cut proposed)."
+  },
+  {
+   "label": "thm:glue",
+   "status": "at least",
+   "missing": "The last sentence is Causal.IsAEChart.mem_reg_iff, not named (pair given). IsAEChart is an isomorphism of the notes by Theorem thm:rigidity (1). Hausdorff and countable basis are not asked."
+  },
+  {
+   "label": "def:type",
+   "status": "less",
+   "missing": "No name is given, and none is claimed. For the record: 'exactly one type' is GX.existsUnique_hasXAType for IsAnalyticModelFamily, whose first half is another condition than 'distinct' (it does not ask that the image be in S_b, and it asks connected open sets), and whose second half is the extension. The sentence of the notes, which is right and proved there in one line, has no Lean under its weaker hypothesis."
+  }
+ ],
+ "questions": [
+  "Proposition prop:cone: no proof rests on it, and the text would only become less concrete without it. By the first rule it is an Example (the cheap family), not an unruled proposition. Change the environment?",
+  "Exercise ex:axis is the first item of Example ex:thin. Keep it as the proof of that item (and say so there), or remove it?",
+  "Should reg_iff (lean_proof) be put in lean-gx/GX/Singular/Quotient.lean before the chapter is released? It removes the only star of the chapter.",
+  "Introduction: the three rows of the table and 'The answers' tell the same story twice. Would the author keep the third column?"
+ ],
+ "lean_proof": "import GX.Singular.Quotient\nnamespace GX\nopen Set Filter Topology\n\nsection A\nvariable {G X M : Type*} [TopologicalSpace X] [Group G] [MulAction G X] [ContinuousConstSMul G X]\n  [TopologicalSpace M] [LocallyConnectedSpace X] [T2Space X] [IsRigidAction G X]\n\n/-- the notes' compatibility -/\ndef Comp' (G : Type*) {X M : Type*} [TopologicalSpace X] [Group G] [MulAction G X] [TopologicalSpace M]\n    (e e' : OpenPartialHomeomorph M X) : Prop :=\n  ∀ x ∈ e.source ∩ e'.source, ∃ g : G, ∀ᶠ y in 𝓝 x, e' y = g • e y\n\ndef IsAE' (G : Type*) {X M : Type*} [TopologicalSpace X] [Group G] [MulAction G X] [TopologicalSpace M]\n    (A : Set (OpenPartialHomeomorph M X)) : Prop :=\n  (∀ e ∈ A, ∀ e' ∈ A, Comp' G e e') ∧ IsPortly (support A)\n\nomit [T2Space X] in\ntheorem isAE'_iff {A : Set (OpenPartialHomeomorph M X)} : IsAE' G A ↔ IsAEAtlas G A :=\n  ⟨fun h => ⟨isGXAtlas_of_eventually h.1, h.2⟩,\n   fun h => ⟨fun _ he _ he' _ hx => h.1.eventually_smul_eq he he' hx.1 hx.2, h.2⟩⟩\n\ntheorem hat_eq {A : Set (OpenPartialHomeomorph M X)} (hA : IsAEAtlas G A) :\n    {φ | ∀ c ∈ A, Comp' G φ c} = maximalAEAtlas G A := by\n  ext φ\n  constructor\n  · intro h\n    have hGX : IsGXAtlas G (insert φ A) := by\n      refine isGXAtlas_of_eventually fun e he e' he' x hx => ?_\n      rcases he with rfl | he <;> rcases he' with rfl | he'\n      · exact ⟨1, Eventually.of_forall fun _ => (one_smul G _).symm⟩\n      · exact h e' he' x hx\n      · obtain ⟨g, hg⟩ := h e he x ⟨hx.2, hx.1⟩\n        exact ⟨g⁻¹, by filter_upwards [hg] with z hz; rw [hz, inv_smul_smul]⟩\n      · exact hA.1.eventually_smul_eq he he' hx.1 hx.2\n    exact subset_maximalAEAtlas ⟨hGX, hA.2.mono (support_mono (subset_insert φ A)) (isOpen_support _)⟩\n      (hGX.isThinner_completion_of_subset (subset_insert φ A)) (mem_insert φ A)\n  · intro h c hc x hx\n    exact hA.maximalAEAtlas.1.eventually_smul_eq h (hA.subset_maximalAEAtlas hc) hx.1 hx.2\n\n/-- maximal for inclusion = Lean's maximal -/\ntheorem max_iff {A : Set (OpenPartialHomeomorph M X)} :\n    (IsAEAtlas G A ∧ ∀ B, IsAEAtlas G B → A ⊆ B → B = A) ↔ IsMaximalAEAtlas G A := by\n  constructor\n  · rintro ⟨hA, h⟩\n    have := h _ hA.maximalAEAtlas hA.subset_maximalAEAtlas\n    exact this ▸ hA.isMaximalAEAtlas_maximalAEAtlas\n  · intro h\n    exact ⟨h.1, fun B hB hAB => (h.2 B hB (hB.1.isThinner_completion_of_subset hAB)).antisymm hAB⟩\nend A\n\nsection B\nvariable {G X : Type*} [TopologicalSpace X] [Group G] [MulAction G X] [ContinuousConstSMul G X]\n  [LocallyConnectedSpace X] [T2Space X] [IsRigidAction G X] {Z : Type*} [TopologicalSpace Z]\n  [LocallyConnectedSpace Z]\n\ntheorem reg_iff {D : DInfty × Z → X} (hD : IsLocalHomeomorphOn D (cylPos Z))\n    {B : Set (OpenPartialHomeomorph (Orbits (GammaA 1) (DInfty × Z)) X)} (hB : IsMaximalAEAtlas G B)\n    (hπ : IsAEMorphismOf G (maximalAEAtlas G (devAtlas G D (cylPos Z))) B (orbitMk (GammaA 1)))\n    (z₀ : Z) :\n    orbitMk (GammaA 1) (DInfty.apex, z₀) ∈ support B ↔\n      ∃ ψ : OpenPartialHomeomorph (Orbits (GammaA 1) (DInfty × Z)) X,\n        orbitMk (GammaA 1) (DInfty.apex, z₀) ∈ ψ.source ∧\n        ∀ y ∈ cylPos Z, orbitMk (GammaA 1) y ∈ ψ.source → ψ (orbitMk (GammaA 1) y) = D y := by\n  have hP := DInfty.isPortly_pos Z\n  constructor\n  · intro hmem\n    obtain ⟨φ, hφ, hφs⟩ := mem_support.1 hmem\n    have hO : orbitMk (GammaA 1) ⁻¹' φ.source ∈ 𝓝 (DInfty.apex, z₀) :=\n      continuous_quot_mk.continuousAt.preimage_mem_nhds (φ.open_source.mem_nhds hφs)\n    obtain ⟨u, hu, v, hv, huv⟩ := mem_nhds_prod_iff.1 hO\n    obtain ⟨ε, hε, hεu⟩ := DInfty.hasBasis_nhds_apex.mem_iff.1 hu\n    obtain ⟨V, hVv, hVo, hzV, hVc⟩ :=\n      locallyConnectedSpace_iff_subsets_isOpen_isConnected.1 inferInstance z₀ v hv\n    obtain ⟨g, hg⟩ := exists_smul_eq_on_of_isLocalHomeomorphOn (G := G) (F := fun y => φ (orbitMk (GammaA 1) y))\n      hP.isOpen hD ((DInfty.isPreconnected_pos_r_lt ε).prod hVc.isPreconnected) (fun y hy => hy.1.1)\n      fun y hy => (quotientBase_chart_eq one_ne_zero hD hB hπ hy.1.1).2 φ hφ (huv ⟨hεu hy.1.2, hVv hy.2⟩)\n    have hWo : IsOpen (orbitMk (GammaA 1) '' ({p : DInfty | p.r < ε} ×ˢ V)) :=\n      isOpenMap_quotient_mk'_mul _ ((DInfty.isOpen_r_lt ε).prod hVo)\n    refine ⟨(φ.restrOpen _ hWo).trans (Homeomorph.smul g⁻¹).toOpenPartialHomeomorph, ?_, ?_⟩\n    · simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.restrOpen_source]\n      exact ⟨⟨hφs, _, ⟨by simpa using hε, hzV⟩, rfl⟩, by simp⟩\n    · intro y hy hys\n      simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.restrOpen_source] at hys\n      obtain ⟨⟨-, y', hy', hyy⟩, -⟩ := hys\n      obtain ⟨k, rfl⟩ := exists_smul_eq_of_orbitMk_eq hyy\n      have hr : (k • y').1.r = y'.1.r := by rw [DInfty.smul_prod_def, DInfty.smul_def, DInfty.rot_r]\n      have h2 : (k • y').2 = y'.2 := by rw [DInfty.smul_prod_def]\n      have := hg (k • y') ⟨⟨hy, by show (k • y').1.r < ε; rw [hr]; exact hy'.1⟩, by rw [h2]; exact hy'.2⟩\n      show g⁻¹ • φ _ = _\n      rw [this, inv_smul_smul]\n  · rintro ⟨ψ, hψ, h⟩\n    refine mem_support.2 ⟨ψ, ?_, hψ⟩\n    set P := orbitMk (GammaA 1) '' cylPos Z with hPdef\n    have hPo : IsOpen P := isOpenMap_quotient_mk'_mul _ hP.isOpen\n    set A := {c ∈ B | c.source ⊆ P} with hAdef\n    have hsup : support A = P := by\n      refine Subset.antisymm (fun x hx => ?_) ?_\n      · obtain ⟨c, hc, hxc⟩ := mem_support.1 hx\n        exact hc.2 hxc\n      · rintro _ ⟨y, hy, rfl⟩\n        obtain ⟨c, hc, hyc⟩ := mem_support.1 (quotientBase_chart_eq one_ne_zero hD hB hπ hy).1\n        refine mem_support.2 ⟨c.restrOpen P hPo, ⟨hB.restrOpen_mem hc hPo, ?_⟩, ?_⟩\n        · rw [OpenPartialHomeomorph.restrOpen_source]; exact inter_subset_right\n        · rw [OpenPartialHomeomorph.restrOpen_source]; exact ⟨hyc, _, hy, rfl⟩\n    have hAB : A ⊆ B := fun c hc => hc.1\n    have hA : IsAEAtlas G A := ⟨hB.1.1.mono hAB, by\n      rw [hsup]\n      exact hP.image_of_isOpenMap continuous_quot_mk isOpenMap_quotient_mk'_mul Quotient.mk_surjective⟩\n    have hBeq : maximalAEAtlas G A = B := by\n      rw [maximalAEAtlas_eq_of_aeLe hA hB.1 (hB.1.1.isThinner_completion_of_subset hAB), hB.maximalAEAtlas_eq]\n    rw [← hBeq, ← hat_eq hA]\n    rintro c hc _ ⟨hx1, hx2⟩\n    obtain ⟨y, hy, rfl⟩ := hc.2 hx2\n    obtain ⟨a, ha⟩ := (quotientBase_chart_eq one_ne_zero hD hB hπ hy).2 c hc.1 hx2\n    refine ⟨a, ?_⟩\n    have hev : ∀ᶠ y' in 𝓝 y, c (orbitMk (GammaA 1) y') = a • ψ (orbitMk (GammaA 1) y') := by\n      filter_upwards [ha, hP.isOpen.mem_nhds hy,\n        continuous_quot_mk.continuousAt.preimage_mem_nhds (ψ.open_source.mem_nhds hx1)] with y' h1 h2 h3\n      rw [h1, h y' h2 h3]\n    have := (isOpenMap_quotient_mk'_mul (Γ := GammaA 1) (T := DInfty × Z)).image_mem_nhds hev\n    filter_upwards [this]\n    rintro _ ⟨y', h', rfl⟩\n    exact h'\nend B\nend GX\n\n#print axioms GX.reg_iff\n#print axioms GX.hat_eq\n#print axioms GX.max_iff\n"
+}

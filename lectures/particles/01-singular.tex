@@ -1,0 +1,309 @@
+\section{Singular manifolds}\label{ch:singular}
+
+\begin{spine}{A space has a geometry outside a thin set. What does the geometry determine on this set?}
+\item The set must not separate the space, even locally: it is \emph{skeletal} (Definition \ref{def:portly}).
+\item The charts extend as far as they can, in one way. The \emph{singular points} are those which no chart reaches (Theorem \ref{thm:maximal}, Definition \ref{def:singular}).
+\item A map which respects the geometry is known everywhere as soon as it is known on a small open set (Theorem \ref{thm:rigidity}); and the geometry comes back along such maps, in one way (Theorem \ref{thm:pullback}).
+\item New singular manifolds are made with one formula and one element of the group (Proposition \ref{prop:cylinder}), as quotients (Theorem \ref{thm:quotient}), and by gluing models (Definition \ref{def:type}, Theorem \ref{thm:glue}).
+\end{spine}
+
+\noindent This chapter serves the first idea of the introduction. Reference: \cite{Bru2}.
+
+\subsection{Sets which do not separate}\label{sec:portly}
+
+Let $S$ be the axis of $\R^3$, and let a function be locally constant outside $S$. It is constant, because one can go around the axis. If $S$ is a plane, the function may have two values. In this chapter the functions have values in a group, and we need that they be constant near each point of $S$.
+
+\begin{structural}
+\begin{definition}[Portly and skeletal sets]\label{def:portly}
+Let $M$ be a topological space.
+\begin{assertions}
+\item A subset $U$ of $M$ is \defn[portly set]{portly} if it is open, if it is dense in $M$, and if $W\cap U$ is connected for every connected open set $W$ of $M$.
+\item A subset $S$ of $M$ is \defn[skeletal set]{skeletal} if $M\wo S$ is portly.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+A skeletal set is closed, and its interior is empty. The empty set is skeletal.
+
+\begin{illustration}[A few thin sets]{It is not enough to be small.}\label{ex:thin}\lean{GX.eq_empty_of_isSkeletal_real, GX.isSkeletal_of_locallyFlat, GX.isSkeletal_of_isTotallyDisconnected, GX.bowtie_counterexample}
+\begin{itemize}
+\item In $\R$, no set is skeletal except $\varnothing$: a point separates an interval. In $\R^3$, the axis is skeletal, and a plane is not (Exercise \ref{ex:axis}).
+\item In a manifold of dimension at least $2$, every closed set without connected subset of more than one point is skeletal: a point, a Cantor set, however twisted.
+\item Let $M$ be the union of two triangles of the plane which have only one vertex $v$ in common, as in the figure. Then $\{v\}$ has codimension $2$ in $M$, and is not skeletal: the small neighbourhoods of $v$ are cut by $v$ into two pieces.
+\end{itemize}
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!12] (0,0)--(-1.6,0.9)--(-1.6,-0.9)--cycle; \fill[blue!12] (0,0)--(1.6,0.9)--(1.6,-0.9)--cycle;
+\draw (0,0)--(-1.6,0.9)--(-1.6,-0.9)--cycle; \draw (0,0)--(1.6,0.9)--(1.6,-0.9)--cycle;
+\fill[red!75!black] (0,0) circle(2pt) node[above=3pt]{$v$};
+\begin{scope}[xshift=5.2cm]
+\fill[blue!12] (0,0) circle(1); \fill[red!75!black] (0,0) circle(2pt);
+\draw[-{Stealth},thick] (-0.75,0.1) to[out=70,in=110] (0.75,0.1);
+\end{scope}
+\begin{scope}[xshift=9.2cm]
+\fill[blue!12] (0,0) circle(1); \draw[red!75!black,very thick] (0,-1)--(0,1);
+\draw[-{Stealth},thick] (-0.75,0.1)--(-0.12,0.1);
+\end{scope}
+\node[font=\small] at (0,-1.45) {separates}; \node[font=\small] at (5.2,-1.45) {does not separate}; \node[font=\small] at (9.2,-1.45) {separates};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{proposition}[Rules for portly sets]\label{prop:portly}\lean{GX.isPortly_iInter, GX.IsPortly.mono, GX.isSkeletal_of_local, GX.IsPortly.trans, GX.IsPortly.preimage_of_isLocalHomeomorph, GX.IsPortly.image_of_isOpenMap, GX.IsPortly.isConnected}
+Let $M$ and $N$ be topological spaces.
+\begin{assertions}
+\item The intersection of finitely many portly sets is portly. An open set which contains a portly set is portly. A portly set of a connected space is connected.
+\item \emph{(Local test.)} Let $S$ be closed in $M$. Suppose that each point of $M$ has arbitrarily small open neighbourhoods $V$ for which $V\wo S$ is connected. Then $S$ is skeletal.
+\item If $V$ is portly in $M$, and $U$ is portly in the space $V$, then $U$ is portly in $M$.
+\item Suppose that $M$ is locally connected. Let $f:M\to N$ be a local homeomorphism; if $U$ is portly in $N$, then $f^{-1}(U)$ is portly in $M$. Let $\pi:M\to N$ be continuous, open and surjective; if $U$ is portly in $M$, then $\pi(U)$ is portly in $N$.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) Let $U$ and $U'$ be portly, and $W$ open and connected. Then $W\cap U$ is open and connected, so $(W\cap U)\cap U'$ is connected. And $U\cap U'$ is dense, since $U$ is open and dense and $U'$ is dense. If $U\subset V$ with $V$ open, then $W\cap V$ is between the connected set $W\cap U$ and its closure in $W$, which is $W$; so it is connected. For the last assertion, take $W=M$.
+
+(2) Let $U=M\wo S$. It is dense, since the sets $V\cap U$ are not empty. Let $W$ be open and connected, and $W\cap U=A\cup B$, with $A$ and $B$ disjoint and open. Each $x\in W$ has an open neighbourhood $V\subset W$ for which $V\cap U$ is connected, hence contained in $A$ or in $B$; it cannot be that $V\cap U\subset A$ and $V'\cap U\subset B$ for two such neighbourhoods $V$, $V'$ of the same point, as $V\cap V'\cap U\neq\varnothing$. So the points $x$ of the first kind and those of the second kind form two open sets which cover $W$ and are disjoint. One of them is empty, and $A$ or $B$ is empty.
+
+(3) The set $U$ is open and dense in $M$. Let $W$ be open and connected in $M$. Then $W\cap V$ is connected and open in $V$, so $W\cap U=(W\cap V)\cap U$ is connected.
+
+(4) For $f$: each point has arbitrarily small connected open neighbourhoods $V$ on which $f$ is a homeomorphism onto an open set, and $V\cap f^{-1}(U)$ is homeomorphic to $f(V)\cap U$, which is connected. We apply (2). For $\pi$: let $S=N\wo\pi(U)$. Let $y=\pi(x)$, and let $O$ be an open neighbourhood of $y$. Let $V\subset\pi^{-1}(O)$ be a connected open neighbourhood of $x$. The set $\pi(V)$ is open, connected and contained in $O$. It contains $\pi(V\cap U)$, which is connected, and dense in $\pi(V)$. As $\pi(V)\cap\pi(U)$ contains $\pi(V\cap U)$, it is connected too. We apply (2).
+\end{proof}
+
+\subsection{A geometry outside a thin set}\label{sec:atlas}
+
+\begin{structural}
+\begin{definition}[Rigid action]\label{def:rigid-action}
+Let $X$ be a topological space on which a group $G$ acts by homeomorphisms. The action is \defn[rigid action]{rigid} if two elements $g$, $h$ of $G$ for which there is a non-empty open set $O$ of $X$ with $gx=hx$ for all $x\in O$ satisfy $gx=hx$ for all $x\in X$.
+\end{definition}
+\end{structural}
+
+\noindent\textbf{From now on}, $X$ is a Hausdorff and locally connected space, and $G$ a group with a rigid action on $X$ by homeomorphisms. For instance $X=\R^n$, and $G$ is the group of the isometries, or that of all the affine bijections; or $X$ is a connected real-analytic manifold, and $G$ is a group of analytic diffeomorphisms.
+
+\begin{structural}
+\begin{definition}[Charts, almost everywhere atlases]\label{def:atlas}
+Let $M$ be a topological space.
+\begin{assertions}
+\item A \defn{chart} of $M$ is a homeomorphism $\varphi:O_\varphi\to\varphi(O_\varphi)$, where $O_\varphi$ is an open set of $M$ and $\varphi(O_\varphi)$ an open set of $X$. Two charts $\varphi$ and $\psi$ are \emph{compatible} if, for every $x\in O_\varphi\cap O_\psi$, there are $g\in G$ and an open neighbourhood $V\subset O_\varphi\cap O_\psi$ of $x$ such that $\psi(y)=g\varphi(y)$ for all $y\in V$.
+\item An \defn[atlas!almost everywhere]{almost everywhere atlas} of $M$ is a set $\mathcal A$ of charts of $M$, two by two compatible, such that $\bigcup_{\varphi\in\mathcal A}O_\varphi$ is portly in $M$. It is \emph{maximal} if it is not contained in another one.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+If $\bigcup O_\varphi=M$, this is the usual notion of a $(G,X)$-atlas. We say that two maps $u$ and $v$ with values in $X$ \emph{differ by an element of} $G$ on a set if there is $g\in G$ with $v=gu$ on this set.
+
+\begin{lemma}[One element on a connected set]\label{lem:one}\lean{GX.exists_smul_eq_on_of_isLocalHomeomorphOn, GX.exists_smul_eq_on_of_isPreconnected}
+Let $C$ be a connected subset of a topological space $E$, let $O$ be an open set of $E$ which contains $C$, let $u:O\to X$ be a local homeomorphism, and $v:O\to X$ a map. Suppose that, for every $x\in C$, there is $g\in G$ with $v=gu$ near $x$. Then there is $g\in G$ with $v=gu$ on $C$.
+\end{lemma}
+\begin{proof} For $x\in C$, let $\gamma(x)$ be the homeomorphism $p\mapsto gp$ of $X$, where $v=gu$ near $x$. It is well defined: if $v=gu=hu$ near $x$, then $g$ and $h$ agree on the image by $u$ of a small open set, which is open, hence on $X$. And $\gamma$ is locally constant, hence constant, since $C$ is connected.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[The maximal atlas]\label{thm:maximal}\lean{GX.maximal_atlas, GX.IsAEAtlas.isMaximalAEAtlas_maximalAEAtlas, GX.IsMaximalAEAtlas.mem_of_compatible, GX.IsAEAtlas.subset_maximalAEAtlas}
+Let $\mathcal A$ be an almost everywhere atlas of a topological space $M$. The set $\widehat{\mathcal A}$ of all the charts of $M$ which are compatible with every element of $\mathcal A$ is an almost everywhere atlas. It is the only maximal one which contains $\mathcal A$.
+\end{theorem}
+\end{structural}
+\begin{proof} Let $U=\bigcup_{\varphi\in\mathcal A}O_\varphi$. \emph{Two elements $\varphi$, $\psi$ of $\widehat{\mathcal A}$ are compatible.} Let $x\in O_\varphi\cap O_\psi$. As $X$ is locally connected, $x$ has a connected open neighbourhood $W\subset O_\varphi\cap O_\psi$. The set $W\cap U$ is connected. Near each of its points, $\varphi$ and $\psi$ differ from an element of $\mathcal A$ by elements of $G$, so they differ from each other by an element of $G$. By Lemma \ref{lem:one}, there is $g\in G$ with $\psi=g\varphi$ on $W\cap U$. As $W\cap U$ is dense in $W$, and $X$ is Hausdorff, $\psi=g\varphi$ on $W$.
+
+So $\widehat{\mathcal A}$ is an almost everywhere atlas: it contains $\mathcal A$, and the union of its domains contains $U$ and is open. Every almost everywhere atlas which contains $\mathcal A$ is contained in $\widehat{\mathcal A}$, by definition. Hence $\widehat{\mathcal A}$ is maximal, and it is the only maximal one which contains $\mathcal A$.
+\end{proof}
+
+\begin{lecfigure}[Two charts on the neighbourhood $W$ of a point of the thin set $S$. The same $g$ serves on the two sides, because one can go from one to the other in $W\wo S$.]
+\begin{tikzpicture}[scale=0.95]
+\fill[blue!10] (0,0) ellipse (1.7 and 1.05); \draw (0,0) ellipse (1.7 and 1.05);
+\draw[red!75!black,very thick] (0.35,0.62)--(-0.25,-0.5); \node[red!75!black] at (0.62,0.55) {$S$};
+\node at (-1.25,0.2) {$W$};
+\draw[-{Stealth},thick] (-0.75,0) to[out=-75,in=-100] (0.75,-0.15);
+\draw[-{Stealth}] (1.95,0.45) to[out=20,in=170] node[above]{$\varphi$} (4.2,0.85);
+\draw[-{Stealth}] (1.95,-0.45) to[out=-20,in=190] node[below]{$\psi$} (4.2,-0.85);
+\begin{scope}[xshift=5.4cm,yshift=0.95cm,scale=0.62]\fill[blue!10] (0,0) ellipse (1.7 and 1.05);\draw (0,0) ellipse (1.7 and 1.05);\draw[red!75!black,very thick] (0.35,0.62)--(-0.25,-0.5);\end{scope}
+\begin{scope}[xshift=5.4cm,yshift=-0.95cm,rotate=35,scale=0.62]\fill[blue!10] (0,0) ellipse (1.7 and 1.05);\draw (0,0) ellipse (1.7 and 1.05);\draw[red!75!black,very thick] (0.35,0.62)--(-0.25,-0.5);\end{scope}
+\draw[-{Stealth}] (6.9,0.8) to[out=-30,in=30] node[right]{$g$} (6.9,-0.8);
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{structural}
+\begin{definition}[Singular manifold]\label{def:singular}
+\begin{assertions}
+\item A \defn[singular manifold]{singular $(G,X)$-manifold} is a Hausdorff and locally connected space $M$, with a countable basis of open sets, and with a maximal almost everywhere atlas. Its elements are \emph{the charts of} $M$. A point of $M$ is \defn[regular point]{regular} if it is in the domain of a chart of $M$, and \defn[singular point]{singular} if not. The set of the regular points is denoted by $\Reg(M)$, and that of the singular points by $\Sing(M)$.
+\item Let $O$ be an open set of a singular manifold $M$. The charts of $M$ whose domains are contained in $O$ form a maximal almost everywhere atlas of $O$. With it, $O$ is a singular manifold.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+So $\Reg(M)$ is portly, and $\Sing(M)$ is skeletal. If $\Sing(M)=\varnothing$, $M$ is a $(G,X)$-manifold.
+
+\emph{The singular set is not a datum.} Suppose that somebody gives a skeletal set $S$ and a $(G,X)$-atlas of $M\wo S$. By the theorem, there is one structure of singular manifold on $M$ which contains it. Its singular points are in $S$, but they may be fewer: a point of $S$ is regular as soon as one chart, compatible with the atlas, reaches it. To define a structure of singular manifold on $M$, it is thus enough to give charts, two by two compatible, whose domains have a portly union.
+
+\subsection{One formula and one element of the group}\label{sec:cylinder}
+
+One turns around an axis $\{0\}\times Z$, and after one turn one finds the same thing, up to an element of $G$.
+
+\begin{structural}
+\begin{proposition}\label{prop:cylinder}\lean{GX.quotientBase_of_holonomy, GX.quotientBase_sing_subset, GX.quotientBase_chart_eq, GX.quotientBase_topology, GX.cylHomeomorph, GX.quotientBase_support_eq_univ}\admitted{(2) is proved in the text only. In Lean: the case where $\psi$ is a homeomorphism of $\C\times Z$ onto $X$.}
+Let $Z$ be a Hausdorff and locally connected space with a countable basis. Let $D:{]0,+\infty[}\times\R\times Z\to X$ be a local homeomorphism, and $\rho\in G$, such that
+$$D(r,\theta+1,z)=\rho\,D(r,\theta,z)\qquad\text{for all }r>0,\ \theta\in\R,\ z\in Z.$$
+Let $p(r,\theta,z)=(re^{2i\pi\theta},z)\in\C\times Z$.
+\begin{assertions}
+\item There is one and only one structure of singular $(G,X)$-manifold on $\C\times Z$ for which, for every open set $\Omega$ of ${]0,+\infty[}\times\R\times Z$ on which $p$ and $D$ are injective, the map $p(\Omega)\to D(\Omega)$, $p(y)\mapsto D(y)$, is a chart. Its singular points are in $\{0\}\times Z$.
+\item A point $(0,z_0)$ is regular if and only if it has an open neighbourhood $W$ in $\C\times Z$, and there is a homeomorphism $\psi$ from $W$ onto an open set of $X$, such that $\psi(p(y))=D(y)$ for every $y$ with $p(y)\in W$.
+\end{assertions}
+\end{proposition}
+\end{structural}
+\begin{proof} (1) The maps of the statement are charts of $\C\times Z$ in the sense of Definition \ref{def:atlas}, since $p$ and $D$ are local homeomorphisms. Two of them are compatible: if $p(y)=p(y')$, then $y$ and $y'$ differ by a translation of $\theta$ by an integer $k$, and $D(y')=\rho^kD(y)$, also for the points near $y$. Their domains cover $(\C\wo\{0\})\times Z$. This set is portly by the local test, Proposition \ref{prop:portly}~(2): if $V$ is open and connected in $Z$, the set $\{0<\abs w<\varepsilon\}\times V$ is connected. We apply Theorem \ref{thm:maximal}.
+
+(2) Such a $\psi$ is compatible with the charts of (1), hence it is a chart. Conversely, let $\varphi$ be a chart at $(0,z_0)$. Its domain contains a set $W=\{\abs w<\varepsilon\}\times V$, where $V$ is an open connected neighbourhood of $z_0$. The set $C=p^{-1}(W)={]0,\varepsilon[}\times\R\times V$ is connected, and near each of its points $\varphi\circ p$ and $D$ differ by an element of $G$. By Lemma \ref{lem:one}, $\varphi\circ p=gD$ on $C$ for one $g\in G$, and $\psi=g^{-1}\varphi$ is what we want.
+\end{proof}
+
+Two things happen near a regular point of the axis. The map $D$ takes the same value after one turn, so $\rho$ acts as the identity, since the action is rigid; and $D$ takes different values before the end of the turn. The second condition is not a condition on $\rho$.
+
+\begin{proposition}[The cone of angle $\alpha$]\label{prop:cone}\lean{GX.conical, GX.conicalDev}
+Let $Z$ be as in Proposition \ref{prop:cylinder}, and $X=\C\times Z$. Suppose that $G$ contains, for every $\alpha\in\R$, an element $R_\alpha$ with $R_\alpha(w,z)=(e^{i\alpha}w,z)$ for all $(w,z)\in X$. Let $\alpha>0$. The formula
+$$D_\alpha(r,\theta,z)=(re^{i\alpha\theta},z)\mean{and the element}\rho=R_\alpha$$
+define a singular manifold $\mathbb C_\alpha\times Z$. If $\alpha=2\pi$, it has no singular point, and the identity of $\C\times Z$ is a chart. If $\alpha\neq2\pi$, its singular points are all the points of the axis $\{0\}\times Z$.
+\end{proposition}
+\begin{proof} For $\alpha=2\pi$, $D_\alpha=p$, and the identity of $\C\times Z$ is a chart. Suppose that a point $(0,z_0)$ is regular, and let $\psi$ be as in Proposition \ref{prop:cylinder}~(2). As $p(r,1,z_0)=p(r,0,z_0)$, we have $e^{i\alpha}=1$, so $\alpha=2\pi m$ with $m\geq1$. If $m\geq2$, then $D_\alpha(r,\frac1m,z_0)=D_\alpha(r,0,z_0)$, and $p(r,\frac1m,z_0)\neq p(r,0,z_0)$: for $r$ small, this contradicts that $\psi$ is injective.
+\end{proof}
+
+We say that $\alpha$ is the \defn[angle of a cone]{angle} of the cone. If $\alpha<2\pi$, the cone is obtained from a sector of angle $\alpha$ of the plane, by gluing its two sides; if $\alpha>2\pi$, one needs several sheets.
+
+\begin{illustration}[The angle $4\pi$]{The element $\rho$ does not see all the singularities.}\label{ex:fourpi}\lean{GX.conical_holonomy_eq_one_iff, GX.conical}
+For $\alpha=4\pi$, we have $\rho=R_{4\pi}=\mathrm{id}$. Nevertheless the axis is singular. After one turn, the formula $D_\alpha$ has made two turns around the axis of $X$.
+\end{illustration}
+
+\begin{illustration}[A sphere with one chart]{A singular point around which there is nothing to see.}\label{ex:sphere}\lean{GX.eucl_sphere}
+Let $X=\R^2$, and let $G$ be any group with a rigid action on $X$, for instance the group of the isometries. Let $N$ be a point of the sphere $\mathbb S^2$. The stereographic projection $\sigma:\mathbb S^2\wo\{N\}\to\R^2$ is a chart, and $\{\sigma\}$ is an almost everywhere atlas. The point $N$ is singular. Indeed let $\varphi$ be a chart at $N$, and $W$ a disc around $N$ in its domain. By Lemma \ref{lem:one} on $W\wo\{N\}$, $\varphi=g\sigma$ there. But when $x$ tends to $N$, $\sigma(x)$ leaves every compact set, hence $g\sigma(x)$ too, and it does not tend to $\varphi(N)$.
+\end{illustration}
+
+On this sphere a turn around $N$ brings nothing, as for the angle $4\pi$. But the formula $D_{4\pi}$ has a limit at each point of the axis, and $\sigma$ has none at $N$. This is a singularity of another kind than that of the cones. The chapter on developing maps will call it \emph{wild}.
+
+\subsection{Maps which respect the geometry}\label{sec:morphisms}
+
+\begin{structural}
+\begin{definition}[Morphism]\label{def:morphism}
+Let $M$ and $N$ be singular $(G,X)$-manifolds, and $f:M\to N$ a continuous map.
+\begin{assertions}
+\item The map $f$ \emph{is regular at} $x\in M$ if there are a chart $\varphi$ of $M$ with $x\in O_\varphi$ and a chart $\psi$ of $N$ with $f(x)\in O_\psi$ such that $\psi(f(y))=\varphi(y)$ for all $y$ near $x$.
+\item The map $f$ is a \defn[morphism of singular manifolds]{morphism} if the set of the points at which it is regular contains a portly set of $M$.
+\item An \emph{isomorphism} is a homeomorphism which is a morphism.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+If $f$ is regular at $x$, it is a homeomorphism from a neighbourhood of $x$ onto an open set, and $x$ and $f(x)$ are regular points. The inclusion in $M$ of an open set of $M$ is a morphism.
+
+\begin{structural}
+\begin{theorem}[One small open set determines all]\label{thm:rigidity}\lean{GX.IsAEMorphism.regLocus_eq, GX.IsAEMorphism.preimage_reg_sing, GX.IsAEMorphism.eq_of_eqOn, GX.IsAEMorphism.comp, GX.IsAEMorphism.symm_of_homeomorph}
+Let $f:M\to N$ be a morphism of singular $(G,X)$-manifolds.
+\begin{assertions}
+\item $f$ is regular at every $x\in\Reg(M)$ such that $f(x)\in\Reg(N)$. If $f$ is a local homeomorphism, then $x$ is a regular point if and only if $f(x)$ is.
+\item Suppose that $M$ is connected, and let $f':M\to N$ be a morphism. If $f=f'$ on a non-empty open set, then $f=f'$.
+\item If $h:N\to P$ is a morphism, $h\circ f$ is one. If $f$ is an isomorphism, $f^{-1}$ is one.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} Let $U$ be a portly set of $M$ at the points of which $f$ is regular.
+
+(1) Let $\varphi$ be a chart of $M$ at $x$, and $\psi$ a chart of $N$ at $f(x)$. Let $W$ be a connected open neighbourhood of $x$ with $W\subset O_\varphi$ and $f(W)\subset O_\psi$. Near each point of $W\cap U$, $\psi\circ f$ and $\varphi$ differ by an element of $G$. By Lemma \ref{lem:one}, and as $W\cap U$ is dense in $W$, $\psi\circ f=g\varphi$ on $W$ for one $g\in G$. Since $g\varphi$ is a chart of $M$, $f$ is regular at $x$.
+
+Let now $f$ be a local homeomorphism. Suppose that $f(x)$ is regular, and let $\psi$ be a chart at $f(x)$. On a small neighbourhood $V$ of $x$, $\psi\circ f$ is a homeomorphism onto an open set of $X$. At each regular point $y$ of $V$, $f(y)$ is regular, so $\psi\circ f$ is compatible with the charts of $M$ near $y$, by what precedes. So it is a chart of $M$ by Theorem \ref{thm:maximal}, and $x$ is regular. Conversely, if $x$ is regular, with a chart $\varphi$, the map $\varphi\circ(f_{|V})^{-1}$ is a homeomorphism from $f(V)$ onto an open set of $X$. At a regular point $f(y)$ of $f(V)$, the point $y$ is regular, as we have just seen, and the same argument shows that this map is a chart of $N$.
+
+(2) By Proposition \ref{prop:portly}~(1), we may suppose that $f$ and $f'$ are regular at all the points of $U$. Let $V$ be the set of the points of $U$ near which $f=f'$. It is open, and not empty because $U$ is dense. Let $y\in U$ be in the closure of $V$. As $N$ is Hausdorff, $f(y)=f'(y)$. Near $y$, in one chart $\psi$ at $f(y)$ and one chart $\varphi$ at $y$, we have $\psi\circ f=g\varphi$ and $\psi\circ f'=g'\varphi$. They agree on an open set, so $g$ and $g'$ have the same action, and $y\in V$. So $V$ is closed in $U$. As $U$ is connected, $V=U$. As $U$ is dense and $N$ is Hausdorff, $f=f'$.
+
+(3) Let $U'$ be a portly set of $N$ at the points of which $h$ is regular. The restriction of $f$ to $U$ is a local homeomorphism, so $U\cap f^{-1}(U')$ is portly in $U$, hence in $M$, by Proposition \ref{prop:portly} (4) and (3). At its points, $h\circ f$ is regular. If $f$ is a homeomorphism, $f(U)$ is portly in $N$, and $f^{-1}$ is regular at its points.
+\end{proof}
+
+\begin{caution}
+A morphism can send a regular point to a singular one. Take a point for $Z$ in Proposition \ref{prop:cone}, and write $\mathbb C_\alpha$ for $\mathbb C_\alpha\times Z$. Let $k\geq2$ and, for $w=se^{i\beta}$ in $\C$, let $f(w)=se^{ik\beta}$. It is a morphism from $\C=\mathbb C_{2\pi}$ to the cone $\mathbb C_{2\pi/k}$: near a point with $w\neq0$, with $\beta=\frac{2\pi}k\theta$, a chart of the cone sends $f(w)=p(s,\theta)$ to $D_{2\pi/k}(s,\theta)=w$. And it sends $0$, which is regular, to the vertex, which is singular. It is not a local homeomorphism at $0$.
+\end{caution}
+
+\begin{structural}
+\begin{theorem}[Pull-back]\label{thm:pullback}\lean{GX.existsUnique_aePullback, GX.aePullback_comp}
+Let $N$ be a singular $(G,X)$-manifold, $M$ a Hausdorff and locally connected space with a countable basis, and $f:M\to N$ a continuous map. Suppose that there is a portly set $U$ of $M$ such that $f(U)\subset\Reg(N)$ and that $f_{|U}:U\to N$ is a local homeomorphism. There is one and only one structure of singular $(G,X)$-manifold on $M$ for which $f$ is a morphism.
+\end{theorem}
+\end{structural}
+\begin{proof} \emph{Existence.} For every open set $V$ of $U$ on which $f$ is a homeomorphism onto an open set contained in the domain of a chart $\psi$ of $N$, we take the chart $\psi\circ f_{|V}$. They are compatible, and their domains cover $U$. By Theorem \ref{thm:maximal} they define a structure on $M$, and $f$ is regular at the points of $U$.
+
+\emph{Uniqueness.} Let $\mathcal A$ be the atlas of another such structure, and $U'$ a portly set at the points of which $f$ is regular for it. At a point of $U\cap U'$, an element of $\mathcal A$ differs from some $\psi\circ f$ by an element of $G$. So the charts $\psi\circ f_{|V}$ with $V\subset U\cap U'$ are in $\mathcal A$ and in the atlas above. They form an almost everywhere atlas, since $U\cap U'$ is portly, and it is contained in only one maximal one.
+\end{proof}
+
+\subsection{Quotients}\label{sec:quotients}
+
+\begin{structural}
+\begin{theorem}[Quotient]\label{thm:quotient}\lean{GX.existsUnique_aeGXQuotient, GX.isAEMorphism_orbitMk, GX.orbits_topology}
+Let $M$ be a singular $(G,X)$-manifold, on which a group $\Gamma$ acts by isomorphisms. Suppose that
+\begin{assertions}
+\item each $x\in M$ has a neighbourhood $V$ such that, for every $\gamma\in\Gamma$, if $\gamma V\cap V\neq\varnothing$ then $\gamma x=x$;
+\item if $y\notin\Gamma x$, there are neighbourhoods $V$ of $x$ and $V'$ of $y$ with $\gamma V\cap V'=\varnothing$ for all $\gamma\in\Gamma$;
+\item there is a portly set $P$ of $M$ such that, for all $x\in P$ and $\gamma\in\Gamma$, if $\gamma x=x$ then $\gamma$ is the neutral element.
+\end{assertions}
+Then there is one and only one structure of singular $(G,X)$-manifold on $\Gamma\backslash M$ for which the projection $\pi:M\to\Gamma\backslash M$ is a morphism.
+\end{theorem}
+\end{structural}
+\begin{proof} The map $\pi$ is continuous, open and surjective. So $\Gamma\backslash M$ is locally connected and has a countable basis; it is Hausdorff by \assertion{2}.
+
+Let $U=P\cap\Reg(M)$. By \assertion{1} and \assertion{3}, each point of $U$ has a neighbourhood $V\subset U$ on which $\pi$ is injective, so $\pi_{|U}$ is a local homeomorphism. For a chart $\varphi$ of $M$ with $O_\varphi\subset V$, we consider the chart $\varphi\circ(\pi_{|V})^{-1}$ of $\Gamma\backslash M$. Two of them are compatible: near a common point, the two inverse maps of $\pi$ differ by an element $\gamma$ of $\Gamma$, which is regular at the regular points of $M$ by Theorem \ref{thm:rigidity}~(1), and is read in charts as an element of $G$. Their domains cover $\pi(U)$, which is portly by Proposition \ref{prop:portly}~(4). So there is a structure, and $\pi$ is regular at the points of $U$.
+
+\emph{Uniqueness.} Let $\pi$ be a morphism for another structure, and $U'$ a portly set of $M$ at the points of which it is regular for it. For $V\subset U\cap U'$, the charts $\varphi\circ(\pi_{|V})^{-1}$ belong to both structures, and they form an almost everywhere atlas since $\pi(U\cap U')$ is portly.
+\end{proof}
+
+The elements of $\Gamma$ have to respect the geometry: to act by homeomorphisms is not enough. The image $\pi(x)$ of a regular point $x$ which is fixed by an element $\gamma$ of $\Gamma$, other than the neutral one, is singular. Indeed, if $\psi$ were a chart at $\pi(x)$, then $\psi\circ\pi$ would differ from a chart at $x$ by an element of $G$ on a neighbourhood of $x$, by Theorem \ref{thm:rigidity}~(1), and $\pi$ would be injective near $x$; but $\pi(\gamma y)=\pi(y)$, and $\gamma y\neq y$ for $y\in P$.
+
+\begin{illustration}[Cones as quotients]{A quotient by a finite group of rotations is a cone, and the axis becomes singular.}\label{ex:roots}\lean{GX.conical_quotient_rotations, GX.quotient_finite_model_analytical}
+Let $k\geq2$, and let $\Gamma$ be the group, of order $k$, of the homeomorphisms $(w,z)\mapsto(e^{2i\pi j/k}w,z)$ of $\C\times Z$, $j\in\Z$. Its elements other than the identity have no fixed point off the axis, and the quotient is the cone $\mathbb C_{2\pi/k}\times Z$: the map of the caution above, which is $w\mapsto w^k/\abs w^{k-1}$, is constant on the orbits, and two points with the same image are in one orbit.
+\end{illustration}
+
+\subsection{Gluing models}\label{sec:types}
+
+The singular set of a singular manifold can be a very complicated closed set. In the geometry of this course, one decides in advance what a singular point looks like.
+
+\begin{structural}
+\begin{definition}[Types of singular points]\label{def:type}
+Let $(X_a)_{a\in A}$ be a family of singular $(G,X)$-manifolds and, for each $a\in A$, let $S_a$ be a non-empty subset of $\Sing(X_a)$.
+\begin{assertions}
+\item Let $M$ be a singular $(G,X)$-manifold, and $x\in M$. The point $x$ is \defn[type of a singular point]{of type} $a$ if there are an open neighbourhood $O$ of $x$ in $M$ and an isomorphism $\sigma$ from $O$ onto an open set of $X_a$ with $\sigma(x)\in S_a$.
+\item A singular $(G,X)$-manifold is \defn[modelled on a family]{modelled on the family} $(X_a,S_a)_{a\in A}$ if each of its singular points is of type $a$ for some $a\in A$.
+\item The types are \emph{distinct} if, for all $a\neq b$ in $A$, no isomorphism from an open set of $X_a$ onto an open set of $X_b$ sends a point of $S_a$ to a point of $S_b$.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+If the types are distinct, each singular point of a manifold modelled on the family has exactly one type: two isomorphisms $\sigma$ and $\tau$ as in \assertion{1}, with values in $X_a$ and in $X_b$, would give the isomorphism $\tau\circ\sigma^{-1}$ of \assertion{3}. By Theorem \ref{thm:rigidity}~(1), a point which has a type is singular.
+
+\begin{structural}
+\begin{theorem}[Gluing]\label{thm:glue}\lean{Causal.isPortly_of_charts, Causal.exists_singularGXStructure_of_charts_family, Causal.singularGXStructure_ext_of_charts, Causal.IsAEChart.mem_reg_iff, GX.EGeZeroBridge.strEquiv}
+Let $N$ be a Hausdorff and locally connected space with a countable basis, and $(O_i)_{i\in I}$ a family of open sets of $N$ whose union is $N$. For each $i\in I$, let $\sigma_i$ be a homeomorphism from $O_i$ onto an open set of a singular $(G,X)$-manifold $F_i$. Suppose that, for all $i,j\in I$, the map
+$$\sigma_i(O_i\cap O_j)\to\sigma_j(O_i\cap O_j),\qquad y\mapsto\sigma_j(\sigma_i^{-1}(y))$$
+is an isomorphism. There is one and only one structure of singular $(G,X)$-manifold on $N$ for which every $\sigma_i$ is an isomorphism onto its image. The point $x\in O_i$ is singular if and only if $\sigma_i(x)$ is.
+\end{theorem}
+\end{structural}
+\begin{proof} Let $U$ be the set of the $x\in N$ such that $\sigma_i(x)\in\Reg(F_i)$ for an $i$ with $x\in O_i$. By Theorem \ref{thm:rigidity}~(1), this does not depend on $i$: so $U\cap O_i=\sigma_i^{-1}(\Reg(F_i))$, and $U$ is portly by the local test. The charts $\varphi\circ\sigma_i$, where $\varphi$ is a chart of $F_i$ with $O_\varphi\subset\sigma_i(O_i)$, are compatible, and their domains cover $U$. Theorem \ref{thm:maximal} gives the structure. For it, $\sigma_i$ is regular at the points of $U\cap O_i$, so it is an isomorphism onto its image. For another structure with the same property, these maps are charts too, so it is the same one. The last sentence is Theorem \ref{thm:rigidity}~(1), for $\sigma_i$.
+\end{proof}
+
+\emph{This is how the spaces of this course are made.} One chooses the models, a cone of each angle for instance. Then one never has to look at a singular point again: one checks that the changes of charts respect the geometry of the models. What is left is to find the models. Proposition \ref{prop:cylinder} gives some, with one formula and one element of the group.
+
+\subsection*{Exercises}
+
+\begin{exercise}\label{ex:axis}
+Show that the axis $\{0\}\times\R$ is skeletal in $\C\times\R$, and that the closed half-plane $\{(w,z):w\in[0,+\infty[\,\}$ is not.
+\end{exercise}
+\begin{exercise}\label{ex:distinct}
+Let $G$ be the group of the isometries of $X=\C$, and for $\alpha\in{]0,+\infty[}$ let $\mathbb C_\alpha$ be the cone of Proposition \ref{prop:cone}, with $Z$ a point. Show that, for $\alpha,\beta\neq2\pi$ and $\alpha\neq\beta$, no isomorphism from an open set of $\mathbb C_\alpha$ onto an open set of $\mathbb C_\beta$ sends the vertex to the vertex: the types of the family of the cones are distinct.
+\end{exercise}
+\begin{exercise}\label{ex:torus}
+Let $\Gamma$ be the group of the maps $w\mapsto\pm w+a$ of $\C$, with $a\in\Z+i\Z$. Show that $\Gamma\backslash\C$ is a singular manifold for the isometries of the plane, that it is homeomorphic to a sphere, and that it has four singular points, whose type, in the family of Exercise \ref{ex:distinct}, is $\pi$.
+\end{exercise}
+
+\solution{ex:axis} Near a point of the axis, take $V=\{\abs w<\varepsilon\}\times{]z-\varepsilon,z+\varepsilon[}$. Then $V$ without the axis is the product of a punctured disc and an interval, which is connected; for the other points, take a small ball which does not meet the axis. The local test applies. For the half-plane, a small ball $V$ around a point of its interior is connected, and the half-plane cuts it into two pieces.
+
+\solution{ex:distinct} Let $f$ be such an isomorphism, from $O$ onto $O'$. The charts of the cones give a length to each curve which avoids the vertex, and $f$ preserves it, by Theorem \ref{thm:rigidity}~(1). In $\mathbb C_\alpha$, the infimum of the lengths of the curves which go from the point $p(r,\theta)$ to the vertex, and avoid it before their end, is $r$. So, for $r$ small, $f$ sends the circle of the points at distance $r$ of the vertex to the same circle of $\mathbb C_\beta$. Their lengths are $\alpha r$ and $\beta r$. Hence $\alpha=\beta$.
+
+\solution{ex:torus} The action satisfies \assertion{1} and \assertion{2} of Theorem \ref{thm:quotient}, because finitely many elements of $\Gamma$ send a given compact set to a set which meets it. The points with a non-trivial stabiliser are the $\frac a2$, with $a\in\Z+i\Z$. They form a discrete closed set, which is skeletal. They are in four orbits, those of $0$, $\frac12$, $\frac i2$ and $\frac{1+i}2$, and the stabiliser of each is a group of order $2$, generated by a half-turn. So near the image of such a point the quotient is the cone of angle $\pi$, by Example \ref{ex:roots}. Near the other points the projection is a local homeomorphism, so their images are regular by Theorem \ref{thm:rigidity}~(1). For the topology, take the rectangle $0\leq x\leq\frac12$, $0\leq y\leq1$: each orbit meets it, and only points of its boundary are identified. The side $x=0$ is folded at $y=\frac12$, the side $x=\frac12$ too, and the two other sides are glued to each other by $w\mapsto w+i$. This is a cylinder whose two ends are closed by a fold, a sphere. The four singular points are the ends of the folds.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:singular}}
+
+\begin{forauthor} This page is not part of the notes. The chapter is the general theory of \emph{On branched coverings of singular $(G,X)$-manifolds}, Section 2, in its corrected form.
+\begin{itemize}
+\item \emph{The definition.} Your papers have two: here, and in the BTZ paper, the singular set is what the maximal atlas does not reach; in \emph{Collisions}, it is declared, so a regular point may be declared singular. The course takes the first one. The comparison of the two is being proved in Lean (T-gx-singular-compare).
+\item \emph{What differs from the paper.} The structure is unique among the \emph{maximal} atlases; two morphisms which agree on a small open set are equal if $M$ is connected; a group has to act by isomorphisms for its quotient to have a structure; and in the family of Proposition \ref{prop:cylinder} the axis can be regular, as the angle $2\pi$ shows.
+\item \emph{What is not used.} That $X$ is connected, and that an element of $G$ which acts trivially is the neutral one.
+\item \emph{Types.} The paper asks more of a family of models, that each isomorphism between small pieces extend to an automorphism of the model. We ask it only where it serves. In curvature different from $0$ it does not hold for the models of lines, because translations along a line are then defined near it only.
+\end{itemize}
+\end{forauthor}

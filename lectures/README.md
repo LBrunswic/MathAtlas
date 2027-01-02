@@ -9,6 +9,7 @@ open question is explained at its place in a course, with its proof, and not in 
 | `STYLE.md` | the style: what was read, the rules, what LeanArticles adds |
 | `style/lectures.sty` | the LaTeX of it; `\lean`, `\scaffold`, `\admitted`, `forauthor`, `\question` |
 | `ett/` | *Causality without a metric*, the course on ETT; `PLAN.md` is the plan and the state of each chapter |
+| `particles/` | *Spacetimes with particles*, the course on gx, btz and bbs; it quotes the first one by `\Iref{label}`; `PLAN.md` as above, and the material of each chapter in `audit/dossier-*.md` |
 
 `make -C lectures/ett` builds `notes.pdf`. `python3 tools/lecture.py check lectures/ett` is the gate (`make check` runs it):
 every numbered statement names Lean theorems which exist and are strict, every exercise has its solution, every question
