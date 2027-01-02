@@ -29,7 +29,7 @@ An isomorphism preserves the orientation, the past and the future. The particles
 
 The simplest discs have one particle, and then two. With one particle of angle $\theta$, the disc is a cone, and $\Theta=\theta$. With two, one number decides, as in Theorem \ref{thm:pair-table}.
 
-\begin{proposition}[The disc of two particles]\label{prop:pair-disc}\lean{GX.ScatterGlue.exists_pair_disc, GX.Scatter.pair_angle, GX.Scatter.pair_elliptic, GX.Scatter.pair_angle_lt, GX.Scatter.existsUnique_rapidity, GX.Scatter.pair_negative, GX.ScatterGlue.isRigid_triangle}\admitted{\assertion{3} is being proved in Lean. In \assertion{1}, Lean has a disc for each $\Theta$, and the formula for the product of the two rotations; that this product is the holonomy of the circle is being proved}
+\begin{proposition}[The disc of two particles]\label{prop:pair-disc}\lean{GX.ScatterGlue.exists_pair_disc, GX.ScatterPair.exists_triangle, GX.HSTri.HSTriangle.cos_angle_zero, GX.Scatter.existsUnique_rapidity, GX.ScatterPair.exists_isDiscMap_two, GX.ScatterGlue.isRigid_triangle}
 Let $\beta_1,\beta_2\in{]0,\pi[}$ with $\beta_1+\beta_2>\pi$, let $\eta>0$, and $\Delta=\cosh\eta\sin\beta_1\sin\beta_2-\cos\beta_1\cos\beta_2$.
 \begin{assertions}
 \item If $\Delta<1$, there is a past disc slower than light with two particles, of angles $2\beta_1$ and $2\beta_2$ and of relative rapidity $\eta$, and its total angle is given by
@@ -43,11 +43,15 @@ An isometry of this disc which fixes the two particles is the identity. If $\bet
 
 (2) $\Delta$ is increasing and continuous in $\eta$, from $-\cos(\beta_1+\beta_2)=\cos(\beta_1+\beta_2-\pi)$ to $+\infty$.
 
-(3) \emph{Idea.} From each particle one draws the half-line which makes the same angle on its two sides with the segment between them. These half-lines do not meet, they go to $C$, and they cut the disc into two equal halves.
+(3) Choose the chart such that the lifted holonomy of $C$ is $t\mapsto t+\frac\Theta{2\pi}$, and let $c=(-1,0,0)$ be its centre. For $z\in C$, let $u_z$ be the light-like vector in the direction of $z$, with first coordinate $-1$. The unit vectors $v$ of $\mathcal S_-$ with $\abs{B(u_z,v)}<r$ form a region which touches the circle of light at $[u_z]$ only. Let $r(z)$ be the largest $r$ for which the chart at $z$ continues to this region without meeting a particle. There is then a particle $p$ on its boundary, at a place $v_p$, and $\abs{B(u_z,v_p)}=r(z)$.
+
+By the formula which follows Theorem \ref{thm:momentum}, the rotation of angle $\Theta$ around $c$ is, in $G_0$, the product of two rotations of the angles of the particles, the first one around $v_p$. This is a relation in a triangle with the vertices $c$ and $v_p$: it gives the distance of $c$ and $v_p$ when $\Theta$, $\beta_1$, $\beta_2$ are known, and when one knows which particle is $p$. So the places $v_p$ stay in a compact set. If $z_n$ tends to $z$ and the places for $z_n$ tend to $v$, then $r(z)\leq\abs{B(u_z,v)}$, which is the limit of $r(z_n)$: so $r$ has a minimum, at some $z$. For $z'$ near $z$ we have $\abs{B(u_{z'},v_p)}\geq r(z')\geq r(z)=\abs{B(u_z,v_p)}$. But $\abs{B(u_{z'},v_p)}$ is the smallest when $u_{z'}$ is in the direction of $v_p$ seen from $c$. \emph{So $p$ is on the half-line from $c$ to $z$}, at a distance which is known.
+
+Insert at $p$, along this half-line, the sector which is missing, as in the proof of Theorem \ref{thm:turn}~(3). One particle is left. The new holonomy is known, it is a rotation, and the particle is at its centre. Insert the second sector: we find the whole of $\mathcal S_-$. All this was done with known numbers. So two discs with the same three angles are the same, if the particle $p$ is the same in both. In the disc of \assertion{1}, for each of the two particles, the half-line from $c$ to this particle goes on to $C$ without meeting the other one: we can cut at the one or at the other. So every disc can be compared with this one.
 
 An isometry which fixes both particles fixes the segment between them, which is the shortest path. An element of $G_0$ which fixes two points of $\mathcal S_-$ is $1$.
 
-Suppose now that $\beta_1+\beta_2\leq\pi$. By the formula quoted after Theorem \ref{thm:momentum}, $f=T^{-1}\widetilde F_1\widetilde F_2$, which depends continuously on the distance $\eta$ of the two centres. For $\eta=0$ it is the rotation of angle $2(\beta_1+\beta_2)-2\pi\leq0$. As long as $\Delta<1$, its angle is not a multiple of $2\pi$, so it stays negative. When $\Delta\geq1$, $f$ lifts a boost or a $P_\varphi$. In no case is the angle in $]0,2\pi[$.
+Suppose now that $\beta_1+\beta_2\leq\pi$. By the formula which follows Theorem \ref{thm:momentum}, $f=T^{-1}\widetilde F_1\widetilde F_2$, which depends continuously on the distance $\eta$ of the two centres. For $\eta=0$ it is the rotation of angle $2(\beta_1+\beta_2)-2\pi\leq0$. As long as $\Delta<1$, its angle is not a multiple of $2\pi$, so it stays negative. When $\Delta\geq1$, $f$ lifts a boost or a $P_\varphi$. In no case is the angle in $]0,2\pi[$.
 \end{proof}
 
 \begin{lecfigure}[The disc of two particles $p_1$, $p_2$ is made of two copies of the blue region, glued along its boundary. The half-lines, continued backwards, meet at $c$: far from the particles, the disc is a cone of angle $\Theta$ with vertex $c$. Here both angles are $270^\circ$, and the region is seen from $c$ under the angle $\frac\Theta2=72^\circ$.]
@@ -70,7 +74,7 @@ The total mass is $1-\frac{144}{360}=\frac35$. It is more than $\frac14+\frac14$
 \subsection{The law of conservation}\label{sec:conservation}
 
 \begin{structural}
-\begin{theorem}[The total angle is conserved]\label{thm:conservation}\lean{GX.EndsProjective.projective_isomorphism, GX.EndsProjective.same_invariants}\admitted{That the discs are slower than light is proved in the text only, by the proof of Theorem \ref{thm:momentum}~(2). The equality of the angles is in Lean}
+\begin{theorem}[The total angle is conserved]\label{thm:conservation}\lean{GX.EndsProjective.projective_isomorphism, GX.EndsProjective.same_invariants, GX.ScatterPair.lt_of_regular, GX.ScatterProduct.isSlow_of_lt}
 Let $\Sigma$ be a scattering. Then $\Sigma_-$ is a past disc and $\Sigma_+$ a future disc, both are slower than light, and they have the same total angle $\Theta$, as real numbers in $]0,2\pi[$.
 \end{theorem}
 \end{structural}
@@ -83,10 +87,10 @@ The circles make a full turn, so $f$ has no fixed point, and $f(t)>t$ for all $t
 
 Inside a system which is slower than light, can a part be faster? No, and a part is lighter than the whole.
 
-\begin{proposition}[The parts of a system]\label{prop:parts}\lean{GX.Scatter.isSlow_part, GX.Scatter.angle_lt_of_part}\admitted{In Lean: for the products of lifts of rotations. That a loop in the disc gives such a product is in the text only}
+\begin{proposition}[The parts of a system]\label{prop:parts}\lean{GX.Scatter.isSlow_part, GX.Scatter.angle_lt_of_part, GX.ScatterProduct.holonomy_eq_total}\admitted{In Lean: for the products of lifts of rotations, and that the lifted holonomy of the whole disc is such a product, for some order of the particles. That the one of $c$ is a part of this product is in the text only}
 Let $D$ be a past disc slower than light, of total angle $\Theta$, and $c$ a simple closed curve in $D$ which surrounds some of its particles, at least one and not all of them, and passes through none. Then the lifted holonomy of $c$ is that of a rotation, of an angle $\Theta_c$ with $\Theta<\Theta_c<2\pi$.
 \end{proposition}
-\begin{proof} Let $g$ be the lifted holonomy of $c$, and $\widetilde F_1,\dots,\widetilde F_k$ those of the other particles. The formula quoted after Theorem \ref{thm:momentum} gives $f=T^{-k}\widetilde F_1\cdots\widetilde F_k\,g$, where $T(t)=t+1$, for a good choice of paths. Each $\widetilde F_i$ is increasing, and $\widetilde F_i(t)<t+1$. If $g(t)\leq t$ for some $t$, then $f(t)<T^{-k}T^k(t)=t$, which is false. So $g(t)>t$ for all $t$, and $g(t)<t+1$ by the same formula, for the particles inside $c$: $g$ is the lift of a rotation of an angle in $]0,2\pi[$. And $f(t)<g(t)$ for all $t$, so $\Theta<\Theta_c$.
+\begin{proof} Let $g$ be the lifted holonomy of $c$, and $\widetilde F_1,\dots,\widetilde F_k$ those of the other particles. The formula which follows Theorem \ref{thm:momentum} gives $f=T^{-k}\widetilde F_1\cdots\widetilde F_k\,g$, where $T(t)=t+1$, for a good choice of paths. Each $\widetilde F_i$ is increasing, and $\widetilde F_i(t)<t+1$. If $g(t)\leq t$ for some $t$, then $f(t)<T^{-k}T^k(t)=t$, which is false. So $g(t)>t$ for all $t$, and $g(t)<t+1$ by the same formula, for the particles inside $c$: $g$ is the lift of a rotation of an angle in $]0,2\pi[$. And $f(t)<g(t)$ for all $t$, so $\Theta<\Theta_c$.
 \end{proof}
 
 \subsection{Two discs and one angle}\label{sec:twist}
@@ -131,18 +135,18 @@ The second family of rays gives $s-2\pi$ in place of $s$: in the strip, $y$ cons
 \subsection{Two into one, two into two}\label{sec:two-two}
 
 \begin{structural}
-\begin{theorem}[Two particles]\label{thm:two-two}\lean{GX.HSTri.HSTriangle.exists_angles_iff, GX.HSTri.HSTriangle.interaction, GX.ScatterGlue.nonempty_twoTwo, GX.ScatterGlue.TwoTwo.sphere, GX.ScatterGlue.TwoTwo.named_iso_iff, GX.ScatterGlue.incoming_not_enough}\admitted{Being proved in Lean: that there is no other scattering, in \assertion{1} and in \assertion{2}; it rests on Proposition \ref{prop:pair-disc}~(3)}
+\begin{theorem}[Two particles]\label{thm:two-two}\lean{GX.HSTri.HSTriangle.exists_angles_iff, GX.HSTri.HSTriangle.interaction, GX.ScatterGlue.nonempty_twoTwo, GX.ScatterGlue.TwoTwo.sphere, GX.ScatterGlue.TwoTwo.named_iso_iff, GX.ScatterGlue.incoming_not_enough, GX.ScatterPair.two_into_one_unique, GX.ScatterPair.two_into_two_classification, GX.Scatter.existsUnique_rapidity}
 Let $\beta_1,\beta_2,\beta'_1,\beta'_2\in{]0,\pi[}$.
 \begin{assertions}
 \item \emph{Two into one.} For $\gamma\in{]0,\pi[}$, $\mathcal S(2\beta_1,2\beta_2;2\gamma)$ has one point if $\gamma+\pi<\beta_1+\beta_2$, and is empty if not.
-\item \emph{Two into two.} $\mathcal S(2\beta_1,2\beta_2;2\beta'_1,2\beta'_2)$ is the set of the pairs $(\Theta,s)$ with
+\item \emph{Two into two.} $\mathcal S(2\beta_1,2\beta_2;2\beta'_1,2\beta'_2)$ is in bijection with the set of the pairs $(\Theta,s)$ with
 $$0<\Theta<2\min(\beta_1+\beta_2,\beta'_1+\beta'_2)-2\pi\mean{and}s\in\R/\Theta\Z .$$
-It is an open annulus, or it is empty. The number $\Theta$ gives the relative rapidity $\eta$ of the incoming pair and the relative rapidity $\eta'$ of the outgoing one.
+This set of pairs is an open annulus, or it is empty. The number $\Theta$ gives the relative rapidity $\eta$ of the incoming pair and the relative rapidity $\eta'$ of the outgoing one.
 \item So let the incoming pair be given, with its relative rapidity, and the angles of the two outgoing particles. If there is a scattering, there is a whole circle of them, of length $\Theta$, and they are two by two different.
 \end{assertions}
 \end{theorem}
 \end{structural}
-\begin{proof} The incoming disc is determined by $\Theta$, and $\Theta$ and $\eta$ determine each other, by Proposition \ref{prop:pair-disc}. The same holds for the outgoing disc. In \assertion{1} the outgoing disc is a cone, $\Theta=2\gamma$, and all the twists give the same scattering. In \assertion{2} we apply Theorem \ref{thm:twist}~(3).
+\begin{proof} The incoming disc is determined by $\Theta$, and $\Theta$ and $\eta$ determine each other, by Proposition \ref{prop:pair-disc}. The same holds for the outgoing disc. For each $\Theta$ we choose an angle on the two circles; another choice adds a constant to $s$. In \assertion{1} the outgoing disc is a cone, $\Theta=2\gamma$, and all the twists give the same scattering. In \assertion{2} we apply Theorem \ref{thm:twist}~(3).
 \end{proof}
 
 \emph{So what comes in does not decide what comes out.} It decides the total angle, and if only one particle goes out, it decides its mass. This fact is known: Barbot, Bonsante and Schlenker write in \cite[Section 2.2]{BBS2} that one cannot predict how many particles are produced, nor in which direction they go, except if only one is produced. Theorem \ref{thm:two-two} gives the size of what is not known: here, one angle on a circle, whose length is the total angle.
@@ -260,9 +264,9 @@ Let two particles of angle $270^\circ$ arrive with $\cosh\eta=2.5$. Compute the 
 
 \begin{forauthor} This page is not part of the notes. The chapter answers your second question, \enquote{the scattering moduli space}. It is not in \emph{Collisions} I; it comes from the notes N3 to N5, corrected.
 \begin{itemize}
-\item \emph{What is in Lean now.} The two discs and the twist, the circle of two into two, the same momenta, the submersion and the manifold of the momenta, the formula for two particles, the parts of a system.
-\item \emph{What is being proved.} That a disc with two particles is half of a double; the formula $f=T^{1-k}\widetilde F_1\cdots\widetilde F_k$. With them the stars of Proposition \ref{prop:pair-disc} and of Theorem \ref{thm:two-two} go away. The star of Theorem \ref{thm:conservation} does not need the formula.
-\item \emph{What is by hand.} That a disc with more than two particles has no isometry which fixes them; that a complete hyperbolic disc with conical points determines its circle and a neighbourhood of it, so that the past disc is known by its interior; the number $2a-3$ of its parameters, which rests on a theorem on metrics with conical points that we have not read in the original (Heins, Hulin and Troyanov). On $\mathcal S(\theta;\theta')$ we have put no topology, except for two into two.
+\item \emph{What is in Lean now.} The law of conservation; the two discs and the twist; the disc of two particles; two into one and two into two, completely (Theorem \ref{thm:two-two} has no star: for named particles the collisions are the pairs $(\Theta,s)$); the same momenta; the submersion and the manifold of the momenta; the formula $f=T^{1-k}\widetilde F_1\cdots\widetilde F_k$, for some order of the particles.
+\item \emph{How a disc of two particles is recognised.} You would expect the uniqueness of a hyperbolic metric with two conical points, or two half-lines which do not meet. The proof does not compare metrics: it finds a point of the circle which depends only on the disc, the one where the largest free horodisc is the smallest, and cuts there. It is the proof of the Lean library.
+\item \emph{What is by hand.} In Proposition \ref{prop:parts}, that a loop around some particles gives a part of the product. That a disc with more than two particles has no isometry which fixes them; that a complete hyperbolic disc with conical points determines its circle and a neighbourhood of it, so that the past disc is known by its interior; the number $2a-3$ of its parameters, which rests on a theorem on metrics with conical points that we have not read in the original (Heins, Hulin and Troyanov). On $\mathcal S(\theta;\theta')$ we have put no topology, except for two into two.
 \item \emph{What is corrected in the notes N3 to N5.} The product of the lifts needs the factor $T^{1-k}$. The circle of the outcomes has length $\Theta$, and not $2\pi$. For two into three, the law of the angle of a pair of outgoing particles is not the one of N5, because this angle is not defined on the whole space. The component is not \enquote{of Teichm\"uller type}: for outgoing particles it is compact in $\mathcal M$.
 \item \emph{Your question on the law.} The answer is in Section \ref{sec:law}: a measure, yes, if the masses and the number of the particles are given; a law of nature, not by mathematics alone. Before one writes that this is new, a specialist should be asked, for instance T. Barbot or J.-M. Schlenker.
 \item \emph{Questions.} (1) Are the particles named in your mind? Without names, two equal particles make the circle of the outcomes twice shorter. (2) Do you want to allow isomorphisms which reverse the orientation? Then $s$ and $2\pi-s$ are the same collision.
