@@ -3637,3 +3637,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, lecture ✓, hub ✓ (no red)
 - commits: c0155e03, 764c320f, 0e3b1175
 - next: Chapter 2; open for the author: OQ-202, OQ-212, OQ-216.
+
+## 2027-01-02 12:28 · the lecture notes lectures/particles, and the Lean they asked for
+- the author, 2027-01-02: a particle has an intrinsic dimension and its history is a sheet; questions 2 and 3 are the scattering moduli space and the global deformation space. Chapters 1 to 12 are written, each read by an independent reader; Chapter 13 is being written.
+- done: T-gx-leaf-codim-three, T-gx-leaf-reduction, T-gx-sheet-type, T-gx-sheet-point, T-gx-adjoin-sheets, T-gx-sector-gluing, T-gx-two-particle-table, T-gx-scatter-subsystem, -pair-angle, -submersion, -quotient, -glue, -twist, -two-two, T-gx-collision-determines-sphere, T-bbs-vertex-germ-rigidity-general, T-bbs-interaction-futures. Audits without major finding; what an auditor wrote was read by another.
+- DEC-396, delegated: the local models at an interaction are suspensions of singular HS-surfaces. The scaffold file InteractionClauseOpen is deleted: its statement is false without compactness.
+- audited now: T-gx-scatter-product, T-gx-scatter-pair-double.
+- can wait for the next change of a low module: the strict docstrings listed in T-bbs-interaction-futures/AUDIT-1.json (4_strict_docstrings) and the pair on GTilde.lean of T-gx-scatter-quotient/AUDIT-1.json.
+- for the author: OQ-202, OQ-212, OQ-216; may the Interaction modules of the scaffold (total momentum) become strict, with Chapters 7 and 8 as the way the author reads them?
+- commits: f5c4d9aa, 27e468ef, fc4e1bd8, f89dca58, 51811f45

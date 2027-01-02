@@ -207,7 +207,6 @@ If `β₁ + β₂ = π` then `Δ > 1` always: a black hole. This table contains 
 * *Notes only:* the laws of outcome 2 → 2 and 2 → 3 (N4, N5), which rest on a normalisation by Goldman, not checked.
 
 **Not proved.**
-* That a collision inside an arbitrary singular spacetime has the future given by S2 for curves defined without choosing a model: the independence of the model at an interaction is open in general (one `sorry`, **scaffold** `GXScaffold/BBS/InteractionClauseOpen.lean`). For the points of the lines it is proved.
 * An example of situation 2 with a tachyon, of situation 3 with a cusp on a closed surface, of situation 4 with an extreme hole.
 * That a cone angle `> 2π` breaks the classification: no example is known in the library.
 * That with attracting tachyons « no closed causal curve in the regular part » excludes *all* closed causal curves through the tachyons. Only closed leaves are excluded (T3).
