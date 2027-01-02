@@ -1,0 +1,264 @@
+{
+ "target": "T-gx-surgery-several-particles",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "Right. One spacetime N and one surface Y₀ are made from M, p and the past disc, before anything is chosen about what goes out; every universe contains N as exactly what is not after its collision, and Y₀ is a Cauchy surface of each. The circle, s = s′ over Y₀, and the stronger clause for any isometry are right, and the instance covers two into two for every total angle in ]0, 2π[. Only four docstrings change. The star of thm:freedom keeps one thing: the rigidity of a future disc of three particles or more.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The four files, renamed by the graduation rules, compiled in order (Slice, Exchange, Scatter, Particles) with lean -o in a directory of my own, -DwarningAsError=true, cores 10,11,16-19: exit 0, no message, before and after the edits. #print axioms on 14 declarations: propext, Classical.choice, Quot.sound. A file which imports GX and the four modules compiles: no name clash. causal_import_gate: ok. Headers end before character 8000. No public name starts with not_. The sha256 of the report were right."
+ },
+ "checks": {
+  "N_by_hand": "The part of e(Σ) which is not in J⁺(o) is the cone over D₋ ∪ C₋ ∪ Σ₀: D₊ and the twist play no role. So N = (M ∖ (J⁺(p) ∪ J⁻(p))) ∪ (past cone of e(Σ), on the length of a tube) depends on D₋ only, up to the isometry between the annuli, chosen once. In the proof Σ is D₋ with its mirror image; then every other Σ′ with this D₋ gets a place in N (IsTransfer.exists_place).",
+  "made_before": "Read on the quantifiers of exists_initial: ∃ Z N Y₀ R, IsExchanged …, and then ∀ Y A₂ H₂ Z₂ ε h. So N, Y₀ and the rays R come first. In surgery_several_particles the same, with the angle P₁ on C₋; then ∀ the future disc, ∃ the circle g.",
+  "exactly_what_is_not_after": "IsScattering.after: x is not in the image of N iff x is in the causal future of p₀ (p₀ included). In every universe, with the same N.",
+  "Y0": "Smooth and space-like in N (IsExchange.smooth), outside J⁻(p) equal to Z (IsExchanged.outside, an iff), compact in the new cone, Cauchy in N (isCauchySurfaceV_surface) and in every X (IsScattering.cauchy). Checked by hand as follows. Each causal curve of N crosses Y₀ in one direction only: in M because Z is a Cauchy surface, in the cone because the slice is a level of a function which increases. A curve which misses Y₀ and is before it, to the future: in the cone, it stays in a compact set without the vertex where the time increases, so it continues; outside, it has an end x in M, and x is not in J⁻(p), since the curve is before x and would be in J⁻(p); nor in J⁺(p), since x is before Z or on it. After it, to the past: in the cone, the part after the slice is compact; outside, an end x in M after Z.",
+  "missing_case": "Right: this last x can be on ∂J⁻(p). It is after Z and before p, so it is in the tube (IsSurfaceBefore), where the cone of light of o has been glued: the curve goes on there. Below the tube, where the past cone is cut and nothing is glued, a curve can stop on ∂J⁻(p), but it has met Y₀ already. The proof in the text said « the other ones are causal curves of M » and missed it.",
+  "circle": "g s sends the angle x to x + s; all the projective gluings are of this form (an iff in the statement). One universe at least for each s. Two with the same s need not be isometric, since the size of what is added is free: said in SCOPE (b) of Scatter.",
+  "over_Y0": "Agree near Y₀ → agree on N → the collisions are one point → f : Σ → Σ′, the identity on D₋ → h′ = u ∘ h. With names, or angles which tell the particles apart, and D₊ rigid: u = 1. D₋ need not be rigid.",
+  "any_isometry": "Why it cannot turn the scattering: Ψ sends the only collision to the only collision, and gives f : Σ → Σ′, with f on D₋ an isometry u₁ of D₋ and on D₊ an isometry u₂ of D₊, h′ ∘ u₁ = u₂ ∘ h (GX.ScatterGlue.iso_iff). If the names are kept, or known from the angles, and both discs are rigid, u₁ = 1 and u₂ = 1. So a turn of the whole is excluded because it would move the directions of the arriving particles, which are at least two. If one particle arrives, D₋ is a cone, which has all its rotations: the clause is then false, and not stated. In the Lean N, Y₀, R can even be different on the two sides (iso_of_embedding).",
+  "hypotheses": "M: particles only, a Cauchy surface, Hausdorff, second countable (DEC-338 (a)). p on a particle of any angle. H₁: light disc, two particles at least, elliptic circle of the angle of p. H₂: the same angle, one particle at least, rigid in the circle, not in exists_initial. « Less than 2π » is not used; then the discs are given as they are.",
+  "instance": "instance_two_into_two: M = ℝ × ℍ²_θ, half-angles β₀ = (θ/2 + 3π)/4, β₁ = (θ/2 + 5π)/6. β₀ < π and β₁ < π iff θ < 2π; β₀ + β₁ > π + θ/2 iff 7π/12 > 7θ/24 iff θ < 2π; β₀ = β₁ iff θ = 2π. Right. All the hypotheses of the theorem, and the strongest conclusion: for s ≠ s′ no isometry at all.",
+  "duplicates": "exists_glued, exists_place_off, isScattering_of_eq, exists_isometry_iff_gluing follow the proofs of SurgeryAnyAttach and SurgeryAnyCollision with other data; said in the provenance. GX.InteractionMaximalInstance.exists_two_extensions_before is the case of the double of a triangle. They stay."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralParticles.lean, IsExchanged",
+   "what": "« a compact disc in the new past cone »: the field says compact; that it is a disc is not proved (said in SCOPE (b) of Slice and in the report).",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralParticles.lean, header",
+   "what": "Why an isometry of the whole cannot turn the scattering is not said; what would be needed for a given surface is said in the first file only.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title",
+   "what": "« equal to the given one outside a small tube »: the surface is a chosen one, just before p.",
+   "fix": "title"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/particles/13-anti-de-sitter.tex, proof of thm:freedom (1)",
+   "what": "One case is missing (an end on the cone of light of p).",
+   "fix": "lecture pairs"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralParticles.lean",
+   "old": "`Y₀` is the exchanged surface: it is `Z` outside `J⁻(p)`, a compact disc in the new past cone,",
+   "new": "`Y₀` is the exchanged surface: it is `Z` outside `J⁻(p)`, a compact part of the new past cone (that it is a disc there is not stated),"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralParticles.lean",
+   "old": "If `H₁` is rigid too and the names of the arriving particles are kept, nothing is asked near `Y₀`.",
+   "new": "If `H₁` is rigid too and the names of the arriving particles are kept, nothing is asked near `Y₀`: an isometry\n  sends the collision to the collision, and it cannot turn the scattering, since it fixes the directions of two arriving particles."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralParticles.lean",
+   "old": "* **(a)** `Z` is chosen, just before `p`; a given Cauchy surface far before `p` is not treated.",
+   "new": "* **(a)** `Z` is chosen, just before `p`; a given Cauchy surface far before `p` is not treated. For it one would need that the past cone of `p`, from the surface to `p`, is a cone of the model of a particle."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralScatter.lean",
+   "old": "The names of the particles of a disc are kept by `Ψ`, or they are told apart by their angles. -/",
+   "new": "The names of the particles of a disc are kept by `Ψ`, or they are told apart by their angles. In the second case nothing is asked of `Ψ`. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-surgery-several-particles/REPORT.json",
+   "old": "Do you agree with the first one?",
+   "new": "Do you agree with the first one? Answer: yes, the first one."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-surgery-several-particles/REPORT.json",
+   "old": "to be a cone of the model, or another exchange.",
+   "new": "to be a cone of the model, or another exchange. Answer: not now; a sentence of the chapter says what would be needed."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-surgery-several-particles/REPORT.json",
+   "old": "It makes the sentence « the circle does not become a point » exact.",
+   "new": "It makes the sentence « the circle does not become a point » exact. Answer: yes, in one sentence."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-surgery-several-particles/REPORT.json",
+   "old": "4eb4601ce82ebedb3728d2c326f047d1114e7a9a039f6c7951dce7bc3553d937",
+   "new": "5e7be36957ecd05beeddd3d6ab41d4e033dacc5355356980dc714518df6acbe9"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-surgery-several-particles/REPORT.json",
+   "old": "01dd1784918c64998b90224af66ae02297c9a8598b4bf1115d1936aa23c86607",
+   "new": "be53fbb293e8baccf278dc0a1e8cba152a5ab5a59533f0b5ea98f12a7416c8b2"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralSlice.lean": {
+   "before": "c1385e19306ec83ce791c44b6f87935e05539ae5af742f00891acc04f8e058bb",
+   "after": "c1385e19306ec83ce791c44b6f87935e05539ae5af742f00891acc04f8e058bb"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralExchange.lean": {
+   "before": "48a4c46e932f45d314c94f11def312b19857337437facbfc538242d5a4c5b3d5",
+   "after": "48a4c46e932f45d314c94f11def312b19857337437facbfc538242d5a4c5b3d5"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralScatter.lean": {
+   "before": "4eb4601ce82ebedb3728d2c326f047d1114e7a9a039f6c7951dce7bc3553d937",
+   "after": "5e7be36957ecd05beeddd3d6ab41d4e033dacc5355356980dc714518df6acbe9"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/SurgerySeveralParticles.lean": {
+   "before": "01dd1784918c64998b90224af66ae02297c9a8598b4bf1115d1936aa23c86607",
+   "after": "be53fbb293e8baccf278dc0a1e8cba152a5ab5a59533f0b5ea98f12a7416c8b2"
+  },
+  "lean-gx/campaign/T-gx-surgery-several-particles/REPORT.json": {
+   "before": "60e08ceed96f6b385da95507c595ec18d15718eeeb31d04b09f836bca0efc262",
+   "after": "0769abb4a3d2d38f18669a9e7a390e9bb0942e5eba5f5638799db085f3b50167"
+  }
+ },
+ "edits_note": "Docstrings only, in Scatter and Particles.",
+ "further_round_needed": false,
+ "further_round_reason": "Only docstrings change, and the edited files were compiled.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "install": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.SurgeryAnyCollision\n",
+    "new": "import GX.BBS.SurgeryAnyCollision\nimport GX.BBS.SurgerySeveralSlice\nimport GX.BBS.SurgerySeveralExchange\nimport GX.BBS.SurgerySeveralScatter\nimport GX.BBS.SurgerySeveralParticles\n"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "The surgery and the freedom at a collision when several particles arrive: in a particle spacetime of curvature −1, a point p of a massive particle of angle Θ < 2π is replaced by any scattering of total angle Θ; the result has a Cauchy surface before the collision, equal to the given one outside a small tube; with the same past disc, two such spacetimes are isometric over it only if the gluings differ by an isometry of the future disc",
+    "new": "The surgery and the freedom at a collision when several particles arrive: in a particle spacetime M of curvature −1, for a point p of a massive particle of angle Θ and a past disc of total angle Θ with at least two particles, there are one spacetime N and one Cauchy surface Y of it, M less the two closed cones of p with a new past cone and a Cauchy surface of M just before p with its disc in the past of p exchanged, such that every scattering with this past disc gives a spacetime with one collision, where N is what is not after the collision and Y is a Cauchy surface; an isometry of two of them which is the identity near Y exists only if the gluings differ by an isometry of the future disc: for a rigid future disc and named particles, a circle ℝ/Θℤ"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Added 2027-01-02 (auditor of T-gx-surgery-any-collision) for thm:freedom of Chapter 13 of lectures/particles, whose star it removes, but for the rigidity of discs of three particles or more. Route in lean-gx/campaign/T-gx-surgery-any-collision/PLAN.md, step 6: GX.InteractionMaximalInstance, sections 3 to 7, with IsModel in the place of IsFoldModel, then exists_attached.",
+    "new": "Added 2027-01-02 (auditor of T-gx-surgery-any-collision) for thm:freedom of Chapter 13 of lectures/particles, whose star it removes, but for the rigidity of discs of three particles or more. Route in lean-gx/campaign/T-gx-surgery-any-collision/PLAN.md, step 6: GX.InteractionMaximalInstance, sections 3 to 7, with IsModel in the place of IsFoldModel, then exists_attached. RESULT (AUDIT-1, 2027-01-02): GX/BBS/SurgerySeveralSlice.lean, SurgerySeveralExchange.lean, SurgerySeveralScatter.lean, SurgerySeveralParticles.lean, 0 sorry, standard axioms, no label. GX.SurgerySeveral.exists_initial (N and Y, before anything is chosen about what goes out), surgery_several_particles (the circle), scattering_of_common, exists_isometry_iff_gluing, gluing_eq_of_embedding (any isometry, both discs rigid, with names or different angles: s = s′), instance_two_into_two (every θ in ]0, 2π[). Any angle of the particle of p. Not here: a given Cauchy surface far before p; that a disc of three particles or more is rigid."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-4-global.md",
+    "old": "a circle of length θ: `GX.SurgeryAnyCollision.exists_circle_of_universes`, `exists_isometry_iff`.",
+    "new": "a circle of length θ: `GX.SurgeryAnyCollision.exists_circle_of_universes`, `exists_isometry_iff`. If several particles arrive, both cones of the point are changed, and the initial surface is exchanged once, before one chooses what goes out: `GX.SurgerySeveral.exists_initial`, `surgery_several_particles`, `exists_isometry_iff_gluing`; two into two: `GX.SurgerySeveral.instance_two_into_two`."
+   },
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "| proved when one particle arrives (T-gx-surgery-any-collision: `GX.SurgeryAnyCollision.surgery_any_collision`, `GX.SurgeryAnyCollision.exists_iso_of_common`, `GX.SurgeryAnyCollision.exists_circle_of_universes`). In the text only: several arriving particles (T-gx-surgery-several-particles); the rigidity of a disc of three particles or more |",
+    "new": "| proved: one particle arrives (T-gx-surgery-any-collision: `GX.SurgeryAnyCollision.surgery_any_collision`, `GX.SurgeryAnyCollision.exists_iso_of_common`, `GX.SurgeryAnyCollision.exists_circle_of_universes`); several arrive (T-gx-surgery-several-particles: `GX.SurgerySeveral.exists_initial`, `GX.SurgerySeveral.surgery_several_particles`, `GX.SurgerySeveral.gluing_eq_of_embedding`, `GX.SurgerySeveral.instance_two_into_two`). In the text only: the rigidity of a disc of three particles or more. Not wanted now: a given initial surface far before the point |"
+   }
+  ],
+  "install_note": "Each old string occurs once in the files as they are after the commit bae8478f; applied in order on copies, roadmap.toml is read after. The target can be set done.",
+  "graduation": "git mv of the four files. Imports to rename: GXScaffold.BBS.SurgerySeveralSlice in Exchange, GXScaffold.BBS.SurgerySeveralExchange in Scatter, GXScaffold.BBS.SurgerySeveralScatter in Particles.",
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.SurgeryAnyTime`, `GX.BBS.SurgeryAnyReading`, `GX.BBS.SurgeryAnyAttach`, `GX.BBS.SurgeryAnyCollision` |",
+    "new": "| `GX.BBS.SurgerySeveralSlice`, `GX.BBS.SurgerySeveralExchange`, `GX.BBS.SurgerySeveralScatter`, `GX.BBS.SurgerySeveralParticles` | none marked: the same when several particles arrive, for Chapter 13 of lectures/particles | κ = −1. For a point p of a particle of M and a past disc of the same total angle with at least two particles: one spacetime N, M less the two closed cones of p with a new past cone, and one smooth Cauchy surface Y₀ of it, equal to a Cauchy surface of M outside the past of p; for every future disc and every gluing, a spacetime with one collision, in which N is what is not after the collision and Y₀ is a Cauchy surface; for a rigid future disc a circle ℝ/θℤ of them, two by two different over Y₀ with names, and with no condition near Y₀ if the past disc is rigid too; two particles into two, every total angle in ]0, 2π[ |"
+   }
+  ],
+  "4_strict_docstrings": "none",
+  "5_kb": {
+   "new": [
+    {
+     "title": "To show that a surface is crossed in one direction only: two sets, « not before » and « after », and the relation « the point does not move, or from the first set it goes into the second » (GX.SurgerySeveral.CrossStep, cross_of_loc)",
+     "kind": "pattern",
+     "body": "GX/BBS/SurgerySeveralSlice.lean. The relation is transitive, so it goes from near every parameter to an interval, and it can be checked in different charts with different time functions. No time function on the whole space is needed."
+    },
+    {
+     "title": "To show that a causal curve which misses a surface made of two pieces goes on: a curve which never passes a Cauchy surface of the old spacetime has an end there (GX.SurgerySeveral.exists_end, exists_start), and a curve with an end goes on (extensible_of_end)",
+     "kind": "pattern",
+     "body": "GX/BBS/SurgerySeveralExchange.lean. Look where the end can be: to the future it is not on the cone which was removed, to the past it can be on its boundary, and there the new piece must be glued."
+    },
+    {
+     "title": "One place for all the collisions with the same past disc: GX.SurgerySeveral.IsTransfer.exists_place",
+     "kind": "pattern",
+     "body": "GX/BBS/SurgerySeveralScatter.lean. If a spacetime has the place of e(Σ′), it has the place of every e(Σ) which agrees with Σ′ off a part of the future disc. So make the initial data with one scattering, for instance the past disc and its mirror image, and then choose what goes out."
+    }
+   ]
+  },
+  "lecture_pairs": {
+   "pairs": [
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "GX.SurgeryEvery.example_every, GX.SurgeryAnyCollision.surgery_any_collision}",
+     "new": "GX.SurgeryEvery.example_every, GX.SurgeryAnyCollision.surgery_any_collision, GX.SurgerySeveral.exists_initial}"
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "in which all the other points are in $J^+(o)$, and of which $S'$ is a Cauchy surface.\n\\end{assertions}",
+     "new": "in which all the other points are in $J^+(o)$, and of which $S'$ is a Cauchy surface.\n\\item Suppose that in $\\Sigma$ at least two particles arrive and at least one goes out. Let $D_-$ be the past disc of $\\Sigma$, $C_-$ its circle of light, $M$ as in \\assertion{2} and $p$ a point of a particle of angle $\\Theta$. There are a Cauchy surface $S'$ of $M$ which has no point in $J^+(p)$, a spacetime $N$ without collision, and a Cauchy surface $Y$ of $N$, which depend on $D_-$ and not on the rest of $\\Sigma$, such that\n\\begin{itemize}\n\\item $N$ contains $M\\wo(J^+(p)\\cup J^-(p))$, where $Y$ is equal to $S'$; the other points of $N$ are on rays which arrive at the collision with the directions of $D_-\\cup C_-$;\n\\item there is an AdS spacetime $\\widehat M$ with one collision $o$, whose surface of directions is $\\Sigma$, such that $\\widehat M\\wo J^+(o)=N$, and $Y$ is a Cauchy surface of $\\widehat M$.\n\\end{itemize}\n\\end{assertions}"
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "and from $o$ it goes on along the particle which arrives. The details are in Lean.\n\\end{proof}",
+     "new": "and from $o$ it goes on along the particle which arrives. The details are in Lean.\n\n(5) Here both cones of $p$ are changed. What is not after $o$ depends on $D_-$ only, and $Y$ is $S'$ with its disc in $J^-(p)$ exchanged: both are made in the proof of Theorem \\ref{thm:freedom}~(1). Then the future of $o$ is added to $N$ as in \\assertion{4}.\n\\end{proof}"
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "it is not in $M_\\Sigma$ as it is, and one has to change one of its discs.",
+     "new": "it is not in $M_\\Sigma$ as it is, and one has to change one of its discs. In \\assertion{5} this is done for a surface $S'$ just before $p$. For a given surface far before $p$, one would need that the past cone of $p$, from the surface to $p$, be a cone of $\\mathbb A_\\Theta$."
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "corresponds a spacetime $M_\\Sigma$, with one collision $o_\\Sigma$: this is the exchange.",
+     "new": "corresponds a spacetime $M_\\Sigma$, with one collision $o_\\Sigma$: this is the exchange. We take for $M_\\Sigma$ the spacetime $\\widehat M$ of Theorem \\ref{thm:surgery}~(4) if one particle arrives, and that of \\assertion{5} if several do."
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "\\lean{GX.SurgeryAnyCollision.surgery_any_collision, GX.SurgeryAnyCollision.exists_iso_of_common, GX.SurgeryAnyCollision.exists_circle_of_universes, GX.SurgeryAnyCollision.exists_isometry_iff, GX.ScatterPair.isRigid_two}\\admitted{In Lean if $D_-$ has one particle, for the spacetimes of Theorem \\ref{thm:surgery}~(4); and the last sentence if moreover $D_+$ has two particles, or if one knows that no other isometry of $D_+$ than the identity fixes its particles. If several particles arrive, it is in the text only, and the proof of \\assertion{1} gives the idea for the surface; Lean has a surface for the spacetimes of Theorem \\ref{thm:two-futures}~(2)}",
+     "new": "\\lean{GX.SurgerySeveral.surgery_several_particles, GX.SurgerySeveral.scattering_of_common, GX.SurgerySeveral.exists_isometry_iff_gluing, GX.SurgeryAnyCollision.surgery_any_collision, GX.SurgeryAnyCollision.exists_iso_of_common, GX.SurgeryAnyCollision.exists_circle_of_universes, GX.ScatterPair.isRigid_two}\\admitted{For the last sentence, Lean supposes that no other isometry of $D_+$ than the identity fixes its particles; it has it if $D_+$ has two particles, and it is proved in the text for the others}"
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "give a circle of spacetimes, which have the same initial surface, and no two of them",
+     "new": "give a circle of spacetimes, which have the same initial surface, in the same spacetime $N=M_\\Sigma\\wo J^+(o_\\Sigma)$, and no two of them"
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "For the surface, let $S_-$ be the lower one of the two surfaces of Theorem \\ref{thm:surgery}~(2), moved a little to the future. We replace its disc in $I^-(p)$ by a space-like disc of $I^-(o)$ with the same boundary. A causal curve of $M_\\Sigma$ which comes from the past of $o$ crosses this disc, and the other ones, followed to the past, are outside $I^-(o)$ and are causal curves of $M$.",
+     "new": "If one particle arrives, the surface is that of Theorem \\ref{thm:surgery}~(4).\n\nIf several do, let $S'$ be a Cauchy surface of $M$ just before $p$, which near $p$ is a level of the static time of $\\mathbb A_\\Theta$. We replace its disc in $J^-(p)$ by a compact part of a space-like surface of $e(\\Sigma)$, under $o$, with the same boundary. Let $Y$ be the result, and $N$ what is not in $J^+(o)$. A causal curve of $N$ crosses $Y$ in one direction only. Suppose that it does not meet $Y$; we show that it can be continued.\n\\begin{itemize}\n\\item \\emph{It is before $Y$.} Follow it to the future. If it stays in the new past cone, it is in a compact set, where the time increases, and it can be continued. If not, it is from an instant on in $M\\wo(J^+(p)\\cup J^-(p))$, and there it does not meet $S'$. So it has an end in $M$, before $S'$ or on it. This end is not in $J^+(p)$. It is not in $J^-(p)$, or the curve would be in $J^-(p)$. So it is in $N$, and the curve goes on.\n\\item \\emph{It is after $Y$.} Follow it to the past. If it enters the new past cone, it stays in the part of it which is after $Y$, and this part is compact. If not, it has an end in $M$, after $S'$. This end can be on the cone of light of $p$, where $M$ has been cut. But after $S'$ the past cone of $o$ is glued there: the end is in $N$, and the curve goes on, in this cone.\n\\end{itemize}\nSo $Y$ is a Cauchy surface of $N$. For the curves of $M_\\Sigma$ which are in $J^+(o)$ at some instants, see the proof of Theorem \\ref{thm:surgery}~(4)."
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "isBreaking\\_\\allowbreak half\\_\\allowbreak turn}).",
+     "new": "isBreaking\\_\\allowbreak half\\_\\allowbreak turn}). Each $M_\\Sigma$ has a maximal Cauchy extension, by Theorem \\ref{thm:two-futures}~(1). By \\assertion{2} those of $\\Sigma_s$ and $\\Sigma_{s'}$, $s\\neq s'$, are different too, with the names: an isometry between them which extends $\\psi$ would give one spacetime which contains $M_{\\Sigma_s}$ and $M_{\\Sigma_{s'}}$."
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "(Theorem \\ref{thm:twist}): the circle does not become a point.",
+     "new": "(Theorem \\ref{thm:twist}): the circle does not become a point. If the isometry respects the names of all the particles, or if the angles of the particles which arrive are two by two different and those of the particles which go out too, then $s=s'$: the isometry fixes the directions of two particles which arrive, so it cannot turn the scattering (\\texttt{GX.\\allowbreak SurgerySeveral.\\allowbreak gluing\\_\\allowbreak eq\\_\\allowbreak of\\_\\allowbreak embedding}, for two particles into two)."
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "the lemma of the surgery, and the surgery itself when one particle arrives, for every scattering, with the given initial surface; the freedom at such a collision, with the circle of spacetimes;",
+     "new": "the lemma of the surgery, and the surgery itself for every scattering; the freedom at a collision, with the circle of spacetimes, for instance for two particles into two and every total angle less than $2\\pi$;"
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "\\item \\emph{What is new, and in the text only when several particles arrive.} Theorem \\ref{thm:freedom}.",
+     "new": "\\item \\emph{What is in the text only.} That a disc with three particles or more has no isometry which fixes them, but the identity.\n\\item \\emph{What \\enquote{the same initial surface} means.} If one particle arrives, it is any Cauchy surface of $M$ with no point after $p$. If several arrive, this surface meets the past of $p$, which is changed. Then \\enquote{the same} is one surface $Y$ in one spacetime $N$, made once, before one chooses what goes out; and every $M_\\Sigma$ contains this $N$, as the set of the points which are not after the collision.\n\\item \\emph{What is new.} Theorem \\ref{thm:freedom}."
+    },
+    {
+     "file": "lectures/particles/13-anti-de-sitter.tex",
+     "old": "are parts of spacetimes between two surfaces; those of Theorem \\ref{thm:surgery}~(4) contain all of $M$ which is not after $p$, and only a part of what comes after the collision. By Theorem \\ref{thm:two-futures}~(1) each one has a maximal extension, and by \\assertion{2} of Theorem \\ref{thm:freedom} these are different for different outcomes.",
+     "new": "contain all of $M$ which is not in a cone of $p$ which is changed. But of the two new cones they contain only a part, near the collision. Their maximal extensions are larger, and we do not describe them."
+    },
+    {
+     "file": "lectures/particles/00-introduction.tex",
+     "old": "at each collision, the initial surface does not say which point of the scattering space is taken.",
+     "new": "at each collision, the initial surface does not say which point of the scattering space is taken. For two particles which make two, of given angles, one initial surface leaves a circle of spacetimes, whose length is the total angle."
+    }
+   ],
+   "when": "with the four files strict, in this order",
+   "tested": "on a copy of lectures, papers, tools, registers and GX as they are now, with the four files in GX/BBS: the gate and LaTeX pass, no undefined reference, no new overfull box",
+   "effect": "thm:surgery: a fifth assertion, no star. thm:freedom: the star is only the rigidity of D₊ with three particles or more. The proof of (1) is complete, the missing case included. thm:two-futures is now used in the proof of thm:freedom (the gate asks that something rests on it; its reference was in the old star). One sentence on any isometry. The notes. In the introduction, one exact sentence."
+  }
+ }
+}

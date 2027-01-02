@@ -597,6 +597,10 @@ import GX.BBS.SurgeryAnyTime
 import GX.BBS.SurgeryAnyReading
 import GX.BBS.SurgeryAnyAttach
 import GX.BBS.SurgeryAnyCollision
+import GX.BBS.SurgerySeveralSlice
+import GX.BBS.SurgerySeveralExchange
+import GX.BBS.SurgerySeveralScatter
+import GX.BBS.SurgerySeveralParticles
 import GX.Topology.ThreeArcs
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
