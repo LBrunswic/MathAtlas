@@ -84,3 +84,5 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | 11 | written 2027-01-02 | `audit/11.json` |
 | 12 | written 2027-01-02 | `audit/12.json` |
 | 13 | written 2027-01-02 | `audit/13.json` |
+
+The whole was read in a row on 2027-01-02: `audit/whole-1.json` (74 edits applied; eight ranked cuts proposed, for the author). The scattering space is written Scat(θ; θ′) in the text.
