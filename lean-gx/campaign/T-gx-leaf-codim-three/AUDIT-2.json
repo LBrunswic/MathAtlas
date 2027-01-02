@@ -1,0 +1,202 @@
+{
+ "target": "T-gx-leaf-codim-three",
+ "auditor_round": 2,
+ "date": "2027-01-02",
+ "scope_note": "Second reading of what the auditor of round 1 wrote: GX.mem_support_of_cone_charts, GX.exists_dev_not_tendsto_of_isolated, the changed docstrings, master_text. The reader is the author of the rest of the file, which is not audited again here.",
+ "verdict": "minor",
+ "summary": "The two new theorems are right and say what is announced: no hidden or vacuous hypothesis, an instance of each typechecked. They close the title. What changes is words only: two hypotheses (action faithful, M locally path-connected) not said in the docstrings, « one map on the whole sphere » which is not what is proved, a structure assumed and not said in orbitMk_notMem_support, and in master_text some missing hypotheses and one wrong last step of a proof sketch. No Lean statement or proof changes.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "note": "Scratch copies of the file as it is (sha b7a8e6b1...), and with lean_edits below under -DwarningAsError=true: both compile. Axioms of the two theorems and of the two instances: propext, Classical.choice, Quot.sound. causal_import_gate: ok. lake build not run."
+ },
+ "checks": {
+  "1_mem_support_of_cone_charts": "Hypotheses read one by one. hcone: for each σ of the unit sphere, a neighbourhood U of σ, a map δ of the sphere, continuous at σ only, and a neighbourhood of x which may depend on σ; at each y of it in a direction of U, r > 0, the map κ⁻¹(r'δ(τ'), z') is, near y, an element of G followed by a chart. hx0, hκ: x is on the leaf, and (0,z₀) is a value of κ. hE, hF: dim ≥ 3 on both sides; the hypotheses force dim E = dim F by invariance of domain, so nothing is lost. It is weaker than the hypothesis of mem_support_of_cone_sphere as to δ, and adds FaithfulSMul and LocPathConnectedSpace M. A reader's hypothesis (δ continuous on a neighbourhood U, as in definition_tex) implies it: take the interior of U and extend δ by 0. Proof followed: finite subcover, one D by exists_dev_of_isSimplyConnected on the simply connected ball without the leaf, D = g_σ·cone over δ_σ on the connected set ]0,ρ[ × U_σ × ball, limits g_σκ⁻¹(0,z) locally constant in the direction, extension D', then mem_support_of_leaf with κ∘g⁻¹. Nowhere is x assumed regular.",
+  "2_exists_dev_not_tendsto_of_isolated": "Hypotheses: a chart φ of the topological space M at x with values in F, X charted on F, dim F ≥ 3, x singular, the points near x and ≠ x regular. Conclusion: an open O and D, a developing map on O∖{x}, without limit. Conclusion not void: O∖{x} is not empty, since dim F ≥ 3. The last sentence of the docstring is true: mem_support_iff_exists_tendsto applies to every developing map on a neighbourhood of x without x. The manifold is asked near x only.",
+  "3_instances": "Typechecked in scratch, standard axioms, F = E = EuclideanSpace ℝ (Fin 3). (a) mem_support_of_cone_charts on F × ℝ with a group {1,s}, s(w,z) = (−w,z), rigid and faithful, only chart the identity outside the leaf: for the directions σ with σ₀ ≥ 0 the map given is δ(τ) = τ with g = 1, for the others δ(τ) = −τ with g = s. So the maps given do not agree, the element of G depends on the direction, and every point of the leaf is regular. (b) exists_dev_not_tendsto_of_isolated on F × Unit with {1,−1} and the inversion: all the hypotheses hold at the vertex.",
+  "4_docstrings": "Right: header (the sentence of PLAN.md is the present one; « at least two »), « injectively », « a cone along the leaf », the line on M, thin, dimension two (GX.cylinder_cone_regular_iff with Z a point), inversion, uniqueness in antipodal_quotient (GX.quotient_finite_model_analytical applies: Γ finite, free on E∖{0}, portly). To change: findings 1 to 3.",
+  "5_master_text": "README, kb, roadmap and lecture read against the Lean: see master_text_edits. definition_tex, proposition_tex, statement_tex and sentence of Chapter 3, plan edit and import line: true as written. proposition_tex follows from the Lean with κ the inverse of (w,z) ↦ w+z, P with any norm; it applies to a neighbourhood of x, so M locally compact and locally path-connected are automatic there. The rigid action need not be faithful in the text: replace G by its image in the homeomorphisms of X, which changes no atlas; this is by hand. The caution of Chapter 3 (the quotient of ℝ³ by ±1 is tame) is by hand.",
+  "6_not_checked": "The parts of AUDIT-1 on the rest of the file; the double suspension remark, which is said to be a remark."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean (header, mem_support_of_cone_charts)",
+   "what": "« one map on the whole sphere is then a consequence »: the proof gives one developing map outside the leaf; the maps δ are glued only up to elements of G. The two added hypotheses are not in the docstring.",
+   "fix": "lean_edits 2, 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean (exists_dev_not_tendsto_of_isolated)",
+   "what": "The faithful action is not said.",
+   "fix": "lean_edits 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean (orbitMk_notMem_support)",
+   "what": "Without « finite », that the quotient has a structure is a hypothesis, and the docstring does not say it.",
+   "fix": "lean_edits 7"
+  },
+  {
+   "severity": "cosmetic",
+   "where": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean (4 lines over 120 characters)",
+   "what": "layout",
+   "fix": "lean_edits 1, 3, 6, 8"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-gx-leaf-codim-three/AUDIT-1.json, master_text",
+   "what": "README: the image in a leaf of codimension ≥ 3 is missing, and the dimensions for simple connectedness; kb 2: the hypotheses on A and B, and where D is proper; roadmap: dim F ≥ 3, and that the developing map is given in the criterion; introduction: an ambiguous sentence; Chapter 4: the last step of the proof sketch, and the remark.",
+   "fix": "master_text_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "The sheets of the lecture notes are called leaves here. More generally it is enough that the developing map extends continuously to the leaf and sends it into a leaf of\n`X`, without folding it. Without « a cone » the sentence is false in every codimension at least two (inversion).\nIn what follows `𝓜` is the maximal atlas of a singular `(G, X)`-manifold\n`M`, and `support 𝓜` the set of its regular points (`GX.Reg` is `support (aeAtlas G X M)` by definition).\n",
+   "new": "The sheets of the lecture notes are called leaves here. More generally it is enough that the developing map\nextends continuously to the leaf and sends it into a leaf of `X`, without folding it. Without « a cone » the\nsentence is false in every codimension at least two (inversion).\n\nIn what follows `𝓜` is the maximal atlas of a singular `(G, X)`-manifold `M`, and `support 𝓜` the set of its\nregular points (`GX.Reg` is `support (aeAtlas G X M)` by definition).\n",
+   "why": "layout: a line of 168 characters"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "cone is given direction by direction; one map on the whole sphere is then a consequence of `dim E ≥ 3`.",
+   "new": "cone is given direction by direction; one developing map outside the leaf is then a consequence of `dim E ≥ 3`.",
+   "why": "The proof constructs one developing map D outside the leaf; near each direction σ it is g_σ followed by the cone over δ_σ, and g_σ may depend on σ. That the δ_σ come from one map δ of the whole sphere is neither stated nor proved."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "the only singular point (`GX.orbitMk_notMem_support`: the image of a fixed point is singular). In codimension two, the cone of\n  angle `4π`, `GX.cylinder_cone_regular_iff`.",
+   "new": "the only singular point (`GX.orbitMk_notMem_support`: the image of a fixed point is singular). In codimension\n  two, the cone of angle `4π`, `GX.cylinder_cone_regular_iff`.",
+   "why": "layout"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "around `x`, without `x`. -/\ntheorem exists_dev_not_tendsto_of_isolated",
+   "new": "around `x`, without `x`. Only a neighbourhood of `x` has to be homeomorphic to an open set of `F`. The action is\nfaithful. -/\ntheorem exists_dev_not_tendsto_of_isolated",
+   "why": "The faithful action is a hypothesis of the statement which the docstring did not say; the manifold is asked only near x."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "simply connected, these maps come from one developing map; it extends to the leaf, and `x` is regular. -/",
+   "new": "simply connected, these maps, each followed by an element of `G`, come from one developing map; it extends to the\nleaf, and `x` is regular. Two hypotheses are added to those of `GX.mem_support_of_cone_sphere`: the action is\nfaithful, and `M` is locally path-connected. -/",
+   "why": "« As mem_support_of_cone_sphere » hid two hypotheses; the elements of G depend on the direction."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "/-- **A singular leaf of any codimension at least two, around which there is nothing to see.** On `F × Z`, `dim F ≥ 2`, let\nthe only chart be",
+   "new": "/-- **A singular leaf of any codimension at least two, around which there is nothing to see.** On `F × Z`,\n`dim F ≥ 2`, let the only chart be",
+   "why": "layout"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "/-- **The image of a fixed point is singular.** Let the subgroup `Γ` of `G` act freely on a portly set of `X`. In\nthe quotient `Γ\\X`, the image of a point fixed by an element `γ ≠ 1` of `Γ` is singular. -/",
+   "new": "/-- **The image of a fixed point is singular.** Let the subgroup `Γ` of `G` act freely on a portly set of `X`. For\na structure of singular manifold on `Γ\\X` for which the projection is a morphism, the image of a point fixed by an\nelement `γ ≠ 1` of `Γ` is singular. -/",
+   "why": "The structure is a hypothesis (hB, hπ). Since « finite » was removed, its existence is no longer a known fact, and has to be said."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "only one, `GX.quotient_finite_model_analytical`). The image of `0` is singular, and it is the only singular point. For `dim E = 3`, the directions\naround it form a projective plane, and not a sphere. -/",
+   "new": "only one, `GX.quotient_finite_model_analytical`). The image of `0` is singular, and it is the only singular point.\nFor `dim E = 3`, the directions around it form a projective plane, and not a sphere. -/",
+   "why": "layout"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "b7a8e6b168ea320fdcd2528aad4d9fa484d1c4434216e75bf77d05915627fb5f",
+   "new": "9efd72990fe90b03804e708efedf017233d90c319cd5149056e247088cb6322c"
+  }
+ ],
+ "master_text_edits": [
+  {
+   "in": "master_text of AUDIT-1.json, 3_readme",
+   "old": "it is enough that the developing map extends to the leaf without folding it (`GX.mem_support_of_leaf`)",
+   "new": "it is enough that the developing map extends to the leaf, and sends it into a leaf of codimension ≥ 3 of `X` without folding it (`GX.mem_support_of_leaf`)",
+   "why": "The condition on the image is a hypothesis of the theorem (hleaf)."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, 3_readme",
+   "old": "simple connectedness of spheres and of balls without a leaf |",
+   "new": "simple connectedness of spheres (dimension of the space ≥ 3) and of balls without a leaf (codimension ≥ 3) |",
+   "why": "False for the circle and in codimension 2."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, 5_kb/1",
+   "old": "GX.isSimplyConnected_ball_diff_leaf (a ball of F × Z centred on {0} × Z, without {0} × Z), GX.isSimplyConnected_ball_diff_zero,",
+   "new": "GX.isSimplyConnected_ball_diff_leaf (a ball of F × Z centred on {0} × Z, without {0} × Z, rank F > 2), GX.isSimplyConnected_ball_diff_zero (rank > 2),",
+   "why": "The rank is a hypothesis of both."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, 5_kb/1",
+   "old": "mathlib v4.31.0 has none of these.",
+   "new": "Not found in mathlib v4.31.0 (searched: SimplyConnectedSpace, sphere, ball, retract).",
+   "why": "An absence is a search."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, 5_kb/2",
+   "old": "D continuous on O, a local homeomorphism outside a skeletal T, injective on T, sending T into a skeletal P whose complement in small neighbourhoods is simply connected: D is a homeomorphism near each point of O.",
+   "new": "D : A → B continuous on the open set O, a local homeomorphism on O outside a skeletal T, injective on O ∩ T, sending O ∩ T into a skeletal P; x in O such that, if x ∈ T, D x has arbitrarily small open neighbourhoods V with V \\ P simply connected: D is a homeomorphism near x. A is Hausdorff, locally compact, locally connected, second countable; B is Hausdorff and locally path-connected.",
+   "why": "The hypotheses on A and B were missing; A locally compact and second countable are what the proof uses."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, 5_kb/2",
+   "old": "the fibre is countable, so a level set of a function to [0,1] misses it, and D is proper on a component of the sublevel.",
+   "new": "the fibre outside T is countable, so a level set {f = r} of a function to [0,1] misses it, and D is proper from a component of {f < r} ∩ D⁻¹(V) to V.",
+   "why": "D is not proper on a component of the sublevel itself, but over V, which avoids the image of the level set."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, 5_kb/2",
+   "old": "If D does not extend it is false in every codimension (GX.inversion_support).",
+   "new": "If D does not extend it is false in every codimension at least two (GX.inversion_support).",
+   "why": "As in the docstring."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, 6_roadmap",
+   "old": "near x coordinates in E × Z, dim E ≥ 3, and near each direction σ",
+   "new": "near x coordinates in E × Z, dim E ≥ 3, coordinates of X in F × Z, dim F ≥ 3, and near each direction σ",
+   "why": "The codimension of the leaf of X is a hypothesis too (hF, κ, hκ)."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, 6_roadmap",
+   "old": "An isolated point, dimension ≥ 3: regular iff the developing map around it has a limit (mem_support_iff_exists_tendsto);",
+   "new": "An isolated point around which a developing map is defined, dimension ≥ 3: regular iff this map has a limit (mem_support_iff_exists_tendsto);",
+   "why": "The map is a hypothesis there: at the vertex of the quotient by ±1 no such map is defined."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, 8_introduction",
+   "old": "« What is said of dimension $n+1$ is not proved in Lean yet, except for the codimension two. »",
+   "new": "« What is said of dimension $n+1$ is not proved in Lean yet, except the paragraph \\emph{Why two}. »",
+   "why": "« Except for the codimension two » reads as: the case of codimension two is proved."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, lecture/chapter_4/proof_idea",
+   "old": "Outside the leaf the neighbourhood is simply connected, as is S^{k−1}, so the maps rδ(σ)+z, each followed by one element of G, make one map D. When r tends to 0 its limits do not depend on the direction, because the sphere is connected. So D extends to the leaf; the sphere being compact and simply connected, D is a homeomorphism.",
+   "new": "Outside the sheet a small neighbourhood of x is simply connected, as is S^{k−1}, so the maps rδ(σ)+z, each followed by one element of G, make one developing map D. When r tends to 0 its limits do not depend on the direction, because the sphere is connected. So D extends to the sheet, and sends it into gP for one g ∈ G, without folding it. Around gP, as around the sheet, a small ball without the sheet is simply connected; so each point is reached once, and D is a homeomorphism near x.",
+   "why": "« The sphere being compact and simply connected, D is a homeomorphism »: what serves at the end is that the complement of the image leaf is simply connected (the sphere of the directions of X, not that of M), and that D is proper over it. The course says « sheet »."
+  },
+  {
+   "in": "master_text of AUDIT-1.json, lecture/chapter_4/remark_tex",
+   "old": "The cone serves only to extend $D$. It is enough that a developing map extends continuously to the singular points near $x$, does not identify two of them, and sends them into a subspace of codimension at least three.",
+   "new": "The cone serves only to extend a developing map to the sheet, without folding it. It is enough that a developing map, defined on the regular points near $x$, extends continuously to the singular points near $x$, does not identify two of them, and sends them into a subspace of $X$ of codimension at least three.",
+   "why": "$D$ is not introduced in the statement which precedes the remark, and the cone also gives that the sheet is not folded (GX.collapse_singular: this is needed)."
+  }
+ ],
+ "master_text_additions": {
+  "lecture/chapter_3/hypotheses_to_say": "The Lean asks that the action be faithful; the general convention of the course (rigid) is enough, replacing G by its image. M locally compact and locally path-connected are consequences of the hypothesis near x."
+ },
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean": {
+   "before": "b7a8e6b168ea320fdcd2528aad4d9fa484d1c4434216e75bf77d05915627fb5f",
+   "after": "9efd72990fe90b03804e708efedf017233d90c319cd5149056e247088cb6322c"
+  },
+  "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json": {
+   "before": "9d971a574ff04ac664b755b4ccbbc9b2b06278e55c41dc11ae704ba341b1ac26",
+   "after": "b9f3764e14ba953e6e0807574daed4813846d2abce2c298c5f378e8f7555d1a4"
+  }
+ },
+ "edits_note": "Apply in order. Docstrings only. The pairs of master_text_edits apply to the decoded strings of AUDIT-1.json, before they are installed: none was installed when this was written (README, kb, GX.lean and roadmap.toml do not mention the file).",
+ "further_round_needed": false,
+ "further_round_reason": "Only docstrings and prose change, each against a statement read here; the statements and proofs are final."
+}

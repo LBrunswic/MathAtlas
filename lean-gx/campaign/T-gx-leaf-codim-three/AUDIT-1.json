@@ -1,0 +1,310 @@
+{
+ "target": "T-gx-leaf-codim-three",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The statements are right, and no hypothesis is void. Two things were missing and are supplied, compiled: the title itself, where the cone is known only near each direction (the closer's cone theorems take the map of the directions on the whole sphere as given, so that the sphere being simply connected was not used there); and the theorem on an isolated singular point of a manifold, where the developing map is constructed and not assumed. Six sentences of docstrings said more or less than the Lean, and are corrected. New Lean by the auditor: a second reader is needed.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "note": "lake env lean -DwarningAsError=true, clean before and after lean_edits. Axioms read on all the declarations of a copy which imports the whole of GX: 38 before, 40 after (and one equation lemma), only propext, Classical.choice, Quot.sound; so there is no name collision. Renaming rules: nothing to rename. Header ends at character 5426 before, 6061 after. The one occurrence of the word sorry is in the header. causal_import_gate: ok. No public name starts with not_. lake build was not run (dispatch)."
+ },
+ "checks": {
+  "1_isolated_point_by_hand": "(⇒) x regular, φ a chart at x. A small ball around x without x is connected in dimension ≥ 2, so D = gφ there for one g (rigidity), and D → gφ(x). (⇐) D(x) := p makes D continuous. The fibre of p is discrete in O∖{x}, hence countable; so a function f with f(x)=0, f=1 outside a compact K, has a level r whose set {f=r} misses the fibre. For a small ball V around p, the component U₁ of {f<r} ∩ D⁻¹(V) at x is sent properly to V. Without the fibre of p, which is skeletal since D is a local homeomorphism, U₁ is connected, and is sent to V∖{p} properly, by a local homeomorphism: a covering with finite fibres of a connected space. In dimension ≥ 3, V∖{p} is simply connected, so it is a homeomorphism; then the fibre is {x} and D is a homeomorphism of U₁ onto V, and it is a chart. In dimension 2, V∖{p} has coverings of every degree: D(w) = w²/|w| has a limit at 0 and 0 is singular (GX.cylinder_cone_regular_iff, angle 4π, Z a point). (⇒) remains true. In dimension 1 there is no singular point: a closed set whose complement is dense and locally connected around each of its points is empty. If x is an isolated point of M both sides are true. The Lean proof is this one.",
+  "2_statements": "Each declaration read against its docstring and the report. exists_mem_atlas_of_leaf: hleaf is asked only where D y is in the domain of κ, which is enough, since O may be made smaller. In mem_support_of_cone the map Φ is only continuous with Φ(0) = 0: more general than a cone; the two forms of « cone » of a reader are mem_support_of_cone_sphere and the new mem_support_of_cone_charts. Invariance of domain forces dim E = dim F when the hypotheses hold, so dim E = 2, dim F ≥ 3 is a void case, harmless.",
+  "3_inversion_support": "By hand: along (tv, z), t → 0⁺, the norm of the first coordinate is 1/(t|v|) → ∞; if (0,z) were regular the chart would be g⁻¹c near it and c would have a limit in F × Z. Right, for every rigid G on F × Z. The space matters: for a larger X, for example the sphere with its conformal group, the limit exists and the point is regular. With Z a point and dim F = 2 it is the stereographic example of Chapter 1 (GX.eucl_sphere).",
+  "4_collapse_singular": "By hand: for |w| = s > 0 the map z ↦ z − c(z)/(1+s), c(z) = max(−1, min(1,z)), has slope s/(1+s) on [−1,1] and 1 outside, so it is a homeomorphism of ℝ; for s = 0 it sends [−1,1] to 0. The explicit inverse is right. The ends ±1 are singular too, the singular set being closed; the statement gives the open segment.",
+  "5_antipodal_quotient": "Right. The statement is an existence, the docstring announced also uniqueness (true, GX.quotient_finite_model_analytical). exists_homeomorph_isGXMorphism, exists_dev_of_isSimplyConnected, isHomeomorph_sphere, isHomeomorph_of_conical, single_chart: right.",
+  "6_instances": "Typechecked in scratch, standard axioms, with F = EuclideanSpace ℝ (Fin 3), Z = ℝ, G = {1,−1}, and the maximal atlas of single_chart. (a) mem_support_of_cone_sphere and mem_support_of_cone_charts: chart (w,z) ↦ (Aw, z) outside the leaf, A any linear automorphism; for A = −1 no direction is fixed (A σ ≠ σ for every σ). (b) mem_support_of_leaf: D(w,z) = (Aw, z + c|w|), not of cone form if c ≠ 0. (c) exists_dev_not_tendsto_of_isolated: the vertex of inversionChart F Unit, any faithful rigid G. The closer's own instance, support_eq_univ_of_leaf_removed, has Φ the identity.",
+  "7_cone": "A reader understands: near x the space is a product (cone over a sphere) × Z, and in polar coordinates a developing map is (rσ,z) ↦ (rδ(σ),z). The closer's hypothesis is this one with δ given on the whole sphere. But a structure on the sphere gives δ only near each direction; that the pieces make one map is the argument of the introduction (« a sphere on which every loop can be contracted »). This step was not in the file for cones, and not disclosed. It is now proved.",
+  "8_duplicates": "mathlib v4.31.0: no simple connectedness of spheres or of punctured balls, no van Kampen theorem, no « covering of a simply connected space is a homeomorphism »; it has IsClosedMap.isCoveringMapOn_of_openPartialHomeomorph, which the file uses. lean-gx: GX.Topology.VanKampen has the gluing of invariants of loops and injectivity, not simple connectedness of a union; nothing equivalent in Spread, Branched, SingularII. lean-causal: Causal.Flat.isHomeomorph_of_isCoveringMap (Flat/CauchyComplete.lean) is the last step of isHomeomorph_of_isProperMap; a file of GX/Singular may not import it (DEC-33). No duplicate to remove.",
+  "9_scope": "The closer touched only its file and its campaign directory. The other untracked files belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean:765 (mem_support_of_cone), :858 (mem_support_of_cone_sphere)",
+   "what": "The map of the directions is a hypothesis on the whole sphere. The title (a cone over a sphere of directions without singular point) gives it only near each direction.",
+   "fix": "lean_edits: new theorem GX.mem_support_of_cone_charts, new line of the checklist."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean (mem_support_iff_exists_tendsto)",
+   "what": "The developing map around the point is given. In a manifold of dimension ≥ 3 it exists, so an isolated singular point is always one where the developing map has no limit. The pieces were in the file, not the sentence.",
+   "fix": "lean_edits: new theorem GX.exists_dev_not_tendsto_of_isolated."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean (antipodal_quotient, docstring)",
+   "what": "« One and only one structure »: the statement is an existence.",
+   "fix": "lean_edits: docstring."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean (orbitMk_notMem_support, docstring and header)",
+   "what": "« Let Γ be finite »: no such hypothesis in the Lean, which is more general.",
+   "fix": "lean_edits: docstring and header."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean (header)",
+   "what": "The quotation of PLAN.md is the one from before its correction (and the course now says « sheet »); « false in every codimension » should be « at least two »; the checklist omitted « injectively » and the hypotheses where D is constructed; « thin » omitted the density.",
+   "fix": "lean_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "what": "PLAN.md is said to be false as written; it was corrected on 2027-01-02.",
+   "fix": "report_edits."
+  }
+ ],
+ "closer_findings": "The three findings are right: « Why two » without the cone is false (inversion, in every codimension ≥ 2); « without folding » is needed (collapse); for an isolated point the limit is enough.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "> A leaf of codimension k ≥ 3 with no other singular point near it, and whose directions form a sphere, is\n> regular: S^{k−1} is compact and simply connected, so its developing map is a homeomorphism.\n\nThe sentence is true when the geometry is a cone along the leaf, and more generally when the developing map\nextends continuously to the leaf and sends it into a leaf of `X`, without folding it. Without this it is false\nin every codimension (inversion). In what follows",
+   "new": "> A sheet of codimension k ≥ 3 with no other singular point near it, along which the space is a cone, and whose\n> directions form a sphere, is regular: S^{k−1} is compact and simply connected, so its developing map is a\n> homeomorphism.\n\nThe sheets of the lecture notes are called leaves here. More generally it is enough that the developing map extends continuously to the leaf and sends it into a leaf of\n`X`, without folding it. Without « a cone » the sentence is false in every codimension at least two (inversion).\nIn what follows",
+   "why": "the source was corrected on 2027-01-02, and its word is now « sheet »; the quotation was the old one; codimension one is excluded"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "  the identity of `Z`, outside `{0} × Z`, then `x` is regular.\n* **The strongest form.**",
+   "new": "  the identity of `Z`, outside `{0} × Z`, then `x` is regular. `GX.mem_support_of_cone_charts`: the same where the\n  cone is given direction by direction; one map on the whole sphere is then a consequence of `dim E ≥ 3`.\n* **The strongest form.**",
+   "why": "new theorem of the auditor"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "`x`, and `dim X ≥ 3`, then `x` is regular iff this map has a limit at `x`.\n",
+   "new": "`x`, and `dim X ≥ 3`, then `x` is regular iff this map has a limit at `x`.\n  `GX.exists_dev_not_tendsto_of_isolated`: if `M` is a manifold of dimension at least three, such a map exists\n  around an isolated singular point, and has no limit there.\n",
+   "why": "new theorem of the auditor"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "the only singular point (`GX.orbitMk_notMem_support` for a finite group). In codimension two",
+   "new": "the only singular point (`GX.orbitMk_notMem_support`: the image of a fixed point is singular). In codimension two",
+   "why": "the theorem has no finiteness hypothesis"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "in `mem_support_of_leaf` the singular set is any set which `D` sends into the leaf |",
+   "new": "in `mem_support_of_leaf` the singular set is any set which `D` sends injectively into the leaf |",
+   "why": "injectivity is a hypothesis, and it is needed (collapse_singular)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "not asked in `mem_support_of_leaf`, where `D` is single valued |",
+   "new": "not asked in `mem_support_of_leaf`. In these theorems `D` is given, single valued; in `mem_support_of_cone_charts` it is deduced from the sphere being simply connected, `dim E ≥ 3` |",
+   "why": "the developing map given on the whole sphere is a hypothesis"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "| (not said in the text) the geometry is a cone | ⚠ added, and needed: `inversion_support`.",
+   "new": "| the space is a cone along the leaf | ✓ `mem_support_of_cone_charts`, and needed: `inversion_support`.",
+   "why": "the source says it now"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "| `M` Hausdorff, locally connected, with a countable basis | ✓ carried; `M` locally compact is added (true for a manifold) |",
+   "new": "| `M` Hausdorff, locally connected, with a countable basis | ✓ carried; `M` locally compact is added (true for a manifold); `M` locally path-connected and the action faithful where `D` is constructed |",
+   "why": "complete list of the hypotheses"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "continuous. Here `T` is thin: it does not separate the small neighbourhoods of the points of `O`. -/",
+   "new": "continuous. Here `T` is thin: each point of `O` has arbitrarily small open neighbourhoods `W` in which `W ∖ T` is\ndense and connected. -/",
+   "why": "the density is part of the hypothesis"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "only if this map has a limit there.** -/",
+   "new": "only if this map has a limit there.** In dimension two the limit does not suffice: the cone of angle `4π`,\n`GX.cylinder_cone_regular_iff` where `Z` is a point. -/",
+   "why": "why three"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "/-! ## 8. The developing map must extend: inversion -/",
+   "new": "/-! ## 8. The developing map constructed: an isolated point, a cone given direction by direction -/\n\nsection Local\n\nvariable {G X M : Type*} [TopologicalSpace X] [Group G] [MulAction G X] [ContinuousConstSMul G X]\n  [LocallyConnectedSpace X] [T2Space X] [IsRigidAction G X] [FaithfulSMul G X] [TopologicalSpace M] [T2Space M]\n  [LocallyCompactSpace M] [LocPathConnectedSpace M] [SecondCountableTopology M]\n\n/-- **An isolated singular point, in dimension at least three, is wild.** Let `M` be a singular\n`(G, X)`-manifold which is a topological manifold of the same dimension as `X`, at least three, and `x` a\nsingular point without other singular point near it. Then a developing map is defined around `x`, without `x`,\nand it has no limit at `x`. By `GX.mem_support_iff_exists_tendsto` this is true of every developing map defined\naround `x`, without `x`. -/\ntheorem exists_dev_not_tendsto_of_isolated {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]\n    [ChartedSpace F X] {𝓜 : Set (OpenPartialHomeomorph M X)} (h𝓜 : IsMaximalAEAtlas G 𝓜)\n    (hF : 2 < Module.rank ℝ F) {x : M} (φ : OpenPartialHomeomorph M F) (hxφ : x ∈ φ.source)\n    (hx : x ∉ support 𝓜) (hiso : ∀ᶠ y in 𝓝[≠] x, y ∈ support 𝓜) :\n    ∃ (O : Set M) (D : M → X), IsOpen O ∧ x ∈ O ∧\n      (∀ y ∈ O \\ {x}, ∃ e ∈ 𝓜, y ∈ e.source ∧ ∃ g : G, ∀ᶠ y' in 𝓝 y, D y' = g • e y') ∧\n      ¬ ∃ p, Tendsto D (𝓝[≠] x) (𝓝 p) := by\n  rw [eventually_nhdsWithin_iff] at hiso\n  obtain ⟨r, hr, hrN⟩ := Metric.mem_nhds_iff.1 (inter_mem (φ.open_target.mem_nhds (φ.map_source hxφ))\n    ((φ.continuousAt_symm (φ.map_source hxφ)) (by rw [φ.left_inv hxφ]; exact hiso)))\n  set B := Metric.ball (φ x) r\n  have hBt : B ⊆ φ.target := fun q hq => (hrN hq).1\n  set O := φ.symm '' B\n  have hO : IsOpen O := φ.symm.isOpen_image_of_subset_source Metric.isOpen_ball hBt\n  have hxO : x ∈ O := ⟨φ x, Metric.mem_ball_self hr, φ.left_inv hxφ⟩\n  have hsup : φ.symm '' (B \\ {φ x}) = O ∩ support 𝓜 := by\n    ext y\n    constructor\n    · rintro ⟨q, ⟨hq, hq'⟩, rfl⟩\n      refine ⟨⟨q, hq, rfl⟩, (hrN hq).2 fun h => hq' ?_⟩\n      have := congrArg φ (show φ.symm q = x from h)\n      rwa [φ.right_inv (hBt hq)] at this\n    · rintro ⟨⟨q, hq, rfl⟩, h⟩\n      refine ⟨q, ⟨hq, fun h' => hx ?_⟩, rfl⟩\n      rw [show q = φ x from h', φ.left_inv hxφ] at h; exact h\n  have hsc : IsSimplyConnected (O ∩ support 𝓜) := by\n    have h0 : IsSimplyConnected (B \\ {φ x}) := by\n      have h2 : Homeomorph.addRight (φ x) '' (Metric.ball (0 : F) r \\ {0}) = B \\ {φ x} := by\n        rw [Set.image_sdiff (Homeomorph.addRight (φ x)).injective]\n        simp [B]\n      rw [← h2, Homeomorph.isSimplyConnected_image]\n      exact isSimplyConnected_ball_diff_zero hF hr\n    haveI := h0.simplyConnectedSpace\n    exact (φ.symm.homeomorphOfImageSubsetSource (sdiff_subset.trans hBt)\n      hsup).symm.toHomotopyEquiv.simplyConnectedSpace\n  obtain ⟨D, -, hD⟩ := exists_dev_of_isSimplyConnected h𝓜 hO hsc\n  have hdev : ∀ y ∈ O \\ {x}, ∃ e ∈ 𝓜, y ∈ e.source ∧ ∃ g : G, ∀ᶠ y' in 𝓝 y, D y' = g • e y' := by\n    rintro y ⟨hy, hyx⟩\n    refine hD y ⟨hy, ?_⟩\n    obtain ⟨q, hq, rfl⟩ := hy\n    exact (hrN hq).2 hyx\n  exact ⟨O, D, hO, hxO, hdev,\n    fun h => hx ((mem_support_iff_exists_tendsto h𝓜 hF (hO.mem_nhds hxO) hdev).2 h)⟩\n\n/-- **A cone along a leaf, seen direction by direction.** As `GX.mem_support_of_cone_sphere`, but nothing is\ngiven on the whole sphere of the directions: near each direction `σ` there are a map `δ` from the sphere to\n`F`, continuous at `σ`, and a neighbourhood `U` of `σ`, such that near `x`, in the directions of `U`, the map\n`(r τ, z) ↦ (r δ(τ), z)`, `r > 0`, is a chart followed by an element of `G`. Here `dim E ≥ 3`. Since the sphere is\nsimply connected, these maps come from one developing map; it extends to the leaf, and `x` is regular. -/\ntheorem mem_support_of_cone_charts {E F Z : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    (hE : 2 < Module.rank ℝ E) {𝓜 : Set (OpenPartialHomeomorph M X)}\n    (h𝓜 : IsMaximalAEAtlas G 𝓜) (hF : 2 < Module.rank ℝ F) {x : M} (h : OpenPartialHomeomorph M (E × Z))\n    (hx : x ∈ h.source) (hx0 : (h x).1 = 0) (κ : OpenPartialHomeomorph X (F × Z))\n    (hκ : ((0 : F), (h x).2) ∈ κ.target)\n    (hcone : ∀ σ : Metric.sphere (0 : E) 1, ∃ U ∈ 𝓝 σ, ∃ δ : Metric.sphere (0 : E) 1 → F, ContinuousAt δ σ ∧\n      ∀ᶠ y in 𝓝 x, ∀ (r : ℝ) (τ : Metric.sphere (0 : E) 1), 0 < r → τ ∈ U → (h y).1 = r • (τ : E) →\n        ∃ e ∈ 𝓜, y ∈ e.source ∧ ∃ g : G, ∀ᶠ y' in 𝓝 y, κ.symm (directionCone δ (h y').1, (h y').2) = g • e y') :\n    x ∈ support 𝓜 := by\n  haveI : ProperSpace E := FiniteDimensional.proper_real E\n  haveI := simplyConnectedSpace_sphere hE\n  haveI := locPathConnectedSpace_sphere (F := E)\n  have hE1 : 1 < Module.rank ℝ E := lt_trans (by norm_num) hE\n  -- small connected neighbourhoods of the directions, on which `δ` is bounded\n  choose U₀ hU₀ δ hδ hc using hcone\n  have hU₁ : ∀ σ, ∃ U ⊆ U₀ σ ∩ {τ | ‖δ σ τ‖ < ‖δ σ σ‖ + 1}, IsOpen U ∧ σ ∈ U ∧ IsConnected U := fun σ =>\n    locallyConnectedSpace_iff_subsets_isOpen_isConnected.1 inferInstance σ _\n      (inter_mem (hU₀ σ) ((hδ σ).norm.eventually (gt_mem_nhds (lt_add_one _))))\n  choose U hUs hUo hσU hUc using hU₁\n  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover U hUo fun σ _ => mem_iUnion.2 ⟨σ, hσU σ⟩\n  have hcov : ∀ τ, ∃ σ ∈ t, τ ∈ U σ := fun τ => by simpa using ht (mem_univ τ)\n  set z₀ := (h x).2\n  have hhx : h x = (0, z₀) := Prod.ext hx0 rfl\n  set C := ∑ σ ∈ t, (‖δ σ σ‖ + 1)\n  have hC : ∀ σ ∈ t, ∀ τ ∈ U σ, ‖δ σ τ‖ ≤ C := fun σ hσ τ hτ =>\n    (le_of_lt (hUs σ hτ).2).trans (Finset.single_le_sum (f := fun σ => ‖δ σ σ‖ + 1)\n      (fun _ _ => by positivity) hσ)\n  have hC0 : 0 ≤ C := Finset.sum_nonneg fun _ _ => by positivity\n  clear_value C\n  have hC1 : 0 < 1 + C := by linarith\n  -- a ball around `(0, z₀)`\n  have hN : ∀ᶠ y in 𝓝 x, ∀ σ ∈ t, ∀ (r : ℝ) (τ : Metric.sphere (0 : E) 1), 0 < r → τ ∈ U₀ σ →\n      (h y).1 = r • (τ : E) → ∃ e ∈ 𝓜, y ∈ e.source ∧\n        ∃ g : G, ∀ᶠ y' in 𝓝 y, κ.symm (directionCone (δ σ) (h y').1, (h y').2) = g • e y' :=\n    (Filter.eventually_all_finset t).2 fun σ _ => hc σ\n  obtain ⟨r₁, hr₁, hr₁N⟩ := Metric.mem_nhds_iff.1 (κ.open_target.mem_nhds hκ)\n  obtain ⟨r₂, hr₂, hr₂N⟩ := Metric.mem_nhds_iff.1 (inter_mem (h.open_target.mem_nhds (h.map_source hx))\n    ((h.continuousAt_symm (h.map_source hx)) (by rw [h.left_inv hx]; exact hN)))\n  set ρ := min r₂ (r₁ / (1 + C))\n  have hρ : 0 < ρ := lt_min hr₂ (div_pos hr₁ hC1)\n  have hρ1 : ρ ≤ r₁ := (min_le_right _ _).trans (div_le_self hr₁.le (by linarith))\n  have hρC : ρ * C < r₁ := by\n    have h1 : ρ * (1 + C) ≤ r₁ := (le_div_iff₀ hC1).1 (min_le_right _ _)\n    nlinarith\n  set B := Metric.ball (h x) ρ\n  have hBmem : ∀ w z, ((w, z) : E × Z) ∈ B ↔ ‖w‖ < ρ ∧ z ∈ Metric.ball z₀ ρ := fun w z => by\n    simp only [B]; rw [hhx, ← ball_prod_same, mem_prod, mem_ball_zero_iff]\n  have hBN := (show B ⊆ Metric.ball (h x) r₂ from Metric.ball_subset_ball (min_le_left _ _)).trans hr₂N\n  have hBt : B ⊆ h.target := fun q hq => (hBN hq).1\n  have hκt : ∀ σ ∈ t, ∀ τ ∈ U σ, ∀ r, 0 ≤ r → r < ρ → ∀ z ∈ Metric.ball z₀ ρ, (r • δ σ τ, z) ∈ κ.target := by\n    intro σ hσ τ hτ r hr hr' z hz\n    refine hr₁N ?_\n    rw [← ball_prod_same, mem_prod, mem_ball_zero_iff]\n    refine ⟨?_, Metric.ball_subset_ball hρ1 hz⟩\n    rw [norm_smul, Real.norm_of_nonneg hr]\n    exact (mul_le_mul hr'.le (hC σ hσ τ hτ) (norm_nonneg _) hρ.le).trans_lt hρC\n  have hκ0 : ∀ z ∈ Metric.ball z₀ ρ, ((0 : F), z) ∈ κ.target := fun z hz => hr₁N (by\n    rw [← ball_prod_same, mem_prod]\n    exact ⟨Metric.mem_ball_self hr₁, Metric.ball_subset_ball hρ1 hz⟩)\n  set O := h.symm '' B\n  have hO : IsOpen O := h.symm.isOpen_image_of_subset_source Metric.isOpen_ball hBt\n  have hxO : x ∈ O := ⟨h x, Metric.mem_ball_self hρ, h.left_inv hx⟩\n  have hOs : ∀ y ∈ O, y ∈ h.source ∧ h y ∈ B := by\n    rintro _ ⟨q, hq, rfl⟩; exact ⟨h.map_target (hBt hq), by rwa [h.right_inv (hBt hq)]⟩\n  set P : Set M := {y | (h y).1 = 0}\n  set O' := h.symm '' (B \\ {q | q.1 = 0})\n  have hO'o : IsOpen O' := h.symm.isOpen_image_of_subset_source\n    (Metric.isOpen_ball.sdiff (isClosed_eq continuous_fst continuous_const)) (sdiff_subset.trans hBt)\n  have hO'eq : ∀ y, y ∈ O' ↔ y ∈ O ∧ y ∉ P := fun y => by\n    constructor\n    · rintro ⟨q, ⟨hq, hq0⟩, rfl⟩\n      exact ⟨⟨q, hq, rfl⟩, by show ¬ (h (h.symm q)).1 = 0; rw [h.right_inv (hBt hq)]; exact hq0⟩\n    · rintro ⟨⟨q, hq, rfl⟩, h0⟩\n      refine ⟨q, ⟨hq, fun h' => h0 ?_⟩, rfl⟩\n      show (h (h.symm q)).1 = 0\n      rw [h.right_inv (hBt hq)]; exact h'\n  -- the direction of a point outside the leaf\n  have hdir : ∀ w : E, w ≠ 0 → ∃ τ : Metric.sphere (0 : E) 1, w = ‖w‖ • (τ : E) := fun w hw => by\n    have h4 : ‖w‖ ≠ 0 := norm_ne_zero_iff.2 hw\n    exact ⟨⟨‖w‖⁻¹ • w, by rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ h4]⟩,\n      by rw [smul_smul, mul_inv_cancel₀ h4, one_smul]⟩\n  have hloc : ∀ y ∈ O, ∀ σ ∈ t, ∀ (r : ℝ) (τ : Metric.sphere (0 : E) 1), 0 < r → τ ∈ U σ →\n      (h y).1 = r • (τ : E) → ∃ e ∈ 𝓜, y ∈ e.source ∧\n        ∃ g : G, ∀ᶠ y' in 𝓝 y, κ.symm (directionCone (δ σ) (h y').1, (h y').2) = g • e y' := by\n    rintro _ ⟨q, hq, rfl⟩ σ hσ r τ hr hτ hy\n    exact (hBN hq).2 σ hσ r τ hr (hUs σ hτ).1 hy\n  have hO's : O' ⊆ support 𝓜 := fun y hy => by\n    obtain ⟨hyO, hy0⟩ := (hO'eq y).1 hy\n    obtain ⟨τ, hτ⟩ := hdir _ hy0\n    obtain ⟨σ, hσ, hτσ⟩ := hcov τ\n    obtain ⟨e, he, hye, -⟩ := hloc y hyO σ hσ _ τ (norm_pos_iff.2 hy0) hτσ hτ\n    exact mem_support.2 ⟨e, he, hye⟩\n  -- one developing map outside the leaf\n  have hsc : IsSimplyConnected (O' ∩ support 𝓜) := by\n    rw [inter_eq_left.2 hO's]\n    have h0 : IsSimplyConnected (B \\ {q : E × Z | q.1 = 0}) := by\n      simp only [B]; rw [hhx]; exact isSimplyConnected_ball_diff_leaf hE z₀ hρ\n    haveI := h0.simplyConnectedSpace\n    exact (h.symm.homeomorphOfImageSubsetSource (sdiff_subset.trans hBt)\n      rfl).symm.toHomotopyEquiv.simplyConnectedSpace\n  obtain ⟨D, -, hD⟩ := exists_dev_of_isSimplyConnected h𝓜 hO'o hsc\n  rw [inter_eq_left.2 hO's] at hD\n  -- in the directions of `U σ` it is the cone, followed by one element of `G`\n  have hg : ∀ σ ∈ t, ∃ g : G, ∀ (r : ℝ) (τ : Metric.sphere (0 : E) 1) (z : Z), 0 < r → r < ρ → τ ∈ U σ →\n      z ∈ Metric.ball z₀ ρ → D (h.symm (r • (τ : E), z)) = g • κ.symm (r • δ σ τ, z) := by\n    intro σ hσ\n    set S := (fun p : ℝ × Metric.sphere (0 : E) 1 × Z => h.symm (p.1 • (p.2.1 : E), p.2.2)) ''\n      (Ioo 0 ρ ×ˢ U σ ×ˢ Metric.ball z₀ ρ)\n    have hmem : ∀ p ∈ Ioo 0 ρ ×ˢ U σ ×ˢ Metric.ball z₀ ρ, (p.1 • (p.2.1 : E), p.2.2) ∈ B := fun p hp => by\n      rw [hBmem, norm_smul, Real.norm_of_nonneg hp.1.1.le]\n      refine ⟨?_, hp.2.2⟩\n      rw [show ‖(p.2.1 : E)‖ = 1 by simp, mul_one]; exact hp.1.2\n    have hS : IsPreconnected S := by\n      refine (isPreconnected_Ioo.prod ((hUc σ).isPreconnected.prod\n        (Metric.isConnected_ball hρ).isPreconnected)).image _ ?_\n      exact h.continuousOn_symm.comp (by fun_prop) fun p hp => hBt (hmem p hp)\n    have hS' : ∀ y ∈ S, ∃ (r : ℝ) (τ : Metric.sphere (0 : E) 1), 0 < r ∧ τ ∈ U σ ∧ (h y).1 = r • (τ : E) ∧\n        y ∈ O' := by\n      rintro _ ⟨p, hp, rfl⟩\n      have h1 : h (h.symm (p.1 • (p.2.1 : E), p.2.2)) = (p.1 • (p.2.1 : E), p.2.2) := h.right_inv (hBt (hmem p hp))\n      refine ⟨p.1, p.2.1, hp.1.1, hp.2.1, by rw [h1], (hO'eq _).2 ⟨⟨_, hmem p hp, rfl⟩, fun h0 => ?_⟩⟩\n      have h2 : (h (h.symm (p.1 • (p.2.1 : E), p.2.2))).1 = 0 := h0\n      rw [h1] at h2\n      have h3 : (p.2.1 : E) = 0 := (smul_eq_zero.1 h2).resolve_left hp.1.1.ne'\n      have h4 : ‖(p.2.1 : E)‖ = 1 := by simp\n      rw [h3, norm_zero] at h4; exact zero_ne_one h4\n    -- `D` is a local homeomorphism near `S`, and the cone is a translate of it\n    obtain ⟨g, hg⟩ := exists_smul_eq_on_of_isLocalHomeomorphOn (G := G) (f := D)\n      (F := fun y => κ.symm (directionCone (δ σ) (h y).1, (h y).2)) hO'o\n      (IsLocalHomeomorphOn.mk _ _ fun y hy => by\n        obtain ⟨e, he, hye, g, hg⟩ := hD y hy\n        obtain ⟨N, hN, hNo, hyN⟩ := eventually_nhds_iff.1 hg\n        exact ⟨(e.restrOpen N hNo).transHomeomorph (Homeomorph.smul g), ⟨hye, hyN⟩, fun z hz => hN z hz.2⟩)\n      hS (fun y hy => (hS' y hy).choose_spec.choose_spec.2.2.2) fun y hy => by\n        obtain ⟨r, τ, hr, hτ, h1, hyO'⟩ := hS' y hy\n        obtain ⟨e, he, hye, g, hg⟩ := hloc y ((hO'eq y).1 hyO').1 σ hσ r τ hr hτ h1\n        obtain ⟨e', he', hye', g', hg'⟩ := hD y hyO'\n        obtain ⟨g'', hg''⟩ := h𝓜.1.1.eventually_smul_eq he' he hye' hye\n        refine ⟨g * g'' * g'⁻¹, ?_⟩\n        filter_upwards [hg, hg', hg''] with z h2 h3 h4\n        rw [h2, h3, h4, mul_smul, mul_smul, inv_smul_smul]\n    refine ⟨g⁻¹, fun r τ z hr hr' hτ hz => ?_⟩\n    have h1 := hg _ ⟨(r, τ, z), ⟨⟨hr, hr'⟩, hτ, hz⟩, rfl⟩\n    simp only at h1\n    rw [h.right_inv (hBt (hmem (r, τ, z) ⟨⟨hr, hr'⟩, hτ, hz⟩)), directionCone_smul _ hr] at h1\n    rw [h1, inv_smul_smul]\n  choose! g hg using hg\n  -- the limits at the points of the leaf do not depend on the direction\n  have hlim : ∀ σ ∈ t, ∀ τ ∈ U σ, ∀ z ∈ Metric.ball z₀ ρ,\n      Tendsto (fun r : ℝ => D (h.symm (r • (τ : E), z))) (𝓝[>] 0) (𝓝 (g σ • κ.symm (0, z))) := by\n    intro σ hσ τ hτ z hz\n    have h1 : Tendsto (fun r : ℝ => ((r • δ σ τ, z) : F × Z)) (𝓝[>] 0) (𝓝 (0, z)) := by\n      have h2 := (show Continuous fun r : ℝ => ((r • δ σ τ, z) : F × Z) by fun_prop).tendsto 0\n      rw [zero_smul] at h2; exact h2.mono_left nhdsWithin_le_nhds\n    refine Tendsto.congr' ?_ (((continuous_const_smul (g σ)).continuousAt.comp\n      (κ.continuousAt_symm (hκ0 z hz))).tendsto.comp h1)\n    filter_upwards [Ioo_mem_nhdsGT hρ] with r hr\n    exact (hg σ hσ r τ z hr.1 hr.2 hτ hz).symm\n  obtain ⟨σ₀, hσ₀⟩ : ∃ σ₀, σ₀ ∈ t := by\n    obtain ⟨τ⟩ := (inferInstance : Nonempty (Metric.sphere (0 : E) 1))\n    obtain ⟨σ, hσ, -⟩ := hcov τ; exact ⟨σ, hσ⟩\n  have hindep : ∀ σ ∈ t, ∀ z ∈ Metric.ball z₀ ρ, g σ • κ.symm (0, z) = g σ₀ • κ.symm (0, z) := by\n    intro σ hσ z hz\n    choose s hst hs using hcov\n    have hlc : IsLocallyConstant fun τ => g (s τ) • κ.symm ((0 : F), z) := by\n      refine (IsLocallyConstant.iff_eventually_eq _).2 fun τ => ?_\n      filter_upwards [(hUo (s τ)).mem_nhds (hs τ)] with τ' hτ'\n      exact tendsto_nhds_unique (hlim _ (hst τ') τ' (hs τ') z hz) (hlim _ (hst τ) τ' hτ' z hz)\n    have hall : ∀ σ ∈ t, g σ • κ.symm ((0 : F), z) = g (s σ) • κ.symm ((0 : F), z) := fun σ hσ =>\n      tendsto_nhds_unique (hlim σ hσ σ (hσU σ) z hz) (hlim _ (hst σ) σ (hs σ) z hz)\n    rw [hall σ hσ, hall σ₀ hσ₀]\n    exact hlc.apply_eq_of_preconnectedSpace σ σ₀\n  -- the developing map, extended to the leaf\n  classical\n  let D' : M → X := fun y => if (h y).1 = 0 then g σ₀ • κ.symm (0, (h y).2) else D y\n  have hD0 : ∀ y, (h y).1 = 0 → D' y = g σ₀ • κ.symm (0, (h y).2) := fun y hy => if_pos hy\n  have hD1 : ∀ y, (h y).1 ≠ 0 → D' y = D y := fun y hy => if_neg hy\n  have hD'ev : ∀ y ∈ O', D' =ᶠ[𝓝 y] D := fun y hy =>\n    mem_of_superset (hO'o.mem_nhds hy) fun z hz => hD1 z ((hO'eq z).1 hz).2\n  have hdev : ∀ y ∈ O \\ P, ∃ e ∈ 𝓜, y ∈ e.source ∧ ∃ g : G, ∀ᶠ y' in 𝓝 y, D' y' = g • e y' := fun y hy => by\n    obtain ⟨e, he, hye, g, hg⟩ := hD y ((hO'eq y).2 hy)\n    exact ⟨e, he, hye, g, (hD'ev y ((hO'eq y).2 hy)).trans hg⟩\n  have hDc : ContinuousOn D' O := by\n    intro y hy\n    refine ContinuousAt.continuousWithinAt ?_\n    by_cases hy0 : (h y).1 = 0\n    swap\n    · obtain ⟨e, -, hye, g, hg⟩ := hdev y ⟨hy, hy0⟩\n      have hg' : D' =ᶠ[𝓝 y] fun y' => g • e y' := hg\n      exact ((continuous_const_smul g).continuousAt.comp (e.continuousAt hye)).congr hg'.symm\n    obtain ⟨hys, hyB⟩ := hOs y hy\n    have hyz : (h y).2 ∈ Metric.ball z₀ ρ := ((hBmem (h y).1 (h y).2).1 hyB).2\n    rw [ContinuousAt, hD0 y hy0]\n    intro W hW\n    have hh2 : Tendsto (fun y' => (h y').2) (𝓝 y) (𝓝 (h y).2) := continuous_snd.continuousAt.comp (h.continuousAt hys)\n    have hh1 : Tendsto (fun y' => ‖(h y').1‖) (𝓝 y) (𝓝 0) := by\n      have := (continuous_fst.norm.continuousAt (x := h y)).comp (h.continuousAt hys)\n      rwa [ContinuousAt, Function.comp_apply, hy0, norm_zero] at this\n    have hmain : ∀ σ ∈ t, {q : F × Z | g σ • κ.symm q ∈ W} ∈ 𝓝 ((0 : F), (h y).2) := fun σ hσ =>\n      ((continuous_const_smul (g σ)).continuousAt.comp (κ.continuousAt_symm (hκ0 _ hyz))) (by\n        show W ∈ 𝓝 (g σ • κ.symm (0, (h y).2)); rw [hindep σ hσ _ hyz]; exact hW)\n    obtain ⟨ε, hε, hεW⟩ := Metric.mem_nhds_iff.1 ((Filter.biInter_finset_mem t).2 hmain)\n    have hb : Tendsto (fun y' => ‖(h y').1‖ * C) (𝓝 y) (𝓝 0) := by simpa using hh1.mul_const C\n    show ∀ᶠ y' in 𝓝 y, D' y' ∈ W\n    filter_upwards [hO.mem_nhds hy, hh2 (Metric.ball_mem_nhds _ hε), hb (gt_mem_nhds hε)] with y' h1 h2 h3\n    have hW' : ∀ w : F, ‖w‖ < ε → ∀ σ ∈ t, g σ • κ.symm (w, (h y').2) ∈ W := fun w hw σ hσ =>\n      mem_iInter₂.1 (hεW (show (w, (h y').2) ∈ Metric.ball ((0 : F), (h y).2) ε by\n        rw [← ball_prod_same, mem_prod, mem_ball_zero_iff]; exact ⟨hw, h2⟩)) σ hσ\n    by_cases hy'0 : (h y').1 = 0\n    · rw [hD0 y' hy'0]; exact hW' 0 (by rwa [norm_zero]) σ₀ hσ₀\n    · obtain ⟨τ, hτ⟩ := hdir _ hy'0\n      obtain ⟨σ, hσ, hτσ⟩ := hcov τ\n      obtain ⟨hy's, hy'B⟩ := hOs y' h1\n      have hB' := (hBmem (h y').1 (h y').2).1 hy'B\n      rw [hD1 y' hy'0]\n      have h5 := hg σ hσ _ τ (h y').2 (norm_pos_iff.2 hy'0) hB'.1 hτσ hB'.2\n      rw [← hτ, h.left_inv hy's] at h5\n      rw [h5]\n      refine hW' _ ?_ σ hσ\n      rw [norm_smul, norm_norm]\n      exact (mul_le_mul_of_nonneg_left (hC σ hσ τ hτσ) (norm_nonneg _)).trans_lt h3\n  have h0 : ∀ y ∈ O, y ∉ support 𝓜 → (h y).1 = 0 := fun y hy hys => by\n    by_contra hne\n    exact hys (hO's ((hO'eq y).2 ⟨hy, hne⟩))\n  have hκD : ∀ y ∈ O, (h y).1 = 0 → (g σ₀)⁻¹ • D' y ∈ κ.source ∧ κ ((g σ₀)⁻¹ • D' y) = (0, (h y).2) :=\n    fun y hy hy0 => by\n      have h1 := hκ0 _ ((hBmem (h y).1 (h y).2).1 (hOs y hy).2).2\n      rw [hD0 y hy0, inv_smul_smul]; exact ⟨κ.map_target h1, κ.right_inv h1⟩\n  refine mem_support_of_leaf h𝓜 hF (hO.mem_nhds hxO) hDc\n    (exists_eventually_eq_smul_of_thin h𝓜 hO (T := P)\n      (fun y hy N hN => thin_of_coordinates hE1 h (hOs y hy).1 hN) hDc hdev)\n    ((Homeomorph.smul (g σ₀)⁻¹).toOpenPartialHomeomorph.trans κ) ?_ ?_ ?_\n  · rw [OpenPartialHomeomorph.trans_source]\n    exact ⟨trivial, (hκD x hxO hx0).1⟩\n  · intro y hy hys _\n    exact congrArg Prod.fst (hκD y hy (h0 y hy hys)).2\n  · intro y hy z hz hyz\n    have h1 := (hκD y hy.1 (h0 y hy.1 hy.2)).2\n    rw [hyz, (hκD z hz.1 (h0 z hz.1 hz.2)).2] at h1\n    refine h.injOn (hOs y hy.1).1 (hOs z hz.1).1 (Prod.ext ?_ (Prod.ext_iff.1 h1).2.symm)\n    rw [h0 y hy.1 hy.2, h0 z hz.1 hz.2]\n\nend Local\n\n/-! ## 9. The developing map must extend: inversion -/",
+   "why": "the title without a developing map in the hypotheses"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "/-- **A singular leaf of any codimension, around",
+   "new": "/-- **A singular leaf of any codimension at least two, around",
+   "why": "codimension one is excluded"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "/-! ## 9. The developing map must be defined: the quotient by `±1` -/",
+   "new": "/-! ## 10. The developing map must be defined: the quotient by `±1` -/",
+   "why": "numbering"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "/-- **The image of a fixed point is singular.** Let `Γ ⊆ G` be finite, and act freely on a portly set of `X`.\nIn the quotient",
+   "new": "/-- **The image of a fixed point is singular.** Let the subgroup `Γ` of `G` act freely on a portly set of `X`. In\nthe quotient",
+   "why": "no finiteness hypothesis in the statement"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "act on `E`. The quotient has one and only one structure of singular manifold for which the projection is a\nmorphism. The image",
+   "new": "act on `E`. The quotient has a structure of singular manifold for which the projection is a morphism (there is\nonly one, `GX.quotient_finite_model_analytical`). The image",
+   "why": "the statement is an existence; the uniqueness is the theorem quoted"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean",
+   "old": "/-! ## 10. An instance of the hypotheses -/",
+   "new": "/-! ## 11. An instance of the hypotheses -/",
+   "why": "numbering"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "5c66c476817d1c99e4c82af876b89f2fe318d45d8ee69a0319b6be93a304e083",
+   "new": "b7a8e6b168ea320fdcd2528aad4d9fa484d1c4434216e75bf77d05915627fb5f"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "for the 38 declarations (axioms.out), read on",
+   "new": "for the 40 declarations (38 in axioms.out; the two of section 8, added by the audit, in AUDIT-1), read on"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "The sentence of PLAN.md (« Why two ») and of the dispatch, without « the geometry is a cone », is false in every codimension >= 2",
+   "new": "The sentence of the dispatch, and of PLAN.md (« Why two ») before it was corrected on 2027-01-02, without « the geometry is a cone », is false in every codimension >= 2"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "   \"GX.mem_support_of_cone_sphere\",\n   \"GX.isHomeomorph_of_conical\",",
+   "new": "   \"GX.mem_support_of_cone_sphere\",\n   \"GX.mem_support_of_cone_charts\",\n   \"GX.isHomeomorph_of_conical\","
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "  \"d_isolated_point\": [\n   \"GX.mem_support_iff_exists_tendsto\"\n",
+   "new": "  \"d_isolated_point\": [\n   \"GX.mem_support_iff_exists_tendsto\",\n   \"GX.exists_dev_not_tendsto_of_isolated\"\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "unit sphere of E, dim E >= 2, in the cone theorems; compact connected",
+   "new": "unit sphere of E in the cone theorems: dim E >= 2 where the map of the directions is given on the whole sphere (mem_support_of_cone, mem_support_of_cone_sphere), dim E >= 3 where it is given near each direction only (mem_support_of_cone_charts: the sphere is simply connected, and one developing map is constructed); compact connected"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "the action faithful only in exists_dev_of_isSimplyConnected and exists_homeomorph_isGXMorphism",
+   "new": "the action faithful where a developing map is constructed: exists_dev_of_isSimplyConnected, exists_homeomorph_isGXMorphism, exists_dev_not_tendsto_of_isolated, mem_support_of_cone_charts"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "M locally compact is added (true when M is a topological manifold).",
+   "new": "M locally compact is added (true when M is a topological manifold); M locally path-connected in the two theorems of section 8."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "PLAN.md « Why two » should say: a leaf along which the geometry is a cone.",
+   "new": "PLAN.md « Why two » says it since 2027-01-02: a sheet (the word of the course for a leaf) along which the space is a cone."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json",
+   "old": "PLAN.md, « Why two », is false as written: «",
+   "new": "PLAN.md, « Why two », was false as first written (corrected on 2027-01-02): «"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Singular/LeafCodim.lean": {
+   "before": "5c66c476817d1c99e4c82af876b89f2fe318d45d8ee69a0319b6be93a304e083",
+   "after": "b7a8e6b168ea320fdcd2528aad4d9fa484d1c4434216e75bf77d05915627fb5f"
+  },
+  "lean-gx/campaign/T-gx-leaf-codim-three/REPORT.json": {
+   "before": "246bd81597c759bba7394d9a53dccd4b12c8594bacf7aa86223d89f2ce8ca38e",
+   "after": "9d971a574ff04ac664b755b4ccbbc9b2b06278e55c41dc11ae704ba341b1ac26"
+  }
+ },
+ "edits_note": "Apply in order. The old sections 8, 9, 10 become 9, 10, 11. REPORT.json receives the sha256 of the edited Lean file. Line numbers are those of the file before the edits.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none (no row of gx, btz or bbs becomes false)",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Singular.CylinderRegular\n",
+    "new": "import GX.Singular.CylinderRegular\nimport GX.Singular.LeafCodim\n"
+   }
+  ],
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.Singular.CylinderRegular` |",
+    "new": "| `GX.Singular.LeafCodim` | none marked: for « why two » of lectures/particles | a leaf of codimension ≥ 3 along which the space is a cone is regular (`GX.mem_support_of_cone_charts`); it is enough that the developing map extends to the leaf without folding it (`GX.mem_support_of_leaf`); an isolated singular point of a manifold of dimension ≥ 3: the developing map around it has no limit; counterexamples (inversion, collapse, quotient by ±1); simple connectedness of spheres and of balls without a leaf |"
+   }
+  ],
+  "4_strict_docstrings": "none",
+  "5_kb": {
+   "new": [
+    {
+     "title": "Simply connected spaces beyond mathlib: spheres, balls without a leaf of codimension ≥ 3, unions, retracts; a proper local homeomorphism onto one is a homeomorphism (GX.Singular.LeafCodim)",
+     "kind": "pattern",
+     "body": "GX/Singular/LeafCodim.lean. mathlib v4.31.0 has none of these. GX.simplyConnectedSpace_sphere (unit sphere of a real normed space of rank > 2, any norm), GX.isSimplyConnected_ball_diff_leaf (a ball of F × Z centred on {0} × Z, without {0} × Z), GX.isSimplyConnected_ball_diff_zero, GX.isSimplyConnected_union (two open simply connected sets with a connected intersection), GX.simplyConnectedSpace_of_retract. GX.isHomeomorph_of_isProperMap: a proper local homeomorphism from a connected Hausdorff space to a simply connected, locally path-connected space is a homeomorphism; for a covering map, Causal.Flat has isHomeomorph_of_isCoveringMap (Causal/Flat/CauchyComplete.lean), which only BTZ/ and Lorentz/ may import. To carry IsSimplyConnected through a chart: OpenPartialHomeomorph.homeomorphOfImageSubsetSource."
+    },
+    {
+     "title": "To extend a local homeomorphism, or a chart, across a set of codimension ≥ 3: GX.exists_openPartialHomeomorph_of_leaf, GX.mem_support_of_leaf",
+     "kind": "pattern",
+     "body": "GX/Singular/LeafCodim.lean. D continuous on O, a local homeomorphism outside a skeletal T, injective on T, sending T into a skeletal P whose complement in small neighbourhoods is simply connected: D is a homeomorphism near each point of O. Proof to copy when a fibre could accumulate: the fibre is countable, so a level set of a function to [0,1] misses it, and D is proper on a component of the sublevel. For a maximal a.e. atlas: GX.exists_mem_atlas_of_leaf; to prove that a homeomorphism belongs to the atlas, test it at the regular points only, GX.IsMaximalAEAtlas.mem_of_forall_support. In codimension two it is false (cone of angle 4π). If D does not extend it is false in every codimension (GX.inversion_support)."
+    }
+   ]
+  },
+  "6_roadmap": {
+   "title": "unchanged: it can be set done after the second reading",
+   "evidence_edit": {
+    "file": "roadmap/roadmap.toml",
+    "old": "evidence = \"Added 2027-01-02 (master) for lectures/particles, same request of the author. By hand in lectures/particles/PLAN.md, « Why two »:",
+    "new": "evidence = \"RESULT (AUDIT-1, 2027-01-02): GX/Singular/LeafCodim.lean, 0 sorry, standard axioms. The title is GX.mem_support_of_cone_charts: near x coordinates in E × Z, dim E ≥ 3, and near each direction σ a map δ, continuous at σ, such that (rτ, z) ↦ (rδ(τ), z), r > 0, is a chart followed by an element of G; then x is regular (so are the points near x, the regular set being open). With one δ on the whole sphere: mem_support_of_cone_sphere, mem_support_of_cone. Stronger, without cone, product or sphere: mem_support_of_leaf, exists_mem_atlas_of_leaf (the developing map extends continuously to the singular points, is injective on them and sends them into a leaf of codimension ≥ 3). An isolated point, dimension ≥ 3: regular iff the developing map around it has a limit (mem_support_iff_exists_tendsto); in a manifold this map always exists, so an isolated singular point has none (exists_dev_not_tendsto_of_isolated). « Cone » is needed in every codimension ≥ 2 (inversion_support), « without folding » too (collapse_singular); a projective plane of directions gives a singular vertex (antipodal_quotient). Not proved: that the geometry along a leaf of a given (G,X) is a cone, which is a hypothesis. Added 2027-01-02 (master) for lectures/particles, same request of the author. By hand in lectures/particles/PLAN.md, « Why two »:"
+   },
+   "consumers": "No other target quotes this one (searched in roadmap.toml)."
+  },
+  "7_plan_edits": [
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "| an isolated sheet of codimension ≥ 3 is regular | Chapter 4, introduction | T-gx-leaf-codim-three |",
+    "new": "| a sheet of codimension ≥ 3 along which the space is a cone is regular; an isolated singular point in dimension ≥ 3 | Chapter 4, introduction; Chapter 3 | T-gx-leaf-codim-three, proved: `GX.mem_support_of_cone_charts`, `GX.mem_support_of_leaf`; `GX.exists_dev_not_tendsto_of_isolated` |"
+   }
+  ],
+  "8_introduction": "lectures/particles/00-introduction.tex, « What is said of dimension n+1 is not proved in Lean yet. » stops being true for « Why two ». Once this file is strict: « What is said of dimension $n+1$ is not proved in Lean yet, except for the codimension two. » T-gx-leaf-reduction may change it again. The paragraph « Why two » itself is right.",
+  "lecture": {
+   "chapter_4": {
+    "recommendation": "The cone form, as definition and proposition; the stronger form as a remark of one sentence after it. The cone is what the rest of Chapter 4 studies in codimension two, and its proof is the sentence of the introduction. The stronger form asks the reader for a developing map which extends, a notion of Chapter 3.",
+    "definition_tex": "Let $P$ be a linear subspace of codimension $k\\geq2$ of $X=\\R^N$, and $F$ a complement of $P$. Let $x$ be a point of a singular $(G,X)$-manifold $M$. We say that near $x$ the space $M$ is a \\emph{cone along a sheet} if it has near $x$ coordinates $(r\\sigma,z)$, with $r\\geq0$, $\\sigma\\in\\mathbb S^{k-1}$ and $z\\in P$, where $r=0$ at $x$, and if each direction $\\sigma_0$ has a neighbourhood $U$ in $\\mathbb S^{k-1}$ and a continuous map $\\delta:U\\to F$ such that, near $x$, for $r>0$ and $\\sigma\\in U$, the map $(r\\sigma,z)\\mapsto r\\delta(\\sigma)+z$ is locally a chart followed by an element of $G$.",
+    "definition_lean": "the hypotheses h, hx, hx0, κ, hκ, hcone of GX.mem_support_of_cone_charts (no def of its own). There X is any space with coordinates κ near one point with values in F × Z; for a linear subspace κ is the linear isomorphism X ≅ F × P. This κ is easy and is not written in Lean.",
+    "proposition_tex": "Let $k\\geq3$. If near $x$ the space $M$ is a cone along a sheet of codimension $k$, then $x$ is regular.",
+    "proposition_lean": [
+     "GX.mem_support_of_cone_charts"
+    ],
+    "hypotheses_to_say": "(G,X) analytic (rigid and faithful); M Hausdorff, locally compact, locally path-connected, with a countable basis.",
+    "proof_idea": "Outside the leaf the neighbourhood is simply connected, as is S^{k−1}, so the maps rδ(σ)+z, each followed by one element of G, make one map D. When r tends to 0 its limits do not depend on the direction, because the sphere is connected. So D extends to the leaf; the sphere being compact and simply connected, D is a homeomorphism.",
+    "remark_tex": "The cone serves only to extend $D$. It is enough that a developing map extends continuously to the singular points near $x$, does not identify two of them, and sends them into a subspace of codimension at least three.",
+    "remark_lean": [
+     "GX.mem_support_of_leaf"
+    ],
+    "counterexamples": [
+     "GX.inversion_support (no cone: the whole leaf is singular)",
+     "GX.cylinder_cone_regular_iff (codimension two, angle 4π)",
+     "GX.antipodal_quotient (the directions form a projective space)"
+    ]
+   },
+   "chapter_3": {
+    "belongs": true,
+    "why": "Yes: it is a theorem on developing maps for any (G,X), without particle or spacetime, and it gives the word « wild » its first theorem. It goes after P10 (tame is local), next to the sphere with one chart.",
+    "statement_tex": "Suppose that $X$ has dimension $n\\geq3$. Let $x$ be a singular point of $M$ which has a neighbourhood homeomorphic to a ball of $\\R^n$ and without other singular point. Then a developing map is defined around $x$, without $x$, and it has no limit at $x$.",
+    "lean": [
+     "GX.exists_dev_not_tendsto_of_isolated",
+     "GX.mem_support_iff_exists_tendsto"
+    ],
+    "sentence": "In dimension at least three an isolated singular point of a manifold is always wild, like the one of the sphere with one chart; in dimension two it may also be the vertex of a cone.",
+    "caution": "« Wild » means here: the developing map has no limit. That M is then not tame near x in the sense of P10 is true but by hand (the ball without x is simply connected, so the ball is its own universal branched covering, and an a.e. morphism from it to X would be a developing map with a limit at x). « Of a manifold » is needed: the quotient of ℝ³ by ±1 is tame and its vertex is singular."
+   }
+  }
+ },
+ "further_round_needed": true,
+ "further_round_reason": "New Lean written by the auditor: section 8, GX.exists_dev_not_tendsto_of_isolated and GX.mem_support_of_cone_charts (statements and docstrings), and the docstrings changed. The rest of the file is unchanged; a short second reading is enough."
+}

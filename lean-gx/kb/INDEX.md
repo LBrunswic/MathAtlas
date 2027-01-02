@@ -1478,3 +1478,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1473](entries/1473-is-a-declared-singular-point-singular-fo.md) | pattern | Is a declared singular point singular for the maximal atlas? IsRemovable, not IsRegularInFact; on a line read the link |
 | [1474](entries/1474-a-structure-given-by-one-formula-d-and-o.md) | pattern | A structure given by one formula D and one element ρ on ℂ × Z: is the axis regular? GX.cylinder_regular_iff |
 | [1475](entries/1475-from-a-flat-singular-point-of-btz-or-gx.md) | pattern | From a flat singular point of btz or gx to a line of bbs: GX.FlatCones.hasType_zero_iff_hasLineType, hasType_iff_hasLineClass |
+| [1476](entries/1476-simply-connected-spaces-beyond-mathlib-s.md) | pattern | Simply connected spaces beyond mathlib: spheres, balls without a leaf of codimension ≥ 3, unions, retracts; a proper local homeomorphism onto one is a homeomorphism (GX.Singular.LeafCodim) |
+| [1477](entries/1477-to-extend-a-local-homeomorphism-or-a-cha.md) | pattern | To extend a local homeomorphism, or a chart, across a set of codimension ≥ 3: GX.exists_openPartialHomeomorph_of_leaf, GX.mem_support_of_leaf |
