@@ -1,0 +1,227 @@
+{
+ "target": "T-gx-sector-gluing",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "Theorem B is proved, with the whole link and in every dimension, and the examples are what the chapter says and more: two particles which do not meet are always the case of the chapter, for every n. No statement and no proof is changed. One import was not used; the topology for one face was already in the library, which the file now says; two docstrings are corrected.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 16-19 lake env lean -DwarningAsError=true: exit 0, no message (AdjoinSheets 12 s, SectorGluing 43 s, SectorWedges 41 s). The three files with the edits, renamed by the graduation rules, compile in the order AdjoinSheets, SectorGluing, SectorWedges; a file which imports GX, them and the scaffold SheetPoint compiles, so no name clashes. #print axioms on 16 declarations: propext, Classical.choice, Quot.sound. causal_import_gate: ok. Headers end before character 4500. No name starts with not_."
+ },
+ "checks": {
+  "faces": "Each face is glued once: the P_a are disjoint, the σ_aP_a too, and no P_a meets a σ_bP_b; so a class has one or two points, and no chain of identifications exists. A face cannot be glued to itself: P_a and σ_aP_a are disjoint (b = a included). For an angle π the two faces are the two halves of a hyperplane, two different sets. Two different faces may have a common end in SectorData, and the glued space is still Hausdorff, since σ fixes the ends; the theorem on the structure then asks IsConeAt at this end, which forbids a second face near it. So two faces which meet at an edge are always P_a and σ_aP_a.",
+  "closed_map": "Saturation of a closed C: C ∪ ⋃σ_a(C ∩ cl P_a) ∪ ⋃(σ_a⁻¹C ∩ cl P_a). The ends bring nothing new, since σ_a fixes them. A union of a locally finite family of closed sets is closed: here both families are needed, the P_a and the σ_aP_a. So finitely many faces can be replaced by these two conditions, and by nothing less for this proof.",
+  "why_an_edge_is_singular": "The pages δ(0) and δ(1) of the sector are different, as δ is injective on [0, 1]; and δ(1) = A δ(0). So A ≠ 1, and a model with A ≠ 1 is singular along its sheet (SheetDev.sing_eq_of_ne_one). There is no case of a regular edge: a sector of exactly one turn is excluded, and it is not a part of ℝ^{1,n} with two different faces. Less than one turn and f(t₀) < t₀ + 1 are the same.",
+  "link_of_an_edge": "Ψ(r e^{2iπθ}, z) = [x + z + r u(θ)], θ ∈ [0, 1], is well defined since σ_a(x + v) = x + Av and u(1) = Au(0); injective since the pages are different and the class of a point of F near x has no point on another face; proper on small closed balls, as |z + r u(θ)| is comparable with max(r, |z|) for θ ∈ [0, 1] (the norm of u(θ) modulo P is bounded below); its image is a neighbourhood because F is the cone near x. So a neighbourhood of [x] is an open set of the model over L: the link, with its rapidity, and not its type only. IsConeAt says all this and no more.",
+  "one_sector": "exists_one_sector: if F is the whole cone, Ψ is a homeomorphism of ℂ × P onto the glued space. Every link for which [t₀, f(t₀)] has less than one turn, every type, every subspace P.",
+  "two_subspaces": "Let x₁ + P₁, x₂ + P₂ not meet, P₁ time-like. K = P₁ + P₂ contains a time-like vector, so the space is K ⊕ K^⊥ and K^⊥ is positive definite. x₂ − x₁ is not in K, or the two would meet. Its component n in K^⊥ is not 0, so Q(n) > 0, and ⟨x₂ − x₁, n⟩ = Q(n) > 0: the two are in two parallel hyperplanes ⟨·, n⟩ = c₁ < c₂. No dimension and no codimension is used. So « for every n this is the general case » is right.",
+  "disjoint_wedges": "Around the i-th subspace the pages have the angles φ; the sector is [0, α], and the closed wedge is [α, 2π]. Choose the frame so that the page α/2 is the direction n for the first one, −n for the second one. For φ ∈ [α, 2π], φ − α/2 ∈ [α/2, 2π − α/2], which is in [π/2, 3π/2] if and only if α ≥ π: the wedge is in the half-space behind the hyperplane. The two half-spaces are on the two sides of a slab of positive width, so the closed wedges are disjoint, for α = π included, where the wedge is the whole half-space. For α < π the wedge is larger than a half-space.",
+  "types": "{timelike true α, timelike false α}: massive, of angle α < 2π, so attracting; for n = 2 the class of record of a line.",
+  "non_vacuity": "exists_two_particles and exists_one_wedge meet all the hypotheses; lines_in_planes gives the data for any two velocities of modulus < 1. No example is given with infinitely many faces; sectorData_wedges gives them from any locally finite family of disjoint wedges.",
+  "duplicates": "GX.AdSPhotonSpace.IsLeafGlue, LeafQuot, t2Space (strict): one face, σ a homeomorphism of X; the same proof of Hausdorff. SectorData is for a family of faces and a group, and has the structure; neither contains the other. GX.CutGlueAdS, GX.AdSBTZSpace, GX.AdSTachyonSpace glue in anti-de Sitter space by their own quotients: with (G, X) of anti-de Sitter space, SectorData.t2Space and existsUnique_str apply to them, but the charts at the edges (IsConeAt) are for ℝ^{1,n} only. secondCountableTopology_of_isProperMap, exists_slab were not found in lean-gx, lean-causal or mathlib.",
+  "scope": "The closer touched only the three files and the two campaign directories; the sha256 are those of the reports."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SectorGluing.lean:2",
+   "what": "The import of AdjoinSheets is not used.",
+   "fix": "lean_edits; compiled without it"
+  },
+  {
+   "severity": "minor",
+   "where": "SectorGluing.lean, SCOPE",
+   "what": "It does not say that a face cannot be glued to itself, nor that the case of one face is already in GX.BBS.AdSPhotonSpace.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SectorWedges.lean:939 (exists_two_lines)",
+   "what": "« of masses between 0 and π »: with the mass of the course, 1 − α/2π, it is ]0, 1/2].",
+   "fix": "lean_edits: the angles"
+  },
+  {
+   "severity": "minor",
+   "where": "SectorWedges.lean:907 (exists_two_particles)",
+   "what": "« four faces »: they are two faces and their images; and it does not say what F is.",
+   "fix": "lean_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SectorGluing.lean",
+   "old": "import GX.BBS.SheetType\nimport GXScaffold.Singular.AdjoinSheets\nimport GX.Singular.Compare\n",
+   "new": "import GX.BBS.SheetType\nimport GX.Singular.Compare\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SectorGluing.lean",
+   "old": "* **(a)** One face meets each edge point. Several sectors around one edge are not treated.\n",
+   "new": "* **(a)** At each edge point there is one face and its image, and no other face near it. Several sectors around one edge are not treated.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SectorGluing.lean",
+   "old": "* **(c)** `F` is not assumed connected, and its complement is not assumed to be a union of wedges.\n",
+   "new": "* **(c)** `F` is not assumed connected, and its complement is not assumed to be a union of wedges.\n* **(d)** A face is not glued to itself: `P a` and `σ a • P a` are disjoint. For an angle `π` in `ℝ^{1,n}` the two halves of the boundary hyperplane are two faces.\n* **(e)** For one face and a homeomorphism in place of a group, the topology (`t2Space`) is already in `GX.BBS.AdSPhotonSpace`: `GX.AdSPhotonSpace.IsLeafGlue`,\n  `GX.AdSPhotonSpace.LeafQuot`, for the spaces of bbs, § 3.7.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SectorWedges.lean",
+   "old": "/-- **Two particles of `ℝ^{1,2}`**, of masses between `0` and `π`: two time-like lines",
+   "new": "/-- **Two particles of `ℝ^{1,2}`**, of angles in `[π, 2π[`: two time-like lines"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SectorWedges.lean",
+   "old": "There is a closed set `F` with four faces, glued in pairs by isometries which fix the two subspaces,\nwhich contains an open slab between them,",
+   "new": "There is a closed set `F` with faces, two pairs of them, glued by isometries which fix the two subspaces (`F` is what is left when two\nwedges of angles `2π − α i` are removed, `exists_two_frames`), which contains an open slab between them,"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-sector-gluing/REPORT.json",
+   "old": "f81d3842da253a2ef22313c11b548dec6ee42396ecc067a8a282b0a1473c7359",
+   "new": "a44a8bb562bbabfa3c9acd70860b59dc532c334bb204c30dd0ac43a41e0d8df6"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-sector-gluing/REPORT.json",
+   "old": "2d1864ef112ab002fd2a448ea99bac110465c586dbfaa9548e8d9cbd825c4bdb",
+   "new": "c62d03e7f8325aee144823119ba3e96f9428dd463df249da327fddbfb536180b"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-sector-gluing/REPORT.json",
+   "old": " SectorGluing imports AdjoinSheets only to be read with it: no lemma of it is used in the proofs.",
+   "new": " SectorGluing and AdjoinSheets do not depend on each other (AUDIT-1 removed an import which was not used)."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/SectorGluing.lean": {
+   "before": "f81d3842da253a2ef22313c11b548dec6ee42396ecc067a8a282b0a1473c7359",
+   "after": "a44a8bb562bbabfa3c9acd70860b59dc532c334bb204c30dd0ac43a41e0d8df6"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/SectorWedges.lean": {
+   "before": "2d1864ef112ab002fd2a448ea99bac110465c586dbfaa9548e8d9cbd825c4bdb",
+   "after": "c62d03e7f8325aee144823119ba3e96f9428dd463df249da327fddbfb536180b"
+  },
+  "lean-gx/campaign/T-gx-sector-gluing/REPORT.json": {
+   "before": "cc0366d58390e31b9ebf6dddcc6fd98e817d60aee4a3dba8f2548658d8b3c8f2",
+   "after": "d637a6af0098a393cf409b077227286a4396abdde2a1f2bd9c15089ead908b0c"
+  }
+ },
+ "edits_note": "One import removed, docstrings. No statement and no proof is changed. Compiled.",
+ "further_round_needed": false,
+ "further_round_reason": "",
+ "master_text": {
+  "for": "the two targets together, T-gx-adjoin-sheets and T-gx-sector-gluing",
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.AdjoinLines\n",
+    "new": "import GX.BBS.AdjoinLines\nimport GX.Singular.AdjoinSheets\nimport GX.BBS.SectorGluing\nimport GX.BBS.SectorWedges\n"
+   }
+  ],
+  "3_graduation": "Order: Singular/AdjoinSheets, BBS/SectorGluing, BBS/SectorWedges. AdjoinSheets is in Singular/ and imports two files of BBS/, where GX.Adjoin is; no cycle.",
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.Lorentz.LeafReduction`, `GX.BBS.LeafModel`, `GX.BBS.SheetType` |",
+    "new": "| `GX.Singular.AdjoinSheets` | none marked: Theorem « Adding sheets » of Chapter 5 of lectures/particles | any rigid (G, X): a manifold N and singular manifolds E_i glued along their regular parts have one and only one structure for which they are open parts; the singular set is the union of the Sing(E_i), and the regular part is N; Hausdorff is not needed (GX.Adjoin.t2Space_iff) |\n| `GX.BBS.SectorGluing`, `GX.BBS.SectorWedges` | none marked: Theorem « Sectors » of Chapter 5 of lectures/particles | a closed set F whose faces P_a, a locally finite family, are glued by elements of G which fix their ends: Hausdorff, locally compact, countable basis, for any group and space; in ℝ^{1,n}, n ≥ 2, if F is a sector of less than one turn of a link near each edge point: one and only one structure, singular exactly along the edges, each edge a sheet with this link; disjoint closed wedges of every type; one sector is the whole model; one wedge gives 𝔼_α × ℝ^{n−2}; two time-like subspaces of codimension 2 which do not meet, at any relative speed, angles in [π, 2π[ |"
+   }
+  ],
+  "4_strict_docstrings": "none",
+  "5_kb": {
+   "new": [
+    {
+     "title": "Gluing the faces of a closed set: GX.SectorData, and the image of a proper map (GX.secondCountableTopology_of_isProperMap)",
+     "kind": "pattern",
+     "body": "GX/BBS/SectorGluing.lean, for any group acting on any space. Hypotheses on the faces only; the class map is closed because the gluing map fixes the ends of each face, so the quotient is Hausdorff and locally compact, and it has a countable basis if X has one (a proper surjective map keeps the countable basis). The structure, for a rigid (G, X): existsUnique_str, if the edges are skeletal in the quotient. In ℝ^{1,n}: GX.Leaf.sector_gluing, with IsConeAt at each edge point. For one face and a homeomorphism: GX.AdSPhotonSpace.IsLeafGlue."
+    },
+    {
+     "title": "For a family of wedges prove the hypotheses once: GX.Leaf.sectorData_wedges; then each example is a proof that closed wedges are disjoint",
+     "kind": "pattern",
+     "body": "GX/BBS/SectorWedges.lean. SheetDev.sector, SheetDev.wedge (closed), page, turnAt, for a circle of less than one turn of any type. sectorData_wedges, isConeAlong_wedges: locally finite, two by two disjoint closed wedges. To show that wedges are disjoint use half-spaces: massDev_wedge_subset (angle at least π), and exists_slab: two disjoint affine subspaces, one of them time-like, are in two parallel hyperplanes (the component of x₂ − x₁ orthogonal to P₁ + P₂)."
+    },
+    {
+     "title": "An isomorphism given by composed homeomorphisms and one given by composed OpenPartialHomeomorphs are equal as functions, not by rfl: GX.Leaf.isIso_of_eq_homeo",
+     "kind": "trap",
+     "body": "The sources differ by intersections with univ. Do not convert the source: state the homeomorphism Ψ, and use isIso_of_eventually_eq with the explicit partial homeomorphism e, a proof that every point is in e.source and that Ψ = e at each point. GX/BBS/SectorWedges.lean, used in exists_model_homeo and exists_one_wedge."
+    }
+   ],
+   "other": "one more entry in T-gx-adjoin-sheets/AUDIT-1.json"
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Statements elaborated in lean-gx/campaign/T-gx-sector-gluing/statements.lean (GX.SectorData,",
+    "new": "RESULT (AUDIT-1, 2027-01-02): true as titled, GX/BBS/SectorGluing.lean and GX/BBS/SectorWedges.lean, 0 sorry, standard axioms, no label. GX.SectorData (a closed set with faces, any group and space; locally finite families in place of finitely many), SectorData.t2Space (Hausdorff, locally compact, countable basis), SectorData.existsUnique_str (the structure, any rigid (G, X), if the edges are skeletal); GX.Leaf.sector_gluing (ℝ^{1,n}, n ≥ 2: one structure, singular exactly along the edges, a neighbourhood of each edge point isomorphic to an open set of the model over the link, so the whole link is kept); sectorData_wedges (any locally finite family of disjoint closed wedges, every type); exists_one_sector (one sector of less than one turn is the whole model); exists_one_wedge (𝔼_α × ℝ^{n−2}); exists_slab, exists_two_particles (two disjoint time-like affine subspaces of codimension 2, every n, angles in [π, 2π[), exists_two_lines. Not proved: several sectors around one edge; angles less than π; that another choice of the wedges gives an isomorphic spacetime. Statements elaborated in lean-gx/campaign/T-gx-sector-gluing/statements.lean (GX.SectorData,"
+   }
+  ],
+  "6_note": "The two titles are right and can stay. The result of T-gx-adjoin-sheets is in its own audit.",
+  "7_plan": [
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "the gluing is general (`GX.Adjoin`); uniqueness of the structure and the sectors in flat space, every dimension: T-gx-sector-gluing, in progress |",
+    "new": "proved. Adjoining, any (G, X): `GX.Adjoin.t2Space_iff`, `GX.Adjoin.existsUnique_gx_of_regular` (T-gx-adjoin-sheets). Sectors, flat, every dimension: `GX.SectorData.t2Space`, `GX.Leaf.sector_gluing`, `GX.Leaf.exists_one_sector`, `GX.Leaf.exists_two_particles` (T-gx-sector-gluing). By hand: sectors of one turn or more; several sectors around one edge |"
+   }
+  ],
+  "8_chapter_05": {
+   "when": "when the three files are strict",
+   "pairs": [
+    {
+     "file": "lectures/particles/05-making.tex",
+     "old": "\\label{prop:one-sector}\\admitted{proved in the text only}",
+     "new": "\\label{prop:one-sector}\\lean{GX.Leaf.exists_one_sector}\\admitted{In Lean: if $f(t_0)<t_0+1$, when the sector is a part of $\\R^{1,n}$ which is glued to itself. The other sectors are treated in the text only}"
+    },
+    {
+     "file": "lectures/particles/05-making.tex",
+     "old": "\\lean{GX.SectorData.t2Space, GX.Leaf.sector_gluing}\\admitted{being proved in Lean}",
+     "new": "\\lean{GX.SectorData.t2Space, GX.Leaf.sector_gluing}"
+    },
+    {
+     "file": "lectures/particles/05-making.tex",
+     "old": "\\lean{GX.Leaf.sector_gluing}\\admitted{being proved in Lean; that the hypotheses are true here is in the text only}",
+     "new": "\\lean{GX.Leaf.exists_two_particles, GX.Leaf.exists_two_lines}\\admitted{The sentence on the two travellers is in the text only}"
+    },
+    {
+     "file": "lectures/particles/05-making.tex",
+     "old": "Let $\\alpha_1,\\alpha_2\\in{]\\pi,2\\pi[}$. The half-space $\\{y\\leq0\\}$ contains the wedge $W_1$ of angle $2\\pi-\\alpha_1<\\pi$",
+     "new": "This is the general case, for every $n$: two time-like affine subspaces of codimension two which do not meet are always in two parallel hyperplanes $\\{y=0\\}$ and $\\{y=\\ell\\}$, in good coordinates. Indeed, a vector which goes from the one to the other is not in the sum of their directions. This sum contains a time-like vector, so the component of the first vector orthogonal to it is space-like, and gives $\\partial_y$. Let $\\alpha_1,\\alpha_2\\in[\\pi,2\\pi[$. The half-space $\\{y\\leq0\\}$ contains the wedge $W_1$ of angle $2\\pi-\\alpha_1\\leq\\pi$"
+    },
+    {
+     "file": "lectures/particles/05-making.tex",
+     "old": " For $n=2$, this is the general case: two time-like lines which do not meet are always in two parallel planes $\\{y=0\\}$ and $\\{y=\\ell\\}$, in good coordinates.",
+     "new": ""
+    },
+    {
+     "file": "lectures/particles/05-making.tex",
+     "old": "In Theorem \\ref{thm:sector} each edge meets one face.",
+     "new": "Theorem \\ref{thm:sector} is also true for infinitely many faces, with the same proof, if the families of the $P_a$ and of the $\\sigma_aP_a$ are locally finite. In it, each edge meets one face and its image."
+    },
+    {
+     "file": "lectures/particles/05-making.tex",
+     "old": "\\lean{GX.Adjoin.t2Space_iff, GX.Adjoin.sing_eq, GX.Adjoin.exists_homeomorph, GX.Adjoin.existsUnique_gx}\\admitted{\\assertion{2} is being proved in Lean; what is proved is the same gluing when the singular set is part of the data}",
+     "new": "\\lean{GX.Adjoin.t2Space_iff, GX.Adjoin.existsUnique_gx_of_regular}"
+    },
+    {
+     "file": "lectures/particles/05-making.tex",
+     "old": "since $\\pi<\\beta_1+\\beta_2<2\\pi$.",
+     "new": "since $\\pi\\leq\\beta_1+\\beta_2<2\\pi$."
+    },
+    {
+     "file": "lectures/particles/05-making.tex",
+     "old": "\\item \\emph{What is by hand.} Proposition \\ref{prop:one-sector}, Example \\ref{ex:choose} and the horizon (Proposition \\ref{prop:horizon}). Theorem \\ref{thm:sector} and the structure in Theorem \\ref{thm:adjoin} are being proved in Lean.",
+     "new": "\\item \\emph{What is by hand.} Proposition \\ref{prop:one-sector} for a sector of one turn or more, Example \\ref{ex:choose} and the horizon (Proposition \\ref{prop:horizon}). Theorems \\ref{thm:sector} and \\ref{thm:adjoin} and the two particles of Example \\ref{ex:two} are proved in Lean, in every dimension."
+    }
+   ],
+   "why": {
+    "prop:one-sector": "GX.Leaf.exists_one_sector: the sector as a part of ℝ^{1,n}, one face, glued by A, is isomorphic to the whole model. Only for less than one turn: otherwise the sector is not a part of ℝ^{1,n}.",
+    "thm:sector": "No star left. (1) t2Space and sector_gluing: the two families of charts of the text are IsSectorStr. (2) singular exactly along the edges, and a neighbourhood isomorphic to an open set of the model over L, x going to the sheet: « on a sheet of link L ».",
+    "ex:two": "For every n. What was in the text only is proved: the two parallel hyperplanes, the disjoint wedges, the angles and the singular set. α_i = π is allowed; so the solution of Exercise ex:total says π ≤ β₁ + β₂ (pair 8), and nothing else changes there.",
+    "thm:adjoin": "No star left. « If M is Hausdorff » stays in the text: a singular manifold is Hausdorff by definition; Lean does not need it. « Countable » stays, for the countable basis.",
+    "locally_finite": "Keep « finitely many » in Definition def:faces: it is simpler for the reader, and every example of the chapter is finite. The general case is one sentence after the theorem (pair 6)."
+   }
+  }
+ }
+}

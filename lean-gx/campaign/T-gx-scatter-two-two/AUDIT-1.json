@@ -1,0 +1,261 @@
+{
+ "target": "T-gx-scatter-two-two",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The title is proved, with names, and the version without names is stated with its exact loss (2s = 2s'). incoming_not_enough is the sentence of the introduction, and a little more. SameMomenta is the right definition: it is the strongest reasonable one, it is not empty, and it separates: by hand, two collisions of the circle have the same momenta if and only if s' − s ∈ 2πℤ + Θℤ. One docstring gave a total angle which its statement does not contain. Only docstrings are changed.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true: exit 0, no message, 33 s. The edited file, renamed by the graduation rules, compiles on the strict library; a file which imports GX, ScatterTwistRigid and it compiles, so no name clashes. #print axioms on 12 declarations: propext, Classical.choice, Quot.sound. causal_import_gate: ok. Header ends at character 6052. No name starts with not_."
+ },
+ "checks": {
+  "circle_by_hand": "Gluing h_s: angle x ↦ x + s. An isometry of a disc acts on its circle by a rotation t. h_{s'} ∘ u₁ = u₂ ∘ h_s reads s' + t₁ = s + t₂. With names both discs are rigid, t₁ = t₂ = 0, s' = s. Without names the square of u_i fixes the two particles, 2t_i = 0, so 2s' = 2s, and s' = s or s + Θ/2. The bound is attained (by hand) if the two particles of one pair have the same angle: the half-turn of the disc is t = Θ/2. If not, every isometry respects the names and s' = s. named_iso_iff and two_eq_of_iso say this.",
+  "incoming_not_enough": "Two collisions (regular causal spheres, exactly four singular points, two massive particles of the given angles in the past disc, two in the future one), with an isomorphism of neighbourhoods of the incoming discs which keeps the names, one for the outgoing discs, and no isomorphism of the spheres at all. So: the incoming particles, their angles and their relative rapidity are the same; the angles of the outgoing ones and their relative rapidity too; and the collisions are different. It is the sentence « the incoming particles do not determine what comes out, even when the angles of the outgoing particles are given », and more. « The same relative rapidity » is not in the Lean in words: the relative rapidity is the distance of the two points in the disc, which an isomorphism keeps (it preserves the metric and carries the disc onto the disc). Its value is cosh η = (cos γ + cos β₁ cos β₂)/(sin β₁ sin β₂), by the triangle from which the disc is made. What differs is the direction of one pair with respect to the other.",
+  "same_momenta": {
+   "is_it_right": "The momenta of a collision are the holonomies of the loops around its particles, in one frame. To compare two collisions one needs to say which loop corresponds to which: Φ says it. Asking that Φ be the identity on the two discs keeps the names and the loops inside each disc, and leaves free only how one crosses the annulus. The frame is free once for all (one element of SO₀(1,2) for all the loops), as it must be. The statement is for every loop, so for every choice of generators.",
+   "not_empty": "For s' = s, Φ = id. For s' = s + 2πn, sameMomenta_turns.",
+   "not_too_easy": "It separates: see the converse below. For example, for Θ = 160° the collisions 0 and 10° do not have the same momenta. It is stronger than the two usual weaker notions: equality of the two lists of four momenta up to one conjugation, and equality up to a homeomorphism which only sends particles to particles.",
+   "not_in_Lean": "the converse. It needs the holonomies of the two particles of a disc as turns with different centres; the data TwoTwo do not contain them. It is not needed for the theorem, which says that momenta do not determine the collision."
+  },
+  "converse_by_hand": "Let Φ be the identity on the closed discs and keep all the holonomies. Write the collision s as D₋, the strip, D₊. Take a point x of D₋ which is not a particle, a frame ψ at x, and the frame ψ' at Φ x = x given by the definition. On D₋ both spheres have the same charts, so ψ is also a frame of the second sphere at x, and ψ' = gψ with g ∈ SO₀(1,2). A loop of D₋ is its own image; its holonomy is G in ψ, and it is G in ψ' and gGg⁻¹ in gψ. So g commutes with the turns around the two particles, whose centres are different; so g fixes both centres, and g = 1. Now go to a point y of D₊ by a path α. The frame ψ carried along α, and the same frame carried along Φα in the second sphere, give the same holonomies to all the loops of D₊ at y; by the same argument they are the same frame at y. Read the two transports in the strip. The path α goes from the label (a, a − 1) to (b, b), with P₂(2πb + s) the point of the future circle; Φα goes from (a, a − 1) to (b′, b′), with P₂(2πb′ + s′) the same point, so 2πb′ = 2πb + s − s′ + nΘ for one n ∈ ℤ. The labels at (b, b) and (b′, b′) differ by the turn of angle s − s′ + nΘ around the centre of the total momentum; as the two transports agree, this turn is 1 in SO₀(1,2): s − s′ + nΘ ∈ 2πℤ. Conversely sameMomenta_turns gives s′ = s + 2πn, n ≥ 1, and the order of the two collisions can be exchanged (Φ⁻¹).",
+  "number": "So the collisions of the circle with the momenta of s, with names, are as many as the order of 2π in ℝ/Θℤ: infinitely many if Θ/2π is irrational, one if 2π is a multiple of Θ.",
+  "full_twist": "(x, y) ↦ (x − t, y − t), t = y − x + 1 ∈ [0, 1]: (2x − y − 1, x − 1). It is the identity on y = x − 1, and the translation by −1 on y = x; it keeps the strip and commutes with the translation by Θ/2π. On y = x the labels x and x − 1 are equal: the turn of 2π. Right.",
+  "numbers": "270° + 270° and 252° + 288° make 540°; 540° > 360° + 160°, so the two discs exist for Θ = 160° : cosh η = 1.3473 (η = 0.811), cosh η' = 1.3652 (η' = 0.831). 360 is not a multiple of 160, nor 720 (4.5 times). 360n modulo 160: 40, 80, 120, 0: four collisions with the same momenta, with names; without names s and s + 80° are the same (the incoming angles are equal), so two. For Θ = 144°: 360 = 2·144 + 72, so s + 2π = s + Θ/2; 720 = 5·144, and turn_not_iso gives the version with names only. Right in the report.",
+  "reflection": "x ↦ −x exchanges the two families of rays. The second family of the collision s is x ↦ x + s − 2π; so the reflected collision has the gluing x ↦ x + 2π − s for the first family, if the angles are counted from a particle of each disc, whose axis is fixed by the reflection of the disc. Right as said.",
+  "duplicates": "GX.BTZ has IsHol for marked flat manifolds, another notion and another namespace. In GX/BBS the holonomy is stated for circles only (HasHolonomy, HasSideHolonomy). IsHol, for any loop of regular points, was not found before; it uses GX.DevSpace.isCoveringMap_pt.",
+  "scope": "The closer touched only the file and the campaign directory; sha256 as in the report."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ScatterTwoTwo.lean:1353 (incoming_not_enough) and header, line 20",
+   "what": "« with the total angle 2γ », « the same total angle »: the statement does not contain the angle. It is in TwoTwo.sphere.",
+   "fix": "lean_edits (docstrings)"
+  },
+  {
+   "severity": "minor",
+   "where": "header, line 20",
+   "what": "It does not say why the relative rapidity is the same, which the introduction uses.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SCOPE (d)",
+   "what": "It does not say what the condition « Φ is the identity on the discs » is for.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title",
+   "what": "« two by two not isomorphic » needs the names there also.",
+   "fix": "master_text.6_roadmap"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwoTwo.lean",
+   "old": "* `incoming_not_enough`, **the sentence of the introduction**: two collisions with isomorphic incoming discs, isomorphic outgoing discs, the same angles and the same total angle, and no\n  isomorphism between them, with names or without.\n",
+   "new": "* `incoming_not_enough`, **the sentence of the introduction**: two collisions with isomorphic incoming discs, isomorphic outgoing discs, and the same angles, and no isomorphism between\n  them, with names or without. The relative rapidity of a pair is the distance of its two points in the disc, so it is the same in the two collisions, for the pair which comes in and for\n  the pair which goes out; only the direction of the one with respect to the other is not. The total angle `2γ` is in `TwoTwo.sphere`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwoTwo.lean",
+   "old": "* **(d) One `Φ`.** The definition",
+   "new": "* **(d) One `Φ`.** `Φ` is the identity on the discs, so the names are kept, and so is the system of loops in each disc: with any homeomorphism which sends particles to particles there would be more\n  pairs of collisions « with the same momenta ». So the property proved here is the strongest one. The definition"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwoTwo.lean",
+   "old": "there are two collisions of two massive particles into two, with the total angle\n`2γ`, with the same angles of the particles,",
+   "new": "there are two collisions of two massive particles into two,\nwith the same angles of the particles (they are two collisions of `nonempty_twoTwo`, of total angle `2γ`),"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-two-two/REPORT.json",
+   "old": "e780b54a280a979518faf2f8eb7c52a20093dd7a1fdee94861291494d3e86155",
+   "new": "4a9c721e86d8ead9fa554e8417c3c049a25c44f9f0833eb9bc80af7572df46fc"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-two-two/REPORT.json",
+   "old": "Should the chapter say it with names, under « 2π is not a multiple of Θ »?",
+   "new": "Should the chapter say it with names, under « 2π is not a multiple of Θ »? (AUDIT-1: yes, with names, and the version without names as a remark.)"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-two-two/REPORT.json",
+   "old": "It contains the proposed one: take the loops of the past disc, and those of the future disc preceded by a path.",
+   "new": "It implies the proposed one: take the loops of the past disc, and those of the future disc preceded by a path."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterTwoTwo.lean": {
+   "before": "e780b54a280a979518faf2f8eb7c52a20093dd7a1fdee94861291494d3e86155",
+   "after": "4a9c721e86d8ead9fa554e8417c3c049a25c44f9f0833eb9bc80af7572df46fc"
+  },
+  "lean-gx/campaign/T-gx-scatter-two-two/REPORT.json": {
+   "before": "f15cd5a7fb2bd26cb3cee0a8b8f7567423e8944dd49afde02ba4b07f81b28eff",
+   "after": "3042cc441257dfd48e448c63359c120c3b71c7549bbdc48a96e84c79f1eeead1"
+  }
+ },
+ "edits_note": "Apply in order. Docstrings only: no statement and no proof is changed. Compiled.",
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean. The converse by hand (checks.converse_by_hand) should be read by the reader of Chapter 8.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ScatterTwistRigid\n",
+    "new": "import GX.BBS.ScatterTwistRigid\nimport GX.BBS.ScatterTwoTwo\n"
+   }
+  ],
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.ScatterGlueDisc`, `GX.BBS.ScatterGlue`, `GX.BBS.ScatterTwist`, `GX.BBS.ScatterTwistRigid` |",
+    "new": "| `GX.BBS.ScatterTwoTwo` | none marked: two particles into two, for the introduction and Chapter 8 of lectures/particles | for two incoming and two outgoing massive particles and a total angle Θ: one collision for each s in ℝ/Θℤ, all made of the same two discs; with named particles they are two by two not isomorphic, without names only if 2s ≠ 2s′; so the incoming particles do not determine what comes out; the holonomy of any loop of regular points of an HS-surface; the collisions s and s + 2π have the same momenta (a homeomorphism which is the identity on the two discs keeps all the holonomies), and with names they are different if 2π is not a multiple of Θ; 270°, 270° into 252°, 288° with Θ = 160° |"
+   }
+  ],
+  "4_strict_docstrings": "none",
+  "5_kb": {
+   "new": [
+    {
+     "title": "The holonomy of a loop in a singular HS-surface, without developing map: GX.ScatterGlue.IsFrame, IsCarried, IsHol",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterTwoTwo.lean, for any SingularHSStructure. A frame at a regular point is the germ of a chart followed by an element of SO₀(1,2). It is carried along each path of regular points in one way (exists_isCarried, IsCarried.unique: the space of the germs is a covering, GX.DevSpace.isCoveringMap_pt). IsHol B γ ψ G: ψ carried along the loop γ comes back as Gψ; existsUnique_isHol; IsHol.smul: another frame conjugates all the holonomies by one element. No universal cover and no base point are needed."
+    },
+    {
+     "title": "To compare the holonomies of two surfaces made of the same pieces: a correspondence of frames, piece by piece, which agrees on the seams (GX.ScatterGlue.IsPair.exists_frame_isHol)",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterTwoTwo.lean. The pieces are closed sets whose sum maps onto each surface by a quotient map. On each piece say when a frame of one surface corresponds to a frame of the other (the same function on a disc; the same element in front of the labels on the strip). Show that it agrees at a point of two pieces (seam), and is locally constant. Then it commutes with the transport along every path, so all the loops have the same holonomy. No generators of the fundamental group, no van Kampen."
+    },
+    {
+     "title": "`open unitInterval` makes σ a token",
+     "kind": "trap",
+     "body": "After `open unitInterval`, σ is the notation for the reversal of [0,1]: it cannot be the name of a variable in that scope. Rename the variable, or open unitInterval only in the section which needs I."
+    }
+   ]
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Two into two: for given massive particles coming in and going out, a circle of collisions of length Θ, with the same incoming disc and the same outgoing disc, two by two not isomorphic: the incoming particles do not determine what comes out; and if 2π is not a multiple of Θ two of them have the same momenta (the particles are named)",
+    "new": "Two into two: for given massive particles coming in and going out, one collision for each s in ℝ/Θℤ, Θ the total angle, with the same incoming disc and the same outgoing disc; with named particles they are two by two not isomorphic, and without names s and s′ can be isomorphic only if 2s = 2s′: the incoming particles do not determine what comes out; the collisions s and s + 2π have the same momenta, and with named particles they are different if 2π is not a multiple of Θ"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "§ 4.3, S6 and § 10, F6.",
+    "new": "§ 4.3, S6 and § 10, F6. RESULT (AUDIT-1, 2027-01-02): true as titled, GX/BBS/ScatterTwoTwo.lean, 0 sorry, standard axioms, no label. GX.ScatterGlue.TwoTwo (the data), nonempty_twoTwo (they exist for Θ = 2γ, γ > 0, β_i, β′_i < π, β₁ + β₂ > π + γ, β′₁ + β′₂ > π + γ), TwoTwo.sphere, named_iso_iff, two_eq_of_iso; incoming_not_enough, the sentence of the introduction; IsHol, existsUnique_isHol (the holonomy of a loop of regular points); SameMomenta (one homeomorphism, the identity on the two closed discs, which keeps the holonomy of every loop, up to one element), sameMomenta, sameMomenta_turns, turn_not_iso; example_same_momenta (270°, 270° into 252°, 288°, Θ = 160°). By hand only: the same momenta imply s′ − s ∈ 2πℤ + Θℤ (proof in AUDIT-1); s and s + Θ/2 are isomorphic if two particles of one pair have the same angle; the reflection. Not proved: that another pair of discs with the same angles and the same Θ does not exist (F7, T-gx-scatter-pair-double)."
+   }
+  ],
+  "7_introduction": [
+   {
+    "file": "lectures/particles/00-introduction.tex",
+    "old": "one finds a whole circle of different collisions, whose length is the total angle.",
+    "new": "one finds a whole circle of different collisions, whose length is the total angle. Even the momenta do not determine the collision: if $2\\pi$ is not a multiple of the total angle, some of these different collisions have the same momenta. Here the particles have names."
+   }
+  ],
+  "7_introduction_note": "The sentence before it, « This last fact is proved in Lean […] the same two incoming particles and the same two outgoing ones, each pair with its relative rapidity », is right, and incoming_not_enough is now its Lean name. « Different »: for named particles; without names also, but the circle can be half as long.",
+  "8_plan": [
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "To write: two into two in one statement, and the momenta of s and s + 2π (T-gx-scatter-two-two).",
+    "new": "Two into two, and the collisions s and s + 2π with the same momenta (T-gx-scatter-two-two: `GX.ScatterGlue.incoming_not_enough`, `GX.ScatterGlue.TwoTwo.named_iso_iff`, `GX.ScatterGlue.TwoTwo.sameMomenta`, `GX.ScatterGlue.TwoTwo.turn_not_iso`). By hand: the same momenta only if s′ − s ∈ 2πℤ + Θℤ."
+   }
+  ],
+  "9_dossier_edits": [
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "*Status:* [H], complete given S5 and 4.1. That each `Θ`",
+    "new": "*Status:* the circle of collisions of two given discs: [L] `GX.ScatterGlue.nonempty_twoTwo`, `TwoTwo.named_iso_iff`, with named particles; `incoming_not_enough`. That these are all the collisions with the four angles and this `Θ`: [H], by F7. That each `Θ`"
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "For equal masses the second one is the first with the two outgoing names exchanged.",
+    "new": "For equal masses the second one is the first with the two outgoing names exchanged; also, for the incoming pair 270°, 270°, with the two incoming names exchanged. This is because `360° = 2Θ + Θ/2`; it is not so for every `Θ`. With `Θ = 160°` (`cosh η = 1.3473`; outgoing 252° and 288°, `cosh η′ = 1.3652`), the four collisions `s`, `s + 40°`, `s + 80°`, `s + 120°` have the same momenta; without names there are two of them. *Status:* [L] `GX.ScatterGlue.TwoTwo.sameMomenta`, `turn_not_iso`, `example_same_momenta`."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "   *By hand in the notes N4; S5 makes it a proof.*",
+    "new": "   [L] for two into two: `GX.ScatterGlue.TwoTwo.sameMomenta`, `turn_not_iso`. Conversely [H], two collisions made of the same two discs have the same momenta, by a homeomorphism which is the identity on the discs, only if `s′ − s ∈ 2πℤ + Θℤ`: the proof is in lean-gx/campaign/T-gx-scatter-two-two/AUDIT-1.json."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "The gluing of two discs, the twist, and a circle of collisions of two into two: `ScatterGlueDisc`, `ScatterGlue`, `ScatterTwist`, `ScatterTwistRigid`.",
+    "new": "The gluing of two discs, the twist, and a circle of collisions of two into two: `ScatterGlueDisc`, `ScatterGlue`, `ScatterTwist`, `ScatterTwistRigid`; collisions with the same momenta: `ScatterTwoTwo`."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "that every disc with two particles is a double (F7), that two collisions have the same momenta (S6), any form or measure.",
+    "new": "that every disc with two particles is a double (F7), any form or measure."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "two by two not isomorphic. **It is the theorem",
+    "new": "two by two not isomorphic (with named particles). **It is the theorem"
+   }
+  ],
+  "lecture": {
+   "order": "after the theorem on the circle (GX.ScatterGlue.exists_circle): theorem, corollary, definition, corollary on the momenta, two remarks, example",
+   "theorem_two_into_two": {
+    "tex": "Let $\\beta_1,\\beta_2,\\beta'_1,\\beta'_2<\\pi$, and $0<\\Theta<2\\min(\\beta_1+\\beta_2,\\beta'_1+\\beta'_2)-2\\pi$. There are a past disc with two particles of angles $2\\beta_1$, $2\\beta_2$ and a future disc with two particles of angles $2\\beta'_1$, $2\\beta'_2$, of total angle $\\Theta$, and for each $s\\in\\R/\\Theta\\Z$ a collision $\\Sigma_s$ made of them, in which the light ray of the chosen family which leaves the past circle at the angle $x$ arrives on the future circle at the angle $x+s$. An isomorphism from $\\Sigma_s$ to $\\Sigma_{s'}$ which respects the names of the four particles exists if and only if $s=s'$.",
+    "lean": [
+     "GX.ScatterGlue.nonempty_twoTwo",
+     "GX.ScatterGlue.TwoTwo.sphere",
+     "GX.ScatterGlue.TwoTwo.named_iso_iff"
+    ]
+   },
+   "corollary_incoming": {
+    "tex": "The incoming particles do not determine what comes out: there are two collisions of two massive particles into two, whose incoming discs are isomorphic, whose outgoing discs are isomorphic, by isomorphisms which respect the names, and which are not isomorphic, even if the names are forgotten.",
+    "lean": [
+     "GX.ScatterGlue.incoming_not_enough"
+    ],
+    "text_after": "So the angles are the same, and the relative rapidity of each pair, which is the distance of its two points in the disc. What is not given is the direction of one pair with respect to the other."
+   },
+   "definition_same_momenta": {
+    "tex": "Let $x$ be a point of a collision $\\Sigma$ which is not a particle. A \\emph{frame} at $x$ is the germ at $x$ of a chart followed by an element of $\\mathrm{SO}_0(1,2)$. Carried along a loop $c$ at $x$ which avoids the particles, a frame $\\psi$ comes back as $G\\psi$; the element $G\\in\\mathrm{SO}_0(1,2)$ is the \\defn{momentum} of $c$ in the frame $\\psi$. Two collisions $\\Sigma$ and $\\Sigma'$ made of the same two discs have the \\emph{same momenta} if there is a homeomorphism $\\Phi:\\Sigma\\to\\Sigma'$, equal to the identity on the two closed discs, such that for each $x$ and each frame $\\psi$ at $x$ there is a frame $\\psi'$ at $\\Phi(x)$ in which $\\Phi(c)$ has the same momentum as $c$ in $\\psi$, for every loop $c$ at $x$.",
+    "lean": [
+     "GX.ScatterGlue.IsFrame",
+     "GX.ScatterGlue.IsCarried",
+     "GX.ScatterGlue.IsHol",
+     "GX.ScatterGlue.existsUnique_isHol",
+     "GX.ScatterGlue.IsHol.smul",
+     "GX.ScatterGlue.SameMomenta"
+    ]
+   },
+   "corollary_momenta": {
+    "tex": "For every $s$, the collisions $\\Sigma_s$ and $\\Sigma_{s+2\\pi}$ have the same momenta. If $2\\pi$ is not a multiple of $\\Theta$, they are different collisions: no isomorphism respects the names of the particles. So the momenta do not determine the collision.",
+    "lean": [
+     "GX.ScatterGlue.TwoTwo.sameMomenta",
+     "GX.ScatterGlue.TwoTwo.turn_not_iso",
+     "GX.ScatterGlue.TwoTwo.sameMomenta_turns"
+    ],
+    "proof": "Φ is the identity on the two discs, and a full turn of the annulus between them: on the strip, (x, y) ↦ (x − t, y − t), t = y − x + 1. A frame which crosses the annulus arrives in the two collisions with a difference of one turn of 2π, which is 1 in SO₀(1,2). If 2π is not a multiple of Θ, then s + 2π ≠ s in ℝ/Θℤ, and the theorem applies."
+   },
+   "remark_without_names": {
+    "tex": "Without the names, $\\Sigma_s$ and $\\Sigma_{s'}$ can be isomorphic only if $s'=s$ or $s'=s+\\Theta/2$. So the collisions $\\Sigma_s$ and $\\Sigma_{s+2\\pi}$ are different, even without names, if $4\\pi$ is not a multiple of $\\Theta$. If the two particles of one pair have the same angle, the half-turn of their disc exchanges them, and $\\Sigma_s$ and $\\Sigma_{s+\\Theta/2}$ are the same collision with other names: the circle has the length $\\Theta/2$. In the other case its length is $\\Theta$.",
+    "lean": [
+     "GX.ScatterGlue.TwoTwo.two_eq_of_iso",
+     "GX.ScatterGlue.TwoTwo.turn_not_iso"
+    ],
+    "by_hand": "the last two sentences"
+   },
+   "remark_exactly": {
+    "tex": "These are the only ones: if $\\Sigma_s$ and $\\Sigma_{s'}$ have the same momenta, then $s'-s\\in2\\pi\\Z+\\Theta\\Z$. So the number of the collisions of the circle which have given momenta is the order of $2\\pi$ in $\\R/\\Theta\\Z$.",
+    "lean": [],
+    "star": "by hand; the proof is checks.converse_by_hand",
+    "proof_short": "In the past disc the frames ψ and ψ′ differ by an element which commutes with two turns of different centres, so by 1. The same in the future disc. So the frame which crosses the annulus arrives in the same way in both, and the turn of angle s − s′ + nΘ which separates them is 1."
+   },
+   "example": {
+    "tex": "Two particles of $270^\\circ$ come in, two particles of $252^\\circ$ and $288^\\circ$ go out. For $\\Theta=160^\\circ$ one has $\\cosh\\eta=1.347\\ldots$ and $\\cosh\\eta'=1.365\\ldots$; the collisions $s$, $s+40^\\circ$, $s+80^\\circ$, $s+120^\\circ$ have the same momenta. With names they are four; without names, two. For $\\Theta=144^\\circ$, the example with the golden ratio, $s+360^\\circ=s+72^\\circ=s+\\Theta/2$: the two collisions with the same momenta are one collision, with the two incoming names exchanged.",
+    "lean": [
+     "GX.ScatterGlue.example_same_momenta"
+    ],
+    "by_hand": "the numbers of collisions, and Θ = 144°"
+   },
+   "orientation": "One sentence: an isomorphism keeps the orientation; the reflection of Σ_s is Σ_{2π−s}, the angles being counted from a particle of each disc (by hand)."
+  }
+ }
+}

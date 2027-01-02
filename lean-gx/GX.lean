@@ -209,6 +209,7 @@ import GX.BBS.FlatCones
 import GX.Lorentz.LeafReduction
 import GX.BBS.LeafModel
 import GX.BBS.SheetType
+import GX.BBS.SheetPoint
 import GX.BBS.FutPastConverseAll
 import GX.BBS.StableCausality
 import GX.BBS.CauchySurface
@@ -263,6 +264,9 @@ import GX.BBS.AdSBTZSpace
 import GX.BBS.AdSBTZLineChart
 import GX.BBS.AdSBTZSingular
 import GX.BBS.AdjoinLines
+import GX.Singular.AdjoinSheets
+import GX.BBS.SectorGluing
+import GX.BBS.SectorWedges
 import GX.BBS.AdSBTZRay
 import GX.BBS.DualDomain
 import GX.BBS.HolonomyPairMatrix
@@ -570,12 +574,14 @@ import GX.BBS.ThreeLinesCCC
 import GX.BBS.BTZLikeNoCylinder
 import GX.BBS.ScatterSubsystem
 import GX.BBS.ScatterPairAngle
+import GX.BBS.PairTable
 import GX.BBS.ScatterSubmersion
 import GX.BBS.ScatterQuotient
 import GX.BBS.ScatterGlueDisc
 import GX.BBS.ScatterGlue
 import GX.BBS.ScatterTwist
 import GX.BBS.ScatterTwistRigid
+import GX.BBS.ScatterTwoTwo
 import GX.Topology.ThreeArcs
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

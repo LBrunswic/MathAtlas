@@ -1,0 +1,89 @@
+{
+ "package": "T-gx-two-particle-table",
+ "target": "T-gx-two-particle-table",
+ "files": [
+  "scaffold/GXScaffold/BBS/PairTable.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/PairTable.lean": "d3d63264068ba05095bf3741b64bceb428a78af5ff4966483273dcb221e168ff"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound on every declaration (axioms.out). Clean under -DwarningAsError=true; a copy renamed by the graduation rules compiles, with GX.BBS.ScatterQuotient and GX.BBS.HSThierry imported. causal_import_gate: ok; no Causal import.",
+ "labels": [],
+ "labels_note": "No ledger row is claimed.",
+ "verdict": "The table is complete. The four statements of statements.lean are proved verbatim (checked by elaborating them against the file), the case Δ = 1 is added, and the table is one theorem in two forms: on any triangle of the two particles (IsPairTriangle.table), and for given particles, which of the kinds exists (pair_table). Existence and uniqueness up to isometry of the triangle are proved too. thm:pair-table is right as printed.",
+ "declarations": {
+  "requested": [
+   "GX.HSTri.HSTriangle.cos_angle_zero",
+   "GX.HSTri.HSTriangle.exists_iff",
+   "GX.HypTriangle.cos_angle_zero",
+   "GX.HypTriangle.exists_iff"
+  ],
+  "the_table": [
+   "GX.PairTable.pair_table",
+   "GX.PairTable.IsPairTriangle.table",
+   "GX.PairTable.exists_lightlike_iff",
+   "GX.PairTable.one_lt_of_sum_eq_pi"
+  ],
+  "one_triangle": [
+   "GX.PairTable.IsPairTriangle",
+   "GX.PairTable.isPairTriangle",
+   "GX.PairTable.pairTriangle",
+   "GX.PairTable.IsPairTriangle.unique"
+  ],
+  "the_formula": [
+   "GX.PairTable.IsPairTriangle.gram",
+   "GX.PairTable.IsPairTriangle.vertex",
+   "GX.PairTable.IsPairTriangle.coordinates",
+   "GX.PairTable.exists_rapidity"
+  ],
+  "added": [
+   "GX.PairTable.existsUnique_threshold",
+   "GX.PairTable.IsPairTriangle.angle_total",
+   "GX.PairTable.example_lightlike"
+  ]
+ },
+ "by_hand": "v₀ is orthogonal to the normals n₁, n₂, so it is known up to a factor: ⟨v₀|v₀⟩ = k(Δ² − 1) and ⟨v₀|v₂⟩ = −k'(cosh η sin β₁ cos β₂ + cos β₁ sin β₂), k, k' > 0, and Δ > −1. For Δ ≤ 1 the last bracket has the sign of π − β₁ − β₂. For β₁ + β₂ = π, Δ = 1 + (cosh η − 1) sin²β₁ > 1: only the black hole. Δ = 1: cosh η₀ = (1 + cos β₁ cos β₂)/(sin β₁ sin β₂), one η₀ > 0 iff β₁ + β₂ ≠ π.",
+ "hypothesis_checklist": [
+  {
+   "text": "β₁, β₂ ∈ ]0, π[, η > 0",
+   "here": "carried in the existence theorems; for a given triangle β_i ∈ ]0, π[ and η > 0 are proved"
+  },
+  {
+   "text": "one triangle up to isometry",
+   "here": "carried: an isometry of ℝ^{1,2}, which may reverse the orientation; v₀ is a half-line (a factor c > 0); it keeps the future, since A v₂ = v₂′"
+  },
+  {
+   "text": "v₀ time-like, light-like, space-like, future, past",
+   "here": "carried"
+  },
+  {
+   "text": "Δ = cosh η sin β₁ sin β₂ − cos β₁ cos β₂",
+   "here": "GX.Scatter.Dl η β₁ β₂, or written out in pair_table and in the requested statements"
+  }
+ ],
+ "instances": [
+  "GX.PairTable.example_lightlike: 270°, 270° and 90°, 90° with cosh η = 3, all the hypotheses, the two kinds of Δ = 1",
+  "the other cases: isPairTriangle gives a triangle for all β₁, β₂, η; GX.Scatter.example_golden and example_thresholds give numbers for Δ < 1 and Δ > 1"
+ ],
+ "not_proved": [
+  "Case Δ = 1, on the sphere: T.double is a singular HS²-structure on 𝕊² with three singular points (library); that the link of the light-like vertex is an end (an extreme hole if it is future, a cusp if it is past) is not proved.",
+  "That, in case Δ = 1, the product of the two symmetries is a P_φ: by hand. The total momentum is parabolic, GX.Scatter.pair_parabolic.",
+  "That every sphere with these two incoming particles and one other singular point is the double of a triangle (F7 of dossier 5)."
+ ],
+ "consumers": {
+  "chapter_6": "thm:pair-table: the Lean names GX.PairTable.IsPairTriangle.table, GX.PairTable.pair_table, GX.PairTable.isPairTriangle, GX.PairTable.IsPairTriangle.unique can be added. The note \\admitted can become: « In (4), Lean gives the third vertex. That it is an end, and that (2τ)_+ is empty, are proved in the text only. »",
+  "exercise_adds_mass": "GX.Scatter.pair_angle_lt with IsPairTriangle.angle_total, or GX.HSTri.HSTriangle.angle_add_pi_lt."
+ },
+ "findings": [
+  "thm:pair-table, last line, « If β₁ + β₂ = π then Δ > 1 »: right; so at β₁ + β₂ = π two particles make a black hole at every relative rapidity, and there is no light-like case."
+ ],
+ "questions": [
+  "« Case (4) is an extreme hole if v₀ is future, a cusp if it is past » is the reading of the dispatch; the chapter says « a light-like end ». The Lean says light-like, future or past, and nothing on the link."
+ ],
+ "kb_proposals": [
+  "A SideTriangle with two past vertices: everything on the third one is read in the frame (v₂, e, n₀), v₁ = cosh η v₂ + sinh η e: GX.PairTable.IsPairTriangle.coordinates. ⟨v₀|v₀⟩ has the sign of Δ² − 1, and no normalisation of v₀ is needed."
+ ],
+ "notes": "Imports GX.BBS.ScatterPairAngle (strict) and GX.BBS.GottBlackHole. Graduation: GX/BBS/PairTable.lean, after both."
+}

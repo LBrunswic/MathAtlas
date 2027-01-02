@@ -1,0 +1,151 @@
+{
+ "target": "T-gx-sheet-point",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The file written by the auditor of T-gx-sheet-type is right: the three facts are stated as the chapter needs them, for every n ≥ 2 and every kind of P, and the proofs are those I found by hand. No statement is changed. Missing: the hypothesis checklist and the SCOPE of the docstring contract, and that « singular » is needed in (2). The pairs for Chapter 4 are right once the file is strict: thm:type loses its star.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Text taken from T-gx-sheet-type/AUDIT-1.json (its sha256 checked), import changed to GX.BBS.SheetType, which is strict since 11:21 UTC. lean -o in a directory of my own, LEAN_PATH of the package, -DwarningAsError=true, cores 8,9: exit 0, no message, before and after the edits. Before, also on copies of the three files under it. #print axioms on 7 declarations: propext, Classical.choice, Quot.sound. A file which imports GX and this module compiles: no name clash. Header ends before character 8000; no public name starts with not_; no Causal import but through GX."
+ },
+ "checks": {
+  "by_hand_1": "Let D(r,θ,v) = v + r u(θ) and p the projection of the cylinder. If (0,v₀) is regular there is a chart ψ with ψ∘p = D near it (GX.cylinder_regular_iff). Then D(r,θ+1,v) = D(r,θ,v), so A = 1. If d(s) = d(t), take b, c > 0 with c u(s) − b u(t) ∈ P; the points (c/j, s, v₀) and (b/j, t, v₀ + (c u(s) − b u(t))/j) have the same image by D, so by p, and t − s is an integer. So d gives a map L → S(P), injective, continuous, open, from a compact space to a connected one: an isomorphism. Conversely for L = S(P) take u = k(e^{2πiθ}), k : ℂ → V linear, a section of V → V/P: then D = Λ∘p with Λ(z,v) = v + k(z) linear and bijective, a chart. Another Δ on a circle isomorphic to S(P) has an isomorphic model. Same as in the file. « A = 1 » cannot be left out of regular_iff_injective: for a beginning d is injective on ℝ and A ≠ 1.",
+  "by_hand_2": "The germ φ′∘φ⁻¹ sends sheet to sheet and is an isomorphism at a singular point: SheetDev.nonempty_iso_of_germ gives G ∈ SO₀(1,n). « Singular » is needed: a regular point is on the sheet of the model over S(P) for every P.",
+  "by_hand_3": "Let T be connected, all its points singular and on sheets. Near z ∈ T, with model Δ′, every w ∈ T goes to the sheet, because singular points of a model are on its sheet; so w has the model Δ′. If z or w has Δ, then by (2) the circles of Δ and Δ′ are isomorphic, the models too (exists_model_iso), and the other has Δ. So « has the model Δ » is locally constant on T. The same model, with the same P: P is carried by the isomorphism.",
+  "hypotheses": "finrank P = m + 1 (codimension 2 of ℝ^{1,2+m}), IsCircle L, one SheetDev: a circle always has one (nonempty_sheetDev). No sign, no kind of P, no orientation. In (3), HasSheetType carries « singular ».",
+  "non_vacuity": "Two instances compiled, in master_text.instances. exists_double: for every P of codimension 2, a circle which covers twice that of the directions has a model with A = 1, all the points of the sheet of which are singular; the other side of (1) is exists_sheetDev_regular. string_one_model: the string of angle α ≠ 2π in dimension n + 1, its singular set is connected and not empty, and all its points have one model.",
+  "duplicates": "None. GX.IsSingularKSpacetime.mem_sing_iff_link is (1) for n = 2 on the suspensions; GX.cylinder_regular_iff is the tool. isSheetIso_of_isIso repeats the first lines of the proof of HasSheetType.unique, and is more general (any universe, no groupoid).",
+  "pairs_for_the_chapter": "Chapter unchanged since 10:57; each old string is there once. thm:type: (1) « regular link » is defined there as « isomorphic to S(P) », as in regular_iff. (2) isSheetIso_of_isIso; the name, with the same α, m and sign, is read on the class {t, t⁻}, which keeps the angle, the degree, the sign, and beginning or end (GX.LinkType.antipode): sheetClass_eq, HasSheetType.unique. (3) a particle is a component of the set of the points on sheets, so it is connected and all its points are singular: onSheet_of_isPreconnected, then (2). So no star. prop:invariants: exists_isIso_iff is the sentence of its star. The note for the author: « for n ≥ 3, that a link with A = 1 which is not regular gives singular points » is now false, to be taken out. The sentence under the theorem, « a time-like sheet of angle 4π, and a light-like one with f = T², have a trivial holonomy, and they are singular », is exists_double in substance."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SheetPoint.lean, header",
+   "what": "No hypothesis checklist and no SCOPE (docstring contract).",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SheetPoint.lean:13-15",
+   "what": "« a time-like circle of angle 4π, or a circle of degree 4 with holonomy 1 »: two consequences given as if they were in the file; « degree 4 » is the count of half-turns of Collisions, not explained.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SheetPoint.lean, isSheetIso_of_isIso, OnSheet",
+   "what": "Not said: (2) is false at a regular point; OnSheet does not ask that the point is singular.",
+   "fix": "lean_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SheetPoint.lean",
+   "old": "isomorphic to the circle of all the directions at `P`. So a time-like circle of angle `4π`, or a circle of degree `4` with holonomy\n  `1`, gives a singular sheet, although its holonomy is `1`.",
+   "new": "isomorphic to the circle of all the directions at `P`. So a circle which covers that of the directions `k ≥ 2` times (by hand: for a\n  time-like `P`, the angle `2πk`) gives a singular sheet, although its holonomy is `1`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SheetPoint.lean",
+   "old": "  circle too, up to an isometry. `HasSheetType.of_isPreconnected`: the type is the same.\n",
+   "new": "  circle too, up to an isometry. `HasSheetType.of_isPreconnected`: the type is the same.\n\n## Hypothesis checklist\n\n| `thm:type` of the chapter | here |\n|---|---|\n| (1) « the points of the sheet are regular if `L` is regular, and singular if it is not » | ✓ `SheetDev.regular_iff`, for each point; « regular » is « isomorphic to `S(P)` », `S(P) = Dir P` |\n| (2) « `x` a singular point » | ✓ carried, and needed: a regular point is on the sheets of the regular models along every `P`, time-like or not |\n| (2) « `B(P) = P'`, and `L'` is isomorphic to `L` carried by `B` » | ✓ `IsSheetIso` |\n| (3) « two points of one particle » | ✓ two points of a preconnected set of points which are on sheets; a particle is a component of the set of all of them |\n\n## SCOPE (disclosed)\n\n* **(a)** Flat only, `n ≥ 2`, `P` of any kind, every developing datum `Δ` of the circle.\n* **(b)** The names of the chapter (angle, number of turns, sign, beginning or end) are read on the class `{t, t⁻}` of `HasSheetType`, with\n  `HasSheetType.unique`. The rapidity of a tachyon is not in the type; by (2) and (3) it is constant too, by hand.\n* **(c)** That the component of a point is a sub-manifold is not stated.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SheetPoint.lean",
+   "old": "and, followed by a homeomorphism `L → L'`, the structure of `L` to that of `L'`. -/",
+   "new": "and, followed by a homeomorphism `L → L'`, the structure of `L` to that of `L'`. It is enough that `x` is singular in `M`; for a regular `x` it is\nfalse, `P` and `P'` may be of different kinds. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SheetPoint.lean",
+   "old": "and `x` goes to the\nsheet. -/",
+   "new": "and `x` goes to the\nsheet. It is not asked that `x` is singular. -/"
+  }
+ ],
+ "report_edits": [],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/SheetPoint.lean": {
+   "before": "628da42f7d1f356867a46a183fde28df8b919fa1b4c9a0d48be14e70ba9942ec",
+   "after": "7b28e2d3dcb12904ef68eec84bbcad3c3401d0f907cb28b8eca7da3fa425b2dc"
+  }
+ },
+ "edits_note": "Docstrings only. There is no REPORT.json for this target.",
+ "further_round_needed": false,
+ "further_round_reason": "The author of the file and its reader are two; only docstrings change. The two instances in master_text are mine and are not needed.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "install": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.SheetType\n",
+    "new": "import GX.BBS.SheetType\nimport GX.BBS.SheetPoint\n"
+   },
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.Lorentz.LeafReduction`, `GX.BBS.LeafModel`, `GX.BBS.SheetType` |",
+    "new": "| `GX.Lorentz.LeafReduction`, `GX.BBS.LeafModel`, `GX.BBS.SheetType`, `GX.BBS.SheetPoint` |"
+   },
+   {
+    "file": "lean-gx/README.md",
+    "old": "the type at a singular point is unique, and locally constant;",
+    "new": "the points of the sheet are regular iff the circle is that of all the directions; the circle at a singular point is unique up to SO₀(1,n), and the same along a connected set of points on sheets, and so is the type;"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Left to T-gx-sheet-point: when a sheet whose circle has the holonomy 1 is regular; one type along a whole particle.",
+    "new": "In T-gx-sheet-point, GX/BBS/SheetPoint.lean: when a sheet whose circle has the holonomy 1 is regular; one circle and one type along a whole particle."
+   },
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "When the sheet is regular, and one circle along a whole particle: T-gx-sheet-point |",
+    "new": "When the sheet is regular, `GX.Leaf.SheetDev.regular_iff`; one circle and one type along a whole particle, `GX.Leaf.onSheet_of_isPreconnected`, `GX.Leaf.HasSheetType.of_isPreconnected` (T-gx-sheet-point) |"
+   },
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "(`GX.Leaf.SheetDev.nonempty_iso_of_germ`, `GX.Leaf.exists_isIso_of_isSheetIso`). By hand: which numbers decide it |",
+    "new": "(`GX.Leaf.exists_isIso_iff`). By hand: which numbers decide it |"
+   }
+  ],
+  "install_note": "Each old string occurs once in the files as they are now. GX.BBS.SheetPoint imports GX.BBS.SheetType already: git mv is enough.",
+  "roadmap_block": "[[target]]\nid = \"T-gx-sheet-point\"\ntitle = \"In the model along a subspace P of codimension 2 of ℝ^{1,n} over a circle L, the points of the sheet are regular if and only if L is isomorphic to the circle of all the directions at P; at a singular point the circle is determined up to an element of SO₀(1,n); along a connected set of points on sheets the circle is the same, and the type\"\nstream = \"gx\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"ready\"\nowner = \"closer\"\npriority = 2\nevidence = \"RESULT (AUDIT-1, 2027-01-02): true as titled, GX/BBS/SheetPoint.lean, 0 sorry, standard axioms, no label. Written by the auditor of T-gx-sheet-type, read by another one. GX.Leaf.SheetDev.regular_iff, regular_iff_injective (holonomy 1 and a developing map injective on one turn), exists_sheetDev_regular; isSheetIso_of_isIso, exists_isIso_iff; onSheet_of_isPreconnected, HasSheetType.of_isPreconnected. It gives Theorem thm:type of Chapter 4 of lectures/particles without star. Not here: which numbers decide that two circles are isomorphic (by hand, prop:invariants).\"\nadded = \"2027-01-02\"\nproposed_by = \"auditor\"\n",
+  "roadmap_note": "The target is not in the roadmap yet. Add the block; it can be set done when the file is strict.",
+  "4_strict_docstrings": "none needed",
+  "5_kb": {
+   "new": [
+    {
+     "title": "When is the sheet of a model regular? GX.Leaf.SheetDev.regular_iff: iff the circle is that of all the directions; iff A = 1 and the developing map is injective on one turn",
+     "kind": "pattern",
+     "body": "GX/BBS/SheetPoint.lean, every n ≥ 2, P of any kind. Holonomy 1 is not enough (a circle which covers the directions twice), injective is not enough (a BTZ line). To get a contradiction from a chart at a point of the sheet: two sequences of the cylinder which tend to the point, with the same image by D (SheetDev.injective_of_regular)."
+    },
+    {
+     "title": "One property along a whole particle: write « has the model Δ » as a Prop-valued function and use GX.Leaf.eq_of_locally_const on a preconnected set",
+     "kind": "pattern",
+     "body": "GX.Leaf.onSheet_of_isPreconnected (GX/BBS/SheetPoint.lean). OnSheet.transfer: if one singular point has the models Δ and Δ′, every point with Δ′ has Δ. At a regular point this is false: it has the regular models of all the subspaces P."
+    }
+   ]
+  },
+  "lecture_pairs": [
+   {
+    "file": "lectures/particles/04-particle.tex",
+    "old": "\\lean{GX.Leaf.SheetDev.sing_eq, GX.Leaf.SheetDev.sing_eq_of_ne_one, GX.IsSingularKSpacetime.mem_sing_iff_link, GX.Leaf.SheetDev.nonempty_iso_of_germ, GX.Leaf.SheetDev.Iso.isSheetIso, GX.Leaf.IsSheetIso.sheetClass_eq, GX.Leaf.sheetClass_eq, GX.Leaf.HasSheetType.unique, GX.Leaf.HasSheetType.eventually}\\admitted{In Lean: \\assertion{1} for $n=2$, and for every $n$ if $A\\neq1$; \\assertion{2}; \\assertion{3} for the points near a given one, and for the type only. The rest is proved in the text only}",
+    "new": "\\lean{GX.Leaf.SheetDev.regular_iff, GX.Leaf.isSheetIso_of_isIso, GX.Leaf.sheetClass_eq, GX.Leaf.HasSheetType.unique, GX.Leaf.onSheet_of_isPreconnected, GX.Leaf.HasSheetType.of_isPreconnected}"
+   },
+   {
+    "file": "lectures/particles/04-particle.tex",
+    "old": "\\lean{GX.Leaf.SheetDev.nonempty_iso_of_germ, GX.Leaf.exists_isIso_of_isSheetIso}",
+    "new": "\\lean{GX.Leaf.exists_isIso_iff}"
+   },
+   {
+    "file": "lectures/particles/04-particle.tex",
+    "old": "in Theorem \\ref{thm:type}, for $n\\geq3$, that a link with $A=1$ which is not regular gives singular points; ",
+    "new": ""
+   }
+  ],
+  "lecture_note": "To be applied when SheetPoint.lean is strict. They are those of T-gx-sheet-type/AUDIT-1.json, unchanged; the second one, which was optional, is worth applying. No other sentence of the chapter changes.",
+  "instances": {
+   "what": "Optional; new Lean by this auditor, compiled with GX, warnings as errors, standard axioms. Header: import GX.BBS.SheetPoint; noncomputable section; open Set Filter Topology Module; namespace GX.Leaf.",
+   "lean": "/-- The circle which covers twice the circle of the directions at `P`, its model, and its singular sheet of holonomy `1`. -/\ntheorem exists_double {m : ℕ} {P : Submodule ℝ (Causal.Minkowski (2 + m))} (hP : finrank ℝ P = m + 1) :\n    ∃ (_ : ChartedSpace (Dir P) Circle) (Δ : SheetDev P Circle), Δ.A = 1 ∧\n      ∀ v : P, letI := Δ.model; ((0 : ℂ), v) ∈ Sing (Causal.Flat.isom (2 + m)) (Causal.Minkowski (2 + m)) (ℂ × P) := by\n  obtain ⟨Δ₀, h0⟩ := exists_sheetDev_regular hP\n  obtain ⟨hA, hi⟩ := Δ₀.injective_of_regular (h0 0)\n  -- `Q (e^{2πiθ}) = δ₀ (2θ)`\n  have hper : Function.Periodic Δ₀.δ 1 := fun θ => by rw [Δ₀.δ_add_one, hA, one_smul]\n  have hE : IsPeriodicCover RP1.proj := isPeriodicCover_of_homeomorph (Homeomorph.refl Circle)\n  have hq : IsOpenQuotientMap RP1.proj := ⟨hE.surjective, hE.isCoveringMap.continuous, hE.isCoveringMap.isLocalHomeomorph.isOpenMap⟩\n  have h2 : ∀ s t, RP1.proj s = RP1.proj t → Δ₀.δ (2 * s) = Δ₀.δ (2 * t) := fun s t h => by\n    obtain ⟨n, rfl⟩ := hE.fiber _ _ h\n    have := hper.int_mul (2 * n) (2 * s)\n    rw [mul_one] at this; rw [← this]; congr 1; push_cast; ring\n  let Q : Circle → Dir P := fun x => Δ₀.δ (2 * Classical.choose (hE.surjective x))\n  have hQ : ∀ θ, Q (RP1.proj θ) = Δ₀.δ (2 * θ) := fun θ => h2 _ _ (Classical.choose_spec (hE.surjective (RP1.proj θ)))\n  have hl : IsLocalHomeomorph fun θ : ℝ => Δ₀.δ (2 * θ) :=\n    Δ₀.isLocalHomeomorph_δ.comp (Homeomorph.mulLeft₀ (2 : ℝ) two_ne_zero).isLocalHomeomorph\n  have hQl : IsLocalHomeomorph Q := by\n    refine isLocalHomeomorph_iff_isLocalHomeomorphOn_univ.2 (IsLocalHomeomorphOn.mk _ _ fun x _ => ?_)\n    obtain ⟨θ, rfl⟩ := hE.surjective x\n    obtain ⟨e, he, hee⟩ := hE.isCoveringMap.isLocalHomeomorph θ\n    obtain ⟨g, hg, hgg⟩ := hl θ\n    refine ⟨e.symm.trans g, ?_, fun y hy => ?_⟩\n    · rw [OpenPartialHomeomorph.trans_source]\n      refine ⟨by rw [hee]; exact e.map_source he, ?_⟩\n      show e.symm (RP1.proj θ) ∈ g.source\n      rw [hee, e.left_inv he]; exact hg\n    · rw [OpenPartialHomeomorph.trans_source] at hy\n      have h3 : RP1.proj (e.symm y) = y := by rw [hee]; exact e.right_inv hy.1\n      show Q y = g (e.symm y)\n      rw [← hgg]\n      show _ = Δ₀.δ (2 * e.symm y)\n      rw [← hQ, h3]\n  choose c hc hcQ using hQl\n  let chS : ChartedSpace (Dir P) Circle :=\n    { atlas := range c, chartAt := c, mem_chart_source := hc, chart_mem_atlas := mem_range_self }\n  have hch : ∀ x y, @chartAt (Dir P) _ Circle _ chS x y = Q y := fun x y => (congrFun (hcQ x) y).symm\n  refine ⟨chS, ?_⟩\n  let Δ : SheetDev P Circle :=\n    { E := RP1.proj\n      periodic := hE\n      δ := fun θ => Δ₀.δ (2 * θ)\n      dev := fun θ => ⟨1, Eventually.of_forall fun t => by rw [one_smul, hch, hQ]⟩\n      A := 1\n      u := fun θ => Δ₀.u (2 * θ)\n      continuous_u := Δ₀.continuous_u.comp (by fun_prop)\n      points := fun θ => Δ₀.points _\n      add_one := fun θ => by\n        have := Δ₀.u_add_int 2 (2 * θ)\n        rw [hA, one_zpow] at this\n        rw [← this]; congr 1; push_cast; ring }\n  refine ⟨Δ, rfl, fun v => ?_⟩\n  by_contra h\n  obtain ⟨-, h4⟩ := (Δ.regular_iff_injective hP ⟨Homeomorph.refl _⟩ v).1 h\n  obtain ⟨n, hn⟩ := h4 0 (1 / 2) (by\n    show Δ₀.δ (2 * 0) = Δ₀.δ (2 * (1 / 2))\n    have := hper 0\n    rw [mul_zero, mul_one_div_cancel two_ne_zero, ← this, zero_add])\n  have h5 : (1 : ℝ) = 2 * n := by linarith\n  have h6 : (1 : ℤ) = 2 * n := by exact_mod_cast h5\n  omega\n\n/-- The string: one model along its whole sheet. -/\ntheorem string_one_model {α : ℝ} (h : 0 < α) (h2 : α ≠ 2 * Real.pi) (m : ℕ) :\n    letI := stringStructure h m\n    IsPreconnected (Sing (Causal.Flat.isom (2 + m)) (Causal.Minkowski (2 + m)) (MassModel α × EuclideanSpace ℝ (Fin m))) ∧\n    (Sing (Causal.Flat.isom (2 + m)) (Causal.Minkowski (2 + m)) (MassModel α × EuclideanSpace ℝ (Fin m))).Nonempty ∧\n    ∃ (P : Submodule ℝ (Causal.Minkowski (2 + m))) (L : Type) (_ : TopologicalSpace L) (_ : ChartedSpace (Dir P) L) (Δ : SheetDev P L),\n      ∀ y ∈ Sing (Causal.Flat.isom (2 + m)) (Causal.Minkowski (2 + m)) (MassModel α × EuclideanSpace ℝ (Fin m)), OnSheet Δ y := by\n  letI := stringStructure h m\n  obtain ⟨s1, -, s3⟩ := sing_string h m\n  have hp : IsPreconnected (Sing (Causal.Flat.isom (2 + m)) (Causal.Minkowski (2 + m)) (MassModel α × EuclideanSpace ℝ (Fin m))) := by\n    have h3 := (isPreconnected_singleton (x := (0 : ℂ))).prod (isPreconnected_univ (α := ℝ × EuclideanSpace ℝ (Fin m)))\n    rw [← s1 h2] at h3\n    have := h3.image (stringHomeo h m).symm (stringHomeo h m).symm.continuous.continuousOn\n    rwa [← image_comp, (stringHomeo h m).symm_comp_self, image_id] at this\n  obtain ⟨x, hx⟩ := s3.2 h2\n  refine ⟨hp, ⟨x, hx⟩, ?_⟩\n  have hall := fun y hy => (⟨_, (string_hasSheetType_iff h h2 m hy _).2 rfl⟩ : ∃ c, HasSheetType m (M := MassModel α × EuclideanSpace ℝ (Fin m)) y c)\n  obtain ⟨_, -, P, hP, L, t1, t2, t3, -, Δ, φ, k1, k2, k3, -⟩ := hall x hx\n  exact ⟨P, L, t1, t2, Δ, fun y hy => onSheet_of_isPreconnected hP hp hall hx hy ⟨φ, k1, k2, k3⟩⟩\n"
+  }
+ }
+}

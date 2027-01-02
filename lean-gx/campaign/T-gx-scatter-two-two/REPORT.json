@@ -1,0 +1,109 @@
+{
+ "package": "T-gx-scatter-two-two",
+ "target": "T-gx-scatter-two-two",
+ "files": [
+  "scaffold/GXScaffold/BBS/ScatterTwoTwo.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ScatterTwoTwo.lean": "4a9c721e86d8ead9fa554e8417c3c049a25c44f9f0833eb9bc80af7572df46fc"
+ },
+ "builds": "`lake build GXScaffold.BBS.ScatterTwoTwo` succeeded when the file imported the scaffold files. Since then only the import line changed, to the strict GX.BBS.ScatterTwistRigid; this version compiles with `lake env lean -DwarningAsError=true` on the strict library.",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (read on nonempty_twoTwo, TwoTwo.named_iso_iff, TwoTwo.two_eq_of_iso, TwoTwo.sphere, TwoTwo.sameMomenta_turns, TwoTwo.turn_not_iso, incoming_not_enough, example_same_momenta, existsUnique_isHol, IsHol.smul).",
+ "checks": "Clean under -DwarningAsError=true. A copy renamed by the graduation rules compiles under the same flag, on renamed copies of the six files on which it rests. causal_import_gate: ok, no Causal module is imported.",
+ "labels": [],
+ "labels_note": "No ledger row is claimed.",
+ "verdict": "The title is proved, with two precisions. « Two by two not isomorphic » is for named particles; without names 2s = 2s' is necessary, and some pairs s, s + Θ/2 are the same. The momenta: s and s + 2π always have the same ones, with names they are different collisions iff 2π is not a multiple of Θ, without names they are different if 4π is not one.",
+ "declarations": {
+  "main": [
+   "GX.ScatterGlue.nonempty_twoTwo",
+   "GX.ScatterGlue.TwoTwo.sphere",
+   "GX.ScatterGlue.TwoTwo.named_iso_iff",
+   "GX.ScatterGlue.TwoTwo.two_eq_of_iso",
+   "GX.ScatterGlue.incoming_not_enough",
+   "GX.ScatterGlue.TwoTwo.sameMomenta",
+   "GX.ScatterGlue.TwoTwo.sameMomenta_turns",
+   "GX.ScatterGlue.TwoTwo.turn_not_iso",
+   "GX.ScatterGlue.example_same_momenta"
+  ],
+  "definitions": [
+   "GX.ScatterGlue.TwoTwo",
+   "GX.ScatterGlue.IsFrame",
+   "GX.ScatterGlue.IsCarried",
+   "GX.ScatterGlue.IsHol",
+   "GX.ScatterGlue.SameMomenta"
+  ],
+  "holonomy": [
+   "GX.ScatterGlue.exists_isCarried",
+   "GX.ScatterGlue.IsCarried.unique",
+   "GX.ScatterGlue.existsUnique_isHol",
+   "GX.ScatterGlue.IsHol.smul",
+   "GX.ScatterGlue.SameMomenta.trans",
+   "GX.ScatterGlue.sameMomenta_turn"
+  ],
+  "without_names": [
+   "GX.ScatterGlue.IsDiscMap.exists_rotation",
+   "GX.ScatterGlue.IsDiscMap.two_rotation",
+   "GX.ScatterGlue.two_smul_eq_of_iso"
+  ],
+  "annulus": [
+   "GX.ScatterGlue.IsCollision.exists_spread",
+   "GX.ScatterGlue.fullTwist",
+   "GX.ScatterGlue.IsSpread.twist",
+   "GX.ScatterGlue.seam",
+   "GX.ScatterGlue.IsPair.exists_homeo",
+   "GX.ScatterGlue.IsPair.corr_fibre",
+   "GX.ScatterGlue.IsPair.exists_frame_isHol"
+  ],
+  "discs": [
+   "GX.ScatterGlue.TwoTwo.incoming",
+   "GX.ScatterGlue.TwoTwo.outgoing",
+   "GX.ScatterGlue.HasParticle.map"
+  ]
+ },
+ "hypotheses": [
+  {
+   "source": "β1 + β2 > π + Θ/2, β'1 + β'2 > π + Θ/2",
+   "here": "carried",
+   "note": "Θ = 2γ, γ > 0; also each half-angle is less than π"
+  },
+  {
+   "source": "same past disc, same future disc",
+   "here": "carried",
+   "note": "one region with its collar for the whole family; TwoTwo.incoming and TwoTwo.outgoing give the isomorphisms in the spheres"
+  },
+  {
+   "source": "two by two not isomorphic",
+   "here": "corrected",
+   "note": "with names, iff s = s'. Without names only 2s = 2s' follows, and it is the best (by hand) when two particles of one pair have the same angle"
+  },
+  {
+   "source": "two of them have the same holonomy if 2π is not in Θℤ",
+   "here": "strengthened",
+   "note": "SameMomenta: all the loops of the sphere minus the particles at once, not only a system of generators"
+  }
+ ],
+ "definition_of_the_momenta": "The proposed definition (a base point, the loops of the two discs, a ray to go from one to the other) was replaced by one without base point and without ray: there is a homeomorphism Φ of the two spheres, equal to the identity on the two closed discs, such that for each regular point x, in a frame at x and a frame at Φ x, every loop at x which avoids the particles and its image have the same holonomy in SO₀(1,2). It implies the proposed one: take the loops of the past disc, and those of the future disc preceded by a path. No generation of the fundamental group by these loops is used.",
+ "instances_note": "example_same_momenta: 270° + 270° → 252° + 288°, total angle 160°, two collisions with the same momenta and no isomorphism at all. With the total angle 144° of the course, 4π = 5Θ: s + 2π is s + Θ/2, and by hand it is the collision s with the two incoming names exchanged; with names they are different.",
+ "not_proved": [
+  "By hand: if two particles of one pair have the same angle, the collisions s and s + Θ/2 are isomorphic when the names are forgotten (the half-turn of the disc). Lean has the other direction.",
+  "By hand: two collisions of the family have the same momenta only if s' = s + 2πn. The holonomies of the two particles of a disc commute together with no element but 1.",
+  "By hand: the reflection of the collision s is the collision 2π − s.",
+  "That another pair of discs with the same angles does not exist: T-gx-scatter-pair-double."
+ ],
+ "second_reading": "master_text.two_two_start of T-gx-scatter-twist/AUDIT-1.json was read: right, and the same content as nonempty_twoTwo with TwoTwo.named_iso_iff. Here the data are a structure, since the rigidity, the total angle and the chosen collisions are used again for the momenta. The reflection was derived again: it sends the family 1 to the family -1, whose gluing is x ↦ x + s − 2π, so the reflected gluing of the family 1 is x ↦ x + 2π − s.",
+ "findings": [
+  "Title and dossier 5, F6: « two by two not isomorphic » needs the names.",
+  "The remark « two outgoing particles of the same angle make s and s + Θ/2 the same collision » holds also for two incoming particles of the same angle. It matters for the numbers of the course, where 270° and 270° come in.",
+  "Dossier 5, line 113: « for equal masses the second one is the first with the two outgoing names exchanged »: right for Θ = 144°, since 2π = 2Θ + Θ/2; not for a general Θ."
+ ],
+ "questions": [
+  "« The same momenta » is read with a marking: Φ is the identity on the discs. If Φ may be any homeomorphism which only sends particles to particles, more collisions would have « the same momenta ». The reading taken is the finer one, so the theorem is the stronger one.",
+  "The corollary without names is stated under « 4π is not a multiple of Θ ». Should the chapter say it with names, under « 2π is not a multiple of Θ »? (AUDIT-1: yes, with names, and the version without names as a remark.)"
+ ],
+ "kb_proposals": [
+  "Holonomy of a loop in a singular HS-surface: GX.ScatterGlue.IsHol and existsUnique_isHol, on top of GX.DevSpace.isCoveringMap_pt; usable for any SingularHSStructure.",
+  "To compare the holonomies of two surfaces made of the same pieces: a correspondence of the germs of charts, piece by piece, which agrees on the seams (GX.ScatterGlue.IsPair.exists_frame_isHol). No van Kampen is needed.",
+  "`open unitInterval` makes σ a token; do not use it as a variable."
+ ]
+}

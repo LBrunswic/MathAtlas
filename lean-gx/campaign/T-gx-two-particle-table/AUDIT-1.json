@@ -1,0 +1,142 @@
+{
+ "target": "T-gx-two-particle-table",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "clean",
+ "summary": "The table is complete and right. Each statement was derived by hand first. The four statements asked for are there word for word. The two statements of lectures/particles/audit/06.json, existence with the signs and uniqueness, follow from the file: both were compiled from it. Two edits of words only.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "note": "lake env lean -DwarningAsError=true on a copy renamed by the graduation rules (GXScaffold -> GX), with the test file after it: clean, no warning, 10 s. Header 4417 characters. No public name starts with not_. causal_import_gate: ok; no import of Causal.*. lake build not run. REPORT sha256 of the file is right."
+ },
+ "checks": {
+  "1_by_hand": "In the frame (v2, e, n0), v1 = cosh(eta) v2 + sinh(eta) e: n1 = (0, sin b2, -cos b2), and <n2|v2> = sin b1 sinh(eta), <n2|e> = -cosh(eta) sin b1, <n2|n0> = -cos b1. So -<n1|n2> = cosh(eta) sin b1 sin b2 - cos b1 cos b2 = Delta. v0 is orthogonal to n1 and n2, hence known up to c = <n0|v0> > 0: <v0|v0> = k(Delta^2 - 1), <v0|v2> = -k'(cosh(eta) sin b1 cos b2 + cos b1 sin b2). Same as coordinates, gram, vertex. Delta > -cos(b1+b2) >= -1. For Delta <= 1 the last bracket does not vanish and has the sign of sin(b1+b2), so of pi - b1 - b2. For b1 + b2 = pi, Delta = 1 + (cosh(eta) - 1) sin^2 b1 > 1.",
+  "2_what_the_two_statements_contained": {
+   "existence": "isPairTriangle",
+   "uniqueness": "IsPairTriangle.unique; it gives more: vertices too, and the factor of v0. That the isometry keeps the future was compiled from it (time_sign)",
+   "Delta > -1": "table, first clause",
+   "signs": "table (1), (2), (4): with Delta <= 1, either b1+b2 < pi and v0 past, or b1+b2 > pi and v0 future",
+   "third vertex": "vertex, gram",
+   "b1 + b2 = pi": "table (5), one_lt_of_sum_eq_pi: only the black hole",
+   "missing": "nothing"
+  },
+  "3_instances": "example_lightlike: b = 3pi/4, cosh(eta) = 3: 3/2 - 1/2 = 1, sum 3pi/2 > pi, future. b = pi/4: 3/2 - 1/2 = 1, sum pi/2 < pi, past. Both meet all the hypotheses, and they are the case cosh(eta) = 3 of ex:equal. isPairTriangle is an instance for all b1, b2, eta.",
+  "4_hypotheses": "IsPairTriangle adds nothing hidden: the data of the text, and nothing on v0. b_i in ]0,pi[ is a consequence for a given triangle, and a hypothesis, needed, for existence. eta > 0 is needed: for eta = 0 the two vertices are one. HypTriangle has an orientation: exists_iff proves that the right one can be taken.",
+  "5_docstrings": "Read against the statements: right. SCOPE says what is not there (the link of the light-like vertex).",
+  "6_duplicates": "None to remove. gram contains GX.GottHole.HoleTriangle.cosh_rap_eq (case Delta > 1) and pairTriangle the triangle built inside the proof of GX.GottHole.exists_iff, reflected; both are strict, older, and the header says it. Dl, sign_neg, sign_pos, neg_one_lt_Dl are taken from ScatterPairAngle, not proved again. HSTriangle.existsUnique_of_vertices is another statement (from the vertices). exists_unit is close to exists_smul_unitV of ScatterTwistRigid, which comes later in GX.lean: three lines, leave it.",
+  "7_scope": "The closer touched its file and its campaign directory only."
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "where": "IsPairTriangle.unique",
+   "what": "The docstring does not say that the isometry keeps the future.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "note",
+   "where": "REPORT.json, consumers",
+   "what": "The text of thm:pair-table has since received « Here too (2 tau)_+ is empty » in (4), by the audit of Chapter 6: not in the file. The star must say it.",
+   "fix": "report_edits, master_text"
+  }
+ ],
+ "question": {
+  "text": "« Extreme hole if v0 is future, cusp if it is past » or « light-like end »?",
+  "answer": "The same thing. In both cases the pages of v0 in the triangle are past, so the link is a light-like end (Definition def:types of Chapter 4). Seen from the collision, this end is a point of C_+ surrounded by the de Sitter part if v0 is future (extreme BTZ-like future in Collisions), and a cusp of the past hyperbolic part if v0 is past. It is the table of Example ex:two-ends. No edit."
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PairTable.lean",
+   "old": "vertex to vertex (for the third one, half-line to half-line) and side to side. The isometry may reverse\nthe orientation. -/",
+   "new": "vertex to vertex (for the third one, half-line to half-line) and side to side. The isometry may reverse\nthe orientation; it keeps the future, since it sends `v₂`, past, to `v₂'`, past. -/",
+   "why": "« up to isometry » in the text means an isometry which keeps the future, as s_i and the elements of G_0 do. The auditor compiled this consequence."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-two-particle-table/REPORT.json",
+   "old": "« In Lean: the triangle, its uniqueness and the four kinds of third vertex; the double in cases (1), (2), (3). That the light-like vertex of case (4) is an end is proved in the text only. »",
+   "new": "« In (4), Lean gives the third vertex. That it is an end, and that (2τ)_+ is empty, are proved in the text only. »",
+   "why": "Shorter; and the text has now a second clause in (4), (2τ)_+ = ∅, which is not in the file."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-two-particle-table/REPORT.json",
+   "old": "v₀ is a half-line (a factor c > 0)",
+   "new": "v₀ is a half-line (a factor c > 0); it keeps the future, since A v₂ = v₂′",
+   "why": "The same as lean_edits."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/PairTable.lean": {
+   "before": "d3d63264068ba05095bf3741b64bceb428a78af5ff4966483273dcb221e168ff",
+   "after": "9ac83cbdbc677e931b6a843e294ef6dbcb0b3d8e56a205e973c23ba640b2fa64"
+  },
+  "lean-gx/campaign/T-gx-two-particle-table/REPORT.json": {
+   "before": "ac219f8a221e2e28c23a9c1a56e41d82a5bb9ac454ed3385f9562023af36ee22",
+   "after": "2b5d191eb124dfa3af6f455429ddb6e7b7a355dbd93f75f8da9fe880b21f1fcf"
+  }
+ },
+ "edits_note": "The edited Lean file was compiled too. The edits of 06-sphere.tex were tested on the file as it is now, with PairTable.lean put in GX/BBS: gate and LaTeX pass.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ScatterPairAngle\n",
+    "new": "import GX.BBS.ScatterPairAngle\nimport GX.BBS.PairTable\n",
+    "why": "GottBlackHole is at line 452, before."
+   }
+  ],
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.ScatterSubsystem`, `GX.BBS.ScatterPairAngle`,",
+    "new": "| `GX.BBS.PairTable` | none marked: two particles, for Chapter 6 of lectures/particles | two incoming particles of half-angles β₁, β₂ and relative rapidity η > 0 make one triangle of HS², up to isometry; with Δ = cosh η sin β₁ sin β₂ − cos β₁ cos β₂ > −1, its third vertex is time-like, of angle γ, cos γ = Δ, if Δ < 1, light-like if Δ = 1, space-like if Δ > 1; for Δ ≤ 1 it is future if β₁ + β₂ > π and past if β₁ + β₂ < π; if β₁ + β₂ = π, Δ > 1; the threshold in η; the angle of the particle which leaves is the total angle of the two |"
+   }
+  ],
+  "4_strict_docstrings": "none",
+  "5_kb": [
+   {
+    "title": "Two past vertices of a triangle of HS² with their angles: the whole triangle in the frame (v₂, e, n₀), and the third vertex without normalisation (GX.PairTable.IsPairTriangle.coordinates, vertex, table)",
+    "kind": "pattern",
+    "body": "GX/BBS/PairTable.lean. IsPairTriangle T β₁ β₂ η asks nothing of v₀. gram: −⟨n₁|n₂⟩ = Δ, for every sign of ⟨v₀|v₀⟩; it contains the law of cosines of HypTriangle, HSTriangle and GottHole.HoleTriangle. vertex: ⟨v₀|v₀⟩ = k(Δ² − 1), ⟨v₀|v₂⟩ = −k′(cosh η sin β₁ cos β₂ + cos β₁ sin β₂), k, k′ > 0. time_sign: a causal vector x ≠ 0 is future iff ⟨x|v⟩ > 0, v past time-like. scale replaces v₀ by c v₀. To send one triangle to another with the same data: F.toLin.symm.trans F′.toLin for two orthonormal frames (GX.IsOrthoFrame2)."
+   }
+  ],
+  "6_roadmap": {
+   "title": "Right as it is: it can be set done.",
+   "result": "Proved (GX/BBS/PairTable.lean): one triangle up to isometry for all β₁, β₂ in ]0, π[ and η > 0 (isPairTriangle, IsPairTriangle.unique), and the table with the case Δ = 1 and β₁ + β₂ = π (IsPairTriangle.table, pair_table). By hand: that the light-like vertex of the double is an end.",
+   "consumers": "T-gx-scatter-pair-double: the doubles of triangles with a given third angle are those of IsPairTriangle.table; IsPairTriangle.angle_total gives the total angle 2γ, and IsPairTriangle.unique that β₁, β₂, η determine the triangle."
+  },
+  "7_lecture": [
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "\\begin{theorem}[Two particles]\\label{thm:pair-table}\\lean{GX.GottHole.exists_iff, GX.GottHole.HoleTriangle.cosh_rap_eq, GX.GottHole.HoleTriangle.momentum_boost, GX.GottHole.HoleTriangle.collision, GX.HSTri.HSTriangle.exists_angles_iff, GX.HSTri.HSTriangle.interaction, GX.exists_hypTriangle_iff, GX.Thierry.example_hypDouble}\\admitted{In Lean: case \\assertion{3}; in cases \\assertion{1} and \\assertion{2}, the triangles with given angles and their doubles. The relation with $\\eta$ in these two cases, and case \\assertion{4}, are proved in the text only; the statements are ready to be proved in Lean}",
+    "new": "\\begin{theorem}[Two particles]\\label{thm:pair-table}\\lean{GX.PairTable.isPairTriangle, GX.PairTable.IsPairTriangle.unique, GX.PairTable.IsPairTriangle.table, GX.PairTable.pair_table, GX.GottHole.no_ccc_double, GX.HSTri.HSTriangle.interaction, GX.Thierry.example_hypDouble_neg, GX.GottHole.HoleTriangle.collision, GX.GottHole.HoleTriangle.cosh_rap_eq, GX.GottHole.HoleTriangle.momentum_boost}\\admitted{In \\assertion{4}, Lean gives the third vertex. That it is an end, and that $(2\\tau)_+=\\varnothing$, are proved in the text only}",
+    "why": "The triangle, its uniqueness, the four kinds of third vertex, and its angle are now in Lean. example_hypDouble_neg is the past one, as in case (2). exists_iff, exists_angles_iff and exists_hypTriangle_iff are contained in pair_table or not needed."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "\\label{ex:equal}\\lean{GX.GottHole.exists_iff}\\admitted{In Lean: when there is a black hole. The formula for the mass is in the text only}",
+    "new": "\\label{ex:equal}\\lean{GX.PairTable.IsPairTriangle.table, GX.PairTable.pair_table, GX.PairTable.existsUnique_threshold, GX.PairTable.example_lightlike}\\admitted{In Lean: the third vertex, its angle, the threshold $\\cosh\\eta=3$. That the line is an end for $\\cosh\\eta=3$ is in the text only}",
+    "why": "cos(gamma) = Delta is in the table, and example_lightlike is this example with cosh(eta) = 3."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "; the relation between $\\eta$ and the third vertex if $\\Delta\\leq1$. The theorem on two particles is assembled from three theorems of the library. The case $\\Delta=1$ is not in Lean.",
+    "new": "; that the third vertex is an end if $\\Delta=1$. The theorem on two particles is one theorem in Lean for the triangle (\\texttt{GX.PairTable.\\allowbreak IsPairTriangle.\\allowbreak table}), and three for the spheres, one for each of the cases \\assertion{1}, \\assertion{2}, \\assertion{3}.",
+    "why": "The same."
+   },
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "| the table of Δ: the case Δ = 1, and the table as one statement | Chapter 6 | by hand |",
+    "new": "| the table of Δ | Chapter 6 | proved: `GX.PairTable.IsPairTriangle.table`, `GX.PairTable.pair_table`; by hand: that the light-like vertex is an end if Δ = 1 |",
+    "why": "The state."
+   }
+  ]
+ },
+ "further_round_needed": false,
+ "further_round_reason": "Edits of words only."
+}
