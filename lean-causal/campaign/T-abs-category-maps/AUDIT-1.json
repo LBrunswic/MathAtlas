@@ -1,0 +1,288 @@
+{
+ "target": "T-abs-category-maps",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The Lean is right: each name in \\lean{...} exists, builds, has standard axioms, and says at least what the draft says, but for prop:causal-local (1) (continuity assumed, the word « sheaf » not proved). No numbered statement of the draft is false. Three prose sentences are false as written and four proofs have a gap; all are corrected in `edits`.",
+ "read": {
+  "draft": "/tmp/re/cat/09b-categories.tex",
+  "sections": "Causal maps, and the line (but thm:line); The smallest causality, and the largest one; The constructions, read again; the three exercises and their solutions",
+  "note": "The draft was edited while I read it (outside these sections, and two sentences on the line, which are right). The edits are against the file with the md5 below.",
+  "md5": "090b36c14063bc73d4b74889586332a3"
+ },
+ "labels": [
+  {
+   "label": "def:causal-map",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "CausalMap, CausalMap.id, .comp, isIso_iff_causalMap",
+   "notes": "same definition; the isomorphisms of the category are those of def:isomorphism, for every open U"
+  },
+  {
+   "label": "prop:causal-local",
+   "faithful": false,
+   "marked_correctly": true,
+   "lean": "CausalMap.of_cover, LocalIsomorphism.localIsoLe, LocalIsoLe.causalMap",
+   "notes": "(2) full. (1): of_cover asks f continuous and is written with f^-1(V) ∩ O; the text asks only that the f|O_i are causal. I proved the form of the text from it in a probe (standard axioms). The clause « form a sheaf » has no Lean name. Proofs right. See finding 1."
+  },
+  {
+   "label": "def:clock",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "(causalMap_line_of_monotone)",
+   "notes": "thm:line is out of this audit"
+  },
+  {
+   "label": "thm:universal",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "final_below, causalMap_final_iff, below_initial, causalMap_initial_iff, onOpen_final, onOpen_initial",
+   "notes": "says it, with arbitrary index sets and independent universes for N, the index and the target. « for which the f_i are causal » is causalMap_final, causalMap_initial (or the iff at the identity). Proof right; one half of (3) is unsaid (edit)."
+  },
+  {
+   "label": "complete lattice, smallest, largest (text after thm:universal)",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "OrderCausality.instCompleteLattice, coe_iSup, coe_iInf, onOpen_sup, onOpen_inf, bot_le_iff, top_le_iff",
+   "notes": "all in Lean; locally connected is a hypothesis of top_le_iff only. The text gives no proof of the largest one (edit)."
+  },
+  {
+   "label": "cor:limits",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "CausTop.isLimitLiftCone, isColimitLiftCocone, nonempty_isLimit_iff, nonempty_isColimit_iff",
+   "notes": "every small category J, objects in the same universe; HasLimits, HasColimits, PreservesLimits, PreservesColimits synthesized in a probe. Proof right."
+  },
+  {
+   "label": "prop:product",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "Causality.prod_eq_initial, prod_le_prod_iff, forget_eq_prod_of_box",
+   "notes": "U, V open and nothing else. prod_le_prod_iff in two universes; prod_eq_initial in one. Proof right."
+  },
+  {
+   "label": "ex:two-lines",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "minkowskiOne_isIso_prod",
+   "notes": "an isomorphism for every open U, by (t+x, t-x). Derived by hand: right. GM's product of posets checked in arXiv:1105.2192."
+  },
+  {
+   "label": "prop:functions",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "forget_eq_initial_of_separating",
+   "notes": "« clock of M » is there « continuous and non-decreasing for ≤ on M », the same thing by causalMap_line_of_monotone. Proof right."
+  },
+  {
+   "label": "ex:light-clocks",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "minkowski_eq_initial_inner, staticCausality_eq_initial",
+   "notes": "n ≥ 1, needed (minkowski_zero_ne_initial_inner: no unit vector for n = 0). Static: EVERY 1-Lipschitz h, X geodesic, not asked to be separable. Text right; the hypothesis of prop:functions was not checked for X (edit)."
+  },
+  {
+   "label": "ex:winds",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "circleCausality_le_iff, not_inter_glues, inf_circle_eq_bot",
+   "notes": "the second rotation is the dual: y ≤^1_U x is « the arc from x to y in the other sense is in U ». For x = y the arc is the point. By hand: two complementary arcs in U give U = the circle. Right."
+  },
+  {
+   "label": "thm:local-universal",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "LocalIsoLe.forget_eq_initial, forget_eq_final_of_localIsoLe",
+   "notes": "LocalIsoLe is def:isomorphism (2) on ≤; (2) with every index set, jointly surjective. Both proofs right."
+  },
+  {
+   "label": "the table",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "onOpen_forget_eq_initial, pullback_forget_eq_initial_of_isCoveringMap, forget_eq_final_of_cover, localIsoLe_final_of_isQuotientCoveringMap, forget_eq_final_of_isQuotientCoveringMap, Gluing.forget_eq_final, CausTop.isPushout_gluing",
+   "notes": "the four rows are true. Quotient: cor:transport (2) has « each point has an open O with γO ∩ O = ∅ for γ ≠ 1 »; probe: under this hypothesis verbatim, and Γ acting by isomorphisms, the projection is a local isomorphism to the final causality and every causality with this property is the final one. No Hausdorff, no local compactness. Amalgam: the open embeddings and the compatible causalities of def:amalgam; existence is Gluing.existsUnique_isGluingCausality. Cover: the reference to prop:cosheaf is to another category (edit). That the spaces are the colimits in Top is standard and not in Lean for the rows « cover » and « quotient »."
+  },
+  {
+   "label": "the caution",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "timelikeLine_no_closure, line_isGreatest_punctured",
+   "notes": "two sentences false as written (edits); the least upper bound is right"
+  },
+  {
+   "label": "ex:largest",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "Causality.causalMap_top, top_le_iff",
+   "notes": "statement and solution right; the clocks of the largest causality are proved in the text only"
+  },
+  {
+   "label": "ex:put-back",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "below_line_of_onOpen, line_isGreatest_punctured",
+   "notes": "Lean is stronger: every dense open set in place of R minus 0. Solution right."
+  },
+  {
+   "label": "ex:space",
+   "faithful": true,
+   "marked_correctly": true,
+   "lean": "none",
+   "notes": "true, derived by hand; the plane {t=0}: right. The cone: the result is right, for every n, and the proof has a gap (edit). No Lean theorem, and none is claimed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build of the seven modules under the lock, 0-15: success. #print axioms on the 97 names of the REPORT and of the draft: nothing beyond propext, Classical.choice, Quot.sound. Probes deleted."
+ },
+ "imports": "Transitive import closure of Basic, Local, LocalOpen, LocalProduct, Limits computed: no Causal.Model.*, Causal.Minkowski, Causal.Static, no metric or cone module. Only Causal.Lines and its two companions, as the brief asks for the line. Examples imports Causal.Minkowski; ExamplesCircle imports Examples.",
+ "scope": "git status: in lean-causal only Category/ and the three campaign directories T-abs-category-*. The other files of Category/ are those of the two sister targets; the dirty paths elsewhere were there before this audit. No label is marked, as the brief asks.",
+ "report_findings_checked": [
+  {
+   "claim": "n = 0 is false (minkowski_zero_ne_initial_inner)",
+   "true": true
+  },
+  {
+   "claim": "item 9 for every dense open set",
+   "true": true
+  },
+  {
+   "claim": "the circle in place of the cylinder",
+   "true": true,
+   "note": "allowed by the brief, and disclosed"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "09b-categories.tex, prop:causal-local (1); lean-causal/scaffold/CausalScaffold/Category/Basic.lean:63",
+   "what": "CausalMap.of_cover has one more hypothesis than the text (f continuous), and not the form « f|O_i is a causal map for the induced causality ». The clause « form a sheaf » is not in Lean.",
+   "fix": "Add: C, D, O : ι → Opens M covering M, (∀ i, CausalMap (GluedCausality.onOpen C (O i)) D (fun x : O i => f x)) → CausalMap C D f. Continuity from (h i).continuous by Opens.isOpenEmbedding_subtypeVal, then of_cover on range O with le_mono: 10 lines, checked in a probe. With causalMap_val and comp this is the sheaf property."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Category/Local.lean:271 (localIsoLe_final_quotientMk)",
+   "what": "The only theorem on the quotient by the orbit relation asks that the space is locally compact and Hausdorff. Corollary cor:transport (2) asks neither. The general theorem is there (isQuotientCoveringMap), but not in the words of the corollary.",
+   "fix": "Add the corollary under the hypotheses of Causal.existsUnique_causality_quotient (on ≤): localIsoLe_final_of_deck C (isLocalHomeomorph_quotientMk hdisc), with (γ • ·) causal from hΓ and le_mono. Checked in a probe, standard axioms."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Category/Basic.lean:5",
+   "what": "The module docstring has no « Hypothesis checklist » (kb 0006). The six other files have one.",
+   "fix": "Add it: « continuous, not asked to be open » is the one line of substance."
+  },
+  {
+   "severity": "minor",
+   "where": "/tmp/re/cat/09b-categories.tex:155,155,153",
+   "what": "Three sentences of the prose are false as written: « no causality has this property » (the equality has it), « A universal problem always has a solution », and « it is not a local isomorphism » (false for a trivial action). No numbered statement is false.",
+   "fix": "See `edits`."
+  },
+  {
+   "severity": "minor",
+   "where": "/tmp/re/cat/09b-categories.tex:273,80,83,117",
+   "what": "Four gaps in proofs of true statements: the light cone (the cover is not one), the second half of thm:universal (3), the largest causality (no proof), and the static case of ex:light-clocks (hypothesis not checked).",
+   "fix": "See `edits`."
+  }
+ ],
+ "edits": [
+  {
+   "severity": "false sentence",
+   "line": 155,
+   "why": "False as written: on R the equality is continuous along {0} (the limits of the pairs (a,a), a != 0, are the pairs (a,a)). Causal.timelikeLine_no_closure asks the relations of the line outside 0.",
+   "old": "On the line, for $S=\\{0\\}$, no causality has this property (Example \\ref{ex:no-closure}).",
+   "new": "On the line, for $S=\\{0\\}$, no causality with the same relations outside $0$ has this property (Example \\ref{ex:no-closure})."
+  },
+  {
+   "severity": "false sentence",
+   "line": 155,
+   "why": "False in general, and against the last paragraph of Section sec:terminal: a terminal object need not exist (there it needs Theorem thm:pushout). What always exists is a least upper bound, an initial or a final causality.",
+   "old": "A universal problem always has a solution; it need not be the one which was wanted.",
+   "new": "An initial or a final causality always exists; it need not be the one which was wanted."
+  },
+  {
+   "severity": "false sentence",
+   "line": 153,
+   "why": "« is not » is false for a trivial action, where every point is fixed and the projection is an isomorphism. It is true if some element fixes x and is not the identity near x: the projection is then not injective near x.",
+   "old": "For a quotient by a larger group action, with fixed points for instance, the final causality still exists, and the projection is causal; but it is not a local isomorphism, and the local properties of $N$ need not pass.",
+   "new": "For a more general group action, with fixed points for instance, the final causality still exists, and the projection is causal; but it need not be a local isomorphism, and the local properties of $N$ need not pass."
+  },
+  {
+   "severity": "precision",
+   "line": 271,
+   "why": "Right, two words missing.",
+   "old": "By induction, all the points of a chain from $x$ are $\\geq x$: a step from $z\\geq x$ is not in $]-\\varepsilon,\\varepsilon[$, so it goes up.",
+   "new": "By induction, all the points of a chain from $x$ to $y$ are $\\geq x$: a step from $z\\geq x$ is not in $]-\\varepsilon,\\varepsilon[$, so it is in $U\\wo\\{0\\}$, and it goes up. Hence $y\\geq x$."
+  },
+  {
+   "severity": "gap",
+   "line": 273,
+   "why": "The result is true. « as in Exercise put-back » does not give the cover: the sets below and above a do not cover U, which has other points at the height of a (n >= 2); the complement of the half-line must be added. « The norm of q-p » is that of its space part.",
+   "old": "For the light cone $C$, let $p,q\\in C$ with $p\\leq q$: the norm of $q-p$ is at most the difference of the norms, so $p$ and $q$ are on the same half-line from the origin $0$. The points of a chain from $p$ to $q$ are thus in order on this half-line, and by gluing, as in Exercise \\ref{ex:put-back}, the segment from $p$ to $q$ is in $U$ if $p$ acts on $q$ in $U$ for the initial causality. Conversely, \\enquote{$p\\leq q$, and the segment from $p$ to $q$ is in $U$} is a causality for which the inclusion is causal. Hence it is the initial one: a family of lines which begin at one point.",
+   "new": "For the light cone $C$, let $p=(\\norm x,x)$ and $q=(\\norm y,y)$ be in $C$, with $p\\leq q$: then $\\norm{y-x}\\leq\\norm y-\\norm x$, so $p$ and $q$ are in this order on one half-line from the origin $0$. Let $p$ act on $q$ in $U$ for the initial causality, with $p\\neq q$, and let $L$ be the half-line of $q$. The points of a chain from $p$ to $q$ are in order on $L$. Let us assume that a point $a=(\\norm z,z)$ of the segment from $p$ to $q$ is not in $U$. We cover $U$ by the three open sets where $t<\\norm z$, where $t>\\norm z$, and $U\\wo L$. The chain begins in the first one and ends in the second one. But no step is in $U\\wo L$, and no step goes from the first one to the second one: a contradiction. Conversely, \\enquote{$p\\leq q$, and the segment from $p$ to $q$ is in $U$} is a causality, by compactness of the segment, and the inclusion is causal for it, because the segment is a ray of light. Hence it is the initial one: a family of half-lines which begin at one point."
+  },
+  {
+   "severity": "gap",
+   "line": 80,
+   "why": "The second half of the equality was not said.",
+   "old": "So it is smaller than the initial causality of the $f_i$, and $\\mathscr D$ is smaller than the causality which this one induces on $W$.",
+   "new": "So it is smaller than the initial causality of the $f_i$, and $\\mathscr D$ is smaller than the causality which this one induces on $W$. The $f_{i|W}$ are causal for this induced causality, as composites; so it is the largest one."
+  },
+  {
+   "severity": "gap",
+   "line": 83,
+   "why": "No proof was given, and Exercise ex:largest uses it. Lean: Causal.Causality.top_le_iff, Causal.Causality.bot_le_iff, and Causal.OrderCausality.instCompleteLattice for the lattice.",
+   "old": "If $M$ is locally connected, the largest one is: $x\\leq_Uy$ if $x$ and $y$ are in the same connected component of $U$.",
+   "new": "If $M$ is locally connected, the largest one is: $x\\leq_Uy$ if $x$ and $y$ are in the same connected component of $U$. Indeed the components of $U$ are open and disjoint, so for every causality no step goes from one to another. And this family is a causality: in a component of $U$, two points are joined by a chain whose steps are in the components of the sets $U\\cap O_i$, because the points which are reached in this way from one point form an open set, and so do the others."
+  },
+  {
+   "severity": "precision",
+   "line": 117,
+   "why": "The date depends on the place where it is read; the same precision as for h=-d(x_0,.) in the last sentence.",
+   "old": "Each of them is the date at which a plane wave of light passes.",
+   "new": "Its value at $(t,x)$ is the date at which the plane wave of light which goes in the direction $e$, and is at $x$ at the time $t$, passes at the origin."
+  },
+  {
+   "severity": "gap",
+   "line": 117,
+   "why": "The hypothesis of Proposition prop:functions was checked on convex open sets for Mink n only. There is no convexity in X; the proof of Causal.staticCausality_eq_initial_of_separating is the one given here.",
+   "old": "For a static spacetime $\\R\\times X$, we take the functions $t+h(x)$, where $h:X\\to\\R$ is $1$-Lipschitz; for $h=-d(x_0,\\cdot)$,",
+   "new": "For a static spacetime $\\R\\times X$, we take the functions $t+h(x)$, where $h:X\\to\\R$ is $1$-Lipschitz. If none of them decreases from $(t,x)$ to $(t',x')$, then $h=-d(x,\\cdot)$ gives $d(x,x')\\leq t'-t$; and if both events are in a small ball, the shortest path from $x$ to $x'$ stays in the ball of the same centre with three times its radius. For $h=-d(x_0,\\cdot)$,"
+  },
+  {
+   "severity": "precision",
+   "line": 147,
+   "why": "Proposition prop:cosheaf is a colimit in the category C of spaces with ONE relation, for each U. The colimit of this table is in Caus, and comes from Theorem thm:local-universal (2) and Corollary cor:limits.",
+   "old": "final: a colimit (Proposition \\ref{prop:cosheaf})\\\\[2pt]",
+   "new": "final: a colimit (compare Proposition \\ref{prop:cosheaf})\\\\[2pt]"
+  },
+  {
+   "severity": "attribution",
+   "line": 15,
+   "why": "Read in arXiv:0709.3646: Lemma 3.22 (final structures), the remark before Definition 3.23 (T is topological, so it creates limits and colimits), and Proposition 5.11 (product on U x V, for compactly flowing streams, with the proof of the draft). Assertion (3) is not a numbered statement there.",
+   "old": "the category of this chapter is that of Krishnan \\cite{Kri}, where Theorem \\ref{thm:universal} and Corollary \\ref{cor:limits} are proved.",
+   "new": "the category of this chapter is that of Krishnan \\cite{Kri}, where Theorem \\ref{thm:universal} (1) and (2) and Corollary \\ref{cor:limits} are proved; Proposition \\ref{prop:product}, with the same proof, is there for a subcategory."
+  },
+  {
+   "severity": "names",
+   "line": 85,
+   "why": "The four names describe a limit; the two instances say that every small diagram has one.",
+   "old": "\\lean{Causal.CausTop.isLimitLiftCone, Causal.CausTop.isColimitLiftCocone, Causal.CausTop.nonempty_isLimit_iff, Causal.CausTop.nonempty_isColimit_iff}",
+   "new": "\\lean{Causal.CausTop.instHasLimits, Causal.CausTop.instHasColimits, Causal.CausTop.isLimitLiftCone, Causal.CausTop.isColimitLiftCocone, Causal.CausTop.nonempty_isLimit_iff, Causal.CausTop.nonempty_isColimit_iff}"
+  },
+  {
+   "severity": "names",
+   "line": 127,
+   "why": "The row « quotient » of the table: these two theorems have the group, under exactly the hypotheses of Corollary cor:transport (2) (IsQuotientCoveringMap). localIsoLe_final_of_deck has no group.",
+   "old": "\\lean{Causal.LocalIsoLe.forget_eq_initial, Causal.forget_eq_final_of_localIsoLe, Causal.forget_eq_final_of_cover, Causal.Gluing.forget_eq_final, Causal.CausTop.isPushout_gluing, Causal.localIsoLe_final_of_deck}",
+   "new": "\\lean{Causal.LocalIsoLe.forget_eq_initial, Causal.forget_eq_final_of_localIsoLe, Causal.forget_eq_final_of_cover, Causal.Gluing.forget_eq_final, Causal.CausTop.isPushout_gluing, Causal.localIsoLe_final_of_isQuotientCoveringMap, Causal.forget_eq_final_of_isQuotientCoveringMap}"
+  },
+  {
+   "severity": "names",
+   "line": 261,
+   "why": "The statement is a Lean theorem.",
+   "old": "\\begin{exercise}[The point put back]\\label{ex:put-back}",
+   "new": "\\begin{exercise}[The point put back]\\label{ex:put-back}\\lean{Causal.line_isGreatest_punctured}"
+  }
+ ]
+}
