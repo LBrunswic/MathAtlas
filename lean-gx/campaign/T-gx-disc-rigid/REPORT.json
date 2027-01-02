@@ -1,0 +1,38 @@
+{
+ "package": "T-gx-disc-rigid",
+ "target": "T-gx-disc-rigid",
+ "files": [],
+ "builds": "none: no Lean file was written",
+ "sorry_count": 0,
+ "labels": [],
+ "labels_note": "No ledger row is claimed.",
+ "verdict": "Stopped, as the dispatch asks: no short route found. Nothing is proved in Lean. By hand the statement is true, and in a stronger form: two fixed points are enough, particles or not, and the angles do not matter. The proof by hand is below; it is not checked in Lean.",
+ "routes_examined": [
+  "Identity near a particle and along a ray: an isometry which fixes a particle can turn around it. Nothing local forbids the turn; what forbids it is the second fixed point, far away. So eq_id_of_germ does not start.",
+  "Smallest free horodiscs: the minimal photons are permuted by the isometry, so it has finite order. But a rotation permutes them too. The cyclic order does not see the two fixed particles without a fact of plane topology (two linked pairs of arcs in a disc meet), and this fact is not in the library.",
+  "Lift to the circle: the isometry is a translation by t. A fixed particle gives no equation on t by itself. This route works with a winding number: see proof_by_hand.",
+  "Cut and induction on the particles (ScatterPairCut): the isometry does not descend to the disc after a cut, since the ray is moved. Four rays would have to be followed through all the cuts.",
+  "Conformal: the disc is a Riemann surface and two fixed points force the identity by Schwarz. It needs the uniformization of a simply connected surface, which I did not find in mathlib."
+ ],
+ "proof_by_hand": [
+  "Step 1, finite order. Among the photons of the circle take those whose largest free horodisc is the smallest. They form a closed set which the isometry u preserves. They are isolated: at such a photon the first particle is outward, at a distance of the centre which is the same for all of them, so two close ones would give two close positions of singular points. So there are finitely many, and some power of u is the identity on the circle of light, hence everywhere (eq_id_of_circle).",
+  "Step 2, one fixed point at most. Let u(x) = x, u(y) = y, x ≠ y. Let a be the angle around x in a homeomorphism of the disc with the plane, and ψ the continuous real function with a∘u = a·exp(iψ) on the disc less x, normalised by ψ(y) = 0. It exists since u keeps the degree of loops. If u^n = 1 the sum of the ψ∘u^k, k < n, has values in 2πℤ, it is constant, and it is 0 at y: so it is 0. Near the circle u is the translation by t and a has degree ±1, so nt̂ = mθ for the lift t̂ of t, and the sum is 2π(±m + jn) for an integer j. So n divides m, and t = 0 in ℝ/θℤ. Then u is the identity on the circle, hence everywhere."
+ ],
+ "missing": [
+  "Step 1: for any number of particles, that the minimal photons are finitely many. ScatterPairLeast has exists_outward, eventually_first, false_of_regular, tendsto_gauge; exists_outward takes a bound on the positions as a hypothesis, which is proved there only for two particles.",
+  "Step 2: a collar of the circle inside the disc on which u is a translation; that the angle has degree ±1 on it; the function ψ. mathlib has Circle.isCoveringMap_exp and the lifting theorems. I did not find a degree of circle maps in the library."
+ ],
+ "size": "My estimate is 600 to 900 lines. It is a guess from the steps, nothing was compiled.",
+ "findings": [
+  "The hypotheses « angles less than 2π » and « fixes every particle » are not used by hand: two fixed points are enough.",
+  "The circle slower than light is used in step 1, and in step 2 for the translation. For a hyperbolic or parabolic circle step 2 looks the same, but step 1 has to be redone. So it does not hold at no cost.",
+  "« Rigid » can be avoided in thm:freedom without this target: exists_isometry_iff_gluing (GX.SurgerySeveral) has no such hypothesis. It says: an isometry over the initial surface exists if and only if the gluings differ by an isometry of D₊."
+ ],
+ "consumers_need": [
+  "Chapters 8 and 13 can keep the star and give the proof by hand above; or state the last sentence of thm:freedom up to the isometries of D₊, which is in Lean for every number of particles."
+ ],
+ "questions": [
+  "Do you want the file of 600 to 900 lines, or the statement up to the isometries of D₊?"
+ ],
+ "kb_proposals": []
+}
