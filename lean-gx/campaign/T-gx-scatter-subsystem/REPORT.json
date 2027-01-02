@@ -1,0 +1,89 @@
+{
+ "package": "T-gx-scatter-subsystem",
+ "target": "T-gx-scatter-subsystem",
+ "files": [
+  "scaffold/GXScaffold/BBS/ScatterSubsystem.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ScatterSubsystem.lean": "f851dfff9deafd838cce05e8df6d4f5f99ed978016cb8e173d5672d49fedb83c"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (read on the main declarations and the instances).",
+ "checks": "Clean under -DwarningAsError=true. A copy renamed by the graduation rules compiles under the same flag. causal_import_gate: ok, no Causal module is imported.",
+ "labels": [],
+ "labels_note": "No ledger row is claimed.",
+ "verdict": "The statement is true, with fewer hypotheses than in the dossier. One more result, which the dossier does not have: a part of a system is lighter than the whole.",
+ "declarations": {
+  "definitions": [
+   "GX.Scatter.total",
+   "GX.Scatter.IsSlow"
+  ],
+  "main": [
+   "GX.Scatter.lt_total_part",
+   "GX.Scatter.isSlow_part",
+   "GX.Scatter.isSlow_part_of_isRotLift",
+   "GX.Scatter.angle_lt_of_part"
+  ],
+  "slower_than_light": [
+   "GX.Scatter.isSlow_iff",
+   "GX.Scatter.isSlow_iff_angle_pos",
+   "GX.GTilde.IsRotLift.isSlow"
+  ],
+  "tools": [
+   "GX.Scatter.total_apply",
+   "GX.Scatter.total_singleton",
+   "GX.Scatter.total_append",
+   "GX.Scatter.total_rot",
+   "GX.Scatter.prod_le",
+   "GX.Scatter.prod_lt",
+   "GX.Scatter.total_lt_delta"
+  ],
+  "instances": [
+   "GX.Scatter.example_three_at_rest",
+   "GX.Scatter.elliptic_without_sign",
+   "GX.Scatter.example_three_moving (in ScatterPairAngle.lean)"
+  ]
+ },
+ "hypotheses": [
+  {
+   "source": "f = δ^{-k} P1...Pk g (F1)",
+   "here": "weakened",
+   "note": "the part may be anywhere in the product"
+  },
+  {
+   "source": "P x < δx for every particle",
+   "here": "weakened",
+   "note": "lt_total_part asks ≤, and only of the particles outside the part; elements with a fixed point are allowed (a cusp of the disc; a photon is on the circle at infinity, not in the disc)"
+  },
+  {
+   "source": "x < f x for every x",
+   "here": "weakened in isSlow_part",
+   "note": "0 < angle f is enough, and the ellipticity of the whole is then proved"
+  },
+  {
+   "source": "g x < δx",
+   "here": "proved",
+   "note": "total_lt_delta, for a part which is not empty"
+  }
+ ],
+ "instances_note": "example_three_at_rest meets all the hypotheses, with equal centres. example_three_moving meets them with three different centres: two angles of 270° at cosh η = (1+√5)/2 and one of 300° at the centre of their momentum; the whole has 84°, the pair 144°.",
+ "not_proved": [
+  "That the momentum of a disc is δ^{1-a}P1...Pa (relation (N), F8 of the dossier).",
+  "That a simple loop around some of the particles is a block of consecutive factors for a good choice of arcs: topology of the disc."
+ ],
+ "consumers_need": [
+  "Chapter 8: the two points above, if the theorem is to be said of a loop in a disc and not of a product."
+ ],
+ "findings": [
+  "Dossier 5, S4 and F1 are right. Both have the sign of the angle (S2: Θ in ]0, 2π[; F1: x < f x). It is used: the word « elliptic » alone is not enough. Three turns of 90° at one point have an elliptic total of angle -450°, and the pair has -180° (elliptic_without_sign).",
+  "New: if a particle is left out, the angle of the whole is strictly less than the angle of the part, so M_part < M_whole (angle_lt_of_part). With a part of one particle it gives m_i < M, which is weaker than the sum of the m_i < M of § 2, and than the bounds of § 4.4."
+ ],
+ "questions": [
+  "« Part of a system » is read as a block S of consecutive factors, whole = A ++ S ++ B.",
+  "« The disc is in the elliptic case » is read as: the real angle of its momentum is positive."
+ ],
+ "kb_proposals": [
+  "In G̃, an element with f x < δx is elliptic of angle in ]0, 2π[ as soon as its real angle is positive: GX.Scatter.isSlow_iff_angle_pos. Ellipticity need not be checked apart."
+ ]
+}

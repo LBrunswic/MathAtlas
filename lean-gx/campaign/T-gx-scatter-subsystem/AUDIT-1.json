@@ -1,0 +1,136 @@
+{
+ "target": "T-gx-scatter-subsystem",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The theorem is true, and it is the one of the title for a part which is a block of consecutive factors. Two sentences of the report are wrong: the dossier does have the sign of the angle, and « m ≤ M » is not one half of the bounds of § 4.4. One instance said more in words than in Lean; its statement now says it.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 16-23 lake env lean -DwarningAsError=true on each of the three files: exit 0, no message. #print axioms on 30 declarations: propext, Classical.choice, Quot.sound only. The edited files were compiled in a temporary directory with the same flag, then renamed by the graduation rules (GXScaffold → GX) and compiled again; a file which imports GX and the renamed modules compiles, so no name clashes. causal_import_gate: ok. Headers end before character 5000. No name starts with not_. Nothing was built in the hub."
+ },
+ "checks": {
+  "by_hand": "Put total l = δ^(1−a)P1…Pa, δ central. total(A S B) = δ^(−|A|−|B|) A∘total(S)∘B. If total(S)(y) ≤ y, take x = B^(−1)y: B x = y gives y ≤ x + |B|, and A(total S y) ≤ A(y) ≤ y + |A|; so total(ASB)(x) ≤ y − |B| ≤ x, against x < f x. Upper bound: a product of |S| ≥ 1 maps, each below δ, is below δ^|S|, so total(S) < δ. An element between 1 and δ has no fixed point modulo δ, so it is elliptic, of angle in ]0, 2π[. Angle of the whole < angle of the part: conjugated by B, the whole is δ^(−|A|−|B|)(BA)∘total(S) < total(S), and total(S) is conjugate to a translation. The Lean says this.",
+  "statements": "IsSlow is IsElliptic with 0 < angle < 2π, GX.GTilde.angle of record (2π times the translation number). S not empty is asked and needed (total [] = δ). angle_lt_of_part asks that the part be elliptic, which isSlow_part gives.",
+  "numbers": "3·300° − 2·360° = 180°; 2·300° − 360° = 240°; 3·90° − 720° = −450°; 180° − 360° = −180°.",
+  "duplicates": "prod_le, prod_lt are GX.GTilde.list_prod_apply_le, _lt of the scaffold file Interaction/FunnelGTilde (the file says it). When this file is strict, FunnelGTilde can import it and keep its names as corollaries; nothing forces this now.",
+  "scope": "The closer touched only the three files and the three campaign directories (the other untracked files of lean-gx belong to other agents)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-gx-scatter-subsystem/REPORT.json, findings[0]",
+   "what": "« The dossier says it in the proof, not in the statement of § 10 »: F1 asks x < f x for every x, and S2 defines the elliptic case by Θ in ]0, 2π[. The dossier has the sign in both places.",
+   "fix": "report_edits, lean_edits (checklist)"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, findings[1]",
+   "what": "« one half of the bounds of § 4.4, m ≤ M »: § 4.4 says m4 + m5 ≤ M45 ≤ M − m3; what is proved is m_i < M.",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubsystem.lean:322 (elliptic_without_sign)",
+   "what": "The docstring gives the two real angles −450° and −180°, the statement did not. « This whole has no circle at infinity » speaks of a surface which is not defined (three equal centres).",
+   "fix": "lean_edits: the two angles are in the statement, with their proof; the sentence is corrected"
+  },
+  {
+   "severity": "minor",
+   "where": "ScatterSubsystem.lean:37",
+   "what": "« photons and holes are allowed »: true of the algebra, but no photon and no hole is in a disc (dossier § 7). What the remark gives is the cusps.",
+   "fix": "lean_edits, report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title",
+   "what": "« subsystem » is a block of consecutive factors.",
+   "fix": "master_text.6_roadmap"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubsystem.lean",
+   "old": "An element with a fixed point satisfies it (`GX.GTilde.apply_lt_delta_of_fixed`): photons and holes are allowed |",
+   "new": "An element with a fixed point satisfies it (`GX.GTilde.apply_lt_delta_of_fixed`), so a cusp of the disc is allowed. A photon is on the circle at infinity, not in the disc |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubsystem.lean",
+   "old": "« Elliptic » without the sign is not enough, `elliptic_without_sign` |",
+   "new": "The dossier has the sign too (S2: `Θ ∈ ]0, 2π[`; F1: `x < f x`). « Elliptic » without it is not enough, `elliptic_without_sign` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubsystem.lean",
+   "old": "/-- **« Elliptic » alone is not enough; the sign of the angle is needed.** Three particles of angle\n`90°` at rest: the lifted holonomy of the whole is elliptic, of angle `−450°`, and the one of the pair has\nthe angle `−180°`. In geometry this whole has no circle at infinity. -/\ntheorem elliptic_without_sign :\n    let P := GTilde.rot (π / 2)\n    GTilde.IsElliptic (total ([P] ++ [P, P] ++ [])) ∧ ¬ IsSlow (total [P, P]) := by\n  intro P\n  constructor\n  · have",
+   "new": "/-- **« Elliptic » alone is not enough; the sign of the angle is needed.** Three turns of angle `90°`\naround one point: the whole is elliptic, of real angle `−450°`, and the pair has the real angle `−180°`. It is not\nthe momentum of a disc, where the real angle is positive. -/\ntheorem elliptic_without_sign :\n    let P := GTilde.rot (π / 2)\n    GTilde.IsElliptic (total ([P] ++ [P, P] ++ [])) ∧ GTilde.angle (total ([P] ++ [P, P] ++ [])) = -(5 * π / 2) ∧\n      GTilde.angle (total [P, P]) = -π ∧ ¬ IsSlow (total [P, P]) := by\n  intro P\n  refine ⟨?_, ?_, ?_, ?_⟩\n  · have"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubsystem.lean",
+   "old": "    simp only [slRot, Matrix.trace_fin_two_of, Real.cos_sub_two_pi]\n    nlinarith\n",
+   "new": "    simp only [slRot, Matrix.trace_fin_two_of, Real.cos_sub_two_pi]\n    nlinarith\n  · have := total_rot [π / 2, π / 2, π / 2]\n    rw [show [P] ++ [P, P] ++ [] = [π / 2, π / 2, π / 2].map GTilde.rot from rfl, this, GTilde.angle_rot]\n    simp; ring\n  · have := total_rot [π / 2, π / 2]\n    rw [show [P, P] = [π / 2, π / 2].map GTilde.rot from rfl, this, GTilde.angle_rot]\n    simp; ring\n"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-subsystem/REPORT.json",
+   "old": "b3d7f74e81f0d4f454ff5da459efa6ac8da2f6aec3d20be5ed88c521a6902af6",
+   "new": "f851dfff9deafd838cce05e8df6d4f5f99ed978016cb8e173d5672d49fedb83c"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-subsystem/REPORT.json",
+   "old": "lt_total_part asks ≤, and only of the particles outside the part; photons and holes (elements with a fixed point) are allowed",
+   "new": "lt_total_part asks ≤, and only of the particles outside the part; elements with a fixed point are allowed (a cusp of the disc; a photon is on the circle at infinity, not in the disc)"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-subsystem/REPORT.json",
+   "old": "The word « elliptic » is not enough for the whole: the sign of the angle is used.",
+   "new": "Both have the sign of the angle (S2: Θ in ]0, 2π[; F1: x < f x). It is used: the word « elliptic » alone is not enough."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-subsystem/REPORT.json",
+   "old": " The dossier says it in the proof (« f is elliptic of positive angle »), not in the statement of § 10.",
+   "new": ""
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-subsystem/REPORT.json",
+   "old": "With parts of one particle it gives one half of the bounds of § 4.4, m ≤ M.",
+   "new": "With a part of one particle it gives m_i < M, which is weaker than the sum of the m_i < M of § 2, and than the bounds of § 4.4."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterSubsystem.lean": {
+   "before": "b3d7f74e81f0d4f454ff5da459efa6ac8da2f6aec3d20be5ed88c521a6902af6",
+   "after": "f851dfff9deafd838cce05e8df6d4f5f99ed978016cb8e173d5672d49fedb83c"
+  },
+  "lean-gx/campaign/T-gx-scatter-subsystem/REPORT.json": {
+   "before": "bc282650b697c3efe03ee0dbaa6b8bdaba7ce874bd9dc31f1362462c0099151e",
+   "after": "f2a9d301a43c0900d72771da178770c30b6c4eaf4ce0e05d81912564d2c9fbd6"
+  }
+ },
+ "edits_note": "Apply in order. The edited file compiles with -DwarningAsError=true.",
+ "further_round_needed": true,
+ "further_round_reason": "One statement (elliptic_without_sign) is stronger, with a proof written by the auditor. A short reading is enough; it can be the same as for T-gx-scatter-pair-angle.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": "See T-gx-scatter-submersion, one edit for the three files.",
+  "3_readme": "See T-gx-scatter-submersion.",
+  "4_strict_docstrings": "none",
+  "5_kb": "none beyond the one on IsMat (T-gx-scatter-pair-angle). The proposal of the report (isSlow_iff_angle_pos) is said there.",
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "each part is slower than light: the lifted holonomy of a subsystem is elliptic, of angle in ]0, 2π[",
+    "new": "each part (consecutive factors of the product) is slower than light: its lifted holonomy is elliptic, of angle in ]0, 2π[; and it is lighter than the whole"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "By hand in lectures/particles/audit/dossier-5-scattering.md, S4 and § 10, F1.",
+    "new": "By hand in lectures/particles/audit/dossier-5-scattering.md, S4 and § 10, F1. RESULT (AUDIT-1, 2027-01-02): GX/BBS/ScatterSubsystem.lean, 0 sorry, standard axioms, no label. GX.Scatter.total l = δ^(1−a) P1…Pa; lt_total_part, isSlow_part, isSlow_part_of_isRotLift; angle_lt_of_part (new: if a particle is left out, the angle of the whole is less than the angle of the part). Not proved: that the momentum of a disc is this product (relation (N), F8 of the dossier), and that a loop around some of the particles is a block of consecutive factors."
+   }
+  ],
+  "lecture": "See T-gx-scatter-submersion, master_text.lecture."
+ }
+}

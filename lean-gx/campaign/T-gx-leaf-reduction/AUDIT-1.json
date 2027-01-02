@@ -1,0 +1,371 @@
+{
+ "target": "T-gx-leaf-reduction",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The statements are right, general, and not void. The two files build without warning, without sorry, with the standard axioms. The defects are in the docstrings: which product is meant when a frame reverses the orientation, « every model », and the word « sheet ». The edits touch docstrings only. The question is settled: the type of a sheet is the type of its line, and it is well defined; a reflection changes no type, and p → −p exchanges the two names of one line.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "note": "lake env lean -DwarningAsError=true on both files. After lean_edits, the two files renamed GXScaffold → GX and put after `import GX` (the whole strict library): no warning, no name clash, 174 names, each with propext, Classical.choice, Quot.sound at most. Headers end at characters 5061 and 5266. The word sorry occurs once in each file, in the header. No public name starts with not_. causal_import_gate: ok; no direct import of Causal. lake build was not run (dispatch)."
+ },
+ "checks": {
+  "1_by_hand": "The vectors of P of time coordinate 0 form a space of dimension ≥ dim P − 1, positive definite: this gives W. P = W ⊕ (P ∩ W^⊥), and P ∩ W^⊥ has dimension 1. W^⊥ has signature (1,2). An isometry which fixes W preserves W^⊥, and its determinant and its effect on the future are read there. V/P = W^⊥/(P ∩ W^⊥). For Sing(N × E): let ψ be a chart near (x,w), B × C a connected box in its domain. (B ∩ Reg N) × C is connected, Reg N being portly. There ψ = gσ(hφ × id) near each point, and g is constant up to ρ(G) by rigidity. So σ⁻¹g⁻¹ψ = f × id on a dense set, then on the box; f is injective, continuous, open, and differs from the charts of N by elements of G: x is regular. For leaf_model: u = u₀ + u₁, u₁ with values in W, of period 1 as A fixes W; (z, l, w) ↦ (z, l + w − |z|u₁(arg z/2π)) is a homeomorphism, also at z = 0, and it carries one developing map to the other. The Lean says this.",
+  "2_library_definitions": "GX.GammaP, GX.Link, GX.TpHS, GX.GammaLinkCircle, GX.MassModel, GX.BTZE0, GX.SingularGXStructure, GX.IsMaximalAEAtlas are those of the library. The group is Causal.Flat.lorentz n: isometries which keep the future cone, determinant 1, for every n. This is the identity component; the file says that this last fact is not proved there. Linear and affine parts agree (isom).",
+  "3_hypotheses": "flat_prod: N locally connected, and nothing else; this is in Definition def:singular of the lecture. That N × ℝᵐ is Hausdorff with a countable basis when N is, is immediate. sing_prod: both pairs rigid, X and E Hausdorff, E locally connected. leaf_model: k and L arbitrary; the cases where the developing map cannot be a local homeomorphism (codimension of L not 2) are void and harmless.",
+  "4_instances": "Typechecked in scratch at n = 3, m = 1: P = ℝp × ℝ for p = (1,0,0), (0,1,0), (1,1,0) satisfies the hypothesis of codim_two and is time-like, positive definite, degenerate; W = 0 × ℝ satisfies those of exists_link_of_codim_three; for every p and every (Γ_p, ℓ(p))-circle, hence for circles at the three positions with non-trivial holonomy (GX.exists_misner, the cusp), u = F(w, 0) satisfies all the hypotheses of leaf_model (GX.Leaf.exists_leafDev_of_circle, in the proposed file). The instance of the closer for leaf_model is time-like; sing_btzLeaf is the light-like instance of flat_prod.",
+  "5_case_n_2": "m = 0, typechecked: P is a line, W = 0, W^⊥ = ℝ^{1,2}, N × ℝ⁰ = N, and all the statements are the known ones. Only exists_mirror needs m ≥ 1, as it must: for m = 0 a reflection is not in SO₀(1,2).",
+  "6_docstrings": "Each statement read against its docstring. Right, except the findings.",
+  "7_duplicates": "Searched in lean-gx, lean-causal and mathlib v4.31.0: no product of singular manifolds, no normal form of a positive definite subspace, no local homeomorphism criterion for f × id. mathlib has QuadraticMap signatures, not a transitive action. No duplicate to remove.",
+  "8_scope": "The closer touched only its two files and its campaign directory. The other untracked files belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/LeafModel.lean:458 (flatProd_eq_comp), :706 (leaf_model); LeafReduction.lean:108 (Frame)",
+   "what": "A Frame may reverse the orientation. Then F.model.prodStructure is not flatProd: it is another structure, isomorphic by id × S. leaf_model speaks of « (ℂ × L) × ℝᵐ » without saying which.",
+   "fix": "lean_edits: three docstrings. The frames of exists_frame_of_codim_two do not reverse it, so the use in Chapter 4 is right."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/LeafModel.lean:35 (header)",
+   "what": "« this is every model along a subspace of codimension 2 »: every model developed by a section u. That each circle has one is by hand, as SCOPE (a) says.",
+   "fix": "lean_edits. The missing step is compiled in the proposed file."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/LeafReduction.lean:50 (SCOPE (b)); REPORT.json",
+   "what": "« two choices differ by an isometry of ℝ^{1,2} »: it must keep the future and carry ℝp to ℝp′.",
+   "fix": "lean_edits, report_edits, with the proof in one sentence."
+  },
+  {
+   "severity": "minor",
+   "where": "both files, headers",
+   "what": "The word of the author, « sheet », is not there.",
+   "fix": "lean_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title of the target",
+   "what": "« the flat singular models along them are the models of dimension 2+1 times W »: proved for the codimension two; for the codimension three the products are treated, and that every cone along W is a product is not.",
+   "fix": "master_text.6_roadmap.title_edit."
+  }
+ ],
+ "question": {
+  "answer": "Yes, the type of a sheet is well defined. A reflection does not change any type. p → −p changes t into t⁻; this is the two names of one line, already in dimension 2+1.",
+  "proof": {
+   "statement": "Let P be a subspace of codimension 2 of ℝ^{1,n}, n = 2+m, and L a circle with a (Γ_P, S(V/P))-structure (the circle of a sheet). Choose a positive definite W ⊂ P of dimension m, an identification of W^⊥ with ℝ^{1,2} which keeps the future, and one of the two rays ±p of the line P ∩ W^⊥. Then L is a (Γ_p, ℓ(p))-circle of the library, of type t = GX.GammaLinkCircle.linkType. The class {t, t⁻} (GX.LinkType.antiClass, t⁻ = GX.LinkType.antipode t) does not depend on the choices.",
+   "step_1_choices": "Two choices (F,p), (F′,p′) differ by a linear isometry T of ℝ^{1,2} which keeps the future, with T p = ±p′ as rays. PROOF. For u ∈ P with Q(u) > 0 let s_u(v) = v − 2B(v,u)/Q(u) u: it keeps the future, preserves P, and acts trivially on V/P. Let W, W′ ⊂ P be positive definite of dimension m. If P is not degenerate, let q, q′ generate P ∩ W^⊥ and P ∩ W′^⊥, Q(q) = Q(q′) = ±1, both future if P is time-like. If q ≠ q′, u = q − q′ has Q(u) > 0 (P positive definite: clear; P time-like: B(q,q′) < −1), and s_u q = q′, so s_u W = W′. If P is degenerate, P = W ⊕ ℝN with N null and orthogonal to P, and W′ = {w + B(a,w)N : w ∈ W} with a ∈ W. If a ≠ 0, s_{u₁}s_a with u₁ = a + (Q(a)/2)N sends w to w + B(a,w)N. So in all cases there is g, a product of at most two reflections in space-like vectors of P, with gW = W′, and g trivial on V/P. Then F′⁻¹gF preserves 0 × ℝᵐ, hence its orthogonal: it is T × S. T carries ℝp to ℝp′, and F(v,w) − F′(Tv,0) ∈ P. So the two readings S(V/P) → ℓ(p), ℓ(p′) differ by the map that T induces. CONVERSELY for m ≥ 1 each such T occurs: GX.Leaf.Frame.exists_mirror. For m = 0 (frames with det 1), only T ∈ SO₀(1,2).",
+   "step_2_moves": "T ∈ SO₀(1,2) keeps the type: GX.GammaLinkCircle.linkType_moveBy, GX.GammaLinkCircle.IsIsoMoved.linkType_eq.",
+   "step_3_reflections": "T of determinant −1 keeps the type. T = B R with R a reflection which fixes p and B ∈ SO₀(1,2) (every p lies in a plane which contains a time-like vector; R is the reflection in it). Let (E, D, f) be an increasing lifted developing pair of L, D(s+1) = f(D(s)). That of the image RL, for the orientation of ℓ(p), is (E(−s), −D(−s), f′), f′ = mirror(f⁻¹) : x ↦ −f⁻¹(−x). Then: R keeps future, past, space-like, B(p,·), so the pieces of ℓ(p); f′ has the angle of f; if f = δᵏg with g(x₀) = x₀, then f′ = δᵏg′, g′ = mirror(g⁻¹), g′(−x₀) = −x₀; and g ≥ id at a point x iff g′ ≥ id at −x. So each of the 13 clauses of GX.PairType is kept. COMPILED by the auditor, standard axioms: GX.Mirror.linkType_mirrorCircle, GX.Mirror.class_invariant (master_text.follow_up.file).",
+   "step_4_p_to_minus_p": "p → −p changes t into t⁻: GX.GammaLinkCircle.linkType_antipode; t⁻⁻ = t: GX.LinkType.antipode_antipode; so the class is the same, GX.LinkType.antiClass_antipode.",
+   "nothing_is_lost": "More is true, by hand: a line of ℝ^{1,2} is isomorphic, by SO₀(1,2), to its own mirror image. For A ∈ Γ_p, R A⁻¹ R⁻¹ = A. So f′ and f cover the same element, with the same degree and angle: f′ = f. The developed interval J becomes −J. If J = ℝ, or if the directions in J are the future ones, the past ones, or one side of a light-like p, −J is J moved by a power of δ², which commutes with f: RL ≅ L at the same p. For a Misner circle −J is the other space-like arc, and RL is isomorphic to L⁻ through a move p → −p of SO₀(1,2). In all cases the cones over 𝔢(L) and 𝔢(RL) are isomorphic. So the isomorphism classes of sheets in dimension n+1 are those of lines in dimension 2+1, and the larger group of choices identifies no two different lines."
+  },
+  "table": [
+   {
+    "invariant": "time-like, space-like or light-like",
+    "reflection": "same",
+    "p to −p": "same",
+    "proof": "Q(Tp) = Q(p) = Q(−p); in P: GX.Leaf.codim_two"
+   },
+   {
+    "invariant": "link type t (GX.GammaLinkCircle.linkType)",
+    "reflection": "same",
+    "p to −p": "becomes t⁻",
+    "proof": "GX.Mirror.linkType_mirrorCircle (proposed file); GX.GammaLinkCircle.linkType_antipode"
+   },
+   {
+    "invariant": "line type (GX.LineType, LinkType.toLine)",
+    "reflection": "same",
+    "p to −p": "same",
+    "proof": "previous line; GX.LinkType.toLine_antipode, GX.GammaLinkCircle.linkType_antipode_toLine"
+   },
+   {
+    "invariant": "angle of a time-like sheet",
+    "reflection": "same",
+    "p to −p": "same",
+    "proof": "step 3; GX.GammaLinkCircle.coneAngle_antipode"
+   },
+   {
+    "invariant": "degree (number of half-turns)",
+    "reflection": "same",
+    "p to −p": "same",
+    "proof": "step 3; GX.LinkType.degree_antipode"
+   },
+   {
+    "invariant": "sign, attracting or repelling (GX.GammaLinkCircle.IsPositiveGlue)",
+    "reflection": "same",
+    "p to −p": "same",
+    "proof": "the sign is read on the type: GX.GammaLinkCircle.isPositiveGlue_iff_of_deSitter (flag false), its light-like analogue, and « angle < 2π » (isPositiveGlue_iff_of_timelike); GX.GammaLinkCircle.isPositiveGlue_antipode_iff. Without sign in degree 0. Caution: the flag true of LinkType is the other sign (DEC-388)"
+   },
+   {
+    "invariant": "past or future, space-like line of degree 0 (btzPast, btzFuture)",
+    "reflection": "same",
+    "p to −p": "same",
+    "proof": "the developed directions are future, or past, whatever p; GX.LinkType.antipode"
+   },
+   {
+    "invariant": "past or future, light-like line of degree 0",
+    "reflection": "same",
+    "p to −p": "the link future cuspidal at p is extreme BTZ-like past at −p: two names of one line; the type of the line, extremeBTZ false or true, does not change",
+    "proof": "GX.LinkType.toLine_cuspidal, GX.LinkType.antipode, GX.FlatCones.btz_hasLineType_iff"
+   },
+   {
+    "invariant": "past or future of p itself (time-like, or light-like of degree ≥ 1)",
+    "reflection": "same",
+    "p to −p": "exchanged: this is not an invariant of the line",
+    "proof": "GX.LinkType.antipode; GX.GammaLinkCircle.antipode_timelike"
+   },
+   {
+    "invariant": "chirality of a Misner circle (on which side of p the space-like arc is)",
+    "reflection": "reversed (reflection which fixes p)",
+    "p to −p": "reversed: not an invariant of a line, already in dimension 2+1",
+    "proof": "GX.chirality_linkNeg, GX.exists_misner_not_isIsoVia_antipode; for a reflection: R keeps the time coordinate and has determinant −1, and GX.chirality is the determinant of (p, direction, time unit)"
+   },
+   {
+    "invariant": "orientation of the circle",
+    "reflection": "reversed",
+    "p to −p": "reversed",
+    "proof": "IsOrientedTangent; GX.isOrientedTangent_tangentNeg; GX.Mirror.Refl.isOrientedTangent"
+   }
+  ],
+  "definition": {
+   "tex": "Let $M$ be a singular flat manifold of dimension $n+1$ which, near a point $x$, is the model along a subspace $P$ of codimension two, over a circle $L$. Choose in $P$ a subspace $W$ of dimension $n-2$ on which the metric is positive definite, and identify $W^\\perp$ with $\\R^{1,2}$, keeping the future. The \\defn[type of a sheet]{type of the sheet} at $x$ is the type of the line $P\\cap W^\\perp$ of $\\R^{1,2}$, over the same circle $L$. It depends neither on $W$ nor on the identification, which may change the orientation.",
+   "lean": "the class (GX.Leaf.leafCircle e h he hC).linkType.antiClass, for e, h, he given by GX.Leaf.exists_link_of_line; for n = 2 (m = 0, W = 0) it is the class of GX.SingularChartStructure.HasLineClass (DEC-254)",
+   "why_this_one": "The type of a link alone is not defined, even for n = 2, since p and −p are two names of one line. The line type GX.LineType is defined, but it forgets the angle and the sign. The class {t, t⁻} keeps both, and it is the type of record of a line (DEC-254).",
+   "n_equal_2": "m = 0: W = 0, P is the line, W^⊥ = ℝ^{1,2}, and the only choice left is p or −p, up to SO₀(1,2): the definition is literally that of a line.",
+   "in_words": "time-like: the angle. Space-like: number of turns and sign, or a beginning, an end, or Misner. Light-like: number of turns and sign, or a beginning, an end. Two more cases when nothing is changed after the turns."
+  }
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LeafReduction.lean",
+   "old": "table of the sheets. 0 `sorry`, standard axioms only. No row of a paper is claimed. The singular models are in\n`GXScaffold.BBS.LeafModel`.\n",
+   "new": "table of the sheets. 0 `sorry`, standard axioms only. No row of a paper is claimed. The singular models are in\n`GXScaffold.BBS.LeafModel`.\n\n**Words.** The lecture notes say « sheet » for what is called a leaf here: the history of a particle. A particle of intrinsic\ndimension `j` has a sheet of dimension `j + 1`; for a subspace of codimension `2` of `ℝ^{1,n}`, `j = n − 2`.\n",
+   "why": "the word of the author, said once"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LeafReduction.lean",
+   "old": "* **(b)** `W` is not unique and neither is `p`, which is a ray: `−p` gives the same `P`. So a leaf has a `(Γ_p, ℓ(p))`-circle up to\n  this choice. That two choices differ by an isometry of `ℝ^{1,2}`, orientation reversed or not, is by hand.\n",
+   "new": "* **(b)** `W` is not unique and neither is `p`, which is a ray: `−p` gives the same `P`. So a leaf has a `(Γ_p, ℓ(p))`-circle up to\n  this choice. That two choices differ by a linear isometry `T` of `ℝ^{1,2}` which keeps the future, orientation reversed or not,\n  with `T p = ± p′` as rays, is by hand: a product of reflections in space-like vectors of `P` carries `W` to `W′`, and it acts trivially on\n  `V/P`. The class `{t, t⁻}` of the type (`GX.LinkType.antiClass`) does not change under `T`, by hand too for a reflection.\n",
+   "why": "the isometry keeps the future and carries ℝp to ℝp′; the proof in one sentence; the consequence for the type"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LeafReduction.lean",
+   "old": "`q(v) + ‖w‖²` to the form of `ℝ^{1,k+m}`, and the future cone of `ℝ^{1,k}` into the future cone. -/\n",
+   "new": "`q(v) + ‖w‖²` to the form of `ℝ^{1,k+m}`, and the future cone of `ℝ^{1,k}` into the future cone. It may reverse the\norientation; the frames `(Frame.std k m).comp g`, `g ∈ SO₀(1, k + m)`, do not. -/\n",
+   "why": "a Frame has determinant 1 or −1 against the standard one; this matters in leaf_model"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/LeafModel.lean",
+   "old": "0 `sorry`, standard axioms only. No row of a paper is claimed. The linear algebra, (1) to (3), is\n`GXScaffold.Lorentz.LeafReduction`.\n",
+   "new": "0 `sorry`, standard axioms only. No row of a paper is claimed. The linear algebra, (1) to (3), is\n`GXScaffold.Lorentz.LeafReduction`. The lecture notes say « sheet » for what is called a leaf here, the history of a particle.\n",
+   "why": "the word of the author, said once"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/LeafModel.lean",
+   "old": "`exists_frame_of_codim_two` (`L = ℝ p`, `k = 2`) this is every model along a subspace of codimension `2`, time-like,\n  space-like or degenerate.",
+   "new": "`exists_frame_of_codim_two` (`L = ℝ p`, `k = 2`) this is every model `leafDev P u` along a subspace `P` of codimension `2`,\n  time-like, space-like or degenerate; for the circles, see SCOPE (a).",
+   "why": "« every model » is every model developed by a section u; the passage from a circle to u is by hand"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/LeafModel.lean",
+   "old": "/-- The structure is the same in all the frames which differ by an isometry of `Isom₀(ℝ^{1,k+m})`. -/\n",
+   "new": "/-- The structure is the same in the frames `(Frame.std k m).comp g`, `g ∈ SO₀(1, k + m)`. In a frame which reverses the\norientation the structure is another one, isomorphic to this one by `id × S`, `S` a reflection of `ℝᵐ` (by hand). -/\n",
+   "why": "a Frame which reverses the orientation is not of this form"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/LeafModel.lean",
+   "old": "identity of `ℂ`, and it is `(l, w) ↦ F(l, w)` on the leaf. The singular set of `ℂ × P` is the image of `Sing(ℂ × L) × ℝᵐ`. -/\n",
+   "new": "identity of `ℂ`, and it is `(l, w) ↦ F(l, w)` on the leaf. The singular set of `ℂ × P` is the image of `Sing(ℂ × L) × ℝᵐ`.\nThe product is read in the frame `F` (`F.model.prodStructure`); it is `flatProd` for the frames of `exists_frame_of_codim_two`\n(`flatProd_eq_comp`). The statement gives that `Ψ` is a morphism; its inverse is one too, `GX.IsAEMorphismOf.symm_of_homeomorph`. -/\n",
+   "why": "which product structure; the inverse morphism"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-reduction/REPORT.json",
+   "old": "d2cb3c50ea7633c442837134bb971ebdc8206b9bfe8a52a89a09fb5fd6335f68",
+   "new": "8d52d01a98826aa771cf3eda335657198ec7e430267d2fc1518bc47da25757d4"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-reduction/REPORT.json",
+   "old": "cbfe38849b50dcb6d6a8236983b3f4267809b8c2f65721719110012680073df3",
+   "new": "c904154fa1dd7c703d92e75bfa5ac2266eccc3c18ea48c5a1830ee0a3d7b44d4"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-reduction/REPORT.json",
+   "old": "that two choices of (W, p) for one P give circles which differ by an isometry of R^(1,2), orientation reversed or not: by hand",
+   "new": "that two choices of (W, p) for one P give circles which differ by a linear isometry of R^(1,2) which keeps the future, orientation reversed or not, and carries the line of p to that of p': by hand, proof in AUDIT-1 (question, step 1)"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-reduction/REPORT.json",
+   "old": "No reading was taken: leafCircle is the circle for a chosen frame and a chosen p.",
+   "new": "No reading was taken: leafCircle is the circle for a chosen frame and a chosen p. ANSWER (AUDIT-1): yes, and nothing is lost. A reflection does not change the type, p -> -p exchanges t and its antipode; the type of a leaf is the class {t, t-} of record for lines (GX.LinkType.antiClass)."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-reduction/REPORT.json",
+   "old": "So the (Gamma_p, l(p))-circle of a leaf is defined only up to these choices.",
+   "new": "So the (Gamma_p, l(p))-circle of a leaf is defined only up to these choices; the class of its type is defined (AUDIT-1)."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-leaf-reduction/REPORT.json",
+   "old": "by hand, by exists_link_of_line and the field vlift of GX.GammaLinkCircle.DevData",
+   "new": "by hand here, by exists_link_of_line and the field vlift of GX.GammaLinkCircle.DevData; compiled by the auditor for every circle, u = F(vlift, 0) (GX.Leaf.exists_leafDev_of_circle, in the file proposed for T-gx-sheet-type)"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/LeafReduction.lean": {
+   "before": "d2cb3c50ea7633c442837134bb971ebdc8206b9bfe8a52a89a09fb5fd6335f68",
+   "after": "8d52d01a98826aa771cf3eda335657198ec7e430267d2fc1518bc47da25757d4"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/LeafModel.lean": {
+   "before": "cbfe38849b50dcb6d6a8236983b3f4267809b8c2f65721719110012680073df3",
+   "after": "c904154fa1dd7c703d92e75bfa5ac2266eccc3c18ea48c5a1830ee0a3d7b44d4"
+  },
+  "lean-gx/campaign/T-gx-leaf-reduction/REPORT.json": {
+   "before": "3fc446126715cfc656b81f810feb0c4f414bb68fc7cc0ee897f4746c63806744",
+   "after": "d8c2e1eb3a12b115165cadc67ed277e10be7c83566f7fe1bc17433fcbb70ec0b"
+  }
+ },
+ "edits_note": "Apply in order. Docstrings only; REPORT.json receives the sha256 of the edited files. Line numbers are those before the edits.",
+ "further_round_needed": false,
+ "further_round_reason": "No Lean was changed in the two files, only docstrings; a look at the seven edits is enough. The proposed file SheetType.lean is new Lean of the auditor and belongs to another target, with its own reader.",
+ "master_text": {
+  "1_dec": "none. The definition of the type of a sheet is the one of a line (DEC-254); nothing to rule.",
+  "2_curation": "none (no row of gx, btz or bbs becomes false)",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.FlatCones\n",
+    "new": "import GX.BBS.FlatCones\nimport GX.Lorentz.LeafReduction\nimport GX.BBS.LeafModel\n"
+   }
+  ],
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.FlatCones` |",
+    "new": "| `GX.Lorentz.LeafReduction`, `GX.BBS.LeafModel` | none marked: for the sheets of lectures/particles in dimension n+1 | a subspace P of codimension 2 of ℝ^{1,n} is a line of ℝ^{1,2} times a Euclidean space W; its pointwise stabiliser and its circle of directions are Γ_p and ℓ(p) (`GX.Leaf.codim_two`, `exists_link_of_codim_two`); a space-like P of codimension 3: SO₀(1,2) and HS² (`exists_link_of_codim_three`); a singular manifold N gives N × E, one structure, with Sing(N × E) = Sing(N) × E, for any rigid pairs (`GX.Leaf.ProdModel.sing_prod`, `flat_prod`); the model along P is the model of the line times W (`leaf_model`); the string of angle α |"
+   }
+  ],
+  "4_strict_docstrings": "none outside the two files; the graduation rule GXScaffold → GX changes the two mentions in the headers and the import of LeafModel",
+  "5_kb": {
+   "new": [
+    {
+     "title": "A product N × E of a singular manifold: one structure, and Sing(N × E) = Sing(N) × E (GX.Leaf.ProdModel.sing_prod); a chart of N × E compatible with the products φ × id descends to N",
+     "kind": "pattern",
+     "body": "GX/BBS/LeafModel.lean. ProdModel: σ : X × E ≃ₜ X′ and, for each g of G, an element ρ g of G′ acting as g × id. existsUnique_prod, sing_prod, eq_of_charts_subset (an atlas of N of portly support is enough), isAEMorphism_prodMap, for any rigid pairs; GX.IsPortly.prod_univ, GX.IsSkeletal.prod_univ. Proof to copy (exists_chart_of_compatible): on a connected box B × C the regular part (B ∩ Reg N) × C is connected, so the element g with ψ = g σ(φ × id) is one element up to ρ(G); then σ⁻¹g⁻¹ψ is f × id by density, and f is the chart. N may fail to be a topological manifold with N × E one: this does not matter, the charts are asked to be compatible with the products."
+    },
+    {
+     "title": "Linear algebra of ℝ^{1,k+m} = ℝ^{1,k} × ℝᵐ: GX.Leaf.Frame, and the normal form of a positive definite subspace, GX.Leaf.exists_frame",
+     "kind": "pattern",
+     "body": "GX/Lorentz/LeafReduction.lean. Frame k m: a linear isomorphism which adds the forms and keeps the future; it may reverse the orientation, (Frame.std k m).comp g does not. apply_mem_minkOrth_leaf, finrank_leaf, fixerEquiv (pointwise stabilisers), dirHomeo (rays of the quotient), isomExtend (affine isometries). fixer_span: the pointwise stabiliser of ℝp is GX.GammaP p. exists_mirror: for m ≥ 1 an isometry of ℝ^{1,k} of determinant −1 which keeps the future extends to SO₀(1,k+m)."
+    },
+    {
+     "title": "GX.minkQ hides Causal.Flat.minkQ inside namespace GX; and a lemma stated for L : Type, used with L : Type*, gives a timeout and not a universe error",
+     "kind": "pitfall",
+     "body": "In a file whose namespace is under GX, `open Causal.Flat (minkQ)` is hidden by GX.minkQ : ℝ × ℂ → ℝ (GX/Singular/Quotient.lean): the error is « expected to have type ℝ × ℂ ». Use local notation \"𝐐\" => Causal.Flat.minkQ. And the lemmas of GX/BBS/LinkDeterminesDescent.lean on developing data, for example GX.GammaLinkCircle.DevData.isLocalHomeomorph_d, are for L : Type: with L : Type* Lean unfolds the quotient norms and stops at maxHeartbeats, with no mention of universes."
+    }
+   ]
+  },
+  "6_roadmap": {
+   "title_edit": {
+    "file": "roadmap/roadmap.toml",
+    "old": "title = \"In ℝ^{1,n}, n ≥ 2, a subspace of codimension 2 (time-like, space-like or degenerate), and a space-like subspace of codimension 3, contain a positive definite W of dimension n−2; their pointwise stabiliser and their directions are those of W^⊥ = ℝ^{1,2}; and the flat singular models along them are the models of dimension 2+1 times W\"",
+    "new": "title = \"In ℝ^{1,n}, n ≥ 2, a subspace of codimension 2 (time-like, space-like or degenerate) is W ⊕ ℝp, W positive definite of dimension n−2, p ∈ W^⊥ = ℝ^{1,2}, and its pointwise stabiliser and its directions are those of p; for a space-like W of codimension 3 they are SO₀(1,2) and HS²; a singular flat N of dimension 2+1 gives N × ℝ^{n−2}, with Sing(N) × ℝ^{n−2} as singular set, and the model developed along a subspace of codimension 2 is the model of its line times W\""
+   },
+   "evidence_edit": {
+    "file": "roadmap/roadmap.toml",
+    "old": "evidence = \"Added 2027-01-02 (master) for lectures/particles, after the author:",
+    "new": "evidence = \"RESULT (AUDIT-1, 2027-01-02): GX/Lorentz/LeafReduction.lean and GX/BBS/LeafModel.lean, 0 sorry, standard axioms, no label. GX.Leaf.codim_two (the splitting, n ≥ 2, the three positions); exists_link_of_codim_two (Γ_P = Γ_p, S(V/P) = ℓ(p), same action), exists_link_of_codim_three (SO₀(1,2), HS²); flat_prod (one structure on N × ℝᵐ, Sing(N × ℝᵐ) = Sing(N) × ℝᵐ; for any rigid pairs ProdModel.existsUnique_prod, sing_prod); leaf_model (the model developed along P by (r, θ, v) ↦ v + r u(θ) is isomorphic to that of the line times ℝᵐ, for every section u); sing_string, sing_btzLeaf. Not proved: that the type of a sheet does not depend on W and p (by hand in the audit, T-gx-sheet-type); that every cone along a space-like subspace of codimension 3 is a product; κ ≠ 0; causal relations. Added 2027-01-02 (master) for lectures/particles, after the author:"
+   },
+   "consumers": "No other target quotes this one (searched in roadmap.toml)."
+  },
+  "7_plan_edits": [
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "| a sheet of codimension 2 of ℝ^{1,n}, and a space-like junction of codimension 3, are 2+1 models times a Euclidean space | Chapter 4, introduction | T-gx-leaf-reduction |",
+    "new": "| a sheet of codimension 2 of ℝ^{1,n}, and a space-like junction of codimension 3, are 2+1 models times a Euclidean space | Chapter 4, introduction | T-gx-leaf-reduction, proved: `GX.Leaf.codim_two`, `GX.Leaf.exists_link_of_codim_two`, `GX.Leaf.exists_link_of_codim_three`, `GX.Leaf.flat_prod`, `GX.Leaf.leaf_model`. Not proved: that every junction along a space-like subspace is a product |\n| the type of a sheet does not depend on the choices | Chapter 4 | by hand, `lean-gx/campaign/T-gx-leaf-reduction/AUDIT-1.json`, « question »; target T-gx-sheet-type |"
+   }
+  ],
+  "follow_up": {
+   "target_block": "[[target]]\nid = \"T-gx-sheet-type\"\ntitle = \"The type of a sheet of codimension 2 in ℝ^{1,n} is defined: two splittings P = W ⊕ ℝp = W′ ⊕ ℝp′ give circles which differ by a linear isometry of ℝ^{1,2} which keeps the future, and the class {t, t⁻} of the type does not change under such an isometry, reflections included, nor under p → −p\"\nstream = \"gx\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"ready\"\nowner = \"closer\"\npriority = 2\nevidence = \"Added 2027-01-02 (auditor of T-gx-leaf-reduction) for Chapter 4 of lectures/particles. Proof by hand in lean-gx/campaign/T-gx-leaf-reduction/AUDIT-1.json, question, steps 1 to 4. Steps 2 and 4 are strict. Step 3 (reflections) and the developing map of a model along P over every circle are compiled, in master_text.follow_up.file of the same audit. Left: step 1, products of reflections in space-like vectors of P; then the assembly with GX.Leaf.leafCircle.\"\nadded = \"2027-01-02\"\nproposed_by = \"auditor\"",
+   "file_path": "lean-gx/scaffold/GXScaffold/BBS/SheetType.lean",
+   "file_sha256": "fd04542b9ef18a08c6856142e111d77c490babb14e2dace3b4141fe7ff81feec",
+   "file_note": "Compiled with -DwarningAsError=true, 0 sorry, standard axioms. Not written in the repository. New Lean by the auditor: it needs a reader, and is not needed to graduate the two files of this target.",
+   "file": "import GXScaffold.BBS.LeafModel\nimport GX.BBS.PPSO12\nimport GX.BBS.LinkTypeMoved\nimport GX.Spherical.TroyanovTwoPi\n\n/-!\n# The type of a leaf: a reflection of `ℝ^{1,2}` keeps the type of a circle, and every circle gives a model along a leaf\n\nProposed by the auditor of `T-gx-leaf-reduction`, 2027-01-02, as the start of target `T-gx-sheet-type` (research, no ledger label).\n0 `sorry`, standard axioms only. The lecture notes say « sheet » for a leaf.\n\n* **`GX.Mirror.linkType_mirrorCircle`**: let `R` be a linear isometry of `ℝ^{1,2}` which keeps the time coordinate, of determinant\n  `−1`, with `R p = p` (`Refl`; there is one for each `p`, `nonempty_refl`). The image of a `(Γ_p, ℓ(p))`-circle by `R` has the same type\n  `GX.LinkType`. Its lifted developing pair is `(E(−s), −D(−s), mirror f⁻¹)`.\n* **`GX.Mirror.class_invariant`**: with the moves of `SO₀(1,2)` and the antipode, the class `{t, t⁻}` and the line type do not change.\n  `GX.Mirror.exists_eq_move_refl`: each isometry of determinant `−1` which keeps the future is such an `R` followed by a move.\n* **`GX.Leaf.exists_leafDev_of_circle`**: for each `(Γ_p, ℓ(p))`-circle with developing data, `u(θ) = F(w(θ), 0)` satisfies all the\n  hypotheses of `GX.Leaf.leaf_model`.\n\nNot here: that two choices `(F, p)`, `(F′, p′)` for one leaf differ by such an isometry (by hand in the audit, step 1).\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through `GX.BBS.RP1Circles`.\n-/\n\nnoncomputable section\n\nopen Set Filter Topology\n\nnamespace GX.Mirror\n\n/-- `ℝ^{1,2}`. -/\nlocal notation \"𝕄\" => Causal.Minkowski 2\n\n/-- The form of `ℝ^{1,2}`. -/\nlocal notation \"𝐐\" => Causal.Flat.minkQ\n\nopen Causal.Flat (IsFutureTimelike)\n\n/-- **A reflection which fixes `p`**: a linear isometry `R` of `ℝ^{1,2}` which keeps the time coordinate (so the future),\nof determinant `−1`, with `R p = p`. -/\nstructure Refl (p : HS 2) where\n  /-- the linear map -/\n  R : 𝕄 ≃ₗ[ℝ] 𝕄\n  isom : ∀ v, 𝐐 (R v) = 𝐐 v\n  fst : ∀ v, (R v).1 = v.1\n  det : LinearMap.det (R : 𝕄 →ₗ[ℝ] 𝕄) = -1\n  fix : R p = p\n\n/-- Every ray is fixed by a reflection. -/\ntheorem nonempty_refl (p : HS 2) : Nonempty (Refl p) := by\n  obtain ⟨u, hu0, hu⟩ : ∃ u : EuclideanSpace ℝ (Fin 2), u ≠ 0 ∧ inner ℝ u (p : 𝕄).2 = 0 := by\n    by_cases h : (p : 𝕄).2 = 0\n    · exact ⟨EuclideanSpace.single 0 1, by simp, by rw [h, inner_zero_right]⟩\n    · refine ⟨!₂[-(p : 𝕄).2 1, (p : 𝕄).2 0], fun h0 => h ?_, ?_⟩\n      · have h1 := congrArg (fun x : EuclideanSpace ℝ (Fin 2) => x 0) h0\n        have h2 := congrArg (fun x : EuclideanSpace ℝ (Fin 2) => x 1) h0\n        ext i; fin_cases i\n        · simpa using h2\n        · simpa using h1\n      · simp [PiLp.inner_apply, Fin.sum_univ_two]; ring\n  let S := (ℝ ∙ u)ᗮ.reflection\n  refine ⟨⟨(LinearEquiv.refl ℝ ℝ).prodCongr S.toLinearEquiv, fun v => ?_, fun v => rfl, ?_, ?_⟩⟩\n  · show -v.1 ^ 2 + ‖S v.2‖ ^ 2 = -v.1 ^ 2 + ‖v.2‖ ^ 2\n    rw [S.norm_map]\n  · have h := LinearMap.det_prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)\n      (S.toLinearEquiv : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2))\n    rw [LinearMap.det_id, one_mul, det_reflection_orthogonal_singleton hu0] at h\n    exact h\n  · refine Prod.ext rfl ?_\n    exact Submodule.reflection_mem_subspace_eq_self\n      ((Submodule.mem_orthogonal_singleton_iff_inner_right).2 hu)\n\nvariable {p : HS 2} (ρ : Refl p)\n\nnamespace Refl\n\ntheorem ray : linRaySmul ρ.R p = p := by\n  apply Subtype.ext\n  rw [coe_linRaySmul, ρ.fix, norm_raySphere, inv_one, one_smul]\n\ntheorem minkB_apply (v w : 𝕄) : Causal.Flat.minkB (ρ.R v) (ρ.R w) = Causal.Flat.minkB v w :=\n  Causal.Flat.minkB_map_of_minkQ (A := (ρ.R : 𝕄 →ₗ[ℝ] 𝕄)) ρ.isom v w\n\ntheorem isom_symm (v : 𝕄) : 𝐐 (ρ.R.symm v) = 𝐐 v := by\n  rw [← ρ.isom, LinearEquiv.apply_symm_apply]\n\ntheorem fst_symm (v : 𝕄) : (ρ.R.symm v).1 = v.1 := by\n  rw [← ρ.fst, LinearEquiv.apply_symm_apply]\n\n/-- `A ↦ R A R⁻¹` on `Γ_p`. -/\ndef conj (A : GammaP p) : GammaP p :=\n  ⟨⟨ρ.R * ((A : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) * ρ.R⁻¹, by\n    refine ⟨fun v => ?_, fun v hv => ?_, ?_⟩\n    · show 𝐐 (ρ.R (A.1.1 (ρ.R.symm v))) = _\n      rw [ρ.isom, Causal.Flat.lorentz.minkQ_apply A.1.2, ρ.isom_symm]\n    · have h := Causal.Flat.lorentz.isFutureCausal_apply A.1.2\n        (v := ρ.R.symm v) ⟨by rw [ρ.fst_symm]; exact hv.1, by rw [ρ.isom_symm]; exact hv.2⟩\n      exact ⟨by show 0 ≤ (ρ.R _).1; rw [ρ.fst]; exact h.1, by\n        show 𝐐 (ρ.R _) ≤ 0; rw [ρ.isom]; exact h.2⟩\n    · have := LinearMap.det_conj (A.1.1 : 𝕄 →ₗ[ℝ] 𝕄) ρ.R\n      exact this.trans A.1.2.2.2⟩, by\n    show ρ.R (A.1.1 (ρ.R.symm p)) = p\n    rw [(LinearEquiv.symm_apply_eq ρ.R).2 ρ.fix.symm, show A.1.1 p = p from A.2, ρ.fix]⟩\n\n/-- `R` on the directions at `p`. -/\ndef link : Link p ≃ₜ Link p := linkMoveL ρ.R ρ.ray\n\ntheorem coe_link (σ : Link p) : ((ρ.link σ : Link p) : TpHS p) =\n    ‖tpMoveL ρ.R ρ.ray σ‖⁻¹ • tpMoveL ρ.R ρ.ray σ := rfl\n\ntheorem link_smul (A : GammaP p) (σ : Link p) : ρ.link (A • σ) = ρ.conj A • ρ.link σ := by\n  have h : ∀ z : TpHS p, tpMoveL ρ.R ρ.ray (GammaP.tangent A z) =\n      GammaP.tangent (ρ.conj A) (tpMoveL ρ.R ρ.ray z) := fun z => by\n    induction z using Submodule.Quotient.induction_on with\n    | H w =>\n      show tpMk p (ρ.R (A.1.1 w)) = tpMk p (ρ.R (A.1.1 (ρ.R.symm (ρ.R w))))\n      rw [LinearEquiv.symm_apply_apply]\n  apply Subtype.ext\n  rw [coe_link, gammaP_smul_def, gammaP_smul_def, coe_linRaySmul, coe_linRaySmul,\n    coe_link, map_smul, map_smul, h,\n    normalize_smul_pos (inv_pos.2 (norm_pos_iff.2 (tangent_ne_zero p A σ))),\n    normalize_smul_pos (inv_pos.2 (norm_pos_iff.2 ((LinearEquiv.map_ne_zero_iff _).2\n      (raySphere_ne_zero σ))))]\n\ntheorem dsProj_tp (z : TpHS p) : dsProj p (tpMoveL ρ.R ρ.ray z) = ρ.R (dsProj p z) := by\n  induction z using Submodule.Quotient.induction_on with\n  | H w =>\n    show perpLin p (ρ.R w) = ρ.R (perpLin p w)\n    rw [perpLin_apply, perpLin_apply, map_sub, map_smul, map_smul, ρ.fix]\n    congr 2\n    conv_lhs => rw [← ρ.fix]\n    rw [ρ.minkB_apply]\n\ntheorem nullPairing_tp (z : TpHS p) : nullPairing p (tpMoveL ρ.R ρ.ray z) = nullPairing p z := by\n  by_cases hQ : 𝐐 (p : 𝕄) = 0\n  · induction z using Submodule.Quotient.induction_on with\n    | H w =>\n      show nullPairing p (tpMk p (ρ.R w)) = nullPairing p (tpMk p w)\n      rw [nullPairing_mk _ hQ, nullPairing_mk _ hQ]\n      conv_lhs => rw [← ρ.fix]\n      rw [ρ.minkB_apply]\n  · rw [nullPairing, dif_neg hQ]; simp\n\ntheorem pos (σ : Link p) : 0 < ‖tpMoveL ρ.R ρ.ray σ‖⁻¹ :=\n  inv_pos.2 (norm_pos_iff.2 ((LinearEquiv.map_ne_zero_iff _).2 (raySphere_ne_zero σ)))\n\ntheorem isFutureTimelike_smul {c : ℝ} (hc : 0 < c) (v : 𝕄) :\n    IsFutureTimelike (c • ρ.R v) ↔ IsFutureTimelike v := by\n  rw [HS.isFutureTimelike_smul_iff hc, IsFutureTimelike, IsFutureTimelike, ρ.isom, ρ.fst]\n\ntheorem nullPairing_link (σ : Link p) : ∃ c : ℝ, 0 < c ∧ nullPairing p (ρ.link σ : TpHS p) = c * nullPairing p σ :=\n  ⟨_, ρ.pos σ, by rw [coe_link, map_smul, ρ.nullPairing_tp, smul_eq_mul]⟩\n\ntheorem mem_iPlus (σ : Link p) : ρ.link σ ∈ iPlus p ↔ σ ∈ iPlus p := by\n  obtain ⟨c, hc, e⟩ := ρ.nullPairing_link σ\n  rcases hk : HS.region p with _ | _ | _ | _ | _\n  · simp only [iPlus, hk, mem_empty_iff_false]\n  · simp only [iPlus, hk, mem_empty_iff_false]\n  · simp only [iPlus, hk]\n    show IsFutureTimelike (dsProj p (ρ.link σ : TpHS p)) ↔ IsFutureTimelike (dsProj p σ)\n    rw [coe_link, map_smul, ρ.dsProj_tp, ρ.isFutureTimelike_smul (ρ.pos σ)]\n  · have hp : p ∈ HS.piece 2 .bdPlus := HS.mem_piece_iff_region.2 hk\n    simp only [iPlus, hk, lightDomain_hypPlus_eq hp, mem_setOf_eq, e]\n    exact ⟨fun h1 => neg_of_mul_neg_right h1 hc.le, fun h1 => mul_neg_of_pos_of_neg hc h1⟩\n  · have hp : p ∈ HS.piece 2 .bdMinus := HS.mem_piece_iff_region.2 hk\n    simp only [iPlus, hk, lightDomain_deSitter_eq hp.1, mem_setOf_eq, e]\n    exact mul_nonneg_iff_of_pos_left hc\n\ntheorem mem_iMinus (σ : Link p) : ρ.link σ ∈ iMinus p ↔ σ ∈ iMinus p := by\n  obtain ⟨c, hc, e⟩ := ρ.nullPairing_link σ\n  rcases hk : HS.region p with _ | _ | _ | _ | _\n  · simp only [iMinus, hk, mem_empty_iff_false]\n  · simp only [iMinus, hk, mem_empty_iff_false]\n  · simp only [iMinus, hk]\n    show IsFutureTimelike (-dsProj p (ρ.link σ : TpHS p)) ↔ IsFutureTimelike (-dsProj p σ)\n    rw [coe_link, map_smul, ρ.dsProj_tp, ← smul_neg, ← map_neg, ρ.isFutureTimelike_smul (ρ.pos σ)]\n  · have hp : p ∈ HS.piece 2 .bdPlus := HS.mem_piece_iff_region.2 hk\n    simp only [iMinus, hk, lightDomain_deSitter_eq hp.1, mem_setOf_eq, e]\n    exact mul_nonneg_iff_of_pos_left hc\n  · have hp : p ∈ HS.piece 2 .bdMinus := HS.mem_piece_iff_region.2 hk\n    simp only [iMinus, hk, lightDomain_hypMinus_eq hp, mem_setOf_eq, e]\n    exact ⟨fun h1 => neg_of_mul_neg_right h1 hc.le, fun h1 => mul_neg_of_pos_of_neg hc h1⟩\n\ntheorem mem_tangentDirs (σ : Link p) : ρ.link σ ∈ tangentDirs p ↔ σ ∈ tangentDirs p := by\n  obtain ⟨c, hc, e⟩ := ρ.nullPairing_link σ\n  simp only [tangentDirs, mem_setOf_eq, e, mul_eq_zero, hc.ne', false_or]\n\ntheorem minkQ_link (σ : Link p) : 0 < 𝐐 (dsProj p (ρ.link σ : TpHS p)) ↔ 0 < 𝐐 (dsProj p σ) := by\n  rw [coe_link, map_smul, ρ.dsProj_tp, Causal.Flat.minkQ_smul, ρ.isom]\n  exact mul_pos_iff_of_pos_left (pow_pos (ρ.pos σ) 2)\n\n/-- The oriented identification `T_p ≃ ℂ` after the reflection. -/\ndef tangent (θ : TpHS p ≃ₗ[ℝ] ℂ) : TpHS p ≃ₗ[ℝ] ℂ := ((tpMoveL ρ.R ρ.ray).symm.trans θ).trans conjLE\n\ntheorem tangent_symm (θ : TpHS p ≃ₗ[ℝ] ℂ) (z : ℂ) :\n    (ρ.tangent θ).symm z = tpMoveL ρ.R ρ.ray (θ.symm (starRingEnd ℂ z)) := by\n  simp only [tangent, LinearEquiv.symm_trans_apply, LinearEquiv.symm_symm, conjLE_symm_apply]\n\ntheorem isOrientedTangent {θ : TpHS p ≃ₗ[ℝ] ℂ} (hθ : IsOrientedTangent p θ) :\n    IsOrientedTangent p (ρ.tangent θ) := by\n  intro w₁ w₂ h₁ h₂\n  rw [tangent_symm, map_one] at h₁\n  rw [tangent_symm, Complex.conj_I, map_neg, map_neg] at h₂\n  have h₁' : tpMk p (ρ.R.symm w₁) = θ.symm 1 := (tpMoveL ρ.R ρ.ray).injective (by\n    rw [tpMoveL_mk, LinearEquiv.apply_symm_apply]; exact h₁)\n  have h₂' : tpMk p (-ρ.R.symm w₂) = θ.symm Complex.I := (tpMoveL ρ.R ρ.ray).injective (by\n    rw [tpMoveL_mk, map_neg, LinearEquiv.apply_symm_apply,\n      show tpMk p (-w₂) = -tpMk p w₂ from Submodule.Quotient.mk_neg _]\n    exact neg_eq_iff_eq_neg.2 h₂)\n  have h := hθ _ _ h₁' h₂'\n  have h3 := vol3_map (ρ.R : 𝕄 →ₗ[ℝ] 𝕄) p (ρ.R.symm w₁) (ρ.R.symm w₂)\n  rw [ρ.det] at h3\n  have h4 : vol3 p w₁ w₂ = -1 * vol3 p (ρ.R.symm w₁) (ρ.R.symm w₂) := by\n    rw [← h3]\n    show _ = vol3 (ρ.R p) (ρ.R (ρ.R.symm w₁)) (ρ.R (ρ.R.symm w₂))\n    rw [ρ.fix, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]\n  rw [vol3_neg_right] at h\n  linarith\n\ntheorem linkCover_tangent (θ : TpHS p ≃ₗ[ℝ] ℂ) (t : ℝ) :\n    linkCover p (ρ.tangent θ) t = ρ.link (linkCover p θ (-t)) := by\n  apply Subtype.ext\n  have hc : starRingEnd ℂ ((Circle.exp (Real.pi * t) : Circle) : ℂ) =\n      ((Circle.exp (Real.pi * -t) : Circle) : ℂ) := by\n    rw [← Circle.coe_inv_eq_conj, mul_neg, Circle.exp_neg]\n  have hne : θ.symm (Circle.exp (Real.pi * -t)) ≠ 0 :=\n    (LinearEquiv.map_ne_zero_iff _).2 (Circle.coe_ne_zero _)\n  rw [coe_link, coe_linkCover, coe_linkCover, tangent_symm, hc, map_smul,\n    normalize_smul_pos (inv_pos.2 (norm_pos_iff.2 hne))]\n\nend Refl\n\nvariable {L : Type*} [TopologicalSpace L]\n\n/-- **The mirror image of a circle** by a reflection `R` which fixes `p`: its charts, followed by `R`. -/\ndef mirrorCircle (C : GammaLinkCircle L) (ρ : Refl C.pt) : GammaLinkCircle L where\n  pt := C.pt\n  atlas :=\n    { atlas := (fun φ => φ.transHomeomorph ρ.link) '' C.atlas.atlas\n      chartAt := fun x => (C.atlas.chartAt x).transHomeomorph ρ.link\n      mem_chart_source := fun x => C.atlas.mem_chart_source x\n      chart_mem_atlas := fun x => ⟨_, C.atlas.chart_mem_atlas x, rfl⟩ }\n  hasGroupoid := by\n    refine @HasGroupoid.mk (Link C.pt) _ L _ (_) _ ?_\n    rintro _ _ ⟨φ, hφ, rfl⟩ ⟨φ', hφ', rfl⟩\n    refine symm_trans_mem_gxGroupoid fun x hx => ?_\n    obtain ⟨g, hg⟩ := eventually_smul_eq_of_mem_gxGroupoid\n      (C.hasGroupoid.compatible hφ hφ') hx.1 hx.2\n    refine ⟨ρ.conj g, hg.mono fun y hy => ?_⟩\n    show ρ.link (φ' y) = ρ.conj g • ρ.link (φ y)\n    rw [hy, ρ.link_smul]\n  isCircle := C.isCircle\n\nsection\n\nvariable {C : GammaLinkCircle L} (ρ : Refl C.pt) {θ : TpHS C.pt ≃ₗ[ℝ] ℂ} {E : ℝ → L} {D : ℝ → ℝ}\n  {f : GTilde}\n\n/-- The lifted developing pair of the mirror image: `E(−s)`, `−D(−s)`, and the mirror of `f⁻¹`. -/\ntheorem isLiftedDev_mirror (h : C.IsLiftedDev θ E D f) :\n    (mirrorCircle C ρ).IsLiftedDev (ρ.tangent θ) (E ∘ Neg.neg) (fun s => -D (-s)) (GTilde.mirror f⁻¹) := by\n  obtain ⟨hE, hDc, hDm, hd, hDf⟩ := h\n  refine ⟨hE.comp_neg, (hDc.comp continuous_neg).neg, fun a b hab => neg_lt_neg (hDm (neg_lt_neg hab)),\n    fun s => ?_, fun s => ?_⟩\n  · obtain ⟨A, hA⟩ := (hd.comp_reparam continuous_neg) s\n    refine ⟨ρ.conj A, hA.mono fun s' hs' => ?_⟩\n    show linkCover C.pt (ρ.tangent θ) (-D (-s')) = ρ.conj A • ρ.link _\n    rw [ρ.linkCover_tangent, neg_neg, ← ρ.link_smul]\n    exact congrArg ρ.link hs'\n  · rw [GTilde.mirror_apply, neg_neg]\n    have := hDf (-(s + 1))\n    rw [show -(s + 1) + 1 = -s by ring] at this\n    rw [this, GTilde.inv_apply_apply]\n\n/-- **A reflection keeps the type read on a pair.** -/\ntheorem pairType_mirror {p : HS 2} (ρ : Refl p) {θ : TpHS p ≃ₗ[ℝ] ℂ} {D : ℝ → ℝ} {f : GTilde} {t : LinkType}\n    (ht : PairType p θ D f t) : PairType p (ρ.tangent θ) (fun s => -D (-s)) (GTilde.mirror f⁻¹) t := by\n  have himg : linkCover p (ρ.tangent θ) '' range (fun s => -D (-s)) =\n      ρ.link '' (linkCover p θ '' range D) := by\n    ext τ\n    constructor\n    · rintro ⟨_, ⟨s, rfl⟩, rfl⟩\n      exact ⟨_, ⟨_, ⟨-s, rfl⟩, rfl⟩, by rw [ρ.linkCover_tangent, neg_neg]⟩\n    · rintro ⟨_, ⟨_, ⟨s, rfl⟩, rfl⟩, rfl⟩\n      exact ⟨_, ⟨-s, rfl⟩, by rw [ρ.linkCover_tangent, neg_neg, neg_neg]⟩\n  have hset : ∀ S : Set (Link p), (∀ σ, ρ.link σ ∈ S ↔ σ ∈ S) → ρ.link '' S = S := by\n    intro S H\n    ext τ\n    refine ⟨?_, fun hτ => ⟨ρ.link.symm τ, (H _).1 (by simpa using hτ), by simp⟩⟩\n    rintro ⟨σ, hσ, rfl⟩\n    exact (H σ).2 hσ\n  have hP := ρ.mem_iPlus\n  have hM := ρ.mem_iMinus\n  have hMT : ∀ σ, ρ.link σ ∈ iMinus p \\ tangentDirs p ↔ σ ∈ iMinus p \\ tangentDirs p :=\n    fun σ => by simp only [Set.mem_sdiff, hM, ρ.mem_tangentDirs]\n  have hPT : ∀ σ, ρ.link σ ∈ iPlus p \\ tangentDirs p ↔ σ ∈ iPlus p \\ tangentDirs p :=\n    fun σ => by simp only [Set.mem_sdiff, hP, ρ.mem_tangentDirs]\n  have hfix : (∃ x, f x = x) → ∃ x, GTilde.mirror f⁻¹ x = x := fun ⟨x, hx⟩ => ⟨-x, GTilde.mirror_fixed hx⟩\n  have hhyp := GTilde.isHyperbolic_mirror_inv_iff f\n  have hpar := GTilde.isParabolic_mirror_inv_iff f\n  rcases t with ⟨b, a⟩ | _ | _ | _ | ⟨_ | _⟩ | ⟨_ | _⟩ | ⟨_ | _, k⟩ | ⟨b, _ | _, k⟩ | k <;>\n    dsimp only [PairType] at ht ⊢\n  · exact ⟨ht.1, by rw [GTilde.angle_mirror_inv]; exact ht.2⟩\n  · exact ⟨ht.1, hhyp.2 ht.2.1, hfix ht.2.2.1, by rw [himg, ht.2.2.2]; exact hset _ hP⟩\n  · exact ⟨ht.1, hhyp.2 ht.2.1, hfix ht.2.2.1, by rw [himg, ht.2.2.2]; exact hset _ hM⟩\n  · refine ⟨ht.1, hhyp.2 ht.2.1, hfix ht.2.2.1, ?_⟩\n    rw [himg]\n    rintro _ ⟨σ, hσ, rfl⟩\n    exact (ρ.minkQ_link σ).2 (ht.2.2.2 hσ)\n  · exact ⟨ht.1, hpar.2 ht.2.1, hfix ht.2.2.1, by rw [himg, ht.2.2.2]; exact hset _ hM⟩\n  · exact ⟨ht.1, hpar.2 ht.2.1, hfix ht.2.2.1, by rw [himg, ht.2.2.2]; exact hset _ hP⟩\n  · exact ⟨ht.1, hpar.2 ht.2.1, hfix ht.2.2.1, by rw [himg, ht.2.2.2]; exact hset _ hPT⟩\n  · exact ⟨ht.1, hpar.2 ht.2.1, hfix ht.2.2.1, by rw [himg, ht.2.2.2]; exact hset _ hMT⟩\n  · obtain ⟨h1, hk, g, hg, hgh, hfg, hs⟩ := ht\n    obtain ⟨hf', hg'⟩ := GTilde.mirror_inv_degree hfg hg\n    refine ⟨h1, hk, _, hg', (GTilde.isHyperbolic_mirror_inv_iff g).2 hgh, hf', fun s hs' => ?_⟩\n    rw [ρ.linkCover_tangent, neg_neg, hP] at hs'\n    rw [GTilde.mirror_apply, neg_neg, neg_le_neg_iff]\n    have := (GTilde.strictMono g⁻¹).monotone (hs _ hs')\n    rwa [GTilde.inv_apply_apply] at this\n  · obtain ⟨h1, hk, g, hg, hgh, hfg, hs⟩ := ht\n    obtain ⟨hf', hg'⟩ := GTilde.mirror_inv_degree hfg hg\n    refine ⟨h1, hk, _, hg', (GTilde.isHyperbolic_mirror_inv_iff g).2 hgh, hf', fun s hs' => ?_⟩\n    rw [ρ.linkCover_tangent, neg_neg, hP] at hs'\n    rw [GTilde.mirror_apply, neg_neg, neg_le_neg_iff]\n    have := (GTilde.strictMono g⁻¹).monotone (hs _ hs')\n    rwa [GTilde.inv_apply_apply] at this\n  · obtain ⟨h1, hk, g, hg, hgh, hfg, hs⟩ := ht\n    obtain ⟨hf', hg'⟩ := GTilde.mirror_inv_degree hfg hg\n    exact ⟨h1, hk, _, hg', (GTilde.isParabolic_mirror_inv_iff g).2 hgh, hf', GTilde.mirror_inv_apply_le hs⟩\n  · obtain ⟨h1, hk, g, hg, hgh, hfg, hs⟩ := ht\n    obtain ⟨hf', hg'⟩ := GTilde.mirror_inv_degree hfg hg\n    exact ⟨h1, hk, _, hg', (GTilde.isParabolic_mirror_inv_iff g).2 hgh, hf', GTilde.le_mirror_inv_apply hs⟩\n  · obtain ⟨a, b, rfl⟩ := ht\n    exact ⟨a, b, GTilde.mirror_inv_delta_zpow k⟩\n\n/-- **A reflection keeps the type of a circle.** -/\ntheorem linkType_mirrorCircle (C : GammaLinkCircle L) (ρ : Refl C.pt) : (mirrorCircle C ρ).linkType = C.linkType := by\n  obtain ⟨θ, hθ, E, D, f, h, hp⟩ := C.hasType_linkType\n  exact GammaLinkCircle.hasType_iff.1\n    ⟨ρ.tangent θ, ρ.isOrientedTangent hθ, _, _, _, isLiftedDev_mirror ρ h, pairType_mirror ρ hp⟩\n\nend\n\n/-- **An isometry `T` of `ℝ^{1,2}` which keeps the future, of determinant `−1`**, is a reflection which fixes `p` followed by\nan element of `SO₀(1,2)`. -/\ntheorem exists_eq_move_refl (ρ : Refl p) {T : 𝕄 ≃ₗ[ℝ] 𝕄} (hQ : ∀ v, 𝐐 (T v) = 𝐐 v)\n    (hF : ∀ v, Causal.Flat.IsFutureCausal v → Causal.Flat.IsFutureCausal (T v))\n    (hd : LinearMap.det (T : 𝕄 →ₗ[ℝ] 𝕄) = -1) : ∃ B : Causal.Flat.lorentz 2, ∀ v, T v = B.1 (ρ.R v) := by\n  refine ⟨⟨ρ.R.symm.trans T, fun v => ?_, fun v hv => ?_, ?_⟩, fun v => ?_⟩\n  · show 𝐐 (T (ρ.R.symm v)) = _\n    rw [hQ, ρ.isom_symm]\n  · exact hF (ρ.R.symm v) ⟨(ρ.fst_symm v).symm ▸ hv.1, (ρ.isom_symm v).trans_le hv.2⟩\n  · have h1 : LinearMap.det ((ρ.R.symm.trans T : 𝕄 ≃ₗ[ℝ] 𝕄) : 𝕄 →ₗ[ℝ] 𝕄) * LinearMap.det (ρ.R : 𝕄 →ₗ[ℝ] 𝕄) =\n        LinearMap.det (T : 𝕄 →ₗ[ℝ] 𝕄) := by\n      rw [← LinearMap.det_comp]\n      congr 1\n      refine LinearMap.ext fun v => ?_\n      show T (ρ.R.symm (ρ.R v)) = T v\n      rw [LinearEquiv.symm_apply_apply]\n    rw [ρ.det, hd] at h1\n    linarith\n  · show _ = T (ρ.R.symm (ρ.R v))\n    rw [LinearEquiv.symm_apply_apply]\n\n/-- **The type does not see the isometries of `ℝ^{1,2}` which keep the future, nor which end of the line is `p`**: the\nclass `{t, t⁻}` and the line type are the same for the image of `C` by an element of `SO₀(1,2)`, by a reflection followed by\nsuch an element, and for the antipodal circles. -/\ntheorem class_invariant (C : GammaLinkCircle L) (ρ : Refl C.pt) (B : Causal.Flat.lorentz 2) :\n    (C.moveBy B).linkType = C.linkType ∧ ((mirrorCircle C ρ).moveBy B).linkType = C.linkType ∧\n      C.antipode.linkType = C.linkType.antipode ∧ C.antipode.linkType.toLine = C.linkType.toLine :=\n  ⟨C.linkType_moveBy B, by rw [GammaLinkCircle.linkType_moveBy, linkType_mirrorCircle], C.linkType_antipode,\n    C.linkType_antipode_toLine⟩\n\nend GX.Mirror\n\n\nnamespace GX.Leaf\n\n/-- `ℝ^{1,d}`. -/\nlocal notation \"𝕄\" => Causal.Minkowski\n\n/-- `ℝᵐ`. -/\nlocal notation \"𝔼\" m => EuclideanSpace ℝ (Fin m)\n\nvariable {m : ℕ} {L : Type} [TopologicalSpace L] {C : GammaLinkCircle L}\n\n/-- Polar coordinates: for a continuous `w : ℝ → V ∖ {0}` whose direction `d` is a local homeomorphism to the unit sphere,\n`(r, θ) ↦ r w(θ)`, `r > 0`, is a local homeomorphism. -/\ntheorem isLocalHomeomorph_polar {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {w : ℝ → V}\n    (hw : Continuous w) (h0 : ∀ θ, w θ ≠ 0) {d : ℝ → Metric.sphere (0 : V) 1} (hd : IsLocalHomeomorph d)\n    (hdw : ∀ θ, (d θ : V) = ‖w θ‖⁻¹ • w θ) :\n    IsLocalHomeomorph fun y : Ioi (0 : ℝ) × ℝ => (y.1 : ℝ) • w y.2 := by\n  have hp : ∀ θ, 0 < ‖w θ‖ := fun θ => norm_pos_iff.2 (h0 θ)\n  let e : (Ioi (0 : ℝ) × ℝ) ≃ₜ ℝ × Ioi (0 : ℝ) :=\n    { toFun := fun y => (y.2, ⟨y.1 * ‖w y.2‖, mul_pos y.1.2 (hp _)⟩)\n      invFun := fun y => (⟨y.2 * ‖w y.1‖⁻¹, mul_pos y.2.2 (inv_pos.2 (hp _))⟩, y.1)\n      left_inv := fun y => by\n        refine Prod.ext (Subtype.ext ?_) rfl\n        show (y.1 : ℝ) * _ * _ = _\n        rw [mul_assoc, mul_inv_cancel₀ (hp _).ne', mul_one]\n      right_inv := fun y => by\n        refine Prod.ext rfl (Subtype.ext ?_)\n        show (y.2 : ℝ) * _ * _ = _\n        rw [mul_assoc, inv_mul_cancel₀ (hp _).ne', mul_one]\n      continuous_toFun := by\n        refine continuous_snd.prodMk (Continuous.subtype_mk ?_ _)\n        exact (continuous_subtype_val.comp continuous_fst).mul (hw.norm.comp continuous_snd)\n      continuous_invFun := by\n        refine (Continuous.subtype_mk ?_ _).prodMk continuous_fst\n        exact (continuous_subtype_val.comp continuous_snd).mul ((hw.norm.comp continuous_fst).inv₀ fun y => (hp _).ne') }\n  have h1 : IsLocalHomeomorph (Prod.map d (id : Ioi (0 : ℝ) → Ioi (0 : ℝ))) :=\n    (isLocalHomeomorph_prodMap_id_iff (E := Ioi (0 : ℝ))).2 hd\n  have h2 : IsLocalHomeomorph fun x : Metric.sphere (0 : V) 1 × Ioi (0 : ℝ) => (x.2 : ℝ) • (x.1 : V) :=\n    (isOpen_compl_singleton (x := (0 : V))).isOpenEmbedding_subtypeVal.isLocalHomeomorph.comp\n      (homeomorphUnitSphereProd V).symm.isLocalHomeomorph\n  have h4 : (fun y : Ioi (0 : ℝ) × ℝ => (y.1 : ℝ) • w y.2) =\n      (fun x : Metric.sphere (0 : V) 1 × Ioi (0 : ℝ) => (x.2 : ℝ) • (x.1 : V)) ∘ Prod.map d id ∘ e := funext fun y => by\n    show _ = ((y.1 : ℝ) * ‖w y.2‖) • (d y.2 : V)\n    rw [hdw, smul_smul, mul_assoc, mul_inv_cancel₀ (hp _).ne', mul_one]\n  rw [h4]\n  exact h2.comp (h1.comp e.isLocalHomeomorph)\n\n/-- If `(r, θ) ↦ r q(w(θ))` is a local homeomorphism to `Q`, `q : V → Q` linear, onto, of kernel `P`, then `(r, θ, v) ↦ v + r w(θ)`, `v ∈ P`, is one to `V`. -/\ntheorem isLocalHomeomorph_add_smul {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n    {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q] (P : Submodule ℝ V) (q : V →ₗ[ℝ] Q)\n    (hq : Function.Surjective q) (hker : ∀ v, q v = 0 ↔ v ∈ P) {w : ℝ → V} (hw : Continuous w)\n    (h : IsLocalHomeomorph fun y : Ioi (0 : ℝ) × ℝ => (y.1 : ℝ) • q (w y.2)) :\n    IsLocalHomeomorph fun y : Ioi (0 : ℝ) × ℝ × P => (y.2.2 : V) + (y.1 : ℝ) • w y.2.1 := by\n  obtain ⟨s, hs⟩ := q.exists_rightInverse_of_surjective (LinearMap.range_eq_top.2 hq)\n  have hsc : Continuous s := LinearMap.continuous_of_finiteDimensional s\n  have hqc : Continuous q := LinearMap.continuous_of_finiteDimensional q\n  have hqs : ∀ z, q (s z) = z := fun z => LinearMap.congr_fun hs z\n  have hmem : ∀ v, v - s (q v) ∈ P := fun v => by\n    have h : q (v - s (q v)) = 0 := by rw [map_sub, hqs, sub_self]\n    exact (hker _).1 h\n  have h0 : ∀ v : P, q (v : V) = 0 := fun v => (hker _).2 v.2\n  let σ : (Q × P) ≃ₜ V :=\n    { toFun := fun x => s x.1 + x.2\n      invFun := fun v => (q v, ⟨v - s (q v), hmem v⟩)\n      left_inv := fun x => by\n        have h : q (s x.1 + x.2) = x.1 := by rw [map_add, hqs, h0, add_zero]\n        refine Prod.ext h (Subtype.ext ?_)\n        show s x.1 + x.2 - s (q (s x.1 + x.2)) = x.2\n        rw [h, add_sub_cancel_left]\n      right_inv := fun v => by show s (q v) + (v - s (q v)) = v; abel\n      continuous_toFun := (hsc.comp continuous_fst).add (continuous_subtype_val.comp continuous_snd)\n      continuous_invFun := hqc.prodMk ((continuous_id.sub (hsc.comp hqc)).subtype_mk _) }\n  let c : ℝ → P := fun θ => ⟨w θ - s (q (w θ)), hmem _⟩\n  have hcc : Continuous c := (hw.sub (hsc.comp (hqc.comp hw))).subtype_mk _\n  let Θ : (Ioi (0 : ℝ) × ℝ × P) ≃ₜ (Ioi (0 : ℝ) × ℝ) × P :=\n    { toFun := fun y => ((y.1, y.2.1), y.2.2 + (y.1 : ℝ) • c y.2.1)\n      invFun := fun y => (y.1.1, y.1.2, y.2 - (y.1.1 : ℝ) • c y.1.2)\n      left_inv := fun y => by simp\n      right_inv := fun y => by simp\n      continuous_toFun := by fun_prop\n      continuous_invFun := by fun_prop }\n  have h1 := (isLocalHomeomorph_prodMap_id_iff (E := P)).2 h\n  have h2 : (fun y : Ioi (0 : ℝ) × ℝ × P => (y.2.2 : V) + (y.1 : ℝ) • w y.2.1) = σ ∘\n      Prod.map (fun y : Ioi (0 : ℝ) × ℝ => (y.1 : ℝ) • q (w y.2)) (id : P → P) ∘ Θ := funext fun y => by\n    show (y.2.2 : V) + (y.1 : ℝ) • w y.2.1 = s ((y.1 : ℝ) • q (w y.2.1)) +\n      ((y.2.2 : V) + (y.1 : ℝ) • (w y.2.1 - s (q (w y.2.1))))\n    rw [map_smul, smul_sub]\n    abel\n  rw [h2]\n  exact σ.isLocalHomeomorph.comp (h1.comp Θ.isLocalHomeomorph)\n\n/-- **The developing map of a line over any circle**: `(r, θ, v) ↦ v + r w(θ)`, `v ∈ ℝ p`, `w` the lift of the developing\ndata, is a local homeomorphism. -/\ntheorem isLocalHomeomorph_leafDev_vlift (Δ : C.DevData) :\n    IsLocalHomeomorph (leafDev (ℝ ∙ (C.pt : 𝕄 2)) Δ.vlift) := by\n  have hq : Continuous (tpMk C.pt) := continuous_quot_mk\n  have hd : ∀ θ, ((Δ.d θ : Link C.pt) : TpHS C.pt) = ‖tpMk C.pt (Δ.vlift θ)‖⁻¹ • tpMk C.pt (Δ.vlift θ) := fun θ => by\n    rw [← Δ.dirOf_vlift, coe_dirOf _ (Δ.tpMk_vlift_ne _)]\n  have h := isLocalHomeomorph_polar (V := TpHS C.pt) (w := fun θ => tpMk C.pt (Δ.vlift θ)) (d := Δ.d)\n    (hq.comp Δ.continuous_vlift) Δ.tpMk_vlift_ne Δ.isLocalHomeomorph_d hd\n  let q : 𝕄 2 →ₗ[ℝ] TpHS C.pt := (ℝ ∙ (C.pt : 𝕄 2)).mkQ\n  exact isLocalHomeomorph_add_smul (ℝ ∙ (C.pt : 𝕄 2)) q (Submodule.mkQ_surjective _)\n    (fun v => Submodule.Quotient.mk_eq_zero _) Δ.continuous_vlift h\n\n/-- **Every circle gives a model along the sheet.** Let `C` be a `(Γ_p, ℓ(p))`-circle with developing data `Δ`, `F` a frame\nand `P = F(ℝ p × ℝᵐ)`. The section `u(θ) = F(w(θ), 0)`, `w` the lift of the developing data, satisfies all the hypotheses of\n`leaf_model`, with the extension of the holonomy of `C`. So every structure on a circle with values in the directions at a\nsubspace of codimension `2` (`isGXAtlas_leaf_iff`) is the link of a model along this subspace, and this model is the one\nof the line times `ℝᵐ`. -/\ntheorem exists_leafDev_of_circle (F : Frame 2 m) (Δ : C.DevData) :\n    ∃ A : fixer (F.leaf (ℝ ∙ (C.pt : 𝕄 2))), Continuous (fun θ => F (Δ.vlift θ, 0)) ∧\n      (∀ θ, F (Δ.vlift (θ + 1), 0) = A.1.1 (F (Δ.vlift θ, 0))) ∧\n      IsLocalHomeomorph (leafDev (F.leaf (ℝ ∙ (C.pt : 𝕄 2))) fun θ => F (Δ.vlift θ, 0)) ∧\n      F.fstPart (fun θ => F (Δ.vlift θ, 0)) = Δ.vlift ∧\n      ∀ v w, A.1.1 (F (v, w)) = F (Δ.hol.1.1 v, w) := by\n  have hR : Δ.hol.1 ∈ fixer (ℝ ∙ (C.pt : 𝕄 2)) := by rw [fixer_span]; exact Δ.hol.2\n  have hc : Continuous (fun θ => F (Δ.vlift θ, 0)) :=\n    F.homeo.continuous.comp (Δ.continuous_vlift.prodMk continuous_const)\n  have hu : ∀ θ, F (Δ.vlift (θ + 1), 0) = (F.fixerEquiv _ ⟨Δ.hol.1, hR⟩).1.1 (F (Δ.vlift θ, 0)) := fun θ => by\n    rw [F.fixerEquiv_apply, Δ.vlift_add_one]\n  have h0 : F.fstPart (fun θ => F (Δ.vlift θ, 0)) = Δ.vlift := funext fun θ =>\n    congrArg Prod.fst (F.homeo.symm_apply_apply (Δ.vlift θ, (0 : 𝔼 m)))\n  exact ⟨_, hc, hu, (leaf_model F _ hc _ hu).2.2.1.2 (by rw [h0]; exact isLocalHomeomorph_leafDev_vlift Δ), h0,\n    fun v w => F.fixerEquiv_apply _ ⟨Δ.hol.1, hR⟩ v w⟩\n\nend GX.Leaf\n"
+  },
+  "lecture": {
+   "warning_on_letters": "In the introduction p is the intrinsic dimension of a particle; in the library and in the dossiers p is a ray of ℝ^{1,2}. Chapter 4 needs both: keep p for the dimension as in the introduction, and call the ray q, or the line D.",
+   "chapter_4": [
+    {
+     "kind": "definition",
+     "tex": "The \\emph{sheet} of a particle of intrinsic dimension $p$ is its history, of dimension $p+1$. In $\\R^{1,n}$ the model of a sheet of codimension two is a linear subspace $P$ of dimension $n-1$; then $p=n-2$.",
+     "lean": "none needed"
+    },
+    {
+     "kind": "proposition (one dimension is enough)",
+     "tex": "Let $n\\geq2$, and let $P$ be a linear subspace of codimension two of $\\R^{1,n}$.\n(1) $P$ contains a subspace $W$ of dimension $n-2$ on which the metric is positive definite.\n(2) For each such $W$, $\\R^{1,n}=W\\oplus W^\\perp$, the space $W^\\perp$ is isometric to $\\R^{1,2}$, and $P=W\\oplus D$, where $D$ is a line of $W^\\perp$. $P$ is time-like, space-like or degenerate as $D$ is.\n(3) Restriction to $W^\\perp$ is an isomorphism from the group of the isometries in $\\mathrm{SO}_0(1,n)$ which fix every point of $P$ onto the group of those in $\\mathrm{SO}_0(1,2)$ which fix every point of $D$. It respects the actions on the circles of the directions around $P$ and around $D$, which are the same circle.",
+     "lean": [
+      "GX.Leaf.codim_two",
+      "GX.Leaf.exists_link_of_codim_two"
+     ],
+     "proof_idea": "The vectors of P of time coordinate zero. Then turn W to the standard position."
+    },
+    {
+     "kind": "proposition (products)",
+     "tex": "Let $N$ be a singular flat manifold of dimension $2+1$, and $m\\geq0$. There is one and only one structure of singular flat manifold of dimension $2+m+1$ on $N\\times\\R^m$ whose charts contain the $\\varphi\\times\\mathrm{id}$, for $\\varphi$ a chart of $N$. Its singular set is $\\Sing(N)\\times\\R^m$.",
+     "lean": [
+      "GX.Leaf.flat_prod"
+     ],
+     "remark": "for any (G,X) and (G′,X′) with X′ = X × E: GX.Leaf.ProdModel.existsUnique_prod, GX.Leaf.ProdModel.sing_prod. N may contain collisions.",
+     "proof_idea": "A chart of the product near a singular point would be, on a box, g(φ × id) with one g: the box without the singular set is connected. So it would give a chart of N."
+    },
+    {
+     "kind": "proposition (the model of a sheet)",
+     "tex": "Let $P=W\\oplus D$ as above, $A$ an isometry in $\\mathrm{SO}_0(1,n)$ which fixes every point of $P$, and $u:\\R\\to\\R^{1,n}$ continuous with $u(\\theta+1)=Au(\\theta)$, such that $(r,\\theta,v)\\mapsto v+ru(\\theta)$ is a local homeomorphism from $\\R_+^*\\times\\R\\times P$ to $\\R^{1,n}$. It develops one and only one structure of singular flat manifold on $\\C\\times P$. This manifold is isomorphic to $(\\C\\times D)\\times W$, where $\\C\\times D$ has the structure developed by the component of $u$ in $W^\\perp$.",
+     "lean": [
+      "GX.Leaf.existsUnique_leaf",
+      "GX.Leaf.leaf_model",
+      "GX.Leaf.exists_frame_of_codim_two"
+     ],
+     "remark": "That each circle has such a u is compiled in the proposed file (GX.Leaf.exists_leafDev_of_circle); by hand until it is strict."
+    },
+    {
+     "kind": "definition and proposition (the type)",
+     "tex": "Let $M$ be a singular flat manifold of dimension $n+1$ which, near a point $x$, is the model along a subspace $P$ of codimension two, over a circle $L$. Choose in $P$ a subspace $W$ of dimension $n-2$ on which the metric is positive definite, and identify $W^\\perp$ with $\\R^{1,2}$, keeping the future. The \\defn[type of a sheet]{type of the sheet} at $x$ is the type of the line $P\\cap W^\\perp$ of $\\R^{1,2}$, over the same circle $L$. It depends neither on $W$ nor on the identification, which may change the orientation.",
+     "lean": [
+      "GX.LinkType.antiClass",
+      "GX.SingularChartStructure.HasLineClass"
+     ],
+     "star": "by hand until T-gx-sheet-type is strict; the proof is in question, steps 1 to 4, and is short enough for the text"
+    },
+    {
+     "kind": "example",
+     "tex": "The string of angle $\\alpha$ in dimension $3+1$: $\\mathbb E_\\alpha\\times\\R$. It is singular exactly along the sheet $\\{0\\}\\times\\R\\times\\R$ if $\\alpha\\neq2\\pi$, and regular if $\\alpha=2\\pi$.",
+     "lean": [
+      "GX.Leaf.sing_string"
+     ]
+    },
+    {
+     "kind": "proposition (space-like junctions)",
+     "tex": "Let $W$ be a subspace of codimension three of $\\R^{1,n}$ on which the metric is positive definite. The isometries in $\\mathrm{SO}_0(1,n)$ which fix every point of $W$ are those of $W^\\perp\\simeq\\R^{1,2}$, the whole of $\\mathrm{SO}_0(1,2)$, and the sphere of the directions around $W$ is the sphere of the directions of $\\R^{1,2}$, with the same action.",
+     "lean": [
+      "GX.Leaf.exists_link_of_codim_three"
+     ],
+     "remark": "With the product N × ℝ^{n−2} of a collision N: junctions of sheets. That each cone along W is such a product is by hand."
+    }
+   ],
+   "introduction_pairs": [
+    {
+     "file": "lectures/particles/00-introduction.tex",
+     "condition": "when this target and T-gx-leaf-codim-three are strict; it replaces the pair proposed in the audit of T-gx-leaf-codim-three",
+     "old": "What is said of dimension $n+1$ is not proved in Lean yet.",
+     "new": "In dimension $n+1$, three things are proved in Lean: a sheet of codimension two splits into a line and a Euclidean space, and so does the model of the space around it; the product of a spacetime of dimension $2+1$ by a Euclidean space is singular exactly where it should be; a sheet of codimension at least three along which the space is a cone is regular. That the type of a sheet does not depend on the splitting, and what is said of the places where sheets meet, is proved by hand."
+    }
+   ],
+   "introduction_other_sentences": "The other sentences on dimension n+1 (« Dimension 2+1 is enough », « Why two », the paragraph on sheets which meet) are right and can stay. « for the same reason as above » is right for the directions and the group (Lean); that the space itself is a product along the junction is by hand, and the sentence above says it."
+  }
+ }
+}

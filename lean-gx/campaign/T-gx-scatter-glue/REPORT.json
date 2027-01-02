@@ -1,0 +1,114 @@
+{
+ "package": "T-gx-scatter-glue",
+ "target": "T-gx-scatter-glue",
+ "files": [
+  "scaffold/GXScaffold/BBS/ScatterGlueDisc.lean",
+  "scaffold/GXScaffold/BBS/ScatterGlue.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ScatterGlueDisc.lean": "d1003cd2bb4f3f4288d10f2d8bad59f637294e8195c9083342b5aae8c6dfd81a",
+  "scaffold/GXScaffold/BBS/ScatterGlue.lean": "fea553d31003ea84f3b4b46eda9bfded5be1810e828293a5e22f89456c684203"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (read on exists_collision, its tools and the instances).",
+ "checks": "Clean under -DwarningAsError=true. Copies renamed by the graduation rules compile under the same flag. causal_import_gate: ok, no Causal module is imported. Import order: ScatterGlueDisc, then ScatterGlue.",
+ "labels": [],
+ "labels_note": "No ledger row is claimed.",
+ "verdict": "The gluing is proved when the lifted holonomy of the circles is elliptic (or a power of δ), for every total angle Θ > 0 and both families of light rays. This is the case which Chapter 8 needs. A disc is a region of a HS-surface with a collar of its circle. Left out: the other holonomies without fixed point, and discs given by a complete metric only.",
+ "declarations": {
+  "main": [
+   "GX.ScatterGlue.exists_collision"
+  ],
+  "around": [
+   "GX.ScatterGlue.exists_isProj_of_angle",
+   "GX.ScatterGlue.isProj_of_leaves",
+   "GX.ScatterGlue.isProj_iff_isProjIso",
+   "GX.ScatterGlue.exists_isProj",
+   "GX.ScatterGlue.IsProj.hasHolonomy",
+   "GX.ScatterGlue.lightDiscs"
+  ],
+  "definitions": [
+   "GX.ScatterGlue.IsLightDisc",
+   "GX.ScatterGlue.IsProj",
+   "GX.ScatterGlue.Cov",
+   "GX.ScatterGlue.IsReplaced",
+   "GX.ScatterGlue.HasParticle"
+  ],
+  "tools": [
+   "GX.ScatterGlue.splice",
+   "GX.ScatterGlue.exists_collarIso",
+   "GX.ScatterGlue.HasCollar.pull",
+   "GX.ScatterGlue.IsLightDisc.exists_closedBall",
+   "GX.ScatterGlue.exists_discHomeo",
+   "GX.ScatterGlue.exists_discMap",
+   "GX.ScatterGlue.exists_replace",
+   "GX.ScatterGlue.exists_replaced",
+   "GX.ScatterGlue.IsReplaced.isRegularSphere",
+   "GX.ScatterGlue.IsReplaced.picture",
+   "GX.ScatterGlue.IsReplaced.ends",
+   "GX.ScatterGlue.hasCollar_susp"
+  ],
+  "instances": [
+   "GX.ScatterGlue.two_into_two",
+   "GX.ScatterGlue.example_two_into_two",
+   "GX.ScatterGlue.IsLightDisc.neg",
+   "GX.ScatterGlue.isProj_neg"
+  ]
+ },
+ "hypotheses": [
+  {
+   "source": "a past disc and a future disc",
+   "here": "carried, in a reading",
+   "note": "IsLightDisc: a hyperbolic region of some singular HS-surface, an open disc, of compact closure, whose frontier is a circle without singular point. Particles of any angle inside. The surface around it is free"
+  },
+  {
+   "source": "whose circles of light have conjugate lifted holonomies",
+   "here": "consequence, and source, of h",
+   "note": "IsProj.hasHolonomy, exists_isProj"
+  },
+  {
+   "source": "without fixed point",
+   "here": "strengthened",
+   "note": "elliptic, or a power of δ"
+  },
+  {
+   "source": "a projective isomorphism h between the two circles",
+   "here": "carried",
+   "note": "read in the charts by one element of SO0(1,2) near each point; the same as GX.EndsProjective.IsProjIso where that one is defined"
+  },
+  {
+   "source": "one causal HS-sphere in situation 1 of the classification",
+   "here": "carried",
+   "note": "IsRegularSphere: singular HS-surface, causal, homeomorphic to the sphere, ThierryRegular, all singular points time-like; and the whole picture"
+  },
+  {
+   "source": "whose light rays of the first family induce h",
+   "here": "carried",
+   "note": "for either family"
+  }
+ ],
+ "instances_note": "two_into_two meets all the hypotheses of exists_collision at once: two triangles of the library (two into one) with the same γ give the past disc and, by the mirror image, the future disc. example_two_into_two: 270°, 270° into 252°, 288°, the numbers of § 4.3. The total angle, 2γ and 144°, is that of the construction; the two statements do not say it, nor the rapidities.",
+ "not_proved": [
+  "Lifted holonomies δ^k g, k ≥ 1, g a boost or a null turn with a fixed point. The construction exists_replaced applies on any regular sphere with this holonomy; none is given. By S2 of the dossier this does not occur for particles of angles less than 2π.",
+  "That an open disc with a complete hyperbolic metric, cone points and a circle at infinity is an IsLightDisc (it has a collar). Until this is proved, the space 𝒟(θ) of the dossier and the discs here are compared by hand.",
+  "Uniqueness of the sphere for a given h: target T-gx-scatter-twist. So isProj_of_leaves says that each sphere gives two discs and an h, not that it is the sphere made from them."
+ ],
+ "consumers_need": [
+  "T-gx-scatter-twist: exists_collision for every h, and isProj_of_leaves. The family of rays must be fixed: the other one gives h followed by a turn of 2π, up to sign.",
+  "T-gx-scatter-two-two: two_into_two gives one collision for the angles which allow a common Θ, but its statement contains neither Θ nor the discs; the family of all h, with the discs fixed, is exists_collision, and the discs are in the proof of two_into_two."
+ ],
+ "findings": [
+  "Dossier 5, S5, first sentence of the theorem: the existence half is proved for elliptic circles.",
+  "No quotient and no collar on the hyperbolic side to build by hand: the new surface has the space of the model sphere, and the collar is the extension of the projective map, since an element of SO0(1,2) is determined on an arc of ∂ℍ². The estimate « size 2 or 3, the largest » of § 10 was too high.",
+  "The sentence of § 9, « nowhere: two into two, the gluing of a disc to an annulus », can be updated."
+ ],
+ "questions": [
+  "« A disc with its circle of light » is read as IsLightDisc: a region with a collar. Is this the definition wanted in the chapter, or the complete metric?",
+  "The angles of the particles are free (also ≥ 2π); the chapter may ask less than 2π."
+ ],
+ "kb_proposals": [
+  "To change an HS-structure on a disc without a quotient: keep the space, take a homeomorphism F of the new closed disc onto the old one, continued outside by an isomorphism, and use GX.ScatterGlue.splice. Parts, regions, the homeomorphism type and the leaves are then unchanged.",
+  "A projective map of two circles of light of the same sign extends to an isomorphism of neighbourhoods: GX.ScatterGlue.exists_collarIso."
+ ]
+}

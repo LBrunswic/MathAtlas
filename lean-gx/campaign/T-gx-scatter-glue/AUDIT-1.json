@@ -1,0 +1,276 @@
+{
+ "target": "T-gx-scatter-glue",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The theorem is right and is what Chapter 8 needs: two discs and a projective map of their circles make a collision, in situation 1, and the chosen family of light rays is this map. The hypotheses are met, all at once, by the two instances. No major finding. The title says more than what is proved (« without fixed point » instead of « elliptic or a power of δ »), and three docstrings say a little too much (the converse, the total angle of the instances). Only docstrings are changed.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 10,11,16-19 lean -DwarningAsError=true with the LEAN_PATH of the package, on copies renamed by the graduation rules, in a temporary directory: exit 0, no message, before and after the edits. #print axioms on 14 declarations: propext, Classical.choice, Quot.sound only. A file which imports GX and the modules compiles: no name clash. causal_import_gate: ok. The headers end before character 8000. No public name starts with not_. Nothing was built in the hub."
+ },
+ "checks": {
+  "by_hand": "The strip {x − 1 < y < x} modulo (f, f) is the annulus. On the side y = x − 1 (past) and on the side y = x (future) take the coordinate x. The rays x = constant send x to x. The rays y = constant go from (y + 1, y) to (y, y): they send x to x − 1, that is δ^{-1}, the turn of −2π. So a sphere gives h and h∘δ^{-1}, both projective, equal if and only if δ is a power of f, that is 2π ∈ Θℤ. Conversely let h be projective. Take any sphere S with the same f (the suspension of a circle of cone angle Θ), k : C₁ → C₋(S) projective, h₀ the map of its rays, k' = h₀ k h^{-1} : C₂ → C₊(S). Put the discs in S along k and k'. The ray of p comes from k(z) iff it goes to h₀k(z) = k'(h(z)). This is the proof of the file. For Θ > 0 such an S exists, for Θ ≥ 2π too. All of this is proved in the file, and the comparison of the two families in the follow-up.",
+  "the_disc": "IsLightDisc: a connected component H of the past (future) hyperbolic part of a singular HS-surface, homeomorphic to the plane, of compact closure, with frontier a circle without singular point. What a reader means, with a collar. Consequences, by hand: the singular points of H are finitely many (the closure is compact, the singular set is discrete and closed) and each has a time-like link, so a cone angle > 0; photons, tachyons and holes are excluded from the closed disc; the metric is complete, because near the circle it is the one of ℍ² near ∂ℍ². Angles ≥ 2π are allowed, and points of angle 2π declared singular. The surface around is any.",
+  "the_collar": "Not a restriction: see lecture. And not a choice: two collars of one disc have the same germ along the circle, since an element of SO₀(1,2) is determined on an arc of ∂ℍ² (exists_collarIso).",
+  "signs": "false = past (ℍ²₋, charts there), true = future. PastEnd on the past circle, FutureEnd on the future circle: a ray goes from F₁(Z₁) to F₂(Z₂). In HS² this is h(z) = −z for both families (GX.EndsProjective.instance_hs2), in accord with Θ = 2π.",
+  "orientation": "e'(h y) = −G·e(y): the antipodal map of HS² commutes with the turns around the time axis, so both circles are run in the same sense around the annulus. It is the convention hol(C₋) = hol(C₊) of S3. Elements of SO₀(1,2) keep the orientation of the surface, so an isometry of discs here keeps it too.",
+  "situation_1": "GX.SingularHSStructure.ThierryRegular is the reading of record (DEC-293): one de Sitter region, an annulus, one past and one future region, both discs, whose closures meet that of the annulus. IsRegularSphere adds: singular HS-surface, causal (no degree ≥ 4, no closed causal curve), homeomorphic to the sphere, all singular points time-like. RegularPicture gives the rest. None is a new definition.",
+  "clause_3_fixes_h": "Yes. Each point of the past circle is the past end of a ray (IsProjectiveEnds.leaf) and ends are unique. Proved in the follow-up, ends_eq. Clause (3) is not empty for the same reason.",
+  "elliptic_or_central": "The angle is then positive (angle_pos) and is the only invariant (GTilde.exists_conj_of_angle_eq). Used only to have a model sphere. For δ^k g, k ≥ 1, g a boost: x < f x, so the strip modulo (f, f) is a good annulus and by hand the theorem holds; a disc with such a circle has a particle of angle greater than 2π. Not in Lean.",
+  "converse": "isProj_of_leaves needs no hypothesis on the holonomy. It gives the two discs and the unique h. See the finding on « come from ».",
+  "instances": "Recomputed. cosh η = (cos(Θ/2) + cos β₁ cos β₂)/(sin β₁ sin β₂), Θ = 144°: 270°, 270° gives 1.61803 (η = 1.0613, relative speed 0.786); 252°, 288° gives 1.64984 (η = 1.0859, relative speed 0.795). The lifted products, less one turn, iterated 300 times from these rapidities: translation number 144.000° in both cases. Conditions of the theorem: 135 + 135 and 126 + 144 are 270 > 180 + 72. Masses 1/4, 1/4 and 0.3, 0.2. The instance meets every hypothesis of exists_collision at once (IsLightDisc twice, IsProj, HasHolonomy, elliptic or central).",
+  "particles": "HasParticle: a time-like link at the apex, of cone angle θ. The angle is unique (GX.SingularHSStructure.IsApexLink.coneAngle_eq). In two_into_two all angles are in ]0, 2π[.",
+  "scope_of_edits": "git status: the two files and the campaign directory; the other untracked files belong to other targets.",
+  "duplicates": "None in the strict library: exists_collarIso goes with AnnulusCollar.exists_extension (given on a closed set where the structure is, not on a circle of light between two surfaces); iso_suspension and surgery_key are about the annulus only. IsProj is IsProjIso where both are defined (isProj_iff_isProjIso)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title of T-gx-scatter-glue",
+   "what": "The title says « conjugate lifted holonomies without fixed point ». Proved: elliptic, or a power of δ. Without fixed point there are also δ^k g, k ≥ 1, g hyperbolic or parabolic with a fixed point. The closer says so (SCOPE (a), REPORT). « one » sphere reads as uniqueness, which is not proved.",
+   "fix": "corrected title in master_text.6_roadmap"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean:22 and :611-612",
+   "what": "« So all of them come from these data », « every such sphere comes from the data of exists_collision ». Too much on two counts: the holonomy of the circles must be elliptic or a power of δ, which is not a conclusion of isProj_of_leaves; and that the sphere made from the data is the given one is the uniqueness, not proved.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean:26-27, :657-659, :733",
+   "what": "The docstrings of the instances give the total angle, 2γ and 144°. The statements do not contain it (nor the two discs, nor the rapidities). The number is right for the sphere which is constructed.",
+   "fix": "lean_edits, report_edits. T-gx-scatter-two-two should have Θ in its statement: IsLightDisc.hasHolonomy_image in the follow-up gives it in one line"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean:546",
+   "what": "Not said: clause (3) fixes h for the chosen family, and the other family gives another map in general. A consumer who mixes the two families would count wrongly.",
+   "fix": "lean_edits; proved in Lean in master_text.follow_up (ends_eq, otherFamily)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlueDisc.lean:306-308",
+   "what": "The sense in which the two circles are run is not said. It is the same sense around the annulus; as boundaries of the two discs the senses are opposite.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlueDisc.lean:45-46",
+   "what": "SCOPE (a) leaves the reader to believe that the collar may be a restriction. By hand it is not.",
+   "fix": "lean_edits; the proof is in master_text.lecture"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlueDisc.lean:382-386",
+   "what": "hypPart_iff and dsPart_iff are GX.LiteralSphere.hypPart_iff_of_isIso and dsPart_iff_of_isIso, which are stated for spaces in Type only; here in every universe. Not a true duplicate. photonPart_iff is new.",
+   "fix": "none"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlueDisc.lean",
+   "old": "* **(a) The collar is part of the datum.** That an open disc with a complete hyperbolic metric and a circle at infinity is a region of a HS-surface\n  in this sense is not proved here.",
+   "new": "* **(a) The collar is part of the datum.** That an open disc with a complete hyperbolic metric and a circle at infinity is a region of a HS-surface\n  in this sense is not proved here. By hand it is true, and the collar is no restriction: outside the shortest loop around the cone points the disc is\n  made of half-strips and sectors of `ℍ²`, which continue across `∂ℍ²` (`campaign/T-gx-scatter-glue/AUDIT-1.json`, `lecture`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlueDisc.lean",
+   "old": "if the signs are different (`∂ℍ²₊` and `∂ℍ²₋` are identified by the antipodal map, each of them is `ℝP¹`). -/",
+   "new": "if the signs are different (`∂ℍ²₊` and `∂ℍ²₋` are identified by the antipodal map, each of them is `ℝP¹`). Such an `h` keeps the sense in which the\ndeveloped point of `ℝP¹` increases: on a sphere the two circles are run in the same sense around the annulus, not as the boundaries of their discs. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "the map of the `ε`-rays is projective. So all\n  of them come from these data.",
+   "new": "the map of the `ε`-rays is projective. So\n  each of them gives such data. That it is the sphere made from them is the uniqueness, SCOPE (b)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "greater than `π + γ`; total angle `2γ`, exactly four singular points.",
+   "new": "greater than `π + γ`; exactly four singular points. The total angle is `2γ` by the construction; the statement does not say it."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "(3) the ray of the family `ε` through `p ∈ T` comes from `F₁ z` if and only if it goes to `F₂ (h z)`. -/",
+   "new": "(3) the ray of the family `ε` through `p ∈ T` comes from `F₁ z` if and only if it goes to `F₂ (h z)`.\nEach `F₁ z` is the past end of a ray, so the sphere determines `h`, once the family is chosen. By hand, the other family gives `h` followed by the turn\nof `−2πε`, which is another map if `2π` is not a multiple of the total angle. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "`ε`-leaves between their circles is projective. So every such sphere comes from the data of `GX.ScatterGlue.exists_collision`. -/",
+   "new": "`ε`-leaves between their circles is projective. So every such sphere gives two discs and an `h`. If the holonomy of its circles is elliptic or a power of\n`δ`, they are data for `GX.ScatterGlue.exists_collision`; that the sphere made from them is the given one is not proved here. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "The total angle is `2γ`. The two discs are those of the spheres « two into one » of `GX.HSTri.HSTriangle`. -/",
+   "new": "In the proof the two discs are those of the spheres « two into one » of `GX.HSTri.HSTriangle`, and the total angle is `2γ`; the\nstatement does not say it. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "/-- **The numbers of the course**: total angle `144° = 4π/5`; two particles of `270°` come in; two particles of `252°` and `288°` go out. -/",
+   "new": "/-- **The numbers of the course**: two particles of `270°` come in; two particles of `252°` and `288°` go out. The total angle is `144° = 4π/5` by the\nconstruction; the statement does not say it. By hand the relative rapidities are given by `cosh η = 1.6180`, `cosh η' = 1.6498`. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-glue/REPORT.json",
+   "old": "example_two_into_two: 270°, 270° into 252°, 288°, total angle 144°, the numbers of § 4.3.",
+   "new": "example_two_into_two: 270°, 270° into 252°, 288°, the numbers of § 4.3. The total angle, 2γ and 144°, is that of the construction; the two statements do not say it, nor the rapidities."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-glue/REPORT.json",
+   "old": "T-gx-scatter-two-two: two_into_two gives one collision for every pair of pairs of masses with the same Θ; the family of all h is exists_collision.",
+   "new": "T-gx-scatter-two-two: two_into_two gives one collision for the angles which allow a common Θ, but its statement contains neither Θ nor the discs; the family of all h, with the discs fixed, is exists_collision, and the discs are in the proof of two_into_two."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-glue/REPORT.json",
+   "old": "T-gx-scatter-twist: exists_collision for every h, and isProj_of_leaves.",
+   "new": "T-gx-scatter-twist: exists_collision for every h, and isProj_of_leaves. The family of rays must be fixed: the other one gives h followed by a turn of 2π, up to sign."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-glue/REPORT.json",
+   "old": "Uniqueness of the sphere for a given h: target T-gx-scatter-twist.",
+   "new": "Uniqueness of the sphere for a given h: target T-gx-scatter-twist. So isProj_of_leaves says that each sphere gives two discs and an h, not that it is the sphere made from them."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-glue/REPORT.json",
+   "old": "24dd7ae7a5bccddea22e6a9764d122837f1f5a370a8ee99e2f2ac9c03508625f",
+   "new": "d1003cd2bb4f3f4288d10f2d8bad59f637294e8195c9083342b5aae8c6dfd81a"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-glue/REPORT.json",
+   "old": "793013efffc352351fea183ead5505645a147ababa8ff1557799de709d430e37",
+   "new": "711026c83055478a4a948c103438830e21aa0516a9538881d35f6ade42deb02d"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterGlueDisc.lean": {
+   "before": "24dd7ae7a5bccddea22e6a9764d122837f1f5a370a8ee99e2f2ac9c03508625f",
+   "after": "d1003cd2bb4f3f4288d10f2d8bad59f637294e8195c9083342b5aae8c6dfd81a"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean": {
+   "before": "793013efffc352351fea183ead5505645a147ababa8ff1557799de709d430e37",
+   "after": "711026c83055478a4a948c103438830e21aa0516a9538881d35f6ade42deb02d"
+  },
+  "lean-gx/campaign/T-gx-scatter-glue/REPORT.json": {
+   "before": "693d2a9471a2c8af7e06e21a11825a488f8e0f9ee6e2a465bafe57582257b633",
+   "after": "1ec769b753127840ad952472c48407556a3d787a35a7e608f95ba81235254f64"
+  }
+ },
+ "edits_note": "Apply in order. Docstrings only. The last two report_edits put the new sha256 of the Lean files in the report.",
+ "further_round_needed": false,
+ "further_round_reason": "Only docstrings change, and the edited files were compiled. The follow-up file is new Lean written by the auditor: it needs another reader, as its own target.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Topology.ThreeArcs\n",
+    "new": "import GX.Topology.ThreeArcs\nimport GX.BBS.ScatterGlueDisc\nimport GX.BBS.ScatterGlue\n"
+   }
+  ],
+  "3_graduation": "In ScatterGlue.lean, import GXScaffold.BBS.ScatterGlueDisc becomes import GX.BBS.ScatterGlueDisc. No « open GX » line alone in the two files.",
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.FlatCones` |",
+    "new": "| `GX.BBS.ScatterGlueDisc`, `GX.BBS.ScatterGlue` | none marked: the collision made of two discs, for Chapter 8 of lectures/particles | a past disc and a future disc with their circles of light, of elliptic lifted holonomy (or a power of δ), and a projective isomorphism h of the circles: a causal HS-sphere in situation 1 which contains the two discs, and in which the light rays of a chosen family are h; each such sphere gives such data; h exists if and only if the real angles are equal; two particles into two, 270°, 270° into 252°, 288°. A disc is a region with a collar. Uniqueness is not here |"
+   }
+  ],
+  "4_strict_docstrings": "none needed. Possible, when HSEndsProjective.lean is next rebuilt: its SCOPE (c) « whether the two h differ is not stated » can name GX.ScatterGlue.otherFamily once the follow-up is strict.",
+  "5_kb": {
+   "new": [
+    {
+     "title": "To change a structure on a part of a surface without a quotient: keep the space, and carry the new structure by a homeomorphism (GX.ScatterGlue.splice)",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterGlueDisc.lean. F : X ⇀ S an open homeomorphism, V open in S with F.target ∪ V = S, F an isomorphism on the overlap: splice is the structure of X on F.target and the old one on V (splice_isIso_left, splice_isIso_right). F need not be an isometry on the part which is replaced: exists_replace takes a homeomorphism of closed discs, continued outside by an isomorphism. The space, the homeomorphism type, the regions and the light rays of the other part do not change, so nothing is proved again about a quotient."
+    },
+    {
+     "title": "A projective map of two circles of light is the restriction of an isomorphism of neighbourhoods: GX.ScatterGlue.exists_collarIso",
+     "kind": "pattern",
+     "body": "Two circles of the same sign, without singular point. Near a point the map is one G ∈ SO₀(1,2), which extends it; G is determined by its action on an arc of ∂ℍ² (GX.HypExpDisc.lorentz_eq_of_arc), so the germs agree and AnnulusCollar.exists_homeo_of_germs glues them. So the collar of a disc is determined by the disc."
+    },
+    {
+     "title": "The map of the two circles given by the light rays depends on the family: say which one",
+     "kind": "trap",
+     "body": "GX.EndsProjective.existsUnique_projectiveEnds gives one h for each ε. In the strip x − 1 < y < x they are x ↦ x and x ↦ x − 1: they differ by the turn of −2π, and are equal only if 2π is a multiple of the total angle. Proof in Lean: campaign/T-gx-scatter-glue/AUDIT-1.json, follow_up (GX.ScatterGlue.otherFamily)."
+    }
+   ]
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "A past disc and a future disc whose circles of light have conjugate lifted holonomies without fixed point, and a projective isomorphism h between the two circles, make one causal HS-sphere in situation 1 of the classification, whose light rays of the first family induce h",
+    "new": "A past disc and a future disc, each with its circle of light, the lifted holonomy of which is elliptic or a power of δ, and a projective isomorphism h between the two circles, make a causal HS-sphere in situation 1 of the classification, in which the light rays of one chosen family induce h"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "S5 and § 10, F4.",
+    "new": "S5 and § 10, F4. RESULT (AUDIT-1, 2027-01-02): GX/BBS/ScatterGlueDisc.lean and GX/BBS/ScatterGlue.lean, 0 sorry, standard axioms, no label. GX.ScatterGlue.exists_collision, for every total angle Θ > 0 and for each of the two families; the two discs are kept with their particles. A disc is GX.ScatterGlue.IsLightDisc, a hyperbolic region of a HS-surface with a collar of its circle. isProj_of_leaves: each such sphere gives two discs and an h; exists_isProj_of_angle: an h exists if the real angles are equal; IsProj.hasHolonomy: the holonomies must be the same. two_into_two and example_two_into_two: two particles into two. The title was corrected: the holonomies δ^k g, k ≥ 1, g a boost or a null turn, have no fixed point and are left out; they do not occur for angles less than 2π (by hand, S2). Not proved: uniqueness (T-gx-scatter-twist); that a complete metric gives a collar (by hand, AUDIT-1, lecture). The two families are compared in AUDIT-1, master_text.follow_up."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "S5 and § 10, F5. After T-gx-scatter-glue.",
+    "new": "S5 and § 10, F5. After T-gx-scatter-glue, which gives a sphere for each h (GX.ScatterGlue.exists_collision) and one h for each sphere (GX.ScatterGlue.isProj_of_leaves). Fix the family of light rays once: the other one gives h followed by the turn of −2π (GX.ScatterGlue.otherFamily, AUDIT-1 of T-gx-scatter-glue, follow_up). State it for circles of elliptic holonomy; if the holonomy is a power of δ the centraliser is all of G̃ and the gluings are not a circle. That an isometry of two discs extends to a projective map of their circles is by hand so far: it must be proved here, or asked as an isomorphism of neighbourhoods of the closed discs."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "S6 and § 10, F6. After T-gx-scatter-twist and T-gx-scatter-pair-angle.",
+    "new": "S6 and § 10, F6. After T-gx-scatter-twist and T-gx-scatter-pair-angle. One collision for given angles is proved: GX.ScatterGlue.two_into_two; its statement has neither Θ nor the discs. Take the discs out of its proof, and put Θ in the statement with GX.ScatterGlue.IsLightDisc.hasHolonomy_image (AUDIT-1 of T-gx-scatter-glue, follow_up)."
+   }
+  ],
+  "follow_up": {
+   "what": "Three statements which the consumers need, in one file. otherFamily: the second family of rays gives the map of the first one followed by δ^{-1}, the turn of −2π; the dossier had it by hand (S5), without the sign. ends_eq: the sphere of exists_collision determines h. IsLightDisc.hasHolonomy_image: the circle of a disc keeps its lifted holonomy in the sphere, so the total angle can be put in the statements.",
+   "target_block": "[[target]]\nid = \"T-gx-scatter-rays\"\ntitle = \"In a causal HS-sphere in situation 1, with massive particles only, the map from the past circle to the future circle given by the second family of light rays is the one given by the first family followed by the turn of −2π; and the circle of a disc keeps its lifted holonomy in the sphere\"\nstream = \"gx\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"ready\"\nowner = \"closer\"\npriority = 2\nevidence = \"Added 2027-01-02 (auditor of T-gx-scatter-glue) for Chapter 8 of lectures/particles and for T-gx-scatter-twist. The file is written and compiles: lean-gx/campaign/T-gx-scatter-glue/AUDIT-1.json, master_text.follow_up.file. What is left: put it in the scaffold, and a second reader.\"\nadded = \"2027-01-02\"\nproposed_by = \"auditor\"\n",
+   "file_path": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlueRays.lean",
+   "file_sha256": "b2f3a3dbf830af38139fd5cf6e220424175461219a6e8d04bfefac0ec8d54932",
+   "file": "import GXScaffold.BBS.ScatterGlue\nimport GX.BBS.HSAnnulusNormalForm\n\n/-!\n# The two families of rays of a collision, and its total angle\n\nWritten by the auditor of `T-gx-scatter-glue` (`lean-gx/campaign/T-gx-scatter-glue/AUDIT-1.json`), for Chapter 8 of `lectures/particles`. Source:\n`lectures/particles/audit/dossier-5-scattering.md`, S5. No ledger label is claimed. 0 `sorry`.\n\n> The other family of light rays gives `h` followed by the twist of `2π`. (dossier 5, S5)\n\n## Main declarations (namespace `GX.ScatterGlue`)\n\n* `otherFamily`, **the two families**: on a causally regular sphere with time-like singular points, `h` the map of the rays of the family `1` from the past\n  circle to the future one, `h'` that of the family `−1`; `(E, D)` a covering of the past circle with its developing map. If `D a' = D a + 1`, then\n  `h' (E a') = h (E a)`. In the coordinate `D`, where `δ` is `x ↦ x + 1`, `h'` is `h` followed by `δ⁻¹`, the turn of `−2π`.\n* `ends_eq`: the sphere of `GX.ScatterGlue.exists_collision` determines `h`: the map of the rays of the library is `h`.\n* `IsLightDisc.hasHolonomy_image`: the circle of a disc keeps its lifted holonomy in the sphere, so its real angle.\n\n## The proof\n\n`otherFamily`: the annulus is the strip `x − 1 < y < x` modulo the holonomy (`GX.AnnulusNormalForm.exists_form`). On the line `y = D a` the rays of the\nfamily `−1` all go to `h (E a)`. The line ends on the past circle at `x = D a + 1`, which is `E a'`. The projection along the rays is continuous on\nthe closed annulus (`GX.EndsProjective.IsLeafProj`).\n\n## Hypothesis checklist\n\n| dossier | here |\n|---|---|\n| a scattering sphere | ✓ `IsRegularSphere`, `RegularPicture`; any angles |\n| « followed by the twist of `2π` » | ✓ with its sign, `−2π` from the family `1` to the family `−1`, if `D` increases |\n\n## SCOPE (disclosed)\n\n* **(a)** That `h' = h` if and only if `δ` is a power of the holonomy, that is `2π` a multiple of the total angle, is not stated.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on `GX.BBS.ScatterGlue` and the strict `GX.BBS.HSAnnulusNormalForm`.\n-/\n\nnoncomputable section\n\nopen Set Filter Topology\n\nnamespace GX.ScatterGlue\n\nopen GX.EndsProjective (HasHolonomy IsProjectiveEnds)\nopen GX.AnnulusIso (IsRegularSphere)\nopen GX.AnnulusNormalForm (strip closedStrip)\nopen GX.LeafEndsRegular (FutureEnd PastEnd)\n\nvariable {X Y S : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace S] {A : SingularHSStructure X} {A₂ : SingularHSStructure Y}\n  {B : SingularHSStructure S} {H₁ Z₁ : Set X} {H₂ Z₂ : Set Y} {T Hm Hp Cm Cp : Set S}\n\n/-- **The gluing is read on the sphere.** If the rays of the family `ε` are as in clause (3) of `GX.ScatterGlue.exists_collision`, the map of the\nrays of the library, `GX.EndsProjective.IsProjectiveEnds`, is `h`. So the sphere determines `h`. -/\ntheorem ends_eq {F₁ : OpenPartialHomeomorph X S} {F₂ : OpenPartialHomeomorph Y S} {h : Z₁ ≃ₜ Z₂} {ε : ℝ} (hS : IsRegularSphere B)\n    (hr : ∀ p ∈ T, ∀ z : Z₁, PastEnd B ε p (F₁ z) ↔ FutureEnd B ε p (F₂ (h z)))\n    {h' : ↥(F₁ '' Z₁) ≃ₜ ↥(F₂ '' Z₂)} (hh' : IsProjectiveEnds B T (F₁ '' Z₁) (F₂ '' Z₂) ε h') (z : Z₁) :\n    (h' ⟨F₁ z, mem_image_of_mem _ z.2⟩ : S) = F₂ (h z) := by\n  haveI := hS.surface.1.t2Space\n  obtain ⟨p, hp, hz⟩ := hh'.leaf ⟨F₁ z, mem_image_of_mem _ z.2⟩\n  exact DeSitterSide.futureEnd_unique ((hh'.ends p hp _).1 hz) ((hr p hp z).1 hz)\n\n/-- **The circle of a disc keeps its lifted holonomy in the sphere**, so its total angle. -/\ntheorem IsLightDisc.hasHolonomy_image {F : OpenPartialHomeomorph X S} {b : Bool} {f : GTilde} (l : IsLightDisc A H₁ Z₁ b) (l' : IsLightDisc B (F '' H₁) (F '' Z₁) b)\n    (hF : A.IsIso B F) (hs : closure H₁ ⊆ F.source) (hf : HasHolonomy A Z₁ f) : HasHolonomy B (F '' Z₁) f := by\n  have hZs : ∀ z ∈ Z₁, z ∈ F.source := fun z hz => hs (l.mem_closure.2 (Or.inr hz))\n  have hsy : ∀ y ∈ F '' Z₁, y ∈ F.target ∧ F.symm y ∈ Z₁ := by\n    rintro _ ⟨z, hz, rfl⟩; exact ⟨F.map_source (hZs z hz), by rwa [F.left_inv (hZs z hz)]⟩\n  let k : Z₁ ≃ₜ ↥(F '' Z₁) :=\n    { toFun := fun z => ⟨F z, mem_image_of_mem _ z.2⟩\n      invFun := fun y => ⟨F.symm y, (hsy y y.2).2⟩\n      left_inv := fun z => Subtype.ext (F.left_inv (hZs z z.2))\n      right_inv := fun y => Subtype.ext (F.right_inv (hsy y y.2).1)\n      continuous_toFun := (F.continuousOn.comp_continuous continuous_subtype_val fun z => hZs z z.2).subtype_mk _\n      continuous_invFun := (F.continuousOn_symm.comp_continuous continuous_subtype_val fun y => (hsy y y.2).1).subtype_mk _ }\n  have hk : IsProj A B b b k := fun z e he hz e' he' hz' => by\n    obtain ⟨g, hg⟩ := hF.2 z (hZs z z.2) (l.regular z z.2) e he hz e' he' hz'\n    refine ⟨g, ?_⟩\n    filter_upwards [continuous_subtype_val.continuousAt.eventually hg] with y hy\n    rw [sg_self]; exact hy\n  exact hk.hasHolonomy l l' hf\n\n/-- **The other family of rays**: it gives the same map of the circles followed by the turn of `−2π`, if `D` increases. `(E, D)` is a covering of the past circle with its\ndeveloping map, in which `δ`, the turn of `2π`, is `x ↦ x + 1`; `h` is the map of the rays of the family `1`, `h'` that of the family `−1`. -/\ntheorem otherFamily (hS : IsRegularSphere B) (hP : Thierry.RegularPicture B T Hm Hp Cm Cp) {h h' : Cm ≃ₜ Cp} (hh : IsProjectiveEnds B T Cm Cp 1 h)\n    (hh' : IsProjectiveEnds B T Cm Cp (-1) h') {E : ℝ → Cm} {D : ℝ → ℝ} (hE : Cov B Cm false E D) {a a' : ℝ} (ha : D a' = D a + 1) : h' (E a') = h (E a) := by\n  haveI := hS.surface.1.t2Space\n  obtain ⟨d₁, -⟩ := lightDiscs hS hP\n  obtain ⟨y1, y2, -, hcl⟩ := hS.annulus hP\n  have e1 : DeSitterSide.IsSidePair B T Cm false E D := (DeSitterSide.isSidePair_iff_isDev y1 d₁.regular).2 ((cov_iff_isDev d₁).1 hE)\n  have e2 := (hh.pair E D).1 e1\n  obtain ⟨K, hK⟩ := SideLocal.Hyps.of_deSitterSide y2\n  obtain ⟨f, hf, -⟩ := hK.existsUnique_holonomy e2\n  obtain ⟨E', Ψ, -, hΨ⟩ := AnnulusNormalForm.exists_form y2 y1 e2 hf\n  -- `E'` is `E`\n  have hEE : ∀ c, E' c = E c := fun c => by\n    have hw : (D c, D c - 1 / 2) ∈ strip := ⟨by simp only; linarith, by simp only; linarith⟩\n    obtain ⟨l1, l2⟩ := hΨ.leaf _ hw c rfl\n    have l3 : PastEnd B 1 (Ψ (D c, D c - 1 / 2)) (E c) := (hh.ends _ (hΨ.mapsTo hw) _).2 l1\n    have l2 : PastEnd B 1 (Ψ (D c, D c - 1 / 2)) (E' c) := l2\n    rw [EndsProjective.pastEnd_iff_neg (one_pow 2)] at l2 l3\n    exact Subtype.ext (DeSitterSide.futureEnd_unique l2 l3)\n  obtain ⟨ι, hι, -⟩ := hh'.proj\n  -- the segment `y = D a`, `x → D a + 1`\n  have hm : ∀ x ∈ Ioc (D a) (D a + 1), (x, D a) ∈ closedStrip := fun x hx => ⟨by simp only; linarith [hx.2], hx.1.le⟩\n  let c : Ioc (D a) (D a + 1) → ↥(T ∪ Cm ∪ Cp) := fun x => ⟨Ψ (x, D a), hcl ▸ hΨ.mapsTo_closed (hm x x.2)⟩\n  have hc : Continuous c := by\n    refine Continuous.subtype_mk ?_ _\n    have h1 : Continuous fun x : Ioc (D a) (D a + 1) => hΨ.mapsTo_closed.restrict Ψ closedStrip (closure T) ⟨(x, D a), hm x x.2⟩ :=\n      hΨ.homeo_closed.continuous.comp (by fun_prop)\n    exact continuous_subtype_val.comp h1\n  let x₁ : Ioc (D a) (D a + 1) := ⟨D a + 1, by linarith, le_rfl⟩\n  have h2 : ∀ x : Ioc (D a) (D a + 1), (x : ℝ) < D a + 1 → ι (c x) = h (E a) := fun x hx => by\n    have hw : ((x : ℝ), D a) ∈ strip := ⟨by simp only; linarith, x.2.1⟩\n    have h3 : FutureEnd B (-1) (Ψ (x, D a)) (h (E a)) := hΨ.leaf_neg _ hw a rfl\n    exact Subtype.ext (DeSitterSide.futureEnd_unique (hι.ends (c x) (hΨ.mapsTo hw)) h3)\n  have h4 : ι (c x₁) = h (E a) := by\n    have h5 : IsClosed {x : Ioc (D a) (D a + 1) | ι (c x) = h (E a)} := isClosed_eq (hι.cont.comp hc) continuous_const\n    have h6 : x₁ ∈ closure {x : Ioc (D a) (D a + 1) | (x : ℝ) < D a + 1} := by\n      refine mem_closure_iff_seq_limit.2 ⟨fun n => ⟨D a + 1 - 1 / ((n : ℝ) + 2), ?_, ?_⟩, fun n => ?_, ?_⟩\n      · have : 1 / ((n : ℝ) + 2) < 1 := by rw [div_lt_one (by positivity)]; linarith [n.cast_nonneg (α := ℝ)]\n        linarith\n      · have : 0 < 1 / ((n : ℝ) + 2) := by positivity\n        linarith\n      · show D a + 1 - 1 / ((n : ℝ) + 2) < D a + 1\n        have : 0 < 1 / ((n : ℝ) + 2) := by positivity\n        linarith\n      · refine tendsto_subtype_rng.2 ?_\n        have h7 : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 2)) atTop (𝓝 0) := by\n          simpa using (tendsto_const_nhds (x := (1 : ℝ))).div_atTop (tendsto_atTop_add_const_right atTop (2 : ℝ) tendsto_natCast_atTop_atTop)\n        simpa using (tendsto_const_nhds (x := D a + 1)).sub h7\n    exact h5.closure_subset_iff.2 (fun x hx => h2 x hx) h6\n  have h8 : (c x₁ : S) = E a' := by\n    have := hΨ.side' a'\n    rw [ha, hEE] at this\n    rw [← this]\n    show Ψ (D a + 1, D a) = _\n    congr 2; ring\n  have h9 : (c x₁ : S) ∈ Cm := h8 ▸ (E a').2\n  have h10 := hh'.proj_eq ι hι (c x₁) h9\n  rw [h4] at h10\n  rw [h10]\n  congr 1\n  exact Subtype.ext h8.symm\n\nend GX.ScatterGlue\n",
+   "compiled": "with the edited files, under -DwarningAsError=true, standard axioms, no clash with GX"
+  },
+  "lecture": {
+   "definition_recommended": {
+    "tex": "A \\emph{past disc with its circle of light} is a region $D$ of past type of a singular $\\mathrm{HS}$-surface, homeomorphic to an open disc, whose closure is compact and whose frontier is a circle $C$ without singular point. Two of them are the same if an isomorphism of neighbourhoods of the closures sends one to the other. A future disc is defined in the same way.",
+    "lean": [
+     "GX.ScatterGlue.IsLightDisc"
+    ],
+    "why": "With the collar. It is what a collision gives, it is what the theorem uses, and it needs no analysis. The complete metric should be the remark which follows, and the two are equivalent by hand."
+   },
+   "remark_complete_metric": {
+    "tex": "Without the surface around it: $D$ is an open disc with a complete hyperbolic metric, which has finitely many conical points, and whose end is not a cusp. Then the circle and its neighbourhood are determined by $D$.",
+    "status": "by hand, both directions",
+    "proof": "From the metric to the collar. If there is no conical point, D is ℍ². If there is one, D is a cone. If not, let γ be a shortest loop among those which surround all the conical points (limits allowed, so γ may pass through them). It exists: the metric is complete, and loops of bounded length which leave every compact set exist only in a cusp. γ is a polygon with its vertices at conical points, or a closed geodesic, or a segment run twice; on the side of the end, its angle at each vertex is at least π, or one could shorten it. Glue along γ, on this side, a half-strip [side] × [0, ∞[ perpendicular to each side, and a sector of angle (angle − π) at each vertex. The normal exponential map from this complete annulus to the outside of γ is a local isometry, a covering, of degree one. Each half-strip and each sector is a part of ℍ² which has an arc of ∂ℍ² at its end, and is continued across it in HS²; the pieces continue together, since they are glued by elements of SO₀(1,2). This gives C and a neighbourhood of it. From the collar to the metric: near C the metric is the one of ℍ² near ∂ℍ², so a path which goes to C has an infinite length, and the rest of the closure is compact. Unique collar: the identity of D extends to the two circles, by a projective map, and GX.ScatterGlue.exists_collarIso extends this map to the collars."
+   },
+   "theorem": {
+    "tex": "Let $D_-$ be a past disc and $D_+$ a future disc, with their circles of light $C_-$ and $C_+$. Assume that the lifted holonomy of $C_-$ is elliptic.\\\\ (1) There is a projective isomorphism $h:C_-\\to C_+$ if and only if the lifted holonomy of $C_+$ is elliptic with the same real angle $\\Theta$.\\\\ (2) Choose one of the two families of light rays. For every projective isomorphism $h:C_-\\to C_+$ there is a collision, in situation 1 of the classification, whose past disc is $D_-$, whose future disc is $D_+$, and in which the light ray of this family which comes from $z\\in C_-$ goes to $h(z)$, for all $z$.\\\\ (3) Conversely, in every collision in situation 1, with massive particles only, the light rays of this family define one projective isomorphism $h:C_-\\to C_+$.",
+    "lean": [
+     "GX.ScatterGlue.exists_isProj_of_angle",
+     "GX.ScatterGlue.IsProj.hasHolonomy",
+     "GX.ScatterGlue.exists_collision",
+     "GX.ScatterGlue.isProj_of_leaves"
+    ],
+    "proof": "The suspension of a circle of cone angle Θ is a collision S with two discs and one annulus. Let k be a projective map of C₋ to its past circle, h₀ the map of its rays; put D₋ in the place of its past disc along k, and D₊ in the place of its future disc along h₀ k h⁻¹. The annulus has not changed, so the rays have not changed, and a closed causal curve would be in the annulus.",
+    "say_also": "« one and only one collision for each h » only when T-gx-scatter-twist is proved. « Goes to h(z) »: several rays come from one z, and all go to h(z)."
+   },
+   "remark_two_families": {
+    "tex": "The rays of the other family define $h$ followed by the turn of $C_+$ of angle $2\\pi$, in the sense which goes back. It is the same map only if $2\\pi$ is a multiple of $\\Theta$. So one chooses the family once, in the whole chapter.",
+    "lean_after_follow_up": [
+     "GX.ScatterGlue.otherFamily"
+    ],
+    "now": "by hand"
+   },
+   "corollary_two_into_two": {
+    "tex": "Let $\\beta_1+\\beta_2>\\pi+\\gamma$ and $\\beta'_1+\\beta'_2>\\pi+\\gamma$, with $\\gamma>0$ and all the $\\beta$ less than $\\pi$. There is a collision of two particles of angles $2\\beta_1,2\\beta_2$ into two particles of angles $2\\beta'_1,2\\beta'_2$. Example: $270^\\circ,270^\\circ$ into $252^\\circ,288^\\circ$.",
+    "lean": [
+     "GX.ScatterGlue.two_into_two",
+     "GX.ScatterGlue.example_two_into_two"
+    ],
+    "by_hand": "its total angle is 2γ; in the example 144°, and the relative rapidities are given by cosh η = 1.6180 and cosh η' = 1.6498. So for the same four particles there is one for each Θ < 180°."
+   },
+   "angles_less_than_2pi": "Yes in the chapter, no in the theorem. The theorem is true for all angles and its proof does not use them: say it in a remark. But ask for angles in ]0, 2π[ in the definition of the scattering space: then a circle without fixed point is elliptic with Θ in ]0, 2π[ (S2, by hand, and for the types GX.types_of_pair in the scaffold), « slower than light » is one condition, and the theorem covers every collision of situation 1. With greater angles there are circles of holonomy δ^k g, g a boost, for which Lean has nothing, and the particles repel.",
+   "introduction": "No sentence becomes false. « So the incoming particles do not determine what comes out, even when the angles of the outgoing particles are given » still waits for T-gx-scatter-twist and T-gx-scatter-two-two: one collision is proved here, not two different ones.",
+   "dossier": "dossier-5: S5 (2), « the gluing of a disc is not in Lean », and § 9, « Nowhere: two into two, the gluing of a disc to an annulus », are out of date when the files are strict. S5, « h followed by the twist of 2π »: −2π from the family 1 to the family −1, if the developing map increases."
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "package": "T-gx-scatter-twist",
+ "target": "T-gx-scatter-twist",
+ "files": [
+  "scaffold/GXScaffold/BBS/ScatterTwist.lean",
+  "scaffold/GXScaffold/BBS/ScatterTwistRigid.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ScatterTwist.lean": "5ca00802fdf75b0762e489212074e71c09df32622e7d2ec448cbff85a1c8e8fc",
+  "scaffold/GXScaffold/BBS/ScatterTwistRigid.lean": "0e823e202d97534c3b7b1b009770ab2f333b79dadab7db719bdf52a4db3e8d3e"
+ },
+ "builds": "typechecked in a directory of my own; lake build not run",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (read on the 11 main declarations).",
+ "checks": "Clean under -DwarningAsError=true. Copies renamed by the graduation rules compile under the same flag, with the files on which they rest. causal_import_gate: ok, no Causal module is imported. Import order: ScatterSubsystem, ScatterPairAngle, ScatterGlueDisc, ScatterGlue, ScatterTwist, ScatterTwistRigid.",
+ "labels": [],
+ "labels_note": "No ledger row is claimed.",
+ "verdict": "Both halves of the title are proved. The second one (the gluings form a circle of length Θ) is for elliptic holonomies; for a power of δ it is false, the gluings are then a torsor under a quotient of the whole group. The rigidity of a disc with two particles is proved for the discs of GX.HSTri.HSTriangle.",
+ "declarations": {
+  "main": [
+   "GX.ScatterGlue.iso_iff",
+   "GX.ScatterGlue.iso_iff_of_discs",
+   "GX.ScatterGlue.exists_gluings",
+   "GX.ScatterGlue.existsUnique_twist",
+   "GX.ScatterGlue.named_iso_iff",
+   "GX.ScatterGlue.exists_circle"
+  ],
+  "definitions": [
+   "GX.ScatterGlue.IsCollision",
+   "GX.ScatterGlue.IsDiscMap",
+   "GX.ScatterGlue.IsAngle",
+   "GX.ScatterGlue.IsRigid"
+  ],
+  "collision": [
+   "GX.ScatterGlue.exists_isCollision",
+   "GX.ScatterGlue.iso_of_eq",
+   "GX.ScatterGlue.exists_extend",
+   "GX.ScatterGlue.IsCollision.leaf_eq",
+   "GX.ScatterGlue.IsCollision.isProj",
+   "GX.ScatterGlue.IsCollision.hasHolonomy"
+  ],
+  "two_families_of_rays": [
+   "GX.ScatterGlue.otherFamily",
+   "GX.ScatterGlue.IsCollision.other_family",
+   "GX.ScatterGlue.turn_eq_iff"
+  ],
+  "rigidity": [
+   "GX.ScatterGlue.isRigid_triangle",
+   "GX.ScatterGlue.IsRigid.neg",
+   "GX.ScatterGlue.eq_id_of_germ",
+   "GX.ScatterGlue.path_eq_seg",
+   "GX.ScatterGlue.triangle_cosh",
+   "GX.ScatterGlue.fix_edge"
+  ],
+  "tools": [
+   "GX.ScatterGlue.germ_of_circle",
+   "GX.ScatterGlue.ends_map",
+   "GX.ScatterGlue.eq_rot_of_commute",
+   "GX.ScatterGlue.exists_gtilde",
+   "GX.ScatterGlue.exists_isAngle",
+   "GX.ScatterGlue.isProj_iff_add"
+  ],
+  "instance": [
+   "GX.ScatterGlue.exists_pair_disc"
+  ]
+ },
+ "hypotheses": [
+  {
+   "source": "two collisions made of the same two discs",
+   "here": "carried",
+   "note": "IsCollision, for one family ε of light rays"
+  },
+  {
+   "source": "isomorphic iff the gluings differ by isometries of the discs",
+   "here": "carried",
+   "note": "h' u1 = u2 h on the past circle; any holonomy"
+  },
+  {
+   "source": "the gluings form a circle of length Θ",
+   "here": "strengthened hypothesis",
+   "note": "Θ not a multiple of 2π (elliptic). Bijection with ℝ/Θℤ, the point of angle x going to x + s, the angle being read on ℝP̃¹ in the charts"
+  },
+  {
+   "source": "a disc with at least two particles has no isometry but the identity",
+   "here": "proved in a case",
+   "note": "IsRigid is a hypothesis of named_iso_iff and of the last clause of exists_circle; isRigid_triangle proves it for the past disc of a triangle, IsRigid.neg for its mirror image"
+  }
+ ],
+ "instances_note": "exists_pair_disc, with IsLightDisc.neg and IsRigid.neg, gives a past and a future disc with all the hypotheses of exists_circle at once, for every γ > 0 and β1 + β2 > π + γ, in particular the numbers 270°, 270°, 144°. Checked by the auditor in one theorem (AUDIT-1, master_text.two_two_start).",
+ "not_proved": [
+  "Rigidity of every disc with at least two particles (dossier, S5, point 4): by hand.",
+  "That a past disc with two particles is always the one of a triangle (F7).",
+  "A topology on the set of collisions: the circle is a bijection with ℝ/Θℤ."
+ ],
+ "consumers_need": [
+  "T-gx-scatter-two-two: exists_circle with exists_pair_disc and its mirror image; what is left there is the statement on the momenta."
+ ],
+ "second_reading": "The file of the auditor of T-gx-scatter-glue (otherFamily, ends_eq, hasHolonomy_image; target T-gx-scatter-rays) was read. The sign was derived again by hand from the strip: a ray of the family 1 is x = const, from the past side y = x - 1, of label x, to the future side, of label x; a ray of the family -1 is y = const, from the past side (y + 1, y), of label y + 1, to the future side (y, y), of label y. So h'(x) = h(x - 1) with δ = 1: the turn of -2π, as he says. otherFamily is taken as it is into ScatterTwist.lean; ends_eq and hasHolonomy_image are here as IsCollision.leaf_eq and IsCollision.hasHolonomy; his SCOPE (a), that the two maps are equal iff 2π is a multiple of Θ, is proved (turn_eq_iff). So T-gx-scatter-rays needs no file of its own.",
+ "findings": [
+  "Dossier 5, S5, step (3) of the proof: « the centraliser of f in G̃ is {R̃_c(s)} » needs f elliptic and not a power of δ. For Θ in ]0, 2π[ it is right.",
+  "Dossier 5, S5: the other family of rays gives h followed by the twist of 2π: right up to the sign, which is -2π from the family 1 to the family -1.",
+  "The rigidity is proved without conformal maps: folding along a side of the triangle does not increase distances, so an isometry fixes the edge between the two particles."
+ ],
+ "questions": [
+  "« Isometry of a disc » is read as an isomorphism defined near the closed disc. An isometry of the open disc extends to the circle by hand.",
+  "« Named particles »: the isomorphism sends each singular point to the one of the same name. An isomorphism keeps the orientation, the past and the future; a reflection is not one."
+ ],
+ "kb_proposals": [
+  "The centraliser of R̃(Θ) in GX.GTilde, sin(Θ/2) ≠ 0, is {R̃(s)}: GX.ScatterGlue.eq_rot_of_commute, by the matrix with its sign.",
+  "To show that an isometry of a doubled triangle is the identity: GX.HSTri.SideTriangle.rfold does not increase distances (GX.ScatterGlue.minkB_rfold_le), so a shortest edge is fixed."
+ ],
+ "build_note": "lake build of these modules would rebuild ScatterSubsystem, ScatterPairAngle, ScatterGlueDisc and ScatterGlue, whose files on disk are newer than their oleans and which are being read. All six files on disk compile in order with lean -o into a scratch directory, under -DwarningAsError=true."
+}

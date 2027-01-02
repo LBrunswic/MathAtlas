@@ -1,0 +1,103 @@
+{
+ "package": "T-gx-scatter-pair-angle",
+ "target": "T-gx-scatter-pair-angle",
+ "files": [
+  "scaffold/GXScaffold/BBS/ScatterPairAngle.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ScatterPairAngle.lean": "5ab2b6331d67dc8a3bfacae890173538090ac7796a33faf9d2c15b60711540fb"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (read on the main declarations and the instances).",
+ "checks": "Clean under -DwarningAsError=true. A copy renamed by the graduation rules compiles under the same flag. causal_import_gate: ok, no Causal module is imported.",
+ "labels": [],
+ "labels_note": "No ledger row is claimed.",
+ "verdict": "The statement is true. If β1+β2 > π, nothing is missing: Δ = 1 implies that the two points are different. Without this condition the parabolic case needs p1 ≠ p2, and only for β1+β2 = π.",
+ "declarations": {
+  "definitions": [
+   "GX.Scatter.cross",
+   "GX.Scatter.axial",
+   "GX.Scatter.turn",
+   "GX.Scatter.Hyp",
+   "GX.Scatter.base",
+   "GX.Scatter.IsTurnLift",
+   "GX.Scatter.IsMat",
+   "GX.Scatter.Dl",
+   "GX.Scatter.pt"
+  ],
+  "main": [
+   "GX.Scatter.pair_angle",
+   "GX.Scatter.pair_elliptic",
+   "GX.Scatter.pair_hyperbolic",
+   "GX.Scatter.pair_parabolic"
+  ],
+  "around": [
+   "GX.Scatter.existsUnique_rapidity",
+   "GX.Scatter.pair_angle_lt",
+   "GX.Scatter.pair_negative",
+   "GX.Scatter.one_le_Dl",
+   "GX.Scatter.pair_at_rest",
+   "GX.Scatter.pair_trSq"
+  ],
+  "turns": [
+   "GX.Scatter.exists_isTurnLift",
+   "GX.Scatter.IsTurnLift.unique",
+   "GX.Scatter.IsTurnLift.lor_apply",
+   "GX.Scatter.isTurnLift_of_path",
+   "GX.Scatter.lorentz_cross",
+   "GX.Scatter.axial_eq_self_iff"
+  ],
+  "matrix_with_its_sign": [
+   "GX.Scatter.exists_isMat",
+   "GX.Scatter.IsMat.unique",
+   "GX.Scatter.IsMat.mul",
+   "GX.Scatter.IsMat.trace_eq",
+   "GX.Scatter.IsMat.lt_iff"
+  ],
+  "instances": [
+   "GX.Scatter.example_golden",
+   "GX.Scatter.example_thresholds",
+   "GX.Scatter.example_three_moving"
+  ]
+ },
+ "hypotheses": [
+  {
+   "source": "turns of angles 2β1, 2β2 around points at distance η",
+   "here": "carried",
+   "note": "points of the hyperboloid, cosh η = -⟨p1|p2⟩, β in ]0, π["
+  },
+  {
+   "source": "β1+β2 > π when Δ < 1",
+   "here": "carried",
+   "note": "needed: pair_negative gives the angle -2 arccos Δ when β1+β2 < π. Not used when Δ ≥ 1, except for the sign x ≤ f x"
+  },
+  {
+   "source": "Δ = 1",
+   "here": "carried in pair_angle; strengthened in pair_parabolic",
+   "note": "pair_angle (β1+β2 > π) asks nothing more. pair_parabolic, for any β1, β2, asks η ≠ 0; at one point with β1+β2 = π the momentum is 1 (pair_at_rest)"
+  }
+ ],
+ "instances_note": "example_golden: two angles of 270°, cosh η = (1+√5)/2, all the hypotheses at once, Θ = 4π/5. example_thresholds: cosh η = 3 gives Δ = 1 and parabolic; cosh η = 5 gives Δ = 2 and hyperbolic.",
+ "not_proved": [
+  "That every η gives one disc, and that every disc with two particles is a double (F7).",
+  "That the momentum of the disc is this product (relation (N), F8).",
+  "The metric of ℍ² is not defined: the distance is the number η with cosh η = -⟨p1|p2⟩."
+ ],
+ "consumers_need": [
+  "T-gx-scatter-submersion uses cross, axial, turn, Hyp, IsTurnLift.",
+  "F5 and F6 of the dossier can use pair_elliptic: the momentum is the lift of a turn around a point c of ℍ², which exists and is not computed. F6 can use existsUnique_rapidity to give the same Θ to the pair which comes in and to the pair which goes out."
+ ],
+ "findings": [
+  "Dossier 5, § 4.1, formulas of the three cases: right. Title of the target: « parabolic with a fixed point if Δ = 1 » needs p1 ≠ p2 if β1+β2 = π, and nothing if β1+β2 > π.",
+  "The continuity argument in η proposed in F2 is not needed: the sum of det(v, Av) over an orthonormal basis gives the sign.",
+  "The sentence of GX.BBS.GTilde, SCOPE (a), « that it is the hyperbolic rotation of angle φ is classical and not formalized here », can be updated: lor_rot and IsTurnLift.lor_apply prove it in ℝ^{1,2}."
+ ],
+ "questions": [
+  "« At distance η » is read through cosh η = -⟨p1|p2⟩."
+ ],
+ "kb_proposals": [
+  "The matrix in SL(2,ℝ) of an element of G̃, with its sign: GX.Scatter.IsMat. It is multiplicative, δ has the matrix -1, and its trace is 2cos(Θ/2) with Θ the real angle; so a real angle between -2π and 2π is read on a trace, without continuity.",
+  "One polynomial formula for turns, boosts and null turns of axis u: v + a(u×v) + b u×(u×v), with a² = 2b + b²Q(u): GX.Scatter.axial."
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "package": "T-gx-scatter-submersion",
+ "target": "T-gx-scatter-submersion",
+ "files": [
+  "scaffold/GXScaffold/BBS/ScatterSubmersion.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ScatterSubmersion.lean": "828de2d19c3eaaec88ae9bb8ad0a087341f62bab2a49bf1b134542f3af9a9ad0"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (read on the main declarations and the instances).",
+ "checks": "Clean under -DwarningAsError=true. A copy renamed by the graduation rules compiles under the same flag. causal_import_gate: ok, no Causal module is imported.",
+ "labels": [],
+ "labels_note": "No ledger row is claimed.",
+ "verdict": "The statement is true for turns. The submersion, the trivial stabiliser and the count hold for boosts and null turns too. Properness is false for boosts, and the counterexample is proved.",
+ "declarations": {
+  "differential": [
+   "GX.Scatter.hasStrictFDerivAt_mu",
+   "GX.Scatter.antisymm_iff",
+   "GX.Scatter.dmu_image",
+   "GX.Scatter.mu_submersion",
+   "GX.Scatter.mu_submersion_iff"
+  ],
+  "free": [
+   "GX.Scatter.eq_one_of_fixed",
+   "GX.Scatter.action_free"
+  ],
+  "count": [
+   "GX.Scatter.finrank_fibreTan",
+   "GX.Scatter.dmu_orb",
+   "GX.Scatter.count"
+  ],
+  "turns": [
+   "GX.Scatter.turnProd_eq",
+   "GX.Scatter.turn_submersion"
+  ],
+  "proper": [
+   "GX.Scatter.isClosed_lorSet",
+   "GX.Scatter.action_proper"
+  ],
+  "parameters": [
+   "GX.Scatter.existsUnique_slice",
+   "GX.Scatter.slice_chart",
+   "GX.Scatter.exists_chart"
+  ],
+  "boosts_counterexample": [
+   "GX.Scatter.action_boost_unbounded",
+   "GX.Scatter.boost_orbits_not_separated",
+   "GX.Scatter.axial_boost"
+  ],
+  "instances": [
+   "GX.Scatter.two_into_two",
+   "GX.Scatter.example_golden_two_into_two"
+  ]
+ },
+ "hypotheses": [
+  {
+   "source": "angles not multiples of 2π",
+   "here": "carried",
+   "note": "cos α ≠ 1; for a general axis, b ≠ 0 (the element is not 1)"
+  },
+  {
+   "source": "points not all equal",
+   "here": "carried",
+   "note": "and necessary for the submersion: mu_submersion_iff"
+  },
+  {
+   "source": "acts freely and properly",
+   "here": "carried for points of ℍ²",
+   "note": "free for every kind of axes, proper for N ≥ 1 points of ℍ², all equal or not"
+  },
+  {
+   "source": "2N-6 parameters are left",
+   "here": "read",
+   "note": "(1) tangent space of the fibre 2N-3, orbit 3, quotient 2N-6. (2) every system with p_i ≠ p_j has one and only one image in the slice (p_i = base point, p_j on a fixed half-line), and the part of the slice with product 1 is near each of its points homeomorphic to an open set of a space of dimension 2N-6"
+  }
+ ],
+ "instances_note": "two_into_two: angles θ1, θ2, -θ2, -θ1 around o, p, p, o, N = 4; all the hypotheses of turn_submersion and slice_chart at once, dimension 2. example_golden_two_into_two: 270° four times, cosh η = (1+√5)/2. The compact sets of action_proper have no special instance (a point is one).",
+ "not_proved": [
+  "The quotient is not built as a manifold. What remains for a topological manifold: give {product = 1, not all equal}/SO0(1,2) the quotient topology, and show that the bijection of its open part p_i ≠ p_j with the slice is a homeomorphism, that is, that the element which sends p into the slice depends continuously on p (it is given by a formula in the proof). Hausdorff then follows from action_proper by a standard argument. (The auditor did this: the file proposed in AUDIT-1, master_text.follow_up. A second reader is needed.)",
+  "What remains for a smooth manifold: that the charts of slice_chart and their changes are smooth. mathlib gives them as homeomorphisms from the implicit function theorem.",
+  "SO0(1,2) and the surfaces Q = const are not given as manifolds; their tangent spaces are written down and the derivative is taken in the vector space End(ℝ^{1,2})."
+ ],
+ "consumers_need": [
+  "Chapter 8 can say « 2N - 6 parameters » with (1) and (2) above. For « a Hausdorff manifold of dimension 2N - 6 » the two points above are still by hand.",
+  "§ 3, step 2, of the dossier (from the representations to the spheres) is untouched."
+ ],
+ "findings": [
+  "Dossier 5, § 3, step 1: right for turns, each step. The second proof here uses no orthogonality: the image is the sum of the planes u_i^⊥.",
+  "Dossier 5, § 3, last paragraph (« at the level of 𝓜 the count holds for every list of singular points, a hole included »): the count is right, but the quotient is not Hausdorff in general when there are two boosts. Two axes of boosts which share an end at infinity: the action is free there and not proper, and two different orbits are not separated (boost_orbits_not_separated). By hand, not in Lean: with elements A, B, B^{-1}, A^{-1} of axes u, v, v, u the product is 1, so this happens in 𝓜 itself. For lists with holes or tachyons the chapter should say « 2N - 6 parameters », not « a Hausdorff manifold »."
+ ],
+ "questions": [
+  "« Proper » is read as: for K compact, the set of g with gK ∩ K not empty is compact in End(ℝ^{1,2}), where SO0(1,2) is closed.",
+  "Boosts of the same axis and opposite senses are given by u and -u, so the surface Q = 1 is one class with the sense."
+ ],
+ "kb_proposals": [
+  "ℝ acting on Causal.Minkowski 2 →L Causal.Minkowski 2: IsScalarTower and SMulCommClass are not found by instance search at this pin (Prod.distribSMul). Use ContinuousLinearMap.compL and HasStrictFDerivAt.clm_comp in place of ContinuousLinearMap.mul and .mul', and prove identities on vectors with module.",
+  "Near 1, the equation X = 1 in SO(1,2) is: the antisymmetric part of X is 0 (GX.Scatter.eq_one_of_axisOf). It turns a fibre over 1 into the zeros of three functions."
+ ]
+}

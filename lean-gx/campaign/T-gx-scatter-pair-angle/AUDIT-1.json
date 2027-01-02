@@ -1,0 +1,218 @@
+{
+ "target": "T-gx-scatter-pair-angle",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The three cases are true as stated, with the right sign and the real angle in the universal cover. The theorem asked p1 ≠ p2 without need: if β1+β2 > π, Δ = 1 already implies it. The edit removes the hypothesis. A lemma is added which the target « two into two » needs: each total angle is given by one and only one rapidity.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 16-23 lake env lean -DwarningAsError=true on each of the three files: exit 0, no message. #print axioms on 30 declarations: propext, Classical.choice, Quot.sound only. The edited files were compiled in a temporary directory with the same flag, then renamed by the graduation rules (GXScaffold → GX) and compiled again; a file which imports GX and the renamed modules compiles, so no name clashes. causal_import_gate: ok. Headers end before character 5000. No name starts with not_. Nothing was built in the hub."
+ },
+ "checks": {
+  "by_hand": "Order: total [P1, P2] = δ^(−1)P1P2, P2 acts first; the trace does not depend on the order. δ is over −1 in SL(2,ℝ), R̃(2β) over the rotation matrix of angle β. In the frame of p1, with K of squared norm 2cosh η: tr(−R(β1)KR(β2)K^(−1)) = 2(cosh η sin β1 sin β2 − cos β1 cos β2) = 2Δ. An elliptic element of real angle Θ in ]−2π, 2π[ has trace 2cos(Θ/2) with this sign. f moves each point by less than one turn, both ways. Its sense is that of det(v, Av); summed over an orthonormal basis: −2(cosh η cos β1 sin β2 + sin β1 cos β2), positive if β1+β2 > π and Δ ≤ 1: for cos β1 ≤ 0 compare with sin(β1+β2) < 0; for cos β1 > 0 multiply by sin β1, use Δ ≤ 1 and cos β1 + cos β2 < 0. β → π − β changes the sense and keeps Δ: so for β1+β2 < π the angle is −2 arccos Δ. Points equal: Δ = −cos(β1+β2), which is 1 for β1+β2 = π only. All this is what the Lean says.",
+  "conventions": "cross: ⟨u×v|w⟩ = det(u,v,w). turn base φ sends e_x to cos φ e_x + sin φ e_y (turn_base): positive sense. IsTurnLift is conjugation of the lift of record GX.GTilde.rot, which is x ↦ x + φ/2π; it is over the turn (lor_apply), unique, and the end of the path from 1 (isTurnLift_of_path). So « real angle » is not a choice. cosh ℓ = Δ and the boost of rapidity 2ℓ agree with the strict GX.GottHole.cosh_rap_eq, momentum_boost, exists_iff.",
+  "numbers": "Recomputed with floating numbers, the lifts by iterating the action on the line. cosh η = (1+√5)/2, 270°, 270°: Δ = 0.309017, Θ = 144.000° (real angle), the product in ℝ^{1,2} is the turn of 144° around c to 3·10^(−15), −⟨c|p1⟩ = −⟨c|p2⟩ = 1.37638; with 300° at c the total is 84° (144 + 300 − 360), to 2·10^(−15). cosh η = 3: Δ = 1, trace 3 in SO(1,2); cosh η = 5: Δ = 2, trace 15 = 4Δ² − 1. 90°, 120°, cosh η = 1.2: real angle −135.2° = −2 arccos Δ. Also § 4.2 to 4.4 of the dossier: speed 0.687, thresholds, cosh η′ = 1.6498, 1.4693, the interval ]204°, 240°[: right.",
+  "duplicates": "The hyperbolic case over a triangle is GX.GottHole (momentum_boost); here it is for any two points and in G̃, and the two other cases are new. A trace with its sign for an element of G̃, and the formula axial, were not found in lean-gx, lean-causal or mathlib (search by names and by « cross », « trace »). mathlib's crossProduct is the Euclidean one.",
+  "scope": "The closer touched only the three files and the three campaign directories (the other untracked files of lean-gx belong to other agents)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean:903 (pair_angle)",
+   "what": "The hypothesis p₁ ≠ p₂ is not needed. Under π < β₁ + β₂ < 2π, equal points give Δ = −cos(β₁+β₂) < 1. The header, the checklist and the report say that it is needed.",
+   "fix": "lean_edits (hypothesis removed, proof adapted, prose), report_edits. No other file uses pair_angle."
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title",
+   "what": "« parabolic if Δ = 1 » without condition is false for p₁ = p₂, β₁ + β₂ = π: the product is 1.",
+   "fix": "master_text.6_roadmap"
+  },
+  {
+   "severity": "minor",
+   "where": "ScatterPairAngle.lean, SCOPE (c); target T-gx-scatter-two-two",
+   "what": "The consumer needs: for each Θ in ]0, 2(β₁+β₂) − 2π[ there is one η > 0. It was not stated.",
+   "fix": "lean_edits: existsUnique_rapidity"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, consumers_need[1]",
+   "what": "« an explicit kind of centre c »: c exists, no formula is given.",
+   "fix": "report_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean",
+   "old": "* `pair_angle`, **the statement**: for `p₁ ≠ p₂` and `β₁ + β₂ > π`, the three cases.\n",
+   "new": "* `pair_angle`, **the statement**: for `β₁ + β₂ > π`, the three cases. Here `Δ = 1` implies `p₁ ≠ p₂`.\n* `existsUnique_rapidity`: for `β₁ + β₂ > π`, every `Θ ∈ ]0, 2(β₁ + β₂) − 2π[` is the total angle for one and only\n  one `η > 0`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean",
+   "old": "  `Δ = 1`, that is `β₁ + β₂ = π`, it is `1` and not parabolic: `p₁ ≠ p₂` is needed in that case.\n",
+   "new": "  `Δ = 1`, that is `β₁ + β₂ = π`, it is `1` and not parabolic. So `pair_parabolic`, which has no condition on\n  `β₁ + β₂`, needs `p₁ ≠ p₂`, and it needs it for `β₁ + β₂ = π` only.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean",
+   "old": "| `Δ = 1` | ⚠ strengthened by `p₁ ≠ p₂`, which the dossier has (`η > 0`) and the title of the target does not say |",
+   "new": "| `Δ = 1` | ✓ nothing more if `β₁ + β₂ > π` (`pair_angle`). ⚠ For any `β₁`, `β₂`, `pair_parabolic` asks `η ≠ 0`, which the dossier has and the title of the target does not say |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean",
+   "old": "* **(c)** That `Θ` is decreasing in `η` with limit `0` at `Δ = 1` is clear on `Θ = 2 arccos Δ`; not stated.\n",
+   "new": "* **(c)** That `Θ` is decreasing in `η` with limit `0` at `Δ = 1` is clear on `Θ = 2 arccos Δ`; not stated. That it\n  takes every value once is `existsUnique_rapidity`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean",
+   "old": "/-- **Two particles: the total momentum.** Turns of angles `2β₁`, `2β₂ ∈ ]0, 2π[` around two different\npoints `p₁`, `p₂` of `ℍ²` at the distance `η`, lifted to `G̃`; `f = δ^{−1} P̃₁ P̃₂`;\n`Δ = cosh η sin β₁ sin β₂ − cos β₁ cos β₂`. If `β₁ + β₂ > π`, `f` is a turn of real angle `Θ ∈ ]0, 2π[`\nwith `cos(Θ/2) = Δ`, parabolic with a fixed point, or hyperbolic with a fixed point, as `Δ < 1`, `Δ = 1`\nor `Δ > 1`; in every case `Δ > −1`. -/\ntheorem pair_angle (hη : Real.cosh η = -minkB p₁ p₂) (h0 : p₁ ≠ p₂) (h₁ : IsTurnLift p₁ (2 * β₁) P₁)\n",
+   "new": "/-- **Two particles: the total momentum.** Turns of angles `2β₁`, `2β₂ ∈ ]0, 2π[` around points `p₁`, `p₂`\nof `ℍ²` at the distance `η`, lifted to `G̃`; `f = δ^{−1} P̃₁ P̃₂`;\n`Δ = cosh η sin β₁ sin β₂ − cos β₁ cos β₂`. If `β₁ + β₂ > π`, `f` is a turn of real angle `Θ ∈ ]0, 2π[`\nwith `cos(Θ/2) = Δ`, parabolic with a fixed point, or hyperbolic with a fixed point, as `Δ < 1`, `Δ = 1`\nor `Δ > 1`; in every case `Δ > −1`. The points may be equal: then `Δ = −cos(β₁ + β₂) < 1`. -/\ntheorem pair_angle (hη : Real.cosh η = -minkB p₁ p₂) (h₁ : IsTurnLift p₁ (2 * β₁) P₁)\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean",
+   "old": "  have h0' : η ≠ 0 := fun h => h0 (eq_of_cosh_eq_one h₁.mem_hyp h₂.mem_hyp (by\n    rw [← hη, h, Real.cosh_zero]))\n  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_, neg_one_lt_Dl hβ₁ hβ₂⟩\n",
+   "new": "  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_, neg_one_lt_Dl hβ₁ hβ₂⟩\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean",
+   "old": "  · exact ⟨(pair_parabolic hη h0' h₁ h₂ hβ₁ hβ₂ h).1, (pair_parabolic hη h0' h₁ h₂ hβ₁ hβ₂ h).2.1⟩\n",
+   "new": "  · have h0' : η ≠ 0 := by\n      rintro rfl\n      rw [Dl, Real.cosh_zero] at h\n      have h1 : Real.cos (β₁ + β₂ - π) = 1 := by rw [Real.cos_sub_pi, Real.cos_add]; linarith\n      have h2 := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [hβ₁.2, hβ₂.2])\n        (show 0 < β₁ + β₂ - π by linarith)\n      rw [Real.cos_zero, h1] at h2\n      exact lt_irrefl _ h2\n    exact ⟨(pair_parabolic hη h0' h₁ h₂ hβ₁ hβ₂ h).1, (pair_parabolic hη h0' h₁ h₂ hβ₁ hβ₂ h).2.1⟩\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean",
+   "old": "theorem base_ne_pt {η : ℝ} (h : η ≠ 0) : base ≠ pt η := fun e => by\n",
+   "new": "/-- **The total angle determines the rapidity.** If `β₁ + β₂ > π`, every `Θ ∈ ]0, 2(β₁ + β₂) − 2π[` is the\ntotal angle of two turns of angles `2β₁`, `2β₂` at the distance `η`, for one and only one `η > 0`. -/\ntheorem existsUnique_rapidity {β₁ β₂ Θ : ℝ} (hβ₁ : β₁ ∈ Ioo 0 π) (hβ₂ : β₂ ∈ Ioo 0 π) (h0 : 0 < Θ)\n    (h1 : Θ < 2 * β₁ + 2 * β₂ - 2 * π) :\n    ∃! η : ℝ, 0 < η ∧ ∀ ⦃p₁ p₂ : 𝕄⦄ ⦃P₁ P₂ : GTilde⦄, Real.cosh η = -minkB p₁ p₂ → IsTurnLift p₁ (2 * β₁) P₁ →\n      IsTurnLift p₂ (2 * β₂) P₂ → IsSlow (total [P₁, P₂]) ∧ GTilde.angle (total [P₁, P₂]) = Θ := by\n  have hπ := Real.pi_pos\n  have s1 := Real.sin_pos_of_mem_Ioo hβ₁\n  have s2 := Real.sin_pos_of_mem_Ioo hβ₂\n  have hs : 0 < Real.sin β₁ * Real.sin β₂ := mul_pos s1 s2\n  have hlt : Real.cos (Θ / 2) < 1 := by\n    rw [← Real.cos_zero]\n    exact Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [hβ₁.2, hβ₂.2]) (by linarith)\n  have hgt : -Real.cos (β₁ + β₂) < Real.cos (Θ / 2) := by\n    rw [← Real.cos_sub_pi]\n    exact Real.cos_lt_cos_of_nonneg_of_le_pi (by linarith) (by linarith [hβ₁.2, hβ₂.2]) (by linarith)\n  have hc : 1 < (Real.cos (Θ / 2) + Real.cos β₁ * Real.cos β₂) / (Real.sin β₁ * Real.sin β₂) := by\n    rw [lt_div_iff₀ hs]; rw [Real.cos_add] at hgt; linarith\n  have hD : Dl (Real.arcosh ((Real.cos (Θ / 2) + Real.cos β₁ * Real.cos β₂) /\n      (Real.sin β₁ * Real.sin β₂))) β₁ β₂ = Real.cos (Θ / 2) := by\n    rw [Dl, Real.cosh_arcosh hc.le]; field_simp; ring\n  refine ⟨_, ⟨Real.arcosh_pos hc, fun p₁ p₂ P₁ P₂ hη h₁ h₂ => ?_⟩, fun η' ⟨h0', h'⟩ => ?_⟩\n  · have h := pair_elliptic hη h₁ h₂ hβ₁ hβ₂ (by linarith) (by rw [hD]; exact hlt)\n    refine ⟨h.1, ?_⟩\n    rw [h.2.2.1, hD, Real.arccos_cos (by linarith) (by linarith [hβ₁.2, hβ₂.2])]; ring\n  · obtain ⟨P₁, hP₁⟩ := exists_isTurnLift base_mem (2 * β₁)\n    obtain ⟨P₂, hP₂⟩ := exists_isTurnLift (pt_mem η') (2 * β₂)\n    obtain ⟨h2, h3⟩ := h' (cosh_pt η') hP₁ hP₂\n    obtain ⟨A, hA, ht⟩ := pair_trace (cosh_pt η') hP₁ hP₂\n    have h4 := hA.trace_eq h2.1\n    rw [ht, h3, Dl] at h4\n    have h5 : Real.cosh η' = (Real.cos (Θ / 2) + Real.cos β₁ * Real.cos β₂) / (Real.sin β₁ * Real.sin β₂) := by\n      rw [eq_div_iff hs.ne']; linarith\n    rw [← h5, Real.arcosh_cosh h0'.le]\n\ntheorem base_ne_pt {η : ℝ} (h : η ≠ 0) : base ≠ pt η := fun e => by\n"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-pair-angle/REPORT.json",
+   "old": "83ca3617c912630a96e0b343f76a2c9765d7e1f82b87a46ac22b801e8438f1e4",
+   "new": "5ab2b6331d67dc8a3bfacae890173538090ac7796a33faf9d2c15b60711540fb"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-pair-angle/REPORT.json",
+   "old": "In the parabolic case the two points must be different, which the title does not say and the dossier does (η > 0).",
+   "new": "If β1+β2 > π, nothing is missing: Δ = 1 implies that the two points are different. Without this condition the parabolic case needs p1 ≠ p2, and only for β1+β2 = π."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-pair-angle/REPORT.json",
+   "old": "\"GX.Scatter.pair_angle_lt\",",
+   "new": "\"GX.Scatter.existsUnique_rapidity\",\n   \"GX.Scatter.pair_angle_lt\","
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-pair-angle/REPORT.json",
+   "old": "\"here\": \"strengthened\",\n   \"note\": \"p1 ≠ p2 is added to the title; at one point with β1+β2 = π the momentum is 1 (pair_at_rest)\"",
+   "new": "\"here\": \"carried in pair_angle; strengthened in pair_parabolic\",\n   \"note\": \"pair_angle (β1+β2 > π) asks nothing more. pair_parabolic, for any β1, β2, asks η ≠ 0; at one point with β1+β2 = π the momentum is 1 (pair_at_rest)\""
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-pair-angle/REPORT.json",
+   "old": "« parabolic with a fixed point if Δ = 1 » needs p1 ≠ p2.",
+   "new": "« parabolic with a fixed point if Δ = 1 » needs p1 ≠ p2 if β1+β2 = π, and nothing if β1+β2 > π."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-pair-angle/REPORT.json",
+   "old": "around an explicit kind of centre c.",
+   "new": "around a point c of ℍ², which exists and is not computed. F6 can use existsUnique_rapidity to give the same Θ to the pair which comes in and to the pair which goes out."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterPairAngle.lean": {
+   "before": "83ca3617c912630a96e0b343f76a2c9765d7e1f82b87a46ac22b801e8438f1e4",
+   "after": "5ab2b6331d67dc8a3bfacae890173538090ac7796a33faf9d2c15b60711540fb"
+  },
+  "lean-gx/campaign/T-gx-scatter-pair-angle/REPORT.json": {
+   "before": "e0d3aac0559f2279bd64cfdf5e7870955107386e02163073abf8a6b2478b5fb0",
+   "after": "c45ed85c0a41ecb154736e6b0350750ddab1d6606b2397d60c3d7f67482d90c4"
+  }
+ },
+ "edits_note": "Apply in order, after those of T-gx-scatter-subsystem. The edited file compiles with -DwarningAsError=true, and so does ScatterSubmersion over it.",
+ "further_round_needed": true,
+ "further_round_reason": "New Lean by the auditor: pair_angle with one hypothesis less, and existsUnique_rapidity (30 lines).",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": "See T-gx-scatter-submersion.",
+  "3_readme": "See T-gx-scatter-submersion.",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/GTilde.lean",
+    "old": "is classical and not formalized here; a rotation about",
+    "new": "is `GX.Scatter.lor_rot`, `GX.Scatter.IsTurnLift.lor_apply` (`GX.BBS.ScatterPairAngle`); a rotation about"
+   }
+  ],
+  "4_note": "GTilde.lean is under most of GX/BBS: this docstring costs the rebuild of all of it. Apply it with the next change which costs the same.",
+  "5_kb": {
+   "new": [
+    {
+     "title": "The matrix in SL(2,ℝ) of an element of G̃, with its sign: GX.Scatter.IsMat; the real angle is read on the trace",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterPairAngle.lean. IsMat A f: A e^{iπt} is a positive multiple of e^{iπ f(t)} for every t. It exists, is unique and multiplicative; δ has the matrix −1, R̃(φ) the matrix slRot (φ/2). IsMat.trace_eq: an elliptic f has trace 2cos(Θ/2), Θ its real angle. So a real angle known to be in ]−2π, 2π[ is known up to sign from a trace, with no argument of continuity; the sign is that of det(v, Av) at one v (IsMat.lt_iff). To show that f < δ x and 0 < angle f give « elliptic, of angle in ]0, 2π[ »: GX.Scatter.isSlow_iff_angle_pos."
+    },
+    {
+     "title": "One formula for the turns, the boosts and the null turns of axis u in ℝ^{1,2}: GX.Scatter.axial",
+     "kind": "pattern",
+     "body": "axial a b u v = v + a (u × v) + b u × (u × v), with a² = 2b + b² Q(u) (minkB_axial, det_axial, axial_eq_self_iff: the fixed vectors are the line of u). Q(u) = −1: turn, a = sin φ, b = 1 − cos φ. Q(u) = 1: boost, a = sinh ζ, b = cosh ζ − 1. Q(u) = 0: null turn, b = a²/2. Polynomial in u, so derivatives and the conjugation by SO₀(1,2) (lorentz_axial) are immediate. Here × is the Lorentzian cross product, ⟨u × v | w⟩ = det(u, v, w)."
+    }
+   ]
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "parabolic with a fixed point if Δ = 1\"",
+    "new": "parabolic with a fixed point if Δ = 1 and the points are different (they are if β₁ + β₂ > π)\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "By hand in lectures/particles/audit/dossier-5-scattering.md, § 4.1 and § 10, F2.",
+    "new": "By hand in lectures/particles/audit/dossier-5-scattering.md, § 4.1 and § 10, F2. RESULT (AUDIT-1, 2027-01-02): GX/BBS/ScatterPairAngle.lean, 0 sorry, standard axioms, no label. GX.Scatter.pair_angle (β₁ + β₂ > π, the three cases), pair_elliptic (a turn around a point c, Θ = 2 arccos Δ), pair_hyperbolic (over a boost of rapidity 2ℓ, cosh ℓ = Δ), pair_parabolic, pair_negative (β₁ + β₂ < π, Δ < 1: the real angle is −2 arccos Δ), existsUnique_rapidity (every Θ in ]0, 2(β₁+β₂) − 2π[ for one and only one η > 0), example_golden (144°), example_thresholds (cosh η = 3 and 5). IsTurnLift: the lift of a turn around p, real angle φ. Not proved: relation (N), and that every disc with two particles is a double (F7, F8 of the dossier)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "By hand in lectures/particles/audit/dossier-5-scattering.md, § 4.3, S6 and § 10, F6.",
+    "new": "By hand in lectures/particles/audit/dossier-5-scattering.md, § 4.3, S6 and § 10, F6. The two pairs have the same total angle by GX.Scatter.existsUnique_rapidity (file ScatterPairAngle): for each Θ in ]0, 2 min(β₁+β₂, β′₁+β′₂) − 2π[, one η and one η′."
+   }
+  ],
+  "7_dossier_edits": [
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "*Status:* [H], complete given S5 and 4.1.",
+    "new": "*Status:* [H], complete given S5 and 4.1. That each `Θ` of this interval is given by one and only one `η`: [L] `GX.Scatter.existsUnique_rapidity`."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "**Polar coordinates.** When `Δ < 1`, the two half-lines",
+    "new": "*In Lean, for the product of the two lifts, not for a disc:* [L] `GX.Scatter.pair_angle`; for `β₁ + β₂ < π` and `Δ < 1` the real angle is `−2 arccos Δ`, `GX.Scatter.pair_negative`.\n**Polar coordinates.** When `Δ < 1`, the two half-lines"
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "*On it rests* § 4.4.",
+    "new": "*On it rests* § 4.4.\n*In Lean*, for a block of consecutive factors of the product `δ^{1−a} P̃₁ ⋯ P̃_a`: [L] `GX.Scatter.isSlow_part`; and a part is lighter than the whole, `GX.Scatter.angle_lt_of_part`. That a loop in `D` is such a block, and (N), stay [H]."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "So `μ⁻¹(1)`, without the points where all the `p_i` coincide, is a submanifold",
+    "new": "*In Lean:* [L] `GX.Scatter.mu_submersion_iff`, with the converse: if all the axes are on one line it is not a submersion.\nSo `μ⁻¹(1)`, without the points where all the `p_i` coincide, is a submanifold"
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "since `a ≥ 2` distinct points of a disc with `Θ < Θ₀` do not have one centre.)*",
+    "new": "since `a ≥ 2` or `b ≥ 2`, and distinct points of a disc with `Θ < Θ₀` do not have one centre. In `𝓜` of S6 these points occur when the sum of the angles is in `2πℤ`; they must be taken out: there the stabiliser is a circle.)*"
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "So at the level of `𝓜` the count `2N − 6` holds for every list of singular points of given classes, a hole included.",
+    "new": "So at the level of `𝓜` the count `2N − 6` holds for every list of singular points of given classes, a hole included ([L] `GX.Scatter.count`).\n**But the quotient is then not Hausdorff in general.** Two boosts whose axes have an end at infinity in common: the group acts freely near them, not properly, and two different orbits are not separated ([L] `GX.Scatter.boost_orbits_not_separated`). With the elements `A, B, B⁻¹, A⁻¹` this happens in `𝓜`. For massive particles alone the action is proper ([L] `GX.Scatter.action_proper`)."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "**Nowhere:** `𝒮`, `𝒟(θ)`, `𝓜`, the twist, the count, two into two, any form or measure, S4, the gluing of a disc to an annulus.",
+    "new": "**Since then:** S4, 4.1 and § 3 step 1, for products in `G̃` and `SO₀(1,2)`: `GX/BBS/ScatterSubsystem`, `ScatterPairAngle`, `ScatterSubmersion`.\n**Nowhere:** `𝒮`, `𝒟(θ)`, the twist, the count for the spheres, two into two, any form or measure, the gluing of a disc to an annulus."
+   }
+  ],
+  "7_note": "All the corrections of dossier 5 for the three targets. [L] is right once the files are strict.",
+  "lecture": "See T-gx-scatter-submersion, master_text.lecture."
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "package": "lean-gx",
+ "target": "T-gx-sheet-type",
+ "files": [
+  "scaffold/GXScaffold/BBS/SheetType.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "declarations": {
+  "step 1": [
+   "GX.Leaf.exists_isometry_of_splittings",
+   "GX.Leaf.exists_isometry_of_leaf_eq",
+   "GX.Leaf.Frame.exists_isometry_of_euc_eq",
+   "GX.Leaf.reflect",
+   "GX.Leaf.nullRot"
+  ],
+  "step 3 (the auditor's start, kept as it was)": [
+   "GX.Mirror.linkType_mirrorCircle",
+   "GX.Mirror.exists_eq_move_refl",
+   "GX.Mirror.class_invariant",
+   "GX.Leaf.exists_leafDev_of_circle"
+  ],
+  "assembly": [
+   "GX.Leaf.Reading",
+   "GX.Leaf.Reading.circle",
+   "GX.Leaf.Reading.linkType_neg",
+   "GX.Leaf.Reading.linkType_eq_or_antipode",
+   "GX.Leaf.Reading.antiClass_eq",
+   "GX.Leaf.sheetClass",
+   "GX.Leaf.sheetClass_eq",
+   "GX.Leaf.antiClass_leafCircle_eq"
+  ],
+  "n = 2": [
+   "GX.Leaf.sheetClass_line",
+   "GX.Leaf.exists_bridge",
+   "GX.Leaf.hasSheetType_iff_hasLineClass"
+  ],
+  "models": [
+   "GX.Leaf.SheetDev",
+   "GX.Leaf.nonempty_sheetDev",
+   "GX.Leaf.SheetDev.model",
+   "GX.Leaf.SheetDev.sing_eq",
+   "GX.Leaf.SheetDev.sing_eq_of_ne_one",
+   "GX.Leaf.IsSheetIso",
+   "GX.Leaf.IsSheetIso.sheetClass_eq",
+   "GX.Leaf.IsSheetIso.nonempty_iso",
+   "GX.Leaf.SheetDev.Iso.exists_model_iso",
+   "GX.Leaf.exists_isIso_of_isSheetIso"
+  ],
+  "the type at a point": [
+   "GX.Leaf.exists_isometry_of_germ",
+   "GX.Leaf.HasSheetType",
+   "GX.Leaf.HasSheetType.unique",
+   "GX.Leaf.HasSheetType.eventually",
+   "GX.Leaf.HasSheetType.prod"
+  ],
+  "instances": [
+   "GX.Leaf.string_hasSheetType_iff",
+   "GX.Leaf.hasSheetType_line"
+  ]
+ },
+ "hypotheses": [
+  {
+   "target": "P any subspace of codimension 2 of R^(1,n), n = 2 + m",
+   "here": "same: time-like, space-like and degenerate"
+  },
+  {
+   "target": "two splittings P = W + Rp = W' + Rp'",
+   "here": "two frames F, F' (isometries R^(1,2) x R^m -> R^(1,2+m) which keep the future, determinant free) and two rays p, p'; step 1 holds for R^(1,k), every k"
+  },
+  {
+   "target": "an isometry which keeps the future, reflections included",
+   "here": "T linear, T p in R p', determinant 1 or -1"
+  },
+  {
+   "target": "t is determined by x",
+   "here": "for x singular; HasSheetType contains « x is singular ». M is any space with a singular flat structure: no hypothesis of connectedness, separation or countability"
+  },
+  {
+   "target": "isomorphic circles give isomorphic models",
+   "here": "IsSheetIso: G in SO_0(1,n) with G P = P' and a homeomorphism of the circles which is G in the charts; the developing data on both sides are arbitrary"
+  },
+  {
+   "target": "HasSheetType.prod",
+   "here": "N locally connected"
+  }
+ ],
+ "instances": [
+  "string_hasSheetType_iff: every alpha > 0, alpha different from 2 pi, every m, every singular point of MassModel alpha x R^m: HasSheetType iff c = {.timelike true alpha, .timelike false alpha}",
+  "hasSheetType_line: every circle of R^(1,2) whose holonomy is not 1, every frame, every m, every point of the sheet"
+ ],
+ "proved": [
+  "the whole target, steps 1 to 4 and the assembly",
+  "both additions asked: isomorphic circles give isomorphic models; the type at a point, determined by the point",
+  "beyond: a germ of isomorphism of two models comes from an isomorphism of the circles; the cone e(e(L)) at kappa = 0 is the model along R p; a point of a line of type c, times R^m, is on a sheet of type c"
+ ],
+ "not_proved": [
+  "a cone along a space-like subspace W of codimension 3 is a product N x R^(n-2): not stated. With the charts (sigma, r, w) -> w + r phi(sigma), phi a chart of the link lifted to the orthogonal of W, the cone is that product by definition, and there is nothing to prove; a definition which does not use the orthogonal needs lifted charts at a general W, which the library has for HS^2 only. Not short.",
+  "that the class is a complete invariant: it is not claimed (it forgets the conjugacy class of the holonomy)",
+  "that a circle and its mirror image give isomorphic models (by hand in AUDIT-1.json, nothing_is_lost)",
+  "that a regular point has no type: the trivial circles have two types (time-like of angle 2 pi; degree 2 with holonomy 1), so the statement needs x singular; by hand"
+ ],
+ "consumers": "Chapter 4 can define the type of a sheet by sheetClass (for a circle) or HasSheetType (for a point) and quote HasSheetType.unique, HasSheetType.eventually, hasSheetType_iff_hasLineClass, string_hasSheetType_iff.",
+ "findings": [
+  "The proof by hand of AUDIT-1.json, step 1, is right. In the degenerate case one null rotation is used in place of the two reflections, and when the form is not degenerate on P one reflection or the identity.",
+  "The type is determined by the point only for a singular point. This is not said in the text proposed in AUDIT-1.json for the definition; it should ask that x is singular.",
+  "LeafReduction.lean, SCOPE (b), and LeafModel.lean, SCOPE (a) and (b), say « by hand » or « not identified here » for facts which are now proved in this file (exists_isometry_of_splittings; nonempty_sheetDev; exists_bridge). AUDIT-1 gives the corrected lines."
+ ],
+ "questions": [],
+ "kb_proposals": [
+  "Rigidity of a germ at a line, without the cone over the HS-sphere: lift the germ to the cylinders ]0,eps[ x R x B (exists_lift_germ), get one isometry g with D' o lift = g o D; g P is in P' because g P is fixed by the holonomy, or, if this is 1, because the lift of the developing map is bounded (isom_smul_mem_of_germ).",
+  "Equality of structures on a long composite (mul_smul on prodStructure charts) can time out in isDefEq: put the algebra in a lemma over an abstract action (GX.Leaf.smul_three)."
+ ],
+ "notes": "SheetType imports GXScaffold.BBS.LeafModel, which imports GXScaffold.Lorentz.LeafReduction: graduate the three files together, in the order LeafReduction, LeafModel, SheetType. No Causal import. The check time is for the most part the search of instances; those of LocallyConnectedSpace on C x P are now stated once (AUDIT-1): 1 min 24 s in place of 1 min 50 s, and 162 s of processor in place of 203 s.",
+ "sha256": {
+  "scaffold/GXScaffold/BBS/SheetType.lean": "8fb0630a65a116e334971acd8503cc95ab570d3ad70bacdc6c837aff85f3da7f"
+ }
+}

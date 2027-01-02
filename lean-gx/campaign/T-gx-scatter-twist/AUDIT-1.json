@@ -1,0 +1,392 @@
+{
+ "target": "T-gx-scatter-twist",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "Right, and complete for Chapter 8. Two collisions with the same discs are isomorphic if and only if h′∘u₁ = u₂∘h; for elliptic circles the gluings are ℝ/Θℤ, each s gives a collision and each collision has one s; the disc of the two particles of a triangle is rigid, by folding. No major finding. Docstrings only are changed. I checked that all the hypotheses hold at once by writing and compiling the circle of the collisions of two into two, with named particles: it is given as a start for T-gx-scatter-two-two.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The six files ScatterSubsystem, ScatterPairAngle, ScatterGlueDisc, ScatterGlue, ScatterTwist, ScatterTwistRigid, renamed by the graduation rules, compiled in this order with lean -o in a directory of my own, -DwarningAsError=true, cores 10,11,16-19: exit 0, no message, before and after the edits. #print axioms on 14 declarations: propext, Classical.choice, Quot.sound. A file which imports GX and the six modules compiles: no name clash. causal_import_gate: ok. Headers end before character 5600. No public name starts with not_. No lake build."
+ },
+ "checks": {
+  "isomorphic_by_hand": "Φ : S → S′ is read in SO₀(1,2), so it sends ℍ²₋ to ℍ²₋, ℍ²₊ to ℍ²₊, a ray of the family ε to one of the family ε. Put u₁ = F₁′⁻¹ΦF₁, u₂ = F₂′⁻¹ΦF₂. The ray from F₁z to F₂h(z) goes to the ray from F₁′u₁z to F₂′u₂h(z); so h′u₁ = u₂h. Conversely extend u₁ along the annulus, x ↦ x in the strip: on the future circle it is h′u₁h⁻¹ = u₂. Same formula as in the file. No hypothesis on the holonomy.",
+  "circle_by_hand": "In the frame where the holonomy is x ↦ x + Θ/2π on ℝP̃¹ (δ is x ↦ x + 1), put t = 2πx: an angle in radians, of period Θ. A projective map lifts to γ ∈ G̃ with γR̃(Θ) = R̃(mΘ)γ; conjugate elements have the same translation number, so m = 1 and γ is in the centraliser of R̃(Θ): the turns R̃(s) if Θ ∉ 2πℤ. γ and γR̃(Θ) are lifts of one map: s modulo Θ. Both circles are run in the same sense around the annulus (the antipodal map commutes with the turns).",
+  "exists_circle": "Read clause by clause. Every s gives a collision; every collision made of the two discs, for the family ε, has one and only one s (∃!); for rigid discs and named particles, isomorphic if and only if s = s′. P₁, P₂ are part of the conclusion and both are angles in the sense of IsAngle.",
+  "past_and_future": "Nothing is exchanged: B.hypPart b is carried to B′.hypPart b (hypPart_iff). The orientation is kept.",
+  "rigid": "IsRigid: every isometry near the closed disc which fixes each singular point of H is the identity of the closure. Not vacuous: the identity is such an isometry, and the theorem is false for the cone. Asked in named_iso_iff and in the last clause of exists_circle only, where it is needed. iso_iff, exists_gluings and the first two clauses do not ask it.",
+  "folding": "Derived again. u fixes v₁, v₂ and sends the singular set to itself, so the image of the open edge has no singular point. The fold of the double on the triangle is, in each chart, an element of SO₀(1,2) followed by the fold along one side, which does not increase distances: −⟨fx|fy⟩ ≤ −⟨x|y⟩, with defect 2⟨n|x⟩⟨n|y⟩ if the signs differ. A path with the same ends, of the same duration, not faster, is the segment (two equalities in the triangle inequality). A point of the double whose fold is on the edge is the point of the edge, since the two copies agree there. Then u is 1 near a point of the edge, and the disc without a countable set is connected.",
+  "powers_of_delta": "Right: if f = δ^k the centraliser is G̃ and the gluings are a torsor under G̃/⟨δ^k⟩, of dimension 3. The file asks elliptic, hence Θ ∉ 2πℤ (sin_ne_zero_of_isElliptic); exists_isAngle keeps the two cases.",
+  "two_families": "My text, unchanged but for its place; the closer derived the sign again. IsCollision.other_family is it on the discs; turn_eq_iff is the case of equality, right: 2π = nΘ.",
+  "instances": "270°, 270° and 252°, 288°, Θ = 144°: 135 + 135 = 126 + 144 = 270 > 180 + 72. All the β are less than 180°. cosh η = 1.61803 and 1.64984, recomputed in the audit of T-gx-scatter-glue. two_two_start puts them in one theorem.",
+  "reflection": "By hand. The reflection of S has the same discs up to isomorphism (each is the double of a region). It reverses x and exchanges the families: h₋ᴺ(x) = x − s, and h₊ᴺ(x) = h₋ᴺ(x + 2π) = x + 2π − s.",
+  "scope_of_edits": "The two files and the campaign directory; the other changes in the tree belong to others."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean:31",
+   "what": "« exists_pair_disc gives two discs with all the hypotheses of exists_circle ». It gives one past disc; the future disc is the mirror image, by IsLightDisc.neg and IsRigid.neg.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean:45",
+   "what": "Not said: an isomorphism keeps the orientation. It matters here: a disc of two particles is its own reflection, so « not isomorphic » does not exclude that one collision is the reflection of the other (s and 2π − s).",
+   "fix": "lean_edits, SCOPE (e); a remark for the chapter"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean:53",
+   "what": "Where the hypothesis « rigid » is used, and that it is needed, is not said. It is used for the names only. Without it the clause is false: a disc with one particle has all its rotations.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean:651-653",
+   "what": "The unit and the sense of the angle, and that P is unique up to an origin, are not said.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title of T-gx-scatter-twist",
+   "what": "The circle is for elliptic holonomy only; what « different collisions » needs is not said.",
+   "fix": "corrected title"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean:23, :50, docstrings of exists_collision and isProj_of_leaves",
+   "what": "Written before this target: « by hand », « not proved here », « not here ». Now proved.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean:1134-1141",
+   "what": "exists_circle speaks of the spheres in Type. No loss: the theorems under it (iso_iff, named_iso_iff, IsCollision.isProj) are for every universe, and a sphere has a copy in Type.",
+   "fix": "none"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean",
+   "old": "* Instances: `GX.ScatterGlue.exists_pair_disc`, in `ScatterTwistRigid.lean`, gives two discs with all the hypotheses of `exists_circle`.",
+   "new": "* Instances: `GX.ScatterGlue.exists_pair_disc`, in `ScatterTwistRigid.lean`, gives a past disc of two particles; with its mirror image (`IsLightDisc.neg`, `IsRigid.neg`) for the\n  future disc, all the hypotheses of `exists_circle` hold at once."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean",
+   "old": "| « isomorphic » | ✓ a homeomorphism which is an isomorphism of HS-structures |",
+   "new": "| « isomorphic » | ✓ a homeomorphism which is an isomorphism of HS-structures: it is read in `SO₀(1,2)`, so it keeps the orientation, and the past and the future. A reflection is not one, SCOPE (e) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean",
+   "old": "* **(b)** Rigid means: fixes every particle. Without names an isometry may exchange two particles of the same angle.",
+   "new": "* **(b)** Rigid means: the identity is the only isometry which fixes every particle. Without names an isometry may exchange two particles of the same angle. `IsRigid` is used for the names\n  only, in `named_iso_iff` and in clause (2) of `exists_circle`. It is needed there: a disc with one particle has all its rotations, and by `iso_iff` all its collisions\n  with a given disc are isomorphic."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean",
+   "old": "and read again here.\n",
+   "new": "and read again here.\n* **(e)** By hand: a disc of two particles is its own reflection, so the reflection of the collision of gluing `s` is a collision of the same two discs. For the family `1`, and the\n  angles counted from a particle of each disc, its gluing is `2π − s`. It is another collision here, if `2s ≠ 2π` modulo `Θ`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean",
+   "old": "`SO₀(1,2)` near each point: so `Z` is the circle of length `Θ`. -/",
+   "new": "`SO₀(1,2)` near each point: so `Z` is the circle of length `Θ`. The unit is the radian: `2π` is one turn of `ℝP¹`. The sense is that of the developed point, the same one around\nthe annulus for a past circle and for a future circle. `P` is unique up to a translation (an origin) if `Θ` is not a multiple of `2π`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "That it is the sphere made from them is the uniqueness, SCOPE (b).",
+   "new": "It is the sphere made from them, `GX.ScatterGlue.iso_of_eq` (`ScatterTwist.lean`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "* **(b)** That `S` is unique for given `h` is not here (target `T-gx-scatter-twist`).",
+   "new": "* **(b)** That `S` is unique for given `h` is `GX.ScatterGlue.iso_of_eq`, in `ScatterTwist.lean`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "once the family is chosen. By hand, the other family gives `h` followed by the turn\nof `−2πε`, which is another map if `2π` is not a multiple of the total angle. -/",
+   "new": "once the family is chosen. The other family gives `h` followed by the turn\nof `−2πε`, which is another map if `2π` is not a multiple of the total angle (`GX.ScatterGlue.IsCollision.other_family`, `turn_eq_iff`). -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean",
+   "old": "that the sphere made from them is the given one is not proved here. -/",
+   "new": "the sphere made from them is the given one, `GX.ScatterGlue.iso_of_eq`. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-twist/REPORT.json",
+   "old": "exists_pair_disc and IsRigid.neg give a past and a future disc with all the hypotheses of exists_circle at once, for every γ > 0 and β1 + β2 > π + γ, in particular the numbers 270°, 270°, 144°.",
+   "new": "exists_pair_disc, with IsLightDisc.neg and IsRigid.neg, gives a past and a future disc with all the hypotheses of exists_circle at once, for every γ > 0 and β1 + β2 > π + γ, in particular the numbers 270°, 270°, 144°. Checked by the auditor in one theorem (AUDIT-1, master_text.two_two_start)."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-twist/REPORT.json",
+   "old": "« Named particles »: the isomorphism sends each singular point to the one of the same name.",
+   "new": "« Named particles »: the isomorphism sends each singular point to the one of the same name. An isomorphism keeps the orientation, the past and the future; a reflection is not one."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-twist/REPORT.json",
+   "old": "1ec20aa3f6f6c0d969a2645f5222bc60f71ec4223bf77d8ee4727e01bbe9e8f3",
+   "new": "5ca00802fdf75b0762e489212074e71c09df32622e7d2ec448cbff85a1c8e8fc"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-glue/REPORT.json",
+   "old": "711026c83055478a4a948c103438830e21aa0516a9538881d35f6ade42deb02d",
+   "new": "fea553d31003ea84f3b4b46eda9bfded5be1810e828293a5e22f89456c684203"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterTwist.lean": {
+   "before": "1ec20aa3f6f6c0d969a2645f5222bc60f71ec4223bf77d8ee4727e01bbe9e8f3",
+   "after": "5ca00802fdf75b0762e489212074e71c09df32622e7d2ec448cbff85a1c8e8fc"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterTwistRigid.lean": {
+   "before": "0e823e202d97534c3b7b1b009770ab2f333b79dadab7db719bdf52a4db3e8d3e",
+   "after": "0e823e202d97534c3b7b1b009770ab2f333b79dadab7db719bdf52a4db3e8d3e"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterGlue.lean": {
+   "before": "711026c83055478a4a948c103438830e21aa0516a9538881d35f6ade42deb02d",
+   "after": "fea553d31003ea84f3b4b46eda9bfded5be1810e828293a5e22f89456c684203"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterGlueDisc.lean": {
+   "before": "d1003cd2bb4f3f4288d10f2d8bad59f637294e8195c9083342b5aae8c6dfd81a",
+   "after": "d1003cd2bb4f3f4288d10f2d8bad59f637294e8195c9083342b5aae8c6dfd81a"
+  },
+  "lean-gx/campaign/T-gx-scatter-twist/REPORT.json": {
+   "before": "e04c4e62e57586229c5632df1df99cc1feda950d6bed2db1029880f7fb8d18f6",
+   "after": "3fac910d821c7d4b1fe97f80d13ad2d56c404637def5e3dc1144199e57610d13"
+  },
+  "lean-gx/campaign/T-gx-scatter-glue/REPORT.json": {
+   "before": "1ec769b753127840ad952472c48407556a3d787a35a7e608f95ba81235254f64",
+   "after": "6a799efb1fa3a245c3ad6a14c7b1afeb3e93468fae0224f30d7dfd12a832b193"
+  }
+ },
+ "edits_note": "Apply in order. Docstrings only. ScatterGlue.lean and the report of T-gx-scatter-glue are touched too: three sentences became proved, and the sha256 follows.",
+ "further_round_needed": false,
+ "further_round_reason": "Only docstrings change, and the edited files were compiled in order. two_two_start is new Lean written by the auditor: it needs a reader, in T-gx-scatter-two-two.",
+ "master_text": {
+  "note": "For the four files ScatterGlueDisc, ScatterGlue, ScatterTwist, ScatterTwistRigid. It replaces the whole master_text of T-gx-scatter-glue/AUDIT-1.json. Do not add T-gx-scatter-rays: its three statements are in ScatterTwist.lean.",
+  "1_dec": "none",
+  "2_curation": "none",
+  "install_order": "After the install list of T-gx-scatter-quotient/AUDIT-1.json: some old strings below are in its new strings. Checked by applying that list, then this one, to copies of the files: each old string occurs once, and roadmap.toml is read.",
+  "install": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ScatterQuotient\n",
+    "new": "import GX.BBS.ScatterQuotient\nimport GX.BBS.ScatterGlueDisc\nimport GX.BBS.ScatterGlue\nimport GX.BBS.ScatterTwist\nimport GX.BBS.ScatterTwistRigid\n"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "A past disc and a future disc whose circles of light have conjugate lifted holonomies without fixed point, and a projective isomorphism h between the two circles, make one causal HS-sphere in situation 1 of the classification, whose light rays of the first family induce h",
+    "new": "A past disc and a future disc, each with its circle of light, the lifted holonomy of which is elliptic or a power of δ, and a projective isomorphism h between the two circles, make a causal HS-sphere in situation 1 of the classification, in which the light rays of one chosen family induce h"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "S5 and § 10, F4.",
+    "new": "S5 and § 10, F4. RESULT (AUDIT-1, 2027-01-02): GX/BBS/ScatterGlueDisc.lean and GX/BBS/ScatterGlue.lean, 0 sorry, standard axioms, no label. GX.ScatterGlue.exists_collision, for every total angle Θ > 0 and for each of the two families; the two discs are kept with their particles. A disc is GX.ScatterGlue.IsLightDisc, a hyperbolic region of a HS-surface with a collar of its circle. isProj_of_leaves: each such sphere gives two discs and an h; exists_isProj_of_angle: an h exists if the real angles are equal; IsProj.hasHolonomy: the holonomies must be the same. two_into_two and example_two_into_two: two particles into two. The title was corrected: the holonomies δ^k g, k ≥ 1, g a boost or a null turn, have no fixed point and are left out; they do not occur for angles less than 2π (by hand, S2). Uniqueness, and the comparison of the two families of rays: GX/BBS/ScatterTwist.lean. Not proved: that a complete metric gives a collar (by hand, AUDIT-1, lecture)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Two collisions made of the same two discs are isomorphic if and only if their gluings differ by isometries of the discs; the gluings form a circle of length Θ, the total angle",
+    "new": "Two collisions made of the same two discs are isomorphic if and only if their gluings differ by isometries of the discs; if the lifted holonomy of the circles is elliptic, the gluings form a circle of length Θ, the total angle; and if in each disc only the identity fixes the particles, which is true for the two particles of a triangle, different gluings give different collisions with named particles"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "S5 and § 10, F5. After T-gx-scatter-glue.",
+    "new": "S5 and § 10, F5. RESULT (AUDIT-1, 2027-01-02): GX/BBS/ScatterTwist.lean and GX/BBS/ScatterTwistRigid.lean, 0 sorry, standard axioms, no label. GX.ScatterGlue.iso_iff, iso_iff_of_discs, iso_of_eq (any holonomy); exists_gluings, existsUnique_twist (elliptic holonomy: to s in ℝ/Θℤ corresponds the gluing which sends the angle x to x + s, in radians); exists_circle (each s is a collision, each collision has exactly one s, and for rigid discs and named particles s = s′ if they are isomorphic); isRigid_triangle, exists_pair_disc (two particles of angles 2β₁, 2β₂, real angle 2γ); otherFamily, IsCollision.other_family, turn_eq_iff (the second family of rays gives h followed by the turn of −2π, the same map iff 2π is a multiple of Θ). No topology on the set of the collisions. Not proved: that every disc with at least two particles is rigid (by hand); that every disc with two particles is the one of a triangle (F7). An isomorphism keeps the orientation. After T-gx-scatter-glue."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "After T-gx-scatter-twist and T-gx-scatter-pair-angle.",
+    "new": "After T-gx-scatter-twist and T-gx-scatter-pair-angle. The circle is proved and only has to be written down: lean-gx/campaign/T-gx-scatter-twist/AUDIT-1.json, master_text.two_two_start, compiles (the two discs, their particles, the angles on the circles, one collision for each s in ℝ/Θℤ, and an isomorphism which respects the names if and only if s = s′). Say that the particles are named: if the two outgoing particles have the same angle, s and s + Θ/2 differ by their names only. Say that the orientation is kept: a reflection sends s to 2π − s. What is left is the last clause: the collisions s and s + 2π have the same momenta."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "if 2π is not a multiple of Θ two of them have the same momenta",
+    "new": "if 2π is not a multiple of Θ two of them have the same momenta (the particles are named)"
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "**Theorem [H], with [L] pieces.** Assume that the two discs are elliptic with the same `Θ`.",
+    "new": "**Theorem [L], with the exceptions named below.** `GX.ScatterGlue.exists_collision`, `iso_iff`, `exists_gluings`, `exists_circle`. *Still [H]:* that a disc with at least two particles has no isometry but the identity ([L] for the disc of a triangle, `GX.ScatterGlue.isRigid_triangle`); what is said of `𝒟^ell` as a space. A disc is there a region with a collar, `GX.ScatterGlue.IsLightDisc`.\nAssume that the two discs are elliptic with the same `Θ`."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "the gluing of a disc is **not** in Lean.",
+    "new": "the gluing of a disc: [L] `GX.ScatterGlue.exists_collision`, for a collision with given `h`."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "**The other family of light rays** gives `h` followed by the twist of `2π`.",
+    "new": "**The other family of light rays** gives `h` followed by the twist of `−2π` (from the family `1` to the family `−1`): [L] `GX.ScatterGlue.IsCollision.other_family`; the same map if and only if `2π ∈ Θℤ`, `GX.ScatterGlue.turn_eq_iff`.\n**Orientation.** An isomorphism here keeps the orientation. A disc of two particles is its own reflection; the reflection of a collision of two such discs changes `s` into `2π − s`, the angles being counted from a particle of each disc [H]. **Names.** Without them, if the two particles of a disc have the same angle, `s` and `s + Θ/2` are one collision [H]."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "This centraliser is `{R̃_c(s), s ∈ ℝ}`, and modulo",
+    "new": "This centraliser is `{R̃_c(s), s ∈ ℝ}` ([L] `GX.ScatterGlue.eq_rot_of_commute`; for `Θ ∈ 2πℤ` it is all of `G̃`, and the gluings are not a circle), and modulo"
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "**Nowhere:** `𝒮`, `𝒟(θ)`, the twist, the count for the spheres, two into two, any form or measure, the gluing of a disc to an annulus.",
+    "new": "The gluing of two discs, the twist, and a circle of collisions of two into two: `ScatterGlueDisc`, `ScatterGlue`, `ScatterTwist`, `ScatterTwistRigid`.\n**Nowhere:** `𝒮` and `𝒟(θ)` as spaces, the count for the spheres, (N), that every disc with two particles is a double (F7), that two collisions have the same momenta (S6), any form or measure."
+   },
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "dossier 5 § 10: the gluing of two discs (T-gx-scatter-glue), the twist (T-gx-scatter-twist), two into two (T-gx-scatter-two-two).",
+    "new": "proved: two discs and a projective `h` make a collision (T-gx-scatter-glue: `GX.ScatterGlue.exists_collision`, `GX.ScatterGlue.isProj_of_leaves`); isomorphic if and only if the `h` differ by isometries of the discs, and a circle of length Θ (T-gx-scatter-twist: `GX.ScatterGlue.iso_iff`, `GX.ScatterGlue.exists_circle`, `GX.ScatterGlue.isRigid_triangle`). To write: two into two in one statement, and the momenta of s and s + 2π (T-gx-scatter-two-two)."
+   },
+   {
+    "file": "lectures/particles/00-introduction.tex",
+    "old": "So the incoming particles do not determine what comes out, even when the angles of the outgoing particles are given.",
+    "new": "So the incoming particles do not determine what comes out, even when the angles of the outgoing particles are given. This last fact is proved in Lean: for two particles which make two, with the same two incoming particles and the same two outgoing ones, each pair with its relative rapidity, one finds a whole circle of different collisions, whose length is the total angle."
+   }
+  ],
+  "graduation": "Imports to rename: in ScatterGlue, GXScaffold.BBS.ScatterGlueDisc; in ScatterTwist, GXScaffold.BBS.ScatterGlue and GXScaffold.BBS.ScatterPairAngle; in ScatterTwistRigid, GXScaffold.BBS.ScatterTwist. Rebuild in this order.",
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.FlatCones` |",
+    "note": "after the row of ScatterSubsystem, if it is there",
+    "new": "| `GX.BBS.ScatterGlueDisc`, `GX.BBS.ScatterGlue`, `GX.BBS.ScatterTwist`, `GX.BBS.ScatterTwistRigid` | none marked: the collisions made of two discs, for Chapter 8 of lectures/particles | a past disc and a future disc with their circles of light, of elliptic lifted holonomy (or a power of δ), and a projective isomorphism h of the circles: a causal HS-sphere in situation 1 which contains the two discs, and in which the light rays of a chosen family are h; each such sphere gives such data; two of them with the same discs are isomorphic if and only if h′ ∘ u₁ = u₂ ∘ h, u₁ and u₂ isometries of the discs; if the holonomy is elliptic the h form a circle ℝ/Θℤ, Θ the total angle; the other family of rays gives h followed by the turn of −2π; the disc of the two past particles of a triangle has no isometry which fixes them but the identity, so for named particles the collisions of two such discs are one for each point of the circle; two particles into two, 270°, 270° into 252°, 288°. A disc is a region with a collar; isomorphisms keep the orientation; no topology on the set of the collisions |"
+   }
+  ],
+  "4_strict_docstrings": "none needed. When HSEndsProjective.lean is next rebuilt, its SCOPE (c), « whether the two h differ is not stated », can name GX.ScatterGlue.otherFamily and GX.ScatterGlue.turn_eq_iff.",
+  "5_kb": {
+   "new": [
+    {
+     "title": "To change a structure on a part of a surface without a quotient: keep the space, and carry the new structure by a homeomorphism (GX.ScatterGlue.splice)",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterGlueDisc.lean. F : X ⇀ S an open homeomorphism, V open in S with F.target ∪ V = S, F an isomorphism on the overlap: splice is the structure of X on F.target and the old one on V (splice_isIso_left, splice_isIso_right). F need not be an isometry on the part which is replaced: exists_replace takes a homeomorphism of closed discs, continued outside by an isomorphism. The space, the homeomorphism type, the regions and the light rays of the other part do not change, so nothing is proved again about a quotient."
+    },
+    {
+     "title": "A projective map of two circles of light is the restriction of an isomorphism of neighbourhoods: GX.ScatterGlue.exists_collarIso",
+     "kind": "pattern",
+     "body": "Two circles of the same sign, without singular point. Near a point the map is one G ∈ SO₀(1,2), which extends it; G is determined by its action on an arc of ∂ℍ² (GX.HypExpDisc.lorentz_eq_of_arc), so the germs agree and AnnulusCollar.exists_homeo_of_germs glues them. So the collar of a disc is determined by the disc."
+    },
+    {
+     "title": "The map of the two circles given by the light rays depends on the family: say which one",
+     "kind": "trap",
+     "body": "GX.EndsProjective.existsUnique_projectiveEnds gives one h for each ε. In the strip x − 1 < y < x they are x ↦ x and x ↦ x − 1: they differ by the turn of −2π, and are equal only if 2π is a multiple of the total angle. GX.ScatterGlue.otherFamily, IsCollision.other_family, turn_eq_iff (GX/BBS/ScatterTwist.lean)."
+    },
+    {
+     "title": "The centraliser of a turn in GX.GTilde is the group of the turns: GX.ScatterGlue.eq_rot_of_commute",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterTwist.lean. Hypothesis sin(Θ/2) ≠ 0, that is Θ not a multiple of 2π; else the turn is central. By the matrix with its sign (GX.Scatter.IsMat): a matrix which commutes with slRot is a slRot. With exists_gtilde (a continuous map of the developed line which reads locally in SO₀(1,2) is an element of G̃) it gives all the projective maps between two elliptic circles: isProj_iff_add."
+    },
+    {
+     "title": "To show that an isometry of a doubled triangle is the identity: fold, which does not increase distances (GX.ScatterGlue.minkB_rfold_le, path_eq_seg)",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterTwistRigid.lean. The image of a shortest edge, folded on the triangle, is a path of ℍ² with the same ends, not faster; so it is the segment. Then the isometry fixes an edge, its element of SO₀(1,2) is 1 (eq_one_of_two), and eq_id_of_germ continues it. No conformal map, no length of curves: a local inequality on cosh is enough."
+    },
+    {
+     "title": "An isomorphism of HS-structures keeps the orientation, the past and the future",
+     "kind": "trap",
+     "body": "It is read in SO₀(1,2). A reflection of a collision is not an isomorphism, and exchanges the two families of light rays. So « not isomorphic » in GX.ScatterGlue.named_iso_iff does not exclude that one is the reflection of the other."
+    }
+   ]
+  },
+  "introduction_condition": "The pair on 00-introduction.tex is right when ScatterTwistRigid is strict. Still by hand there: « the three angles determine the collision » (uniqueness needs that every disc of two particles is the one of a triangle), and « 2N − 6 parameters » for the collisions.",
+  "two_two_start": {
+   "what": "The circle of the collisions of two into two, in one theorem. Compiled after ScatterTwistRigid, warnings as errors, standard axioms. Namespace GX.ScatterGlue, open Set, open GX.EndsProjective (HasHolonomy).",
+   "lean": "/-- **Two particles into two: the collisions with given discs form a circle.** -/\ntheorem two_into_two_circle {γ : ℝ} (hγ : 0 < γ) {β β' : Fin 2 → ℝ} (hβ : ∀ i, β i < Real.pi) (hβ' : ∀ i, β' i < Real.pi) (h1 : γ + Real.pi < β 0 + β 1)\n    (h2 : γ + Real.pi < β' 0 + β' 1) : ∃ (X Y : Type) (_ : TopologicalSpace X) (_ : TopologicalSpace Y) (A₁ : SingularHSStructure X) (A₂ : SingularHSStructure Y)\n      (H₁ Z₁ : Set X) (H₂ Z₂ : Set Y) (v : Fin 2 → X) (w : Fin 2 → Y) (P₁ : AddCircle (2 * γ) ≃ₜ Z₁) (P₂ : AddCircle (2 * γ) ≃ₜ Z₂) (e : AddCircle (2 * γ) → (Z₁ ≃ₜ Z₂)),\n      IsLightDisc A₁ H₁ Z₁ false ∧ IsLightDisc A₂ H₂ Z₂ true ∧\n      (Function.Injective v ∧ A₁.sing ∩ H₁ = range v ∧ ∀ i, HasParticle A₁ (v i) (2 * β i)) ∧\n      (Function.Injective w ∧ A₂.sing ∩ H₂ = range w ∧ ∀ i, HasParticle A₂ (w i) (2 * β' i)) ∧\n      IsAngle A₁ Z₁ false (2 * γ) P₁ ∧ IsAngle A₂ Z₂ true (2 * γ) P₂ ∧ (∀ s x, e s (P₁ x) = P₂ (x + s)) ∧\n      (∀ s, ∃ (S : Type) (_ : TopologicalSpace S) (B : SingularHSStructure S) (T : Set S) (F₁ : OpenPartialHomeomorph X S) (F₂ : OpenPartialHomeomorph Y S),\n        IsCollision A₁ A₂ H₁ H₂ (e s) 1 B T F₁ F₂) ∧\n      ∀ (S S' : Type) (_ : TopologicalSpace S) (_ : TopologicalSpace S') (B : SingularHSStructure S) (B' : SingularHSStructure S')\n        (T : Set S) (T' : Set S') (F₁ : OpenPartialHomeomorph X S) (F₂ : OpenPartialHomeomorph Y S) (F₁' : OpenPartialHomeomorph X S') (F₂' : OpenPartialHomeomorph Y S') (s s' : AddCircle (2 * γ)),\n        IsCollision A₁ A₂ H₁ H₂ (e s) 1 B T F₁ F₂ → IsCollision A₁ A₂ H₁ H₂ (e s') 1 B' T' F₁' F₂' →\n        ((∃ Φ : S ≃ₜ S', B.IsIso B' Φ.toOpenPartialHomeomorph ∧ (∀ i, Φ (F₁ (v i)) = F₁' (v i)) ∧ ∀ i, Φ (F₂ (w i)) = F₂' (w i)) ↔ s = s') := by\n  obtain ⟨X, _, A₁, H₁, Z₁, v, f, l₁, hf, he, hθ, v1, v2, v3, r₁⟩ := exists_pair_disc hγ hβ h1\n  obtain ⟨Y, _, A₂, H₂, Z₂, w, f', l₂, hf', he', hθ', w1, w2, w3, r₂⟩ := exists_pair_disc hγ hβ' h2\n  have hfn : HasHolonomy A₂.neg Z₂ f' := (isProj_neg (A := A₂) (b := false)).hasHolonomy l₂ l₂.neg hf'\n  obtain ⟨P₁, P₂, e, a1, a2, a3, a4, -, a6⟩ := exists_circle l₁ l₂.neg hf hfn he he' hθ hθ' (one_pow 2)\n  refine ⟨X, Y, _, _, A₁, A₂.neg, H₁, Z₁, H₂, Z₂, v, w, P₁, P₂, e, l₁, l₂.neg, ⟨v1, v2, v3⟩, ⟨w1, w2, fun i => ?_⟩, a1, a2, a3, a4, fun S S' _ _ B B' T T' F₁ F₂ F₁' F₂' s s' C C' => ?_⟩\n  · obtain ⟨L, _, C, m1, m2, m3⟩ := w3 i\n    exact ⟨L, inferInstance, C.neg, m1.neg, by\n      show Causal.Flat.minkQ (((-C.pt : HS 2)) : Causal.Minkowski 2) < 0\n      rw [coe_neg_sphere, Causal.Flat.minkQ_neg]; exact m2, (GammaLinkCircle.coneAngle_neg C).trans m3⟩\n  · have hw2 : A₂.neg.sing ∩ H₂ = range w := w2\n    rw [← a6 r₁ r₂.neg S S' _ _ B B' T T' F₁ F₂ F₁' F₂' s s' C C']\n    refine exists_congr fun Φ => and_congr_right fun _ => and_congr ⟨fun h x hx hxs => ?_, fun h i => ?_⟩ ⟨fun h x hx hxs => ?_, fun h i => ?_⟩\n    · obtain ⟨i, rfl⟩ := (v2 ▸ (⟨hxs, hx⟩ : x ∈ A₁.sing ∩ H₁) : x ∈ range v); exact h i\n    · have : v i ∈ A₁.sing ∩ H₁ := v2 ▸ mem_range_self i\n      exact h _ this.2 this.1\n    · obtain ⟨i, rfl⟩ := (hw2 ▸ (⟨hxs, hx⟩ : x ∈ A₂.neg.sing ∩ H₂) : x ∈ range w); exact h i\n    · have : w i ∈ A₂.neg.sing ∩ H₂ := hw2 ▸ mem_range_self i\n      exact h _ this.2 this.1\n"
+  },
+  "lecture": {
+   "order": "definition of a disc; theorem 1 (the gluing); remark on the two families; theorem 2 (isomorphic); theorem 3 (the circle); proposition (rigid); corollary (two into two); the three remarks. The chapter asks for angles in ]0, 2π[; the theorems do not.",
+   "definition": {
+    "tex": "A \\emph{past disc with its circle of light} is a region $D$ of past type of a singular $\\mathrm{HS}$-surface, homeomorphic to an open disc, whose closure is compact and whose frontier is a circle $C$ without singular point. Two of them are the same if an isomorphism of neighbourhoods of the closures sends one to the other. A future disc is defined in the same way.",
+    "lean": [
+     "GX.ScatterGlue.IsLightDisc"
+    ],
+    "why": "With the collar. It is what a collision gives, it is what the theorem uses, and it needs no analysis. The complete metric should be the remark which follows, and the two are equivalent by hand."
+   },
+   "remark_complete_metric": {
+    "tex": "Without the surface around it: $D$ is an open disc with a complete hyperbolic metric, which has finitely many conical points, and whose end is not a cusp. Then the circle and its neighbourhood are determined by $D$.",
+    "status": "by hand, both directions",
+    "proof": "From the metric to the collar. If there is no conical point, D is ℍ². If there is one, D is a cone. If not, let γ be a shortest loop among those which surround all the conical points (limits allowed, so γ may pass through them). It exists: the metric is complete, and loops of bounded length which leave every compact set exist only in a cusp. γ is a polygon with its vertices at conical points, or a closed geodesic, or a segment run twice; on the side of the end, its angle at each vertex is at least π, or one could shorten it. Glue along γ, on this side, a half-strip [side] × [0, ∞[ perpendicular to each side, and a sector of angle (angle − π) at each vertex. The normal exponential map from this complete annulus to the outside of γ is a local isometry, a covering, of degree one. Each half-strip and each sector is a part of ℍ² which has an arc of ∂ℍ² at its end, and is continued across it in HS²; the pieces continue together, since they are glued by elements of SO₀(1,2). This gives C and a neighbourhood of it. From the collar to the metric: near C the metric is the one of ℍ² near ∂ℍ², so a path which goes to C has an infinite length, and the rest of the closure is compact. Unique collar: the identity of D extends to the two circles, by a projective map, and GX.ScatterGlue.exists_collarIso extends this map to the collars."
+   },
+   "theorem_1_gluing": {
+    "tex": "Let $D_-$ be a past disc and $D_+$ a future disc, with their circles of light $C_-$ and $C_+$. Assume that the lifted holonomy of $C_-$ is elliptic.\\\\ (1) There is a projective isomorphism $h:C_-\\to C_+$ if and only if the lifted holonomy of $C_+$ is elliptic with the same real angle $\\Theta$.\\\\ (2) Choose one of the two families of light rays. For every projective isomorphism $h:C_-\\to C_+$ there is a collision, in situation 1 of the classification, whose past disc is $D_-$, whose future disc is $D_+$, and in which the light ray of this family which comes from $z\\in C_-$ goes to $h(z)$, for all $z$.\\\\ (3) Conversely, in every collision in situation 1, with massive particles only, the light rays of this family define one projective isomorphism $h:C_-\\to C_+$.",
+    "lean": [
+     "GX.ScatterGlue.exists_isProj_of_angle",
+     "GX.ScatterGlue.IsProj.hasHolonomy",
+     "GX.ScatterGlue.exists_collision",
+     "GX.ScatterGlue.isProj_of_leaves"
+    ],
+    "proof": "The suspension of a circle of cone angle Θ is a collision S with two discs and one annulus. Let k be a projective map of C₋ to its past circle, h₀ the map of its rays; put D₋ in the place of its past disc along k, and D₊ in the place of its future disc along h₀ k h⁻¹. The annulus has not changed, so the rays have not changed, and a closed causal curve would be in the annulus."
+   },
+   "remark_two_families": {
+    "tex": "The rays of the other family define $h$ followed by the turn of $C_+$ of angle $-2\\pi$, if the second family is the one called $-1$, and $+2\\pi$ in the other sense. It is the same map if and only if $2\\pi$ is a multiple of $\\Theta$. So one chooses the family once.",
+    "lean": [
+     "GX.ScatterGlue.otherFamily",
+     "GX.ScatterGlue.IsCollision.other_family",
+     "GX.ScatterGlue.turn_eq_iff"
+    ]
+   },
+   "definition_isomorphism": {
+    "tex": "An \\emph{isomorphism} of two collisions is a homeomorphism of the spheres which is an isomorphism of $\\mathrm{HS}$-structures. It keeps the orientation, the past and the future. An \\emph{isometry} of a disc is an isomorphism between two neighbourhoods of its closure, which sends the disc to itself.",
+    "lean": [
+     "GX.SingularHSStructure.IsIso",
+     "GX.ScatterGlue.IsDiscMap",
+     "GX.ScatterGlue.IsCollision"
+    ],
+    "by_hand": "an isometry of the open disc extends to such an isomorphism"
+   },
+   "theorem_2_isomorphic": {
+    "tex": "Let two collisions be made of the same discs $D_-$ and $D_+$, with the gluings $h$ and $h'$, for the same family of light rays. They are isomorphic if and only if there are isometries $u_-$ of $D_-$ and $u_+$ of $D_+$ with $h'\\circ u_-=u_+\\circ h$ on $C_-$. In particular the discs and $h$ determine the collision.",
+    "lean": [
+     "GX.ScatterGlue.iso_iff",
+     "GX.ScatterGlue.iso_iff_of_discs",
+     "GX.ScatterGlue.iso_of_eq"
+    ],
+    "proof": "An isomorphism sends the past disc to the past disc, the future disc to the future disc, and a light ray to a light ray of the same family: this is the formula. Conversely, the annulus is the strip modulo the holonomy; so u₋ on C₋ extends to an isomorphism of the annuli. It follows the rays, so it is h'∘u₋∘h⁻¹ = u₊ on C₊. The three isomorphisms agree on the circles, hence near them, since an element of SO₀(1,2) is determined on an arc of the circle of light."
+   },
+   "theorem_3_circle": {
+    "tex": "Assume that the lifted holonomies of $C_-$ and $C_+$ are elliptic with the same real angle $\\Theta$. Then each of the two circles has an angle with values in $\\mathbb R/\\Theta\\mathbb Z$, unique up to the choice of an origin, and the projective isomorphisms from $C_-$ to $C_+$ are the maps $h_s:x\\mapsto x+s$, $s\\in\\mathbb R/\\Theta\\mathbb Z$. So for each $s$ there is a collision, and every collision made of $D_-$ and $D_+$ has exactly one $s$. We call $s$ the \\emph{twist}.",
+    "lean": [
+     "GX.ScatterGlue.exists_isAngle",
+     "GX.ScatterGlue.exists_gluings",
+     "GX.ScatterGlue.existsUnique_twist",
+     "GX.ScatterGlue.exists_circle"
+    ],
+    "proof": "A projective isomorphism lifts to an element of G̃ which commutes with the lifted holonomy R̃(Θ). As Θ is not a multiple of 2π, it is a turn R̃(s), and s counts modulo Θ.",
+    "unit": "radians: 2π is one turn of the circle of directions. Both circles are run in the same sense around the annulus.",
+    "not_said": "a topology on the set of the collisions"
+   },
+   "proposition_rigid": {
+    "tex": "An isometry of a disc which fixes two particles is the identity.",
+    "lean_case": [
+     "GX.ScatterGlue.isRigid_triangle",
+     "GX.ScatterGlue.exists_pair_disc",
+     "GX.ScatterGlue.IsRigid.neg"
+    ],
+    "status": "Lean for the disc of the two past particles of a triangle, and for its mirror image. In general by hand: conformally the disc is the unit disc, and an automorphism of it with two fixed points is the identity.",
+    "proof_of_the_case": "Let c be the edge between the two particles. Its image has the same ends and the same length; folded on the triangle it is not longer, so it is the segment; so the edge is fixed. An element of SO₀(1,2) which fixes two points of ℍ² is 1."
+   },
+   "corollary_two_into_two": {
+    "tex": "Let $\\gamma>0$, and $\\beta_1,\\beta_2,\\beta'_1,\\beta'_2<\\pi$ with $\\beta_1+\\beta_2>\\pi+\\gamma$ and $\\beta'_1+\\beta'_2>\\pi+\\gamma$. There are a past disc with two particles of angles $2\\beta_1,2\\beta_2$ and a future disc with two particles of angles $2\\beta'_1,2\\beta'_2$, both of total angle $\\Theta=2\\gamma$. The collisions made of them, with named particles, are in bijection with $\\mathbb R/\\Theta\\mathbb Z$. So the incoming particles do not determine what comes out.",
+    "lean": [
+     "GX.ScatterGlue.exists_pair_disc",
+     "GX.ScatterGlue.exists_circle",
+     "GX.ScatterGlue.named_iso_iff"
+    ],
+    "lean_later": "one theorem, two_two_start, in T-gx-scatter-two-two",
+    "example": "270°, 270° into 252°, 288° with Θ = 144°: relative rapidities given by cosh η = 1.6180 and 1.6498 (by hand; GX.Scatter.existsUnique_rapidity for the turns)."
+   },
+   "remark_names_and_reflection": {
+    "tex": "If the two outgoing particles have the same angle and no name, the twists $s$ and $s+\\Theta/2$ give the same collision. If one allows the reflections, which change the orientation, $s$ and $2\\pi-s$ give the same one, the angles being counted from a particle of each disc; the collision is its own reflection for $s=\\pi$ and $s=\\pi+\\Theta/2$, when the four particles are in one plane.",
+    "status": "by hand"
+   },
+   "remark_one_particle": {
+    "tex": "If $D_-$ has one particle, it is a cone, which has all its rotations, and all the twists give the same collision.",
+    "status": "by hand, from theorem 2"
+   },
+   "remark_full_turns": {
+    "tex": "If the lifted holonomy is $\\delta^k$, every element of $\\widetilde G$ commutes with it, and the gluings are not a circle. For particles of angles less than $2\\pi$ this is the case of $\\mathrm{HS}^2$ without particles.",
+    "status": "the first sentence by hand; the second by S2, by hand"
+   },
+   "parameters": "« The relative rapidity and the direction » of the introduction: the rapidity of one pair gives Θ, hence the rapidity of the other (GX.Scatter.existsUnique_rapidity, for the turns); the direction is the twist. That every disc of two particles is the disc of a triangle (F7), and that its momentum is the product (F8), are by hand."
+  }
+ }
+}

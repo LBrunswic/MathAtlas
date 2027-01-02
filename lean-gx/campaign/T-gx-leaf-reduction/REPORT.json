@@ -1,0 +1,107 @@
+{
+ "package": "lean-gx",
+ "target": "T-gx-leaf-reduction",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/LeafReduction.lean",
+  "scaffold/GXScaffold/BBS/LeafModel.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "declarations": {
+  "(1) the subspace": [
+   "GX.Leaf.codim_two",
+   "GX.Leaf.exists_isPosDef_le",
+   "GX.Leaf.exists_frame",
+   "GX.Leaf.exists_frame_of_codim_two"
+  ],
+  "(2) stabiliser and directions": [
+   "GX.Leaf.exists_link_of_codim_two",
+   "GX.Leaf.exists_link_of_line",
+   "GX.Leaf.Frame.fixerEquiv",
+   "GX.Leaf.Frame.dirHomeo",
+   "GX.Leaf.Frame.dirHomeo_smul",
+   "GX.Leaf.fixer_span",
+   "GX.Leaf.isGXAtlas_leaf_iff",
+   "GX.Leaf.leafCircle",
+   "GX.Leaf.Frame.exists_mirror"
+  ],
+  "(3) codimension three": [
+   "GX.Leaf.exists_link_of_codim_three"
+  ],
+  "(4) singular models": [
+   "GX.Leaf.flat_prod",
+   "GX.Leaf.ProdModel.existsUnique_prod",
+   "GX.Leaf.ProdModel.sing_prod",
+   "GX.Leaf.ProdModel.exists_chart_of_compatible",
+   "GX.Leaf.ProdModel.isAEMorphism_prodMap",
+   "GX.Leaf.flatProd_eq_comp",
+   "GX.Leaf.existsUnique_leaf",
+   "GX.Leaf.leaf_model"
+  ],
+  "(5) instances": [
+   "GX.Leaf.sing_string",
+   "GX.Leaf.sing_btzLeaf",
+   "GX.Leaf.exists_instance_leaf_model"
+  ]
+ },
+ "hypotheses": [
+  {
+   "target": "n >= 2, P of codimension 2",
+   "here": "same; codim_two for every n >= 2, the others with n = 2 + m"
+  },
+  {
+   "target": "W positive definite of dimension n-2 in P",
+   "here": "exists, and everything is proved for every such W"
+  },
+  {
+   "target": "identity component",
+   "here": "the library's SO_0(1,n) = Causal.Flat.lorentz n: isometries, future cone, determinant 1"
+  },
+  {
+   "target": "N a singular flat manifold",
+   "here": "SingularGXStructure, N locally connected (part of the definition of a singular manifold; used for connected boxes and for the product of a portly set). N Hausdorff and N second countable are not used"
+  },
+  {
+   "target": "W = R^(n-2)",
+   "here": "E any locally connected space, Hausdorff for Sing(N x E)"
+  },
+  {
+   "target": "the pair (G,X)",
+   "here": "(4) is proved for any two rigid pairs (G,X), (G',X') with X' = X x E and g x id in G'"
+  }
+ ],
+ "instances": [
+  "flat_prod, all hypotheses at once: sing_string (N = MassModel alpha, every alpha > 0, m = 1 gives R^(1,3)) and sing_btzLeaf (N = BTZE0)",
+  "leaf_model, all hypotheses at once: exists_instance_leaf_model (time-like leaf, rotation of angle alpha, a section which is not orthogonal to the leaf when v0 is not 0)"
+ ],
+ "proved": [
+  "(1), (2), (3), (4), (5) of the dispatch, in the general form",
+  "beyond: a model developed along P by v + r u(theta), u(theta+1) = A u(theta), A in Gamma_P, is isomorphic to the model along R p in R^(1,2) times R^m, whatever the section u"
+ ],
+ "not_proved": [
+  "that each (Gamma_P, S(V/P))-circle has a continuous lift u with u(theta+1) = A u(theta): by hand here, by exists_link_of_line and the field vlift of GX.GammaLinkCircle.DevData; compiled by the auditor for every circle, u = F(vlift, 0) (GX.Leaf.exists_leafDev_of_circle, in the file proposed for T-gx-sheet-type)",
+  "that C x (R p) with the structure of leaf_model is the cone e(e(C)) of bbs over the link C; GX.FlatCones has it for the time-like and the extreme BTZ-like links, against MassModel and BTZE0",
+  "that a singular manifold which is a cone along a space-like leaf of codimension 3 is a product N x R^m; only N x R^m is treated",
+  "that two choices of (W, p) for one P give circles which differ by a linear isometry of R^(1,2) which keeps the future, orientation reversed or not, and carries the line of p to that of p': by hand, proof in AUDIT-1 (question, step 1)",
+  "the causal relations of N x R^m; kappa different from 0"
+ ],
+ "consumers": "Chapter 4 and the introduction of lectures/particles can quote codim_two, exists_link_of_codim_two, exists_link_of_codim_three, flat_prod, leaf_model, sing_string. To speak of « the type of a leaf » Chapter 4 needs the independence of (W, p), see the question.",
+ "findings": [
+  "The statement of lectures/particles/PLAN.md, « The lemma which carries dimension n+1 », is true as written.",
+  "For n >= 3 the leaf does not see the orientation of R^(1,2): each linear isometry of W^perp which keeps the future, of determinant -1 too, extends to SO_0(1,n) and preserves W (Frame.exists_mirror). And -p gives the same P as p. So the (Gamma_p, l(p))-circle of a leaf is defined only up to these choices; the class of its type is defined (AUDIT-1)."
+ ],
+ "questions": [
+  "In dimension >= 3+1, is the type of a leaf the type of its circle up to the reflections of R^(1,2) and up to p -> -p? No reading was taken: leafCircle is the circle for a chosen frame and a chosen p. ANSWER (AUDIT-1): yes, and nothing is lost. A reflection does not change the type, p -> -p exchanges t and its antipode; the type of a leaf is the class {t, t-} of record for lines (GX.LinkType.antiClass)."
+ ],
+ "kb_proposals": [
+  "A chart of a product N x E compatible with the products phi x id descends to N: on a connected box the element g is one element up to rho(G), and the slice is the chart; only N and E locally connected and X, E Hausdorff are needed (GX.Leaf.ProdModel.exists_chart_of_compatible).",
+  "In a file whose namespace is under GX, `open Causal.Flat (minkQ)` is shadowed by GX.minkQ: use a local notation."
+ ],
+ "notes": "LeafModel imports GXScaffold.Lorentz.LeafReduction: graduate the two files together, LeafReduction first. Neither file imports Causal directly. Compiled also on a copy renamed GXScaffold -> GX.",
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/LeafReduction.lean": "8d52d01a98826aa771cf3eda335657198ec7e430267d2fc1518bc47da25757d4",
+  "scaffold/GXScaffold/BBS/LeafModel.lean": "c904154fa1dd7c703d92e75bfa5ac2266eccc3c18ea48c5a1830ee0a3d7b44d4"
+ }
+}

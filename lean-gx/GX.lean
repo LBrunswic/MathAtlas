@@ -18,6 +18,7 @@ import GX.Singular.Compare
 import GX.Singular.CylinderRegular
 import GX.Singular.DevelopingPair
 import GX.Singular.LeafCodim
+import GX.Singular.ConeChartsOblique
 import GX.Branched.Paths
 import GX.Branched.Galois
 import GX.Branched.MaxBranchedCountable
@@ -205,6 +206,9 @@ import GX.BBS.SingularLinesTypeOpen
 import GX.BBS.ParticleStructure
 import GX.BBS.FlatSheet
 import GX.BBS.FlatCones
+import GX.Lorentz.LeafReduction
+import GX.BBS.LeafModel
+import GX.BBS.SheetType
 import GX.BBS.FutPastConverseAll
 import GX.BBS.StableCausality
 import GX.BBS.CauchySurface
@@ -564,6 +568,14 @@ import GX.BBS.FlatHalfCone
 import GX.BBS.GottPair
 import GX.BBS.ThreeLinesCCC
 import GX.BBS.BTZLikeNoCylinder
+import GX.BBS.ScatterSubsystem
+import GX.BBS.ScatterPairAngle
+import GX.BBS.ScatterSubmersion
+import GX.BBS.ScatterQuotient
+import GX.BBS.ScatterGlueDisc
+import GX.BBS.ScatterGlue
+import GX.BBS.ScatterTwist
+import GX.BBS.ScatterTwistRigid
 import GX.Topology.ThreeArcs
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

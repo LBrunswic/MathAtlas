@@ -1,0 +1,244 @@
+{
+ "target": "T-gx-scatter-submersion",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "Every clause is true and is what the title says. The count is honest in both forms: a dimension of tangent spaces, and a slice which meets each orbit once with charts of dimension 2N − 6. The report says rightly that the slice was not yet shown to be a chart of the quotient; it is one, and the proof is in the proposed file. Only docstrings are changed in this file.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 16-23 lake env lean -DwarningAsError=true on each of the three files: exit 0, no message. #print axioms on 30 declarations: propext, Classical.choice, Quot.sound only. The edited files were compiled in a temporary directory with the same flag, then renamed by the graduation rules (GXScaffold → GX) and compiled again; a file which imports GX and the renamed modules compiles, so no name clashes. causal_import_gate: ok. Headers end before character 5000. No name starts with not_. Nothing was built in the hub."
+ },
+ "checks": {
+  "by_hand": "Moving u_i by ξ = x × u_i changes A_i by [ad x, A_i] = ad(x − A_i x)A_i; as x runs, x − A_i x runs through u_i^⊥ (the kernel of 1 − A_i is the line of u_i). Multiplied on the left by A_1…A_{i−1}, and since y − A_k y is in u_k^⊥, the image is ad(Σ u_i^⊥)∘μ. Σ u_i^⊥ is ℝ^{1,2} if and only if the lines of the u_i are not all the same. This is mu_submersion_iff, for every kind of axis; N = 0 included (both sides false). For points of ℍ², « on one line » is « equal » (eq_of_cross_eq_zero). Tangent space of the fibre: 2N − 3. Orbit: x × u_i = 0 for all i gives x = 0, so 3. An element which fixes two independent vectors u, v moves y by a multiple of w = u × v; comparing ⟨gy|gy⟩ it moves nothing, also when w is light-like.",
+  "N": "No hypothesis N ≥ 3 is asked and none is hidden: if the product is 1 and the points are not all equal, count gives dimension + 6 = 2N, so N ≥ 3. For N = 3 the systems of the slice are isolated. If all the points are equal and the sum of the angles is in 2πℤ, the product is 1 and the stabiliser is a circle: these points are excluded, rightly.",
+  "proper": "For K compact the set of the g with gK ∩ K not empty is compact in End(ℝ^{1,2}). Since SO₀(1,2) is closed and embedded there (Causal.Flat.Lox.isClosedEmbedding_lorentz_linToCLM), it is compact in the group. Proved for N ≥ 1, equal points included; it restricts to the points which are not all equal.",
+  "boosts": "u = (e_y, (1/2, 1/2, 1)), v = (e_y, (1/2, −1/2, 1)): all of square 1; e_y × u₂ = u₂ − e_y, e_y × v₂ = −(v₂ − e_y), so no isometry of SO₀(1,2) sends one pair to the other. For s > 0 the boost of axis e_y and rapidity log s sends the first path at s to the second. Right. With four elements A, B, B^(−1), A^(−1) the product is 1, as the report says by hand.",
+  "slice": "Is the slice statement a chart of the quotient? As stated it gives a bijection {p_i ≠ p_j, μ = 1}/SO₀(1,2) → Slice ∩ {μ = 1} (the product stays 1 by mu_lorentz), whose inverse is continuous, and charts of the right side. The continuity of the bijection is missing, as SCOPE (a) says. Done in master_text.follow_up.",
+  "numbers": "Rank of the derivative in floating numbers: 2 for three equal points, 3 for two different ones, 3 for two boosts of different axes which share an end, 2 for two null turns on one line, 3 for different null lines, 3 for a null turn and a turn.",
+  "instances": "two_into_two meets every hypothesis of turn_submersion and slice_chart, N = 4, for all angles and η > 0. example_golden_two_into_two: 270° four times.",
+  "duplicates": "isClosed_lorSet is, in dimension 2, Causal.Flat.Lox.isClosed_range_lorentz_linToCLM, which a BBS file does not import (DEC-33): said in the docstring now. GX.CocompactFuchsian.proper_aux is for a discrete group. The rest was not found in lean-gx, lean-causal or mathlib.",
+  "scope": "The closer touched only the three files and the three campaign directories (the other untracked files of lean-gx belong to other agents)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubmersion.lean:1307 (two_into_two)",
+   "what": "« 2 parameters are left: the total angle and the twist »: the statement gives the number 2; the two names are by hand, and only if the product of the first two is a turn.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ScatterSubmersion.lean:33-36 (header)",
+   "what": "It does not say that the image in the slice has the product 1, which the reading « parameters of the fibre » uses, nor that N ≥ 3 follows.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ScatterSubmersion.lean:654 (isClosed_lorSet)",
+   "what": "Duplicate of a lemma of lean-causal, not said.",
+   "fix": "lean_edits (docstring)"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/particles/audit/dossier-5-scattering.md, S6 and § 3",
+   "what": "𝓜 contains the systems with all centres equal when the sum of the angles is in 2πℤ, where it is not a manifold; and with holes it is not Hausdorff in general.",
+   "fix": "T-gx-scatter-pair-angle/AUDIT-1.json, master_text.7_dossier_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubmersion.lean",
+   "old": "  `slice_chart`: near each of its points, the part `μ = 1` of the slice is homeomorphic to an open set of a\n  vector space of dimension `2N − 6`.",
+   "new": "  By `mu_lorentz` the image has the product `1` if the system has. `slice_chart`: near each of its points, the part\n  `μ = 1` of the slice is homeomorphic to an open set of a vector space of dimension `2N − 6`. There are such points\n  only for `N ≥ 3`; for `N = 3` they are isolated in the slice."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubmersion.lean",
+   "old": "/-- **Two orbits which are not separated**: for boosts the quotient is not Hausdorff.",
+   "new": "/-- **Two orbits which are not separated**: for boosts the quotient is not Hausdorff. The two axes share an end at\ninfinity."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubmersion.lean",
+   "old": "`GX.Scatter.slice_chart` hold, with `N = 4`, and `2N − 6 = 2` parameters are left: the total angle and the\ntwist. -/",
+   "new": "`GX.Scatter.slice_chart` hold, with `N = 4`, and `2N − 6 = 2` parameters are left. By hand: if the product of the\nfirst two is a turn, they are its angle, which gives `η`, and the angle of the twist. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterSubmersion.lean",
+   "old": "theorem isClosed_lorSet : IsClosed LorSet := by",
+   "new": "/-- `SO₀(1,2)` is closed in `End(ℝ^{1,2})`. For every dimension: `Causal.Flat.Lox.isClosed_range_lorentz_linToCLM`, in a\nmodule of lean-causal which this file does not import (DEC-33). -/\ntheorem isClosed_lorSet : IsClosed LorSet := by"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-submersion/REPORT.json",
+   "old": "a3fbc37bfb98137c0906a4e4ac95b792a3abcea67ac08c7bcf366a3e35eba0d5",
+   "new": "828de2d19c3eaaec88ae9bb8ad0a087341f62bab2a49bf1b134542f3af9a9ad0"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-submersion/REPORT.json",
+   "old": "Hausdorff then follows from action_proper by a standard argument.",
+   "new": "Hausdorff then follows from action_proper by a standard argument. (The auditor did this: the file proposed in AUDIT-1, master_text.follow_up. A second reader is needed.)"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterSubmersion.lean": {
+   "before": "a3fbc37bfb98137c0906a4e4ac95b792a3abcea67ac08c7bcf366a3e35eba0d5",
+   "after": "828de2d19c3eaaec88ae9bb8ad0a087341f62bab2a49bf1b134542f3af9a9ad0"
+  },
+  "lean-gx/campaign/T-gx-scatter-submersion/REPORT.json": {
+   "before": "89397da38990fa6fc16b22bf41c75e3bd46d207b7e8720794e47e7f7680a3103",
+   "after": "06bdacae3424de7eaef7d7598048e52f830c1aa99038d6230c2c530fd0ef2b5c"
+  }
+ },
+ "edits_note": "Apply in order, after those of the two other targets. Docstrings only in this file.",
+ "further_round_needed": true,
+ "further_round_reason": "Only because the file is over ScatterPairAngle, whose edits are new Lean. Nothing in this file itself needs another reader. The proposed file ScatterQuotient needs one, as a target of its own.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.BTZLikeNoCylinder\n",
+    "new": "import GX.BBS.BTZLikeNoCylinder\nimport GX.BBS.ScatterSubsystem\nimport GX.BBS.ScatterPairAngle\nimport GX.BBS.ScatterSubmersion\n"
+   }
+  ],
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.FlatCones` |",
+    "new": "| `GX.BBS.ScatterSubsystem`, `GX.BBS.ScatterPairAngle`, `GX.BBS.ScatterSubmersion` | none marked: the momenta of a collision, for Chapter 8 of lectures/particles | products of turns in G̃ and in SO₀(1,2): a part of a system slower than light is slower than light, and lighter than the whole; two turns of angles 2β₁, 2β₂ at the distance η, β₁ + β₂ > π: the product less one turn is a turn of real angle Θ, cos(Θ/2) = Δ, or parabolic, or hyperbolic, as Δ < 1, = 1, > 1, and each Θ is given by one η; the product of N elements of given kinds is a submersion if and only if the axes are not all on one line; 2N − 6 parameters are left when the product is 1; the action is free, proper for points of ℍ², not for boosts. The lifted momentum of a disc is not treated |"
+   }
+  ],
+  "4_strict_docstrings": "none",
+  "5_kb": {
+   "new": [
+    {
+     "title": "A chart of a quotient by SO₀(1,2): give the normal form by a formula in the invariants, not by the element of the group",
+     "kind": "pattern",
+     "body": "GX.Scatter.nf (ScatterQuotient, proposed in campaign/T-gx-scatter-submersion/AUDIT-1.json). For p_i ≠ p_j in ℍ², the image of p in the slice (p_i at the base point, p_j on a half-line) has the coordinates −⟨p_i|p_k⟩, (⟨p_j|p_k⟩ + ⟨p_i|p_j⟩⟨p_i|p_k⟩)/s, det(p_i,p_j,p_k)/s, with s² = ⟨p_i|p_j⟩² − 1. So it is continuous and invariant at once (minkB_lorentz, vol3_lorentz), and no continuity of g(p) is needed. Hausdorff: t2Space_iff_of_isOpenQuotientMap, then sequences, norm_le_of_move and isClosed_lorSet."
+    },
+    {
+     "title": "Near 1, the equation X = 1 in SO(1,2) is « the antisymmetric part of X is 0 »: GX.Scatter.eq_one_of_axisOf",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterSubmersion.lean. It turns a fibre over 1 into the zeros of three functions, and the implicit function theorem applies with no manifold structure on the group: HasStrictFDerivAt.implicitToOpenPartialHomeomorph, used in exists_chart. Proof: X isometric and symmetric gives X² = 1; then (X − 1)² = −2(X − 1), and ‖X − 1‖ < 1 gives X = 1."
+    },
+    {
+     "title": "Causal.Minkowski 2 →L[ℝ] Causal.Minkowski 2: IsScalarTower and SMulCommClass are not found by instance search at this pin",
+     "kind": "trap",
+     "body": "The closer traced it to Prod.distribSMul. Use ContinuousLinearMap.compL and HasStrictFDerivAt.clm_comp in place of ContinuousLinearMap.mul and .mul', and prove identities on vectors, with module. Example: GX.Scatter.dax, hasStrictFDerivAt_axialL."
+    }
+   ]
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "By hand in lectures/particles/audit/dossier-5-scattering.md, § 3, step 1, and § 10, F3.",
+    "new": "By hand in lectures/particles/audit/dossier-5-scattering.md, § 3, step 1, and § 10, F3. RESULT (AUDIT-1, 2027-01-02): GX/BBS/ScatterSubmersion.lean, 0 sorry, standard axioms, no label. GX.Scatter.turn_submersion (the derivative is onto, the stabiliser is trivial; where the product is 1 the fibre has a tangent space of dimension 2N − 3, the orbit 3, the quotient 2N − 6), mu_submersion_iff (for axes of any kind: a submersion if and only if they are not all on one line), action_proper (points of ℍ²), existsUnique_slice and slice_chart (one image of each system in a slice, and charts of dimension 2N − 6 of the slice), boost_orbits_not_separated (for boosts the quotient is not Hausdorff). « 2N − 6 parameters » is read in these two forms; the quotient as a topological manifold is T-gx-scatter-quotient. Not here: the step from the momenta to the spheres with singularities."
+   }
+  ],
+  "follow_up": {
+   "what": "The quotient. In Lean now: a bijection of the part p_i ≠ p_j of the systems, modulo SO₀(1,2), with the slice, and charts of the slice. This is a chart of the quotient if the bijection is a homeomorphism. It is, and the proof is short: the image in the slice is given by a formula in ⟨p_i|p_k⟩, ⟨p_j|p_k⟩, det(p_i, p_j, p_k), continuous and invariant (nf). The file builds the quotient Mod α with its topology and proves: Hausdorff (mod_t2, from norm_le_of_move and isClosed_lorSet), countable basis, and a chart of dimension 2N − 6 at each point (mod_chart). Instance: two_into_two_mod.",
+   "target_block": "[[target]]\nid = \"T-gx-scatter-quotient\"\ntitle = \"The systems of N points of ℍ², not all equal, whose product of turns of given angles, not multiples of 2π, is 1, modulo SO₀(1,2), with the quotient topology: a Hausdorff space with a countable basis, and near each point homeomorphic to an open set of a vector space of dimension 2N − 6\"\nstream = \"gx\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"ready\"\nowner = \"closer\"\npriority = 2\nevidence = \"Added 2027-01-02 (auditor of T-gx-scatter-submersion) for Chapter 8 of lectures/particles. The file is written and compiles: lean-gx/campaign/T-gx-scatter-submersion/AUDIT-1.json, master_text.follow_up.file. What is left: put it in the scaffold, and a second reader. Not in it: that the charts are smooth; the step from the momenta to the spheres with singularities.\"\nadded = \"2027-01-02\"\nproposed_by = \"auditor\"\n",
+   "file_path": "lean-gx/scaffold/GXScaffold/BBS/ScatterQuotient.lean",
+   "file_sha256": "21e280037b707eb4b6e29e23d703f7077089d37b10e6e97a200c9897bb1b0378",
+   "file": "import GXScaffold.BBS.ScatterSubmersion\n\n/-!\n# The systems of `N` turns whose product is `1`, modulo the isometries, form a topological manifold of dimension `2N − 6`\n\nWritten by the auditor of `T-gx-scatter-submersion` (`lean-gx/campaign/T-gx-scatter-submersion/AUDIT-1.json`), for\nChapter 8 of `lectures/particles`. Source: `lectures/particles/audit/dossier-5-scattering.md`, § 3, step 1. No ledger\nlabel is claimed. 0 `sorry`.\n\n> `G` acts on it freely […] and properly […]. So the quotient is a Hausdorff manifold of dimension `2N − 6`.\n\n`Sys α` is the space of the systems `p = (p₁, …, p_N)` of points of `ℍ²`, not all equal, for which the product of the\nturns of angles `α_i` around the `p_i` is `1`. `Mod α` is its quotient by `SO₀(1,2)`, with the quotient topology.\n\n* `nf i j p`, the normal form: the image of `p` in the slice `Slice i j`, **given by a formula** in the products\n  `⟨p_i | p_k⟩`, `⟨p_j | p_k⟩` and the determinants `det (p_i, p_j, p_k)`. So it does not change under `SO₀(1,2)`\n  (`nf_lorentz`), it is the identity on the slice (`nf_of_mem`), and it is continuous (`continuousOn_nf`).\n* `mod_t2`: `Mod α` is Hausdorff. `isOpenQuotientMap_mk`: `Sys α → Mod α` is open.\n* `mod_chart`, **the theorem**: every point of `Mod α` is in the source of a homeomorphism from an open set of `Mod α` to an\n  open set of a vector space of dimension `2N − 6`. `mod_secondCountable`.\n\n## Hypothesis checklist\n\n| dossier | here |\n|---|---|\n| angles not `0` modulo `2π` | ✓ `cos α_i ≠ 1`, in `mod_chart` only |\n| the `p_i` not all equal | ✓ in `Sys` |\n| « Hausdorff manifold of dimension `2N − 6` » | ⚠ topological manifold: Hausdorff, countable basis, charts. That the charts are smooth is not stated |\n\n## SCOPE (disclosed)\n\n* **(a)** The space of the momenta only. The step to the spheres with singularities is § 3, step 2, of the dossier.\n* **(b)** `Mod α` may be empty: then there is no chart to give. For `N ≤ 2` and angles not in `2πℤ` it is empty, by `mod_chart`.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnoncomputable section\n\nopen Set Real Filter Topology\n\nnamespace GX.Scatter\n\nlocal notation \"𝕄\" => Causal.Minkowski 2\nlocal notation \"𝔼\" => (Causal.Minkowski 2 →L[ℝ] Causal.Minkowski 2)\n\nopen Causal.Flat (minkB)\n\nvariable {N : ℕ}\n\n/-! ### The normal form -/\n\n/-- **The normal form** of a system with `p_i ≠ p_j`: its image in the slice, by a formula. -/\ndef nf (i j : Fin N) (p : Fin N → 𝕄) : Fin N → 𝕄 := fun k =>\n  mink3 (-minkB (p i) (p k))\n    ((minkB (p j) (p k) + minkB (p i) (p j) * minkB (p i) (p k)) / √(minkB (p i) (p j) ^ 2 - 1))\n    (vol3 (p i) (p j) (p k) / √(minkB (p i) (p j) ^ 2 - 1))\n\ntheorem nf_lorentz (i j : Fin N) (p : Fin N → 𝕄) (g : Causal.Flat.lorentz 2) :\n    nf i j (fun k => (g : 𝕄 ≃ₗ[ℝ] 𝕄) (p k)) = nf i j p := by\n  funext k\n  simp only [nf, minkB_lorentz, vol3_lorentz]\n\ntheorem nf_of_mem {i j : Fin N} {q : Fin N → 𝕄} (hq : q ∈ Slice i j) : nf i j q = q := by\n  obtain ⟨hH, hi, h1, h0⟩ := hq\n  have hb : ∀ x : 𝕄, minkB base x = -x.1 := fun x => by rw [base, timeUnit_eq, minkB_coords]; simp\n  have hj := (hH j).1\n  rw [minkQ_coords, h1] at hj\n  have hs : √(minkB (q i) (q j) ^ 2 - 1) = (q j).2 0 := by\n    rw [hi, hb, show (-(q j).1) ^ 2 - 1 = (q j).2 0 ^ 2 by linarith, Real.sqrt_sq h0.le]\n  funext k\n  rw [nf, hs, hi, hb, hb]\n  apply mink3_ext\n  · simp\n  · rw [mink3_snd_zero, div_eq_iff h0.ne', minkB_coords, h1]; ring\n  · rw [mink3_snd_one, div_eq_iff h0.ne', vol3_eq, base, timeUnit_eq, h1]; simp; ring\n\n/-- The normal form is the image of the system by an isometry, and it is in the slice. -/\ntheorem exists_nf {p : Fin N → 𝕄} (hp : ∀ k, p k ∈ Hyp) {i j : Fin N} (hij : p i ≠ p j) :\n    ∃ g : Causal.Flat.lorentz 2, nf i j p = (fun k => (g : 𝕄 ≃ₗ[ℝ] 𝕄) (p k)) ∧ nf i j p ∈ Slice i j := by\n  obtain ⟨g, hg, -⟩ := existsUnique_slice hp hij\n  have h := nf_of_mem hg\n  rw [nf_lorentz] at h\n  exact ⟨g, h, h ▸ hg⟩\n\ntheorem one_lt_minkB_sq {p q : 𝕄} (hp : p ∈ Hyp) (hq : q ∈ Hyp) (h : p ≠ q) : 1 < minkB p q ^ 2 := by\n  have h1 := exists_nf (N := 2) (p := ![p, q]) (i := 0) (j := 1)\n    (fun k => by fin_cases k <;> assumption) h\n  obtain ⟨g, hg, hH, hi, h2, h0⟩ := h1\n  rw [hg] at hH hi h2 h0\n  have e : minkB p q = -((g : 𝕄 ≃ₗ[ℝ] 𝕄) q).1 := by\n    rw [← minkB_lorentz g p q, show (g : 𝕄 ≃ₗ[ℝ] 𝕄) p = base from hi, base, timeUnit_eq, minkB_coords]; simp\n  have h3 : Causal.Flat.minkQ ((g : 𝕄 ≃ₗ[ℝ] 𝕄) q) = -1 := (hH 1).1\n  have h2' : ((g : 𝕄 ≃ₗ[ℝ] 𝕄) q).2 1 = 0 := h2\n  have h0' : 0 < ((g : 𝕄 ≃ₗ[ℝ] 𝕄) q).2 0 := h0\n  rw [minkQ_coords, h2'] at h3\n  rw [e]; nlinarith\n\ntheorem continuous_coord (k : Fin N) : (Continuous fun p : Fin N → 𝕄 => (p k).1) ∧\n    (Continuous fun p : Fin N → 𝕄 => (p k).2 0) ∧ Continuous fun p : Fin N → 𝕄 => (p k).2 1 :=\n  ⟨by fun_prop, (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).continuous.comp (continuous_snd.comp (continuous_apply k)),\n    (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).continuous.comp (continuous_snd.comp (continuous_apply k))⟩\n\ntheorem continuous_minkB_apply (i k : Fin N) : Continuous fun p : Fin N → 𝕄 => minkB (p i) (p k) := by\n  obtain ⟨a0, a1, a2⟩ := continuous_coord (N := N) i\n  obtain ⟨b0, b1, b2⟩ := continuous_coord (N := N) k\n  simp only [minkB_coords]\n  exact (((a0.mul b0).neg.add (a1.mul b1)).add (a2.mul b2))\n\ntheorem continuous_mink3 : Continuous fun z : ℝ × ℝ × ℝ => mink3 z.1 z.2.1 z.2.2 := by\n  unfold mink3\n  refine continuous_fst.prodMk ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_))\n  fin_cases i\n  · exact continuous_fst.comp continuous_snd\n  · exact continuous_snd.comp continuous_snd\n\n/-- The normal form is continuous where `p_i ≠ p_j`. -/\ntheorem continuousOn_nf (i j : Fin N) :\n    ContinuousOn (nf i j) {p : Fin N → 𝕄 | (∀ k, p k ∈ Hyp) ∧ p i ≠ p j} := by\n  have hs : ContinuousOn (fun p : Fin N → 𝕄 => √(minkB (p i) (p j) ^ 2 - 1))\n      {p : Fin N → 𝕄 | (∀ k, p k ∈ Hyp) ∧ p i ≠ p j} :=\n    (Real.continuous_sqrt.comp (((continuous_minkB_apply i j).pow 2).sub continuous_const)).continuousOn\n  have h0 : ∀ p ∈ {p : Fin N → 𝕄 | (∀ k, p k ∈ Hyp) ∧ p i ≠ p j}, √(minkB (p i) (p j) ^ 2 - 1) ≠ 0 :=\n    fun p hp => (Real.sqrt_pos.2 (by linarith [one_lt_minkB_sq (hp.1 i) (hp.1 j) hp.2])).ne'\n  have hv : ∀ k, Continuous fun p : Fin N → 𝕄 => vol3 (p i) (p j) (p k) := fun k => by\n    obtain ⟨a0, a1, a2⟩ := continuous_coord (N := N) i\n    obtain ⟨b0, b1, b2⟩ := continuous_coord (N := N) j\n    obtain ⟨c0, c1, c2⟩ := continuous_coord (N := N) k\n    simp only [vol3_eq]\n    fun_prop\n  refine continuousOn_pi.2 fun k => ?_\n  exact continuous_mink3.comp_continuousOn ((continuous_minkB_apply i k).neg.continuousOn.prodMk\n    ((((continuous_minkB_apply j k).add ((continuous_minkB_apply i j).mul\n      (continuous_minkB_apply i k))).continuousOn.div hs h0).prodMk ((hv k).continuousOn.div hs h0)))\n\n/-! ### The quotient -/\n\n/-- The product is `1` for the image of a system if it is for the system. -/\ntheorem turnProd_lorentz {α : Fin N → ℝ} {p : Fin N → 𝕄} (g : Causal.Flat.lorentz 2) (h : turnProd α p = 1) :\n    turnProd α (fun k => (g : 𝕄 ≃ₗ[ℝ] 𝕄) (p k)) = 1 := by\n  refine ContinuousLinearMap.ext fun v => ?_\n  obtain ⟨v, rfl⟩ := (g : 𝕄 ≃ₗ[ℝ] 𝕄).surjective v\n  have h1 : mu (fun i => Real.sin (α i)) (fun i => 1 - Real.cos (α i)) p = 1 := h\n  rw [turnProd, mu_lorentz, h1]; rfl\n\n/-- **The systems** of points of `ℍ²`, not all equal, whose product of turns is `1`. -/\ndef Sys (α : Fin N → ℝ) : Type :=\n  {p : Fin N → 𝕄 // (∀ k, p k ∈ Hyp) ∧ (∃ i j, p i ≠ p j) ∧ turnProd α p = 1}\n\ninstance (α : Fin N → ℝ) : TopologicalSpace (Sys α) := instTopologicalSpaceSubtype\n\nvariable {α : Fin N → ℝ}\n\n/-- The action of an isometry on a system. -/\ndef act (g : Causal.Flat.lorentz 2) (p : Sys α) : Sys α :=\n  ⟨fun k => (g : 𝕄 ≃ₗ[ℝ] 𝕄) (p.1 k), fun k => lorentz_mem_hyp g (p.2.1 k), by\n    obtain ⟨i, j, h⟩ := p.2.2.1\n    exact ⟨i, j, fun e => h ((g : 𝕄 ≃ₗ[ℝ] 𝕄).injective e)⟩, turnProd_lorentz g p.2.2.2⟩\n\ntheorem act_inv_act (g : Causal.Flat.lorentz 2) (p : Sys α) : act g⁻¹ (act g p) = p :=\n  Subtype.ext (funext fun _ => LinearEquiv.symm_apply_apply _ _)\n\ntheorem act_act (g h : Causal.Flat.lorentz 2) (p : Sys α) : act g (act h p) = act (g * h) p := rfl\n\n/-- Two systems are equivalent if an element of `SO₀(1,2)` sends one to the other. -/\ndef sysSetoid (α : Fin N → ℝ) : Setoid (Sys α) where\n  r p q := ∃ g, act g p = q\n  iseqv := ⟨fun _ => ⟨1, rfl⟩, fun {p q} ⟨g, h⟩ => ⟨g⁻¹, by rw [← h, act_inv_act]⟩,\n    fun {p q r} ⟨g, h⟩ ⟨g', h'⟩ => ⟨g' * g, by rw [← act_act, h, h']⟩⟩\n\n/-- **The space of the momenta**: the systems modulo `SO₀(1,2)`. -/\ndef Mod (α : Fin N → ℝ) : Type := Quotient (sysSetoid α)\n\ninstance (α : Fin N → ℝ) : TopologicalSpace (Mod α) := instTopologicalSpaceQuotient\n\n/-- The class of a system. -/\ndef Mod.mk (p : Sys α) : Mod α := Quotient.mk (sysSetoid α) p\n\ntheorem Mod.mk_eq_iff {p q : Sys α} : Mod.mk p = Mod.mk q ↔ ∃ g, act g p = q := Quotient.eq (r := sysSetoid α)\n\ntheorem continuous_act (g : Causal.Flat.lorentz 2) : Continuous (act g : Sys α → Sys α) := by\n  refine Continuous.subtype_mk (continuous_pi fun k => ?_) _\n  exact (LinearMap.continuous_of_finiteDimensional ((g : 𝕄 ≃ₗ[ℝ] 𝕄) : 𝕄 →ₗ[ℝ] 𝕄)).comp\n    ((continuous_apply k).comp continuous_subtype_val)\n\ntheorem isOpenQuotientMap_mk : IsOpenQuotientMap (Mod.mk : Sys α → Mod α) := by\n  refine ⟨Quotient.mk_surjective, continuous_quotient_mk', fun U hU => ?_⟩\n  have e : Mod.mk ⁻¹' (Mod.mk '' U) = ⋃ g : Causal.Flat.lorentz 2, act g ⁻¹' U := by\n    ext p\n    simp only [mem_preimage, mem_image, mem_iUnion]\n    constructor\n    · rintro ⟨q, hq, h⟩\n      obtain ⟨g, hg⟩ := Mod.mk_eq_iff.1 h.symm\n      exact ⟨g, hg ▸ hq⟩\n    · rintro ⟨g, hg⟩\n      exact ⟨_, hg, (Mod.mk_eq_iff.2 ⟨g, rfl⟩).symm⟩\n  show IsOpen (Mod.mk ⁻¹' (Mod.mk '' U))\n  rw [e]\n  exact isOpen_iUnion fun g => hU.preimage (continuous_act g)\n\n/-- **`Mod α` is Hausdorff**: the action is proper. -/\ntheorem mod_t2 : T2Space (Mod α) := by\n  rw [t2Space_iff_of_isOpenQuotientMap isOpenQuotientMap_mk]\n  haveI : FirstCountableTopology (Sys α) := by unfold Sys; infer_instance\n  refine IsSeqClosed.isClosed fun z w hz hw => ?_\n  choose g hg using fun n => Mod.mk_eq_iff.1 (hz n)\n  have h1 : Tendsto (fun n => (z n).1.1) atTop (𝓝 w.1.1) :=\n    (continuous_subtype_val.comp continuous_fst).continuousAt.tendsto.comp hw\n  have h2 : Tendsto (fun n => (z n).2.1) atTop (𝓝 w.2.1) :=\n    (continuous_subtype_val.comp continuous_snd).continuousAt.tendsto.comp hw\n  obtain ⟨i, -⟩ := w.1.2.2.1\n  let X : ℕ → 𝔼 := fun n => LinearMap.toContinuousLinearMap ((g n : 𝕄 ≃ₗ[ℝ] 𝕄) : 𝕄 →ₗ[ℝ] 𝕄)\n  have hX : ∀ n, X n ∈ LorSet := fun n => ⟨g n, fun _ => rfl⟩\n  have hXz : ∀ n k, X n ((z n).1.1 k) = (z n).2.1 k := fun n k => congrFun (congrArg Subtype.val (hg n)) k\n  have hc : Continuous fun p : Fin N → 𝕄 => (p i).1 := (continuous_coord i).1\n  obtain ⟨C₁, hC₁⟩ := ((hc.tendsto _).comp h1).bddAbove_range\n  obtain ⟨C₂, hC₂⟩ := ((hc.tendsto _).comp h2).bddAbove_range\n  have hb : ∀ n, X n ∈ Metric.closedBall (0 : 𝔼) (6 * max C₁ C₂ ^ 2) := fun n => by\n    rw [mem_closedBall_zero_iff]\n    refine norm_le_of_move (hX n) ((z n).1.2.1 i) ((hC₁ ⟨n, rfl⟩).trans (le_max_left _ _)) ?_\n    rw [hXz]\n    exact (hC₂ ⟨n, rfl⟩).trans (le_max_right _ _)\n  obtain ⟨Y, -, φ, hφ, hY⟩ := (ProperSpace.isCompact_closedBall (0 : 𝔼) _).tendsto_subseq hb\n  obtain ⟨h, hh⟩ := isClosed_lorSet.mem_of_tendsto hY (Eventually.of_forall fun n => hX (φ n))\n  refine Mod.mk_eq_iff.2 ⟨h, Subtype.ext (funext fun k => ?_)⟩\n  show (h : 𝕄 ≃ₗ[ℝ] 𝕄) (w.1.1 k) = w.2.1 k\n  rw [← hh]\n  have h3 : Tendsto (fun n => X (φ n) ((z (φ n)).1.1 k)) atTop (𝓝 (Y (w.1.1 k))) := by\n    have hev : Continuous fun y : 𝔼 × 𝕄 => y.1 y.2 := by fun_prop\n    exact (hev.tendsto (Y, w.1.1 k)).comp (hY.prodMk_nhds\n      ((((continuous_apply k).tendsto _).comp h1).comp hφ.tendsto_atTop))\n  have h4 : Tendsto (fun n => X (φ n) ((z (φ n)).1.1 k)) atTop (𝓝 (w.2.1 k)) := by\n    simp only [hXz]\n    exact (((continuous_apply k).tendsto _).comp h2).comp hφ.tendsto_atTop\n  exact tendsto_nhds_unique h3 h4\n\ntheorem mod_secondCountable : SecondCountableTopology (Mod α) := by\n  haveI : SecondCountableTopology (Sys α) := by unfold Sys; infer_instance\n  exact isOpenQuotientMap_mk.isQuotientMap.secondCountableTopology isOpenQuotientMap_mk.isOpenMap\n\n/-- **The space of the momenta is a topological manifold of dimension `2N − 6`**: near each of its points it is\nhomeomorphic to an open set of a vector space of this dimension. With `mod_t2` and `mod_secondCountable`. -/\ntheorem mod_chart (hα : ∀ i, Real.cos (α i) ≠ 1) (x : Mod α) :\n    ∃ K : Submodule ℝ (Fin N → 𝕄), Module.finrank ℝ K + 6 = 2 * N ∧\n      ∃ e : OpenPartialHomeomorph (Mod α) K, x ∈ e.source := by\n  obtain ⟨p, rfl⟩ : ∃ p, Mod.mk p = x := Quotient.mk_surjective x\n  obtain ⟨i, j, hij⟩ := p.2.2.1\n  have hnf : ∀ q : Sys α, q.1 i ≠ q.1 j → nf i j q.1 ∈ Slice i j ∧ turnProd α (nf i j q.1) = 1 := fun q hq => by\n    obtain ⟨g, hg, hs⟩ := exists_nf q.2.1 hq\n    exact ⟨hs, by rw [hg]; exact turnProd_lorentz g q.2.2.2⟩\n  obtain ⟨K, hK, E, hE, hEs⟩ := slice_chart hα (hnf p hij).1 (hnf p hij).2\n  refine ⟨K, hK, ?_⟩\n  set c := (E (nf i j p.1)).1 with hc\n  -- a point of the slice is a system\n  have hsys : ∀ q, q ∈ Slice i j → turnProd α q = 1 → (∀ k, q k ∈ Hyp) ∧ (∃ i j, q i ≠ q j) ∧ turnProd α q = 1 :=\n    fun q hq h1 => ⟨hq.1, ⟨i, j, fun h => by\n      have := hq.2.2.2\n      rw [← h, hq.2.1, base, timeUnit_eq, mink3_snd_zero] at this\n      exact lt_irrefl _ this⟩, h1⟩\n  have hinv : ∀ k : K, (c, k) ∈ E.target → E.symm (c, k) ∈ Slice i j ∧ turnProd α (E.symm (c, k)) = 1 :=\n    fun k hk => (hEs _ (E.map_target hk)).1 (by rw [E.right_inv hk])\n  classical\n  let f : Mod α → K := Quotient.lift (fun q : Sys α => (E (nf i j q.1)).2) (by\n    rintro a b ⟨g, rfl⟩\n    show (E (nf i j a.1)).2 = (E (nf i j (fun k => (g : 𝕄 ≃ₗ[ℝ] 𝕄) (a.1 k)))).2\n    rw [nf_lorentz])\n  have hf : ∀ q : Sys α, f (Mod.mk q) = (E (nf i j q.1)).2 := fun _ => rfl\n  let g : K → Mod α := fun k => if h : (c, k) ∈ E.target then\n    Mod.mk ⟨E.symm (c, k), hsys _ (hinv k h).1 (hinv k h).2⟩ else Mod.mk p\n  have hg : ∀ k (h : (c, k) ∈ E.target), g k = Mod.mk ⟨E.symm (c, k), hsys _ (hinv k h).1 (hinv k h).2⟩ :=\n    fun k h => dif_pos h\n  let S : Set (Sys α) := {q | q.1 i ≠ q.1 j ∧ nf i j q.1 ∈ E.source}\n  have hcn : ContinuousOn (fun q : Sys α => nf i j q.1) {q | q.1 i ≠ q.1 j} :=\n    (continuousOn_nf i j).comp continuous_subtype_val.continuousOn fun q hq => ⟨q.2.1, hq⟩\n  have hne : IsOpen {q : Sys α | q.1 i ≠ q.1 j} :=\n    isOpen_ne_fun ((continuous_apply i).comp (continuous_subtype_val (p := fun p : Fin N → 𝕄 => _)))\n      ((continuous_apply j).comp (continuous_subtype_val (p := fun p : Fin N → 𝕄 => _)))\n  have hS : IsOpen S := hcn.isOpen_inter_preimage hne E.open_source\n  have hSg : ∀ q a, act a q ∈ S ↔ q ∈ S := fun q a => by\n    show (_ ≠ _ ∧ nf i j (fun k => (a : 𝕄 ≃ₗ[ℝ] 𝕄) (q.1 k)) ∈ E.source) ↔ _\n    rw [nf_lorentz]\n    exact and_congr_left fun _ => (a : 𝕄 ≃ₗ[ℝ] 𝕄).injective.ne_iff\n  have hpre : Mod.mk ⁻¹' (Mod.mk '' S) = S := by\n    refine Subset.antisymm ?_ (subset_preimage_image _ _)\n    rintro q ⟨q', hq', h⟩\n    obtain ⟨a, rfl⟩ := Mod.mk_eq_iff.1 h\n    exact (hSg _ _).2 hq'\n  have hU : IsOpen (Mod.mk '' S) := isOpenQuotientMap_mk.isOpenMap _ hS\n  have hT : IsOpen {k : K | (c, k) ∈ E.target} := E.open_target.preimage (by fun_prop)\n  have hval : ∀ q ∈ S, E (nf i j q.1) = (c, f (Mod.mk q)) := fun q hq =>\n    Prod.ext ((hEs _ hq.2).2 (hnf q hq.1)) rfl\n  refine ⟨⟨⟨f, g, Mod.mk '' S, {k | (c, k) ∈ E.target}, ?_, ?_, ?_, ?_⟩, hU, hT, ?_, ?_⟩, ⟨p, ⟨hij, hE⟩, rfl⟩⟩\n  · rintro _ ⟨q, hq, rfl⟩\n    show (c, f (Mod.mk q)) ∈ E.target\n    rw [← hval q hq]; exact E.map_source hq.2\n  · intro k hk\n    rw [hg k hk]\n    refine ⟨_, ⟨?_, ?_⟩, rfl⟩\n    · obtain ⟨-, hi, -, h0⟩ := (hinv k hk).1\n      intro h\n      change E.symm (c, k) i = E.symm (c, k) j at h\n      rw [← h, hi, base, timeUnit_eq, mink3_snd_zero] at h0\n      exact lt_irrefl _ h0\n    · show nf i j (E.symm (c, k)) ∈ E.source\n      rw [nf_of_mem (hinv k hk).1]; exact E.map_target hk\n  · rintro _ ⟨q, hq, rfl⟩\n    have ht : (c, f (Mod.mk q)) ∈ E.target := by rw [← hval q hq]; exact E.map_source hq.2\n    rw [hg _ ht]\n    obtain ⟨a, ha, -⟩ := exists_nf q.2.1 hq.1\n    refine (Mod.mk_eq_iff.2 ⟨a, Subtype.ext ?_⟩).symm\n    show (fun k => (a : 𝕄 ≃ₗ[ℝ] 𝕄) (q.1 k)) = E.symm (c, f (Mod.mk q))\n    rw [← hval q hq, E.left_inv hq.2, ha]\n  · intro k hk\n    rw [hg k hk, hf]\n    show (E (nf i j (E.symm (c, k)))).2 = k\n    rw [nf_of_mem (hinv k hk).1, E.right_inv hk]\n  · rw [isOpenQuotientMap_mk.isQuotientMap.continuousOn_isOpen_iff hU, hpre]\n    exact continuous_snd.comp_continuousOn (E.continuousOn.comp (hcn.mono fun q hq => hq.1) fun q hq => hq.2)\n  · rw [continuousOn_iff_continuous_restrict]\n    have h1 : Continuous fun k : {k : K | (c, k) ∈ E.target} => E.symm (c, (k : K)) :=\n      E.continuousOn_symm.comp_continuous (by fun_prop) fun k => k.2\n    have h2 : Continuous fun k : {k : K | (c, k) ∈ E.target} =>\n        (⟨E.symm (c, (k : K)), hsys _ (hinv k.1 k.2).1 (hinv k.1 k.2).2⟩ : Sys α) := h1.subtype_mk _\n    refine (isOpenQuotientMap_mk.continuous.comp h2).congr fun k => ?_\n    exact (hg k.1 k.2).symm\n\n/-- **Two into two**: the space of the momenta is not empty, and it is a surface. -/\ntheorem two_into_two_mod {θ₁ θ₂ : ℝ} (h1 : Real.cos θ₁ ≠ 1) (h2 : Real.cos θ₂ ≠ 1) :\n    Nonempty (Mod ![θ₁, θ₂, -θ₂, -θ₁]) ∧ ∀ x : Mod ![θ₁, θ₂, -θ₂, -θ₁], ∃ K : Submodule ℝ (Fin 4 → 𝕄),\n      Module.finrank ℝ K = 2 ∧ ∃ e : OpenPartialHomeomorph (Mod ![θ₁, θ₂, -θ₂, -θ₁]) K, x ∈ e.source := by\n  obtain ⟨hH, hα, hne, -, hp, -⟩ := two_into_two h1 h2 one_pos\n  refine ⟨⟨Mod.mk ⟨_, hH, ⟨0, 1, hne⟩, hp⟩⟩, fun x => ?_⟩\n  obtain ⟨K, hK, e⟩ := mod_chart hα x\n  exact ⟨K, by omega, e⟩\n\nend GX.Scatter\n",
+   "file_note": "Compiled with -DwarningAsError=true over the three edited files, and again under the names of graduation; standard axioms. Written by the auditor: a second reader is needed. It does not hold up the graduation of the three files.",
+   "edit_when_strict": {
+    "file": "GX/BBS/ScatterSubmersion.lean, SCOPE (a)",
+    "new": "The quotient is a topological manifold of dimension 2N − 6: GX.BBS.ScatterQuotient. That its charts are smooth is not stated."
+   },
+   "import": "import GX.BBS.ScatterQuotient after ScatterSubmersion, when it is strict"
+  },
+  "lecture": {
+   "introduction_pairs": [
+    {
+     "file": "lectures/particles/00-introduction.tex",
+     "old": "The equality of the angles is in the Lean library; the product formula and the count which follows are not yet.",
+     "new": "The equality of the angles is in the Lean library; the product formula is not yet. The count which follows is proved in Lean for the momenta, that is for $N$ turns of given angles around points of the hyperbolic plane which are not all equal, whose product is $1$, up to an isometry. That a collision has as many parameters as its momenta is not proved in Lean yet."
+    }
+   ],
+   "introduction_condition": "when ScatterSubmersion is strict. With T-gx-scatter-quotient strict too, the sentence can add: « they form a manifold of dimension 2N − 6 ».",
+   "introduction_other_sentences": "« If two particles make one, the three angles determine the collision »: existence is strict (GX.HSTri.HSTriangle.interaction), uniqueness by hand. « If two particles make two, there are two parameters: the relative rapidity of the first two, and the direction »: for given angles the rapidity and the total angle determine each other (GX.Scatter.existsUnique_rapidity); the direction is the twist, by hand. Both can stay.",
+   "plan_pairs": [
+    {
+     "file": "lectures/particles/PLAN.md",
+     "old": "| the scattering space | Chapter 8, introduction | dossier 5 § 10, nine targets in order of use: T-gx-scatter-submersion (the count), T-gx-scatter-pair-angle, T-gx-scatter-subsystem first; then the gluing of two discs, the twist, two into two |",
+     "new": "| the scattering space: the momenta | Chapter 8, introduction | proved: the count (T-gx-scatter-submersion: `GX.Scatter.turn_submersion`, `GX.Scatter.slice_chart`, `GX.Scatter.action_proper`), the total angle of two particles (T-gx-scatter-pair-angle: `GX.Scatter.pair_angle`), a part of a system slower than light (T-gx-scatter-subsystem: `GX.Scatter.isSlow_part`). The quotient as a manifold: T-gx-scatter-quotient |\n| the scattering space: the collisions | Chapter 8, introduction | dossier 5 § 10: the gluing of two discs (T-gx-scatter-glue), the twist (T-gx-scatter-twist), two into two (T-gx-scatter-two-two). Without a target: the momentum of a disc is the product of the momenta of its particles (F8), every disc with two particles is a double (F7), from the momenta to the collisions (§ 3, step 2) |"
+    }
+   ],
+   "chapter_8": [
+    {
+     "kind": "definition (the momentum)",
+     "tex": "Let $p\\in\\mathbb H^2$ and $\\varphi\\in\\mathbb R$. We write $\\tilde R_p(\\varphi)$ for the lift to $\\tilde G$ of the turn of angle $\\varphi$ around $p$, along the path of the turns of angles from $0$ to $\\varphi$. The \\emph{total momentum} of a list $\\tilde P_1,\\dots,\\tilde P_a$ of $\\tilde G$ is $\\delta^{1-a}\\tilde P_1\\cdots\\tilde P_a$. It is \\emph{slower than light} if it is elliptic, of real angle in $]0,2\\pi[$.",
+     "lean": [
+      "GX.Scatter.IsTurnLift",
+      "GX.Scatter.exists_isTurnLift",
+      "GX.Scatter.IsTurnLift.unique",
+      "GX.Scatter.isTurnLift_of_path",
+      "GX.Scatter.total",
+      "GX.Scatter.IsSlow",
+      "GX.Scatter.isSlow_iff"
+     ]
+    },
+    {
+     "kind": "theorem (two particles)",
+     "tex": "Let $\\beta_1,\\beta_2\\in]0,\\pi[$ with $\\beta_1+\\beta_2>\\pi$, let $p_1,p_2\\in\\mathbb H^2$ be at the distance $\\eta\\geq0$, and $\\Delta=\\cosh\\eta\\sin\\beta_1\\sin\\beta_2-\\cos\\beta_1\\cos\\beta_2$. The total momentum of the turns of angles $2\\beta_1$ around $p_1$ and $2\\beta_2$ around $p_2$ is\\\\ (1) if $\\Delta<1$, the lift of a turn of real angle $\\Theta\\in]0,2\\pi[$, with $\\cos(\\Theta/2)=\\Delta$;\\\\ (2) if $\\Delta=1$, parabolic with a fixed point on $\\mathbb R$;\\\\ (3) if $\\Delta>1$, hyperbolic with a fixed point on $\\mathbb R$; it is a boost of rapidity $2\\ell$, with $\\cosh\\ell=\\Delta$.\\\\ Moreover, every $\\Theta\\in]0,2\\beta_1+2\\beta_2-2\\pi[$ is obtained for one and only one $\\eta>0$.",
+     "lean": [
+      "GX.Scatter.pair_angle",
+      "GX.Scatter.pair_elliptic",
+      "GX.Scatter.pair_hyperbolic",
+      "GX.Scatter.pair_parabolic",
+      "GX.Scatter.existsUnique_rapidity"
+     ],
+     "remark": "At rest the angle is 2β₁ + 2β₂ − 2π, and it is less in motion: GX.Scatter.pair_at_rest, pair_angle_lt. If β₁ + β₂ < π and Δ < 1, the real angle is −2 arccos Δ: no disc has this momentum (GX.Scatter.pair_negative)."
+    },
+    {
+     "kind": "example",
+     "tex": "Two particles of angle $270^\\circ$ with $\\cosh\\eta=(1+\\sqrt5)/2$: $\\Theta=144^\\circ$. For $\\cosh\\eta=3$ the total momentum is parabolic, for $\\cosh\\eta=5$ it is hyperbolic.",
+     "lean": [
+      "GX.Scatter.example_golden",
+      "GX.Scatter.example_thresholds"
+     ]
+    },
+    {
+     "kind": "theorem (the parts of a system)",
+     "tex": "Let $\\tilde P_1,\\dots,\\tilde P_a$ be lifts of turns of angles in $]0,2\\pi[$, whose total momentum has a positive real angle $\\Theta$. Let $S$ be a non-empty set of consecutive indices, and $\\Theta_S$ the real angle of the total momentum of the $\\tilde P_i$, $i\\in S$. Then both are slower than light, and $\\Theta<\\Theta_S$ if $S$ is not everything: a part is lighter than the whole.",
+     "lean": [
+      "GX.Scatter.isSlow_part",
+      "GX.Scatter.isSlow_part_of_isRotLift",
+      "GX.Scatter.angle_lt_of_part"
+     ],
+     "remark": "Say in the text, by hand, why a loop around some of the particles of a disc gives consecutive indices, and why the momentum of a disc is this product. Instance: the pair of 144° and a third particle of 300° at its centre of momentum; the whole has 84° (GX.Scatter.example_three_moving)."
+    },
+    {
+     "kind": "theorem (the count)",
+     "tex": "Let $\\alpha_1,\\dots,\\alpha_N$ be angles which are not multiples of $2\\pi$, and $\\mu(p)=R_{p_1}(\\alpha_1)\\cdots R_{p_N}(\\alpha_N)$ for $p\\in(\\mathbb H^2)^N$.\\\\ (1) $\\mu$ is a submersion to $\\mathrm{SO}_0(1,2)$ at $p$ if and only if the $p_i$ are not all equal.\\\\ (2) On these points $\\mathrm{SO}_0(1,2)$ acts freely and properly.\\\\ (3) Where $\\mu(p)=1$, the tangent space of $\\mu^{-1}(1)$ has dimension $2N-3$ and that of the orbit has dimension $3$: $2N-6$ parameters are left, and $N\\geq3$.\\\\ (4) If $p_i\\neq p_j$, one and only one isometry sends $p_i$ to a given point and $p_j$ to a given half-line from it; the systems with $\\mu=1$ in this position have local coordinates in a space of dimension $2N-6$.",
+     "lean": [
+      "GX.Scatter.turn_submersion",
+      "GX.Scatter.mu_submersion_iff",
+      "GX.Scatter.action_free",
+      "GX.Scatter.action_proper",
+      "GX.Scatter.count",
+      "GX.Scatter.existsUnique_slice",
+      "GX.Scatter.slice_chart"
+     ],
+     "remark": "When T-gx-scatter-quotient is strict, (4) becomes: $\\{\\mu=1\\}$ without the points where all the $p_i$ are equal, modulo $\\mathrm{SO}_0(1,2)$, is a topological manifold of dimension $2N-6$ (GX.Scatter.mod_chart, mod_t2, mod_secondCountable). Two into two: GX.Scatter.two_into_two."
+    },
+    {
+     "kind": "remark (holes and tachyons)",
+     "tex": "The submersion, the freeness and the count are true for boosts and null turns, as soon as the axes are not all on one line. The properness is not: if the axes of two boosts have an end at infinity in common, there are two different orbits which no neighbourhoods separate. So with holes or tachyons one speaks of parameters, not of a manifold.",
+     "lean": [
+      "GX.Scatter.mu_submersion_iff",
+      "GX.Scatter.count",
+      "GX.Scatter.action_boost_unbounded",
+      "GX.Scatter.boost_orbits_not_separated"
+     ]
+    }
+   ],
+   "star": "What keeps a star in Chapter 8 after these three targets: the relation (N), the step from the momenta to the spheres, the twist, two into two."
+  }
+ }
+}
