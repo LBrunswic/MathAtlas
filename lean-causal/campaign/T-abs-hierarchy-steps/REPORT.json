@@ -1,0 +1,226 @@
+{
+ "package": "lean-causal",
+ "target": "T-abs-hierarchy-steps",
+ "files": [
+  "scaffold/CausalScaffold/Hierarchy/Steps.lean",
+  "scaffold/CausalScaffold/Hierarchy/Wider.lean",
+  "scaffold/CausalScaffold/Hierarchy/ExampleFork.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "item 1 (a wider causality without loop gives stably causal)",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.WiderRel",
+    "Causal.Causality.Wider",
+    "Causal.Causality.WiderRel.hull",
+    "Causal.Causality.WiderRel.eq_or_of_hull",
+    "Causal.Causality.WiderRel.stablyCausal",
+    "Causal.Causality.Wider.stablyCausal",
+    "Causal.Causality.HasTimeFunction.exists_widerRel",
+    "Causal.Causality.LeLocallyClosed.stablyCausal_iff_exists_widerRel",
+    "Causal.Causality.timelikeLine_wider_self"
+   ],
+   "hypotheses": [
+    {
+     "paper": "C' without time loop",
+     "here": "weakened",
+     "note": "not used for « hull x y implies x = y or x ≤' y »; used only for « stably causal »"
+    },
+    {
+     "paper": "C' a causality",
+     "here": "weakened",
+     "note": "a transitive relation on M; the form for a causality is Wider.stablyCausal"
+    },
+    {
+     "paper": "second countable",
+     "here": "weakened",
+     "note": "used only in stablyCausal_iff_exists_widerRel"
+    },
+    {
+     "paper": "C causally arc-connected, ≤ locally closed, M locally compact Hausdorff",
+     "here": "carried",
+     "note": "C.forget.CausallyArcConnected, LeLocallyClosed"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Stronger than the brief: if (x,y) is in the closed hull and x ≠ y, then (x,y) is in the interior of ≤' (WiderRel.hull).",
+    "Added: for relations the converse of item 1 holds (x = y or T x < T y, T a strict clock); so stably causal iff there is a wider relation which is an order. Item 2 says that this order cannot always be the ≤ of a causality.",
+    "The proof does not use Zorn: the union of all the good relations is good."
+   ],
+   "questions": []
+  },
+  {
+   "label": "item 2 (a strict clock without a wider causality)",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.branchingSet",
+    "Causal.mem_branchingSet",
+    "Causal.branching",
+    "Causal.branching_le_top_iff",
+    "Causal.branching_le_iff",
+    "Causal.branching_properties",
+    "Causal.branching_not_tarentin",
+    "Causal.branching_not_exists_wider_isCausal"
+   ],
+   "hypotheses": [
+    {
+     "paper": "half-line which divides in two, or three segments",
+     "here": "carried",
+     "note": "three segments in the plane: {(t,t), -1 ≤ t ≤ 0}, {(t,0)}, {(0,t)}, 0 ≤ t ≤ 1"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "M is moreover compact, globally hyperbolic, and ≤ is locally closed, so all the hypotheses of item 1 hold.",
+    "M is not tarentin (branching_not_tarentin)."
+   ],
+   "questions": [
+    "Not decided: is there, for a tarentin stably causal spacetime, a wider causality without time loop?"
+   ]
+  },
+  {
+   "label": "item 3 (no time loop, with curves)",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.isCausal_iff_curve"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "item 4 (strongly causal, with curves)",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.stronglyCausal_iff_curve_of_forget"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "Already in the library for C.CausallyArcConnected: Causal.Causality.CausallyArcConnected.stronglyCausal_iff_curve. Restated with the part on ≤ of causal arc-connectedness."
+   ],
+   "questions": []
+  },
+  {
+   "label": "item 5 (strongly causal, with intervals)",
+   "tex_lines": [],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.stronglyCausal_of_diamond",
+    "Causal.Causality.Tarentin.stronglyCausal_iff_diamond",
+    "Causal.Causality.Tarentin.stronglyCausal_iff_hasBasis",
+    "Causal.Causality.Tarentin.isTopologicalBasis_openDiamond",
+    "Causal.Causality.CausallyOpen.stronglyCausal_iff_isTopologicalBasis",
+    "Causal.Causality.stronglyCausal_of_isTopologicalBasis_of_closure",
+    "Causal.road",
+    "Causal.road_le_top_iff",
+    "Causal.road_openDiamond_basis_not_stronglyCausal"
+   ],
+   "hypotheses": [
+    {
+     "paper": "« that is, iff the interiors of the intervals form a basis of the topology »",
+     "here": "refuted as an equivalence",
+     "note": "only « strongly causal implies basis » holds in general"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The first equivalence of the brief is proved. The second one (« that is, iff the interiors of the intervals form a basis of the topology ») is FALSE: on the plane, with moreover the free motion in both directions along the line t = 0, causally arc-connected and tarentin, the interiors of the intervals are a basis, and there are time loops (road_openDiamond_basis_not_stronglyCausal).",
+    "True forms: the intervals themselves, those with x in their interior, are a basis of neighbourhoods of x for all x (Tarentin.stronglyCausal_iff_hasBasis); or the interiors, if M is causally open (CausallyOpen.stronglyCausal_iff_isTopologicalBasis), or if M is regular and each interval is in the closure of its interior."
+   ],
+   "questions": [
+    "Not decided: the same question for a tarentin spacetime without time loop, not causally open."
+   ]
+  },
+  {
+   "label": "item 6 (compact implies a time loop)",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.exists_loop_of_compactSpace",
+    "Causal.Causality.Tarentin.not_isCausal_of_compactSpace"
+   ],
+   "hypotheses": [
+    {
+     "paper": "tarentin",
+     "here": "weakened",
+     "note": "exists_loop_of_compactSpace: each event is in the interior of some J^-(q)"
+    },
+    {
+     "paper": "without end point",
+     "here": "weakened",
+     "note": "each event has another one after it"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "item 7 (locally path-connected)",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.isPathConnected_diamond",
+    "Causal.Causality.Tarentin.locPathConnectedSpace"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "item 8 (stably causal iff a strict clock)",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.LeLocallyClosed.exists_closure_subset",
+    "Causal.Causality.LeLocallyClosed.stablyCausal_iff_hasTimeFunction",
+    "Causal.Causality.HasTimeFunction.stronglyCausal_of_leLocallyClosed",
+    "Causal.Causality.HasTimeFunction.isCausal (library)",
+    "Causal.Causality.stablyCausal_iff_hasTimeFunction (library)"
+   ],
+   "hypotheses": [
+    {
+     "paper": "locally compact spacetime, causally arc-connected, ≤ locally closed",
+     "here": "carried",
+     "note": "T2Space, LocallyCompactSpace, SecondCountableTopology, C.forget.CausallyArcConnected, LeLocallyClosed"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The library's stablyCausal_iff_hasTimeFunction asks for C.CausallyArcConnected and, for each p, for one open O ∋ p whose ≤_O contains closure(≤_O) ∩ (O × O). It is restated with the definition of the notes, LeLocallyClosed."
+   ],
+   "questions": []
+  }
+ ],
+ "extra_decls": [
+  "Causal.Causality.LeLocallyClosed.exists_closure_subset",
+  "Causal.Causality.isPathConnected_diamond",
+  "Causal.exists_mem_branches",
+  "Causal.mem_openDiamond_road",
+  "Causal.openDiamond_road_subset"
+ ],
+ "kb_proposals": [
+  "To show that a closed hull has a property P which is not preserved by limits alone, take the union of all the relations which have P and its auxiliary properties: it is the largest one, hence transitive and closed, and no Zorn is needed (Hierarchy/Wider).",
+  "Inside namespace Causal.Causality, isClosed_le and le_of_lt are the library's: write _root_.isClosed_le."
+ ],
+ "notes": "Graduation: Wider imports CausalScaffold.Hierarchy.Steps and ExampleFork imports CausalScaffold.Hierarchy.Wider; change these to Causal.Hierarchy.*. No warning. Axioms: propext, Classical.choice, Quot.sound. ExampleFork holds two examples, the branching line (item 2) and the road (item 5). No file outside the dispatch was touched."
+}

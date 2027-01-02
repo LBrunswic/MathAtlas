@@ -1,0 +1,19 @@
+Read first `campaign/T-abs-curve-space/BRIEF.md`, the « Common brief »: it binds you too.
+
+# Target T-abs-hierarchy-steps (files `Hierarchy/Wider.lean`, `Hierarchy/Steps.lean`, `Hierarchy/ExampleFork.lean`)
+
+`Wider.lean`: **stability in the space of causalities.** `C'` is *wider* than `C` on `M`: for all `x ≠ y` with `x ≤ y` (on `M`), `(x,y)` is in the interior of `{(z,z') | z ≤' z'}`.
+1. `M` locally compact spacetime, causally arc-connected for `C`, `≤` locally closed (`Causality.LeLocallyClosed`, `Causal.Category.Basic`). If there is a causality `C'` wider than `C` and without time loop, then the closed hull `C.hull x y` implies `x = y` or `x ≤' y`; so `C` is stably causal. (Only the relation `≤'` on `M`, transitive, is used: state it for a relation too.)
+   Proof. For `O` open with `≤_O` closed, `K ⊆ O` compact, say that `R` has the *left property* if for `(x,y) ∈ R`, `x ∈ int K`: `y ∈ K` and `x ≤_O y`, or there is `v ∈ ∂K` with `x ≤_O v` and `R v y`; *right property*: the same for the opposite relations. (The library's proof that a strict clock gives stable causality, `HasTimeFunction.stablyCausal`, `Causal/StablyCausal*.lean`, has the left property for the hull: reuse it.)
+   Let `𝓡` be the set of the transitive relations `R` with `≤ ⊆ R`, left and right properties, and `R x y, x ≠ y ⇒ (x,y) ∈ int ≤'`. (a) `≤ ∈ 𝓡` (first exit, last entrance of a curve). (b) The closure of `R ∈ 𝓡` has the three properties: left and right by compactness of `∂K`; for the last one take `K₁ ∋ x`, `K₀ ∋ y` disjoint: `x_n ≤ v_n R w_n ≤ y_n` with
+   `v_n → v ≠ x`, `w_n → w ≠ y`, `x ≤ v`, `w ≤ y`; so `x̃ ≤' v_n`, `v_n = w_n` or `v_n ≤' w_n`, `w_n ≤' ỹ` for `x̃, ỹ` close to `x, y`. (c) The transitive closure of a reflexive relation with the three properties has them. (d) A union of a chain is in `𝓡`; a maximal element is closed (Zorn); so it contains the hull.
+2. Conversely a strict clock need not give a wider causality without loop: `ExampleFork.lean`, `M` = a half-line which divides in two (`]-∞,0]` and two copies of `[0,∞[` glued at `0`; or three segments in the plane), `x ≤_U y` iff the arc going up from `x` to `y` is in `U`. `≤` is closed, no time loop, causally arc-connected, locally compact, stably causal; every causality `C'` wider than `C` has a time loop
+   [for `u` on the second branch close to `0`, `u ≤' y` with `y` on the first one; cut along `M∖{0}` and small balls: `u ≤' a` with `a` on the second branch, `a` closer to `0`; and `a ≤ u`].
+
+`Steps.lean` (search the library first: `StrongCausalityHull`, `StrongCausality`, `LocalHypotheses`):
+3. `M` causally arc-connected: no time loop iff every causal curve `c : [0,1] → M` with `c 0 = c 1` is constant.
+4. `M` causally arc-connected: strongly causal iff for every `x` and every neighbourhood `U` of `x` there is a neighbourhood `V ⊆ U` of `x` such that every causal curve `[0,1] → M` with both ends in `V` has its image in `U`.
+5. `M` tarentin: strongly causal iff every neighbourhood of every `x` contains an interval `J(a,b)` with `x ∈ int J(a,b)`; that is, iff the interiors of the intervals form a basis of the topology.
+6. `M` compact, tarentin, without end point (each event has another one after it is enough), non-empty ⇒ `M` has a time loop. [Cover by the `int J⁻(q)`; finitely many `q_i`; a maximal one has an event `r` after it, `r ≤ q_j`.]
+7. `M` tarentin, strongly causal, causally arc-connected ⇒ `M` is locally path-connected.
+8. `M` locally compact spacetime, causally arc-connected, `≤` locally closed: stably causal iff there is a strict clock (`stablyCausal_iff_hasTimeFunction`: give the exact name and hypotheses). A strict clock ⇒ no time loop (no hypothesis). The existence of a continuous `f` non-decreasing, with `f x < f y` whenever `x ≤ y, x ≠ y` is the notion here (`HasTimeFunction`).

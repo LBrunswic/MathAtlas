@@ -1,0 +1,438 @@
+{
+ "target": "T-abs-hierarchy-steps",
+ "auditor_round": 1,
+ "verdict": "major",
+ "verdict_note": "The Lean is clean: no finding against a statement or a proof, nothing to change in the three files. The major finding is one false sentence of the draft four.tex; with edits[] applied, both drafts are correct.",
+ "labels": [
+  {
+   "label": "def:wider (draft)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "WiderRel C W is word for word the definition, for any relation W; Wider is the same for the relation of a causality on M. Reflexive and transitive are hypotheses of the theorems, where used (reflexive is never used)."
+  },
+  {
+   "label": "thm:wider (draft)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "(1) WiderRel.hull: T2, locally compact, C.forget.CausallyArcConnected (= Definition def:arc), LeLocallyClosed (= Definition def:locally-closed), W transitive. Same conclusion; a countable basis and reflexivity are not used. (2) stablyCausal_iff_exists_widerRel, with a countable basis, W reflexive, transitive, without loop; « in particular »: Wider.stablyCausal. hull is the intersection of Definition def:stable. Rechecked by stating (1) in the words of the draft."
+  },
+  {
+   "label": "ex:fork-road (draft)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "branching_le_iff: x <=_U y iff x <= y and the arc from x to y is in U. branching_properties: closed, no loop, stably causal. branching_not_exists_wider_isCausal: as in the text. But the Lean space is three SEGMENTS in the plane (disclosed in the REPORT, allowed by the brief), and the draft has half-lines: the text must be changed (edit)."
+  },
+  {
+   "label": "prop:translations (draft)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "(1) isCausal_iff_curve and stronglyCausal_iff_curve_of_forget; the Lean has moreover V in U, which is automatic for the constant curves; the form of the draft was derived from it in a probe. (2) stronglyCausal_iff_diamond. (3) locallyCompactSpace_of_causallyCompact (in CurveSpace.lean, target T-abs-curve-space, which must be graduated with this one) and Tarentin.not_isCausal_of_compactSpace, which asks only for an event after each one."
+  },
+  {
+   "label": "brief item 5, second half",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Refuted by road_openDiamond_basis_not_stronglyCausal; the refutation is a true one, checked by hand: J(a,b) for a, b on both sides of the line is a square and the whole line, whose interior is the open square. The REPORT marks the item partial."
+  },
+  {
+   "label": "brief items 7, 8",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Tarentin.locPathConnectedSpace, LeLocallyClosed.stablyCausal_iff_hasTimeFunction: as asked."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Under flock, taskset -c 0-15: lake build of the three modules, 3427 jobs; lake env lean -DwarningAsError=true on each: exit 0, no output. #print axioms on 32 declarations, all those of the REPORT under labels: propext, Classical.choice, Quot.sound at most. Probes deleted."
+ },
+ "arrows": [
+  {
+   "arrow": "gh, topology: M locally compact",
+   "letters_shown": "T",
+   "direction": "frame => text, right",
+   "proved_by": "prop:translations (3); locallyCompactSpace_of_causallyCompact",
+   "verdict": "correct; the arrow is printed on the left of the text and points away from the frame, so the convention must be said"
+  },
+  {
+   "arrow": "gh <-> no loop and the space of curves compact",
+   "letters_shown": "T C",
+   "direction": "both",
+   "proved_by": "thm:curve-space; globallyHyperbolic_iff_isCompact_causalSegments",
+   "verdict": "K missing with respect to the theorem of the notes (def:segment needs a distance); not needed in Lean (Vietoris), and implied by T in =>"
+  },
+  {
+   "arrow": "gh <-> no loop and a Cauchy surface",
+   "letters_shown": "all",
+   "direction": "both",
+   "proved_by": "cor:three-forms; geroch_of_isCausal_of_margin",
+   "verdict": "O useless: K T L C E M. L could be « one open neighbourhood U with <=_U closed »"
+  },
+  {
+   "arrow": "gh <-> strict Cauchy time function",
+   "letters_shown": "all",
+   "direction": "both",
+   "proved_by": "cor:three-forms; the same",
+   "verdict": "O useless: K T L C E M"
+  },
+  {
+   "arrow": "gh -> <= closed, no loop",
+   "letters_shown": "T",
+   "direction": "right",
+   "proved_by": "thm:gh-consequences (1)",
+   "verdict": "correct"
+  },
+  {
+   "arrow": "<= closed, no loop -> limit curves",
+   "letters_shown": "K C",
+   "direction": "right",
+   "proved_by": "thm:curve-limits (1)",
+   "verdict": "correct; T not needed, rightly not shown"
+  },
+  {
+   "arrow": "<= closed, no loop -> volumes",
+   "letters_shown": "M",
+   "direction": "right",
+   "proved_by": "thm:volume",
+   "verdict": "correct"
+  },
+  {
+   "arrow": "<= closed, no loop -> stably causal",
+   "letters_shown": "none",
+   "direction": "right",
+   "proved_by": "remark after thm:stable; stablyCausal_of_isClosed_le",
+   "verdict": "correct"
+  },
+  {
+   "arrow": "a wider causality without loop -> stably causal",
+   "letters_shown": "K C L",
+   "direction": "right",
+   "proved_by": "thm:wider (2); Wider.stablyCausal",
+   "verdict": "correct; L is needed (Galileo is wider than itself); « there is » to be said"
+  },
+  {
+   "arrow": "stably causal -> strict clock",
+   "letters_shown": "K",
+   "direction": "right",
+   "proved_by": "thm:stable (1)",
+   "verdict": "correct; K needed (ex:clockless)"
+  },
+  {
+   "arrow": "strict clock -> stably causal",
+   "letters_shown": "K C L",
+   "direction": "right",
+   "proved_by": "thm:stable (2); LeLocallyClosed.stablyCausal_iff_hasTimeFunction",
+   "verdict": "correct; L needed (Galileo)"
+  },
+  {
+   "arrow": "stably causal -> strongly causal",
+   "letters_shown": "K C L",
+   "direction": "right",
+   "proved_by": "thm:stable (1) then (2)",
+   "verdict": "true, L useless: proof of prop:criterion with the closed hull (see lean_proposal); K needed (ex:fan)"
+  },
+  {
+   "arrow": "strongly causal <-> small intervals",
+   "letters_shown": "T",
+   "direction": "both",
+   "proved_by": "prop:translations (2); Tarentin.stronglyCausal_iff_diamond",
+   "verdict": "correct (T used in => only)"
+  },
+  {
+   "arrow": "strongly causal <-> curves",
+   "letters_shown": "C",
+   "direction": "both",
+   "proved_by": "prop:translations (1); stronglyCausal_iff_curve_of_forget",
+   "verdict": "correct (C used in <= only)"
+  },
+  {
+   "arrow": "strongly causal -> no loop",
+   "letters_shown": "none",
+   "direction": "right",
+   "proved_by": "remark after def:convex",
+   "verdict": "correct (Hausdorff)"
+  },
+  {
+   "arrow": "no loop, topology: M not compact",
+   "letters_shown": "T E",
+   "direction": "frame => text, right",
+   "proved_by": "prop:translations (3); Tarentin.not_isCausal_of_compactSpace",
+   "verdict": "correct for M not empty; only « an event after each one » is used"
+  },
+  {
+   "arrow": "no loop <-> closed curves constant",
+   "letters_shown": "C",
+   "direction": "both",
+   "proved_by": "prop:translations (1); isCausal_iff_curve",
+   "verdict": "correct (C used in <= only)"
+  },
+  {
+   "arrow": "complete <-> no event before or after an inextensible curve",
+   "letters_shown": "C L E",
+   "direction": "both",
+   "proved_by": "thm:escape; complete_iff",
+   "verdict": "correct"
+  },
+  {
+   "arrow": "Cauchy time function -> complete",
+   "letters_shown": "C",
+   "direction": "text => frame, right",
+   "proved_by": "thm:geroch (2); IsCauchyTimeFunction.complete",
+   "verdict": "correct; the theorem has more hypotheses, and the notes say just after it that only the curves are used; the Lean has C alone"
+  },
+  {
+   "arrow": "complete -> no loop",
+   "letters_shown": "none",
+   "direction": "right (upwards)",
+   "proved_by": "remark after def:complete",
+   "verdict": "correct; no reference in « Where each arrow is proved »"
+  },
+  {
+   "arrow": "gh -> complete (long, solid)",
+   "letters_shown": "none",
+   "direction": "right",
+   "proved_by": "thm:hopf-rinow (1)",
+   "verdict": "correct"
+  },
+  {
+   "arrow": "complete -> gh (long, dashed)",
+   "letters_shown": "K T C O L",
+   "direction": "right",
+   "proved_by": "thm:hopf-rinow (3); complete_tfae_of_pastOpen",
+   "verdict": "correct; only the half « past » of O, and the weak form of L, are used"
+  }
+ ],
+ "checks": [
+  "Layer 1: transitive imports of Steps, Wider and ExampleFork contain no Causal.Model.* and no Causal.Minkowski.",
+  "Not vacuous: timelikeLine_wider_self; and the auditor proved that galileoCurve n is wider than itself.",
+  "Draft proofs derived by hand. thm:wider: correct, with three small gaps (edits). prop:translations (1), (2), (3): correct and complete. Paragraph on the line t=0: correct, it is Causal.road.",
+  "The fork of ex:comb: strongly causal (Lean fork_stronglyCausalOpen; by hand: small discs centred at a point of M are causally convex, also at a, b, w) and without strict clock (fork_not_hasTimeFunction): true. It is also causally arc-connected and globally hyperbolic, not stably causal (fork_not_stablyCausal), not tarentin, not locally compact at w and b.",
+  "ex:halfplane: <= is closed (prop:static-global (1) for X = ]0,+infinity[), so it is on the second line, and not complete. ex:chrono: locally compact, tarentin, causally open, causally arc-connected, without end point, complete, strongly and stably causal (the closed hull is contained in the relation of Minkowski space), not closed, not globally hyperbolic.",
+  "« With a flow it is a product »: true for a tarentin globally hyperbolic spacetime even without Cauchy surface and without curves (the flow is free and proper, by completeness and the closed relation; theorem of Palais), but this is not what Chapter 8 proves.",
+  "Trial build of the notes in /tmp with curves.tex, wider.tex and four.tex inserted and all the edits applied (the 26 old strings occur exactly once each): it compiles, no undefined reference. The macro \\hypl is defined nowhere in lectures/ett or in the style: it has to be added (the trial used \\newcommand{\\hypl}[1]{{\\scriptsize\\sffamily\\color{red!65!black}#1}} in macros.tex).",
+  "Scope: this target has only Hierarchy/{Steps,Wider,ExampleFork}.lean and its campaign directory. CurveSpace*.lean is T-abs-curve-space; the lean-gx files are another loop.",
+  "Docstrings (kb/0006): title, checklist, SCOPE, provenance present and true in the three files; no mark, rightly."
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "where": "/tmp/re/hier/four.tex, « What the figure says », first point",
+   "what": "« Globally hyperbolic is both, in a locally compact spacetime » is false: Minkowski space without the light (Example ex:chrono, quoted in the sentence before) is locally compact, stably causal and complete, and not globally hyperbolic. The converse needs K T C O L. Moreover ex:chrono does not show that something may come back in a complete spacetime; the loop fan does.",
+   "fix": "edit on this sentence"
+  },
+  {
+   "severity": "minor",
+   "where": "four.tex, figure, letters",
+   "what": "« all » is wrong twice: O is not used in cor:three-forms. K is missing in the cell of the space of curves, as the theorem of the notes assumes it. L is useless from stably causal to strongly causal. No other letter is missing, and no direction is wrong; but the convention does not say how to read the first column.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "four.tex, the three other points and « Where each arrow is proved »",
+   "what": "Loose sentences: the fork alone does not show that clocks begin on the third line (it is not locally compact; without K C L a strict clock gives neither the third nor the fourth line); the smooth clock is for hyperbolic cone fields; the product needs a Cauchy surface and curves in the theorem quoted; the four hierarchies do not become one for a smooth metric, and causally continuous is a usual step too; the arrow complete => no loop has no reference; the sentence which introduces the examples is lost.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "wider.tex, Example ex:fork-road",
+   "what": "The Lean space is made of segments, the text has half-lines. The step « through this ball only » needs gluing and a small enough ball. « One cannot be a little faster on a road » is false for a line. Not said: the example is not tarentin.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "wider.tex, proof of thm:wider",
+   "what": "Three small gaps: a curve which does not leave K; x_n <=_O v_n and not only x_n <= v_n; a chain which stops on the boundary of K.",
+   "fix": "edits"
+  }
+ ],
+ "lean_proposal": {
+  "why": "Removes the letter L from « stably causal => strongly causal ». Type-checked by the auditor, standard axioms; for Steps.lean (namespace Causal.Causality, open Filter). If it is not added, the notes may keep K C L on this arrow: then leave out the two edits which go with it.",
+  "imports": "none beyond those of Steps.lean (checked)",
+  "lean": "theorem StablyCausal.stronglyCausal_of_arcs [LocallyCompactSpace X] [T2Space X] (hC : C.forget.CausallyArcConnected) (hS : C.StablyCausal) : C.StronglyCausal := by\n  rw [stronglyCausal_iff_diamond_subset]\n  intro p U hU\n  obtain ⟨K, hK, hKU, hKc⟩ := local_compact_nhds hU\n  have hF : IsCompact (frontier K) := hKc.of_isClosed_subset isClosed_frontier hKc.isClosed.frontier_subset\n  have hcl := C.isClosed_hull\n  have h1 : ∀ᶠ q : X × X in 𝓝 (p, p), ∀ z ∈ frontier K, ¬ (C.hull q.1 z ∧ C.hull z q.2) := by\n    refine hF.eventually_forall_of_forall_eventually fun z hz ↦ ?_\n    have h2 : IsClosed {q : (X × X) × X | C.hull q.1.1 q.2 ∧ C.hull q.2 q.1.2} :=\n      (hcl.preimage (by fun_prop : Continuous fun q : (X × X) × X ↦ (q.1.1, q.2))).inter\n        (hcl.preimage (by fun_prop : Continuous fun q : (X × X) × X ↦ (q.2, q.1.2)))\n    refine h2.isOpen_compl.mem_nhds fun h3 ↦ ?_\n    have h4 : z = p := hS _ _ h3.2 h3.1\n    rw [h4, frontier, Set.mem_sdiff] at hz\n    exact hz.2 (mem_interior_iff_mem_nhds.2 hK)\n  rw [nhds_prod_eq] at h1\n  obtain ⟨V, hV, hVV⟩ := mem_prod_self_iff.1 h1\n  refine ⟨V ∩ interior K, inter_mem hV (interior_mem_nhds.2 hK),\n    inter_subset_right.trans (interior_subset.trans hKU), fun a ha b hb z hz ↦ ?_⟩\n  rw [mem_diamond] at hz\n  by_contra hzU\n  have hzK : z ∉ K := fun h ↦ hzU (hKU h)\n  rcases le_opens_or_exists_frontier (C := C.forget.dual) (dual_causallyArcConnectedOn.2 hC) hKc.isClosed (show K ⊆ ((⊤ : Opens X) : Set X) from subset_univ _) ha.2 hz.1 with\n    h2 | ⟨w, hw, hzw, haw⟩\n  · exact hzK h2.1\n  · exact hVV (mk_mem_prod ha.1 hb.1) w hw ⟨hull_of_le haw, hull_of_le (C.le_trans hzw hz.2)⟩"
+ },
+ "edits": [
+  {
+   "file": "/tmp/re/hier/wider.tex",
+   "severity": "minor",
+   "why": "Definitions of these notes carry their Lean names.",
+   "old": "\\label{def:wider}",
+   "new": "\\label{def:wider}\\lean{Causal.Causality.WiderRel, Causal.Causality.Wider}"
+  },
+  {
+   "file": "/tmp/re/hier/wider.tex",
+   "severity": "minor",
+   "why": "The case where the curve does not leave K is missing.",
+   "old": "we take for $v$ the first point at which a causal curve from $x$ to $y$ leaves $K$.",
+   "new": "we take for $v$ the first point at which a causal curve from $x$ to $y$ leaves $K$; if it does not leave $K$, then $y\\in K$ and $x\\leq_Oy$."
+  },
+  {
+   "file": "/tmp/re/hier/wider.tex",
+   "severity": "minor",
+   "why": "With x_n <= v_n only, « then x <= v » is not justified, since <= is not closed: it is <=_O which passes to the limit.",
+   "old": "with $x_n\\leq v_n\\mathrel Rw_n\\leq y_n$. We may suppose that $v_n\\to v$ and $w_n\\to w$. Then $x\\leq v$ and $x\\neq v$,",
+   "new": "with $x_n\\leq_Ov_n\\mathrel Rw_n\\leq_{O'}y_n$, where $O$ and $O'$ are the open sets which go with $K$ and $K'$. We may suppose that $v_n\\to v$ and $w_n\\to w$. Then $x\\leq_Ov$, since $\\leq_O$ is closed, and $x\\neq v$, since $x\\in\\Int K$;"
+  },
+  {
+   "file": "/tmp/re/hier/wider.tex",
+   "severity": "minor",
+   "why": "The case where the chain stops on the boundary of K is missing.",
+   "old": "we apply the property to this step, with the same $(O,K)$; and $x\\leq_Oy\\leq_Ov$ gives $x\\leq_Ov$.",
+   "new": "we apply the property to this step, with the same $(O,K)$; and $x\\leq_Oy\\leq_Ov$ gives $x\\leq_Ov$. If $y\\in\\partial K$, we take $v=y$."
+  },
+  {
+   "file": "/tmp/re/hier/wider.tex",
+   "severity": "minor",
+   "why": "The hypothesis « locally closed » is needed, also for causalities; an example is at hand (checked in Lean by the auditor: galileoCurve n is Wider than itself; with galileoCurve_not_stablyCausal).",
+   "old": "In general there is none.",
+   "new": "In general there is none. That $\\leq$ is locally closed is needed in (2): Galileo's spacetime (Example \\ref{ex:galileo}) is wider than itself and has no time loop, and it is not stably causal."
+  },
+  {
+   "file": "/tmp/re/hier/wider.tex",
+   "severity": "minor",
+   "why": "The Lean example is made of three segments, [-1,0] and twice [0,1], and not of half-lines: the text must describe the space of the theorem which it names.",
+   "old": "Let $M$ be made of a half-line $]-\\infty,0]$ and of two half-lines $B_1$ and $B_2$, which both begin at the end $0$ of the first one.",
+   "new": "Let $M$ be made of a segment which goes up to a point $0$, and of two segments $B_1$ and $B_2$, which both begin at $0$."
+  },
+  {
+   "file": "/tmp/re/hier/wider.tex",
+   "severity": "minor",
+   "why": "« Can leave B_2 through this ball only » needs a reason: a relation of the open set M minus 0 could jump from one branch to the other, if gluing did not forbid it; and the ball must not contain u. With the cover of the Lean proof there is nothing to say.",
+   "old": "A chain from $u$ to $y$, for the cover of $M$ by $M\\wo\\{0\\}$ and by a small ball around $0$, can leave $B_2$ through this ball only. So $u\\leq'a$ for a point $a\\neq0$ of $B_2$ which is closer to $0$ than $u$.",
+   "new": "We cover $M$ by the open set $B_2\\wo\\{0\\}$ and by the open set $W$ of the points which are not in $B_2$ at $u$ or above it. In a chain from $u$ to $y$ for this cover, the first step which ends outside $B_2\\wo\\{0\\}$ is a relation of $W$. It begins at a point $a\\neq0$ of $B_2$, and $a\\in W$, so $a$ is closer to $0$ than $u$; and $u\\leq'a$."
+  },
+  {
+   "file": "/tmp/re/hier/wider.tex",
+   "severity": "minor",
+   "why": "False for a road which does not divide: the line is wider than itself (timelikeLine_wider_self). And it should be said that the example is not tarentin (branching_not_tarentin), and that the tarentin case is open.",
+   "old": "\\emph{One cannot be a little faster on a road; for this there must be some space beside it.}",
+   "new": "\\emph{Where a road divides, one cannot be a little faster without coming back: for this there should be some space beside it.} This spacetime is not tarentin. We do not know if a tarentin spacetime which is stably causal always has a wider causality without time loop."
+  },
+  {
+   "file": "/tmp/re/hier/wider.tex",
+   "severity": "minor",
+   "why": "The names for the description of <=_U and for « not tarentin ».",
+   "old": "\\lean{Causal.branching_properties, Causal.branching_not_exists_wider_isCausal}",
+   "new": "\\lean{Causal.branching_le_iff, Causal.branching_properties, Causal.branching_not_exists_wider_isCausal, Causal.branching_not_tarentin}"
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "The four columns do not have the same lines: 9 places of the figure are empty.",
+   "old": "They have the same lines, and it is a theorem, each time, to go from one to another.",
+   "new": "Their lines correspond, and it is a theorem, each time, to go from one to another; some places are empty."
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "The paragraph after the proposition has its statements in Lean, and no name.",
+   "old": "Causal.Causality.Tarentin.not_isCausal_of_compactSpace}",
+   "new": "Causal.Causality.Tarentin.not_isCausal_of_compactSpace, Causal.Causality.Tarentin.isTopologicalBasis_openDiamond, Causal.road_openDiamond_basis_not_stronglyCausal}"
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "A time loop is a pair (Definition def:loop), not a line.",
+   "old": "but it is a family of time loops, and it is contained in the small intervals which cross it.",
+   "new": "but any two of its points form a time loop, and the whole line is contained in the small intervals which cross it."
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "Direction convention. The texts of the first column are on the left of the frames, and their arrow, which is printed at their own left, points away from the frame: the rule must be said. « All » is not correct (see the two next edits), so its sentence goes.",
+   "old": "it goes from a hypothesis to a conclusion, as if the text was beside the frame, and it needs the properties whose letters follow it. \\enquote{All} means the seven properties. Each frame",
+   "new": "it goes from a hypothesis to a conclusion, and it needs the properties whose letters follow it. So $\\leftarrow$ goes from the frame to the text in the first column, which is on the left of the frames, and $\\rightarrow$ does in the two others. Each frame"
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "Theorem thm:curve-space assumes M locally compact; Definition def:segment needs it for the distance d. (In the Lean it is not assumed, the topology being that of Vietoris; in the direction => it follows from T.)",
+   "old": "\\hypl{T C}\\enspace no time loop, and the space of the curves",
+   "new": "\\hypl{K T C}\\enspace no time loop, and the space of the curves"
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "O is not used: Corollary cor:three-forms, geroch_of_isCausal_of_margin. Its condition on <=_U is implied by L.",
+   "old": "\\hypl{all}\\enspace no time loop, and there is a Cauchy surface",
+   "new": "\\hypl{K T L C E M}\\enspace no time loop, and there is a Cauchy surface"
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "The same.",
+   "old": "\\hypl{all}\\enspace there is a strict Cauchy time function",
+   "new": "\\hypl{K T L C E M}\\enspace there is a strict Cauchy time function"
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "« A wider causality has no time loop » reads as « each »; it is « there is ».",
+   "old": "\\hypl{K C L}\\\\ a wider causality\\\\ has no time loop};",
+   "new": "\\hypl{K C L}\\\\ there is a wider\\\\ causality without loop};"
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "L is useless here: the proof of Proposition prop:criterion holds with the closed hull in place of <= (proved in Lean by the auditor, see lean_proposal). K C L is true too; this edit goes with the next one.",
+   "old": "\\draw[->] (st)--node[right,hyp]{K C L}(sc);",
+   "new": "\\draw[->] (st)--node[right,hyp]{K C}(sc);"
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "Incomplete: the arrow from complete to « no time loop » has no reference; that from strongly causal is the remark after Definition def:convex; L is not needed from stably to strongly causal.",
+   "old": "Theorem \\ref{thm:gh-consequences}, Theorem \\ref{thm:stable} and the remark which follows it, Theorem \\ref{thm:wider}, Definition \\ref{def:convex}, and Theorem \\ref{thm:hopf-rinow} for the two long arrows.",
+   "new": "Theorem \\ref{thm:gh-consequences}; the remark which follows Theorem \\ref{thm:stable}; Theorem \\ref{thm:wider}; the proof of Proposition \\ref{prop:criterion}, with the closed hull in place of $\\leq$, from stably causal to strongly causal; the remarks which follow Definitions \\ref{def:convex} and \\ref{def:complete}, for the two arrows which arrive at \\enquote{no time loop}; and Theorem \\ref{thm:hopf-rinow} for the two long arrows."
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "The exact theorems.",
+   "old": "The clocks: Theorem \\ref{thm:stable} for the third line; the volumes and the Cauchy time functions are the subject of Chapters~\\ref{ch:clocks} and~\\ref{ch:geroch}, and so is the equivalence with a Cauchy surface.",
+   "new": "The clocks: Theorem \\ref{thm:stable} for the third line, Theorem \\ref{thm:volume} for the volumes, and Theorem \\ref{thm:geroch} (2), whose proof uses the curves only, for the last line. The equivalences with a Cauchy surface and with a strict Cauchy time function are Corollary \\ref{cor:three-forms}."
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "major",
+   "why": "« Globally hyperbolic is both, in a locally compact spacetime » is false. Example ex:chrono, quoted in the sentence before, is locally compact, stably causal and complete, and it is not globally hyperbolic. That it implies both needs no hypothesis; the converse needs K T C O L, as the dashed arrow says. Moreover ex:chrono fails on the second line only (closed relation), and it does not show that something comes back in a complete spacetime: the loop fan does, for the fourth line.",
+   "old": "Neither implies the other (Examples \\ref{ex:halfplane} and \\ref{ex:chrono}), except that a complete spacetime has no time loop. Globally hyperbolic is both, in a locally compact spacetime.",
+   "new": "Neither implies the other. The half-plane of Example \\ref{ex:halfplane} is on the second line, and it is not complete. A complete spacetime has no time loop; but it may fail to be strongly causal (Example \\ref{ex:fan}), and its relation may fail to be closed, even if it is locally compact, tarentin, causally open and causally arc-connected (Example \\ref{ex:chrono}). Globally hyperbolic implies both ideas. Conversely, a complete spacetime is globally hyperbolic if it has the properties K, T, C, O and L."
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "The fork is strongly causal and has no strict clock: true (fork_stronglyCausalOpen, fork_not_hasTimeFunction). But it is not locally compact (at w and at b), and it is globally hyperbolic too: it shows that letters are needed, and not by itself that clocks begin on the third line. Without K, C, L a strict clock gives neither the third nor the fourth line (Galileo, the loop fan). And « there is then a smooth one » is proved for hyperbolic cone fields.",
+   "old": "The fork of Exercise \\ref{ex:comb} is strongly causal, and it has no strict clock. The better the clock, the higher the line: a strict clock; then volumes; then a clock which goes from $-\\infty$ to $+\\infty$. Its regularity is another question, which has a meaning on a manifold only: there is then a smooth one (Chapter~\\ref{ch:splitting}).",
+   "new": "With the properties K, C and L, there is a strict clock if and only if $M$ is stably causal. Strongly causal is not enough: the fork of Exercise \\ref{ex:comb}, which is not locally compact, is strongly causal, since its small discs are causally convex, and it has no strict clock. The better the clock, the higher the line: a strict clock; then volumes; then a strict clock which goes from $-\\infty$ to $+\\infty$. Its regularity is another question, which has a meaning on a manifold only: for a hyperbolic cone field without empty cone, there is a smooth one (Theorem \\ref{thm:smooth-clock})."
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "« No time loop » is contained in globally hyperbolic. Theorem thm:splitting needs also causally arc-connected and a Cauchy surface. (The sentence is true without them, by the theorem of Palais on proper free actions of R, but this is not in the notes.)",
+   "old": "if it has no time loop and no end point, it is not compact; and with a flow along its curves it is a product $S\\times\\R$ (Chapter~\\ref{ch:splitting}).",
+   "new": "without end point, it is not compact; and if it is causally arc-connected, with a Cauchy surface $S$ and a causal flow, it is homeomorphic to $S\\times\\R$ (Theorem \\ref{thm:splitting})."
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "« The four hierarchies become one » is too strong: the one-way arrows stay one-way for a smooth metric (« M is not compact » does not exclude a loop; that there are limit curves, or that the volumes are continuous, does not give a closed relation). The usual hierarchy has causally continuous too, as the notes for the author of this chapter say, so « one more step » is not correct.",
+   "old": "the seven properties hold, the letters disappear, and the four hierarchies become one, which is the usual one \\cite{MS}. One more step is then usual, \\emph{distinguishing}:",
+   "new": "the seven properties hold, and the letters disappear. Complete and globally hyperbolic are then the same, and the frames are steps of the usual hierarchy \\cite{MS}, in which the second one is called \\emph{causally simple}. Two more steps are then usual. One is \\emph{causally continuous}, between the second line and the third one. The other one is \\emph{distinguishing}:"
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "The sentence which introduces the four examples is in the part of the section which this draft replaces; without it they come after the list with no link.",
+   "old": "\\end{itemize}",
+   "new": "\\end{itemize}\nHere are examples which separate these steps, and which show that the local properties cannot be forgotten."
+  },
+  {
+   "file": "/tmp/re/hier/four.tex",
+   "severity": "minor",
+   "why": "Layout: the heading of the fourth line takes two lines, and the text below is printed over the second one. A shorter text, lower.",
+   "old": "\\node[cell=3.25cm] at (-1.5,-8.45) {$\\leftrightarrow$ \\hypl{T}\\enspace each event has intervals around it, as small as one wants};",
+   "new": "\\node[cell=3.25cm] at (-1.5,-8.8) {$\\leftrightarrow$ \\hypl{T}\\enspace each event is in small intervals};"
+  }
+ ]
+}

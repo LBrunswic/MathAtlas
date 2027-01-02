@@ -1,0 +1,110 @@
+{
+ "target": "T-abs-curve-space",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The Lean is clean: no finding against a statement, no added hypothesis. The minor findings are all on the draft /tmp/re/hier/curves.tex; its sentence on Sorkin-Woolgar must be corrected before insertion.",
+ "labels": [
+  {
+   "label": "def:segment (draft)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "IsCausalSegment = image on Icc 0 1 of c : R -> M with CausalCurveOn top c 0 1. CurveOn quantifies only over s, s' in Icc 0 1, so the values outside [0,1] are free: every map on [0,1] extends, and conversely restricts. Same local condition as Definition def:curve. causalSegments is a subset of NonemptyCompacts M with the Vietoris topology; tendsto_nonemptyCompacts_iff gives, for any MetricSpace structure, convergence iff hausdorffDist -> 0, so the topology does not depend on d."
+  },
+  {
+   "label": "thm:curve-limits (1) (draft)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Hypotheses: T2, locally compact, second countable, C.forget.CausallyArcConnected (exactly Definition def:arc, by forget_causallyArcConnected_iff), IsCausal = no time loop of Definition def:loop, <= closed in M x M, one compact set K. Identical. Conclusion as in the text, and more: every limit of a subsequence is a segment, without K. Re-derived from the text's wording with bare sets and the Hausdorff distance in a probe."
+  },
+  {
+   "label": "thm:curve-limits (2) (draft)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "T: IsStrictClock is literally the condition of the text. The equivalence tendsto_segments_iff_tendstoUniformlyOn is for any filter, so it is the WHOLE sequence, not a subsequence. Probe: from p_n -> p, q_n -> q, Gamma_n -> Gamma (Hausdorff distance), and for any functions c_n, g with c_n(s) in Gamma_n, T(c_n s) = (1-s)T(p_n)+sT(q_n), and the same for g on Gamma: g is a causal curve from p to q and c_n -> g uniformly on [0,1]. It type-checks, and does not use the compact set K."
+  },
+  {
+   "label": "thm:curve-space (draft)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Both directions. `no time loop` is a hypothesis in the text and in the Lean (hc) for the two directions; GloballyHyperbolic contains it, so (=>) does not need it separately, and (<=) uses it only to return it. Locally compact: asked in the text, not in the Lean (for (=>) it follows from tarentin and compact intervals, locallyCompactSpace_of_causallyCompact; for (<=) not used). Tarentin is not used in (<=). Lean > text."
+  },
+  {
+   "label": "brief item 4",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "locallyCompactSpace_of_causallyCompact: T2, tarentin, compact intervals. As asked, without the absence of time loop."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Under flock, taskset -c 0-15: lake build of the three modules succeeds (3400 jobs). `lake env lean -DwarningAsError=true` on each file: exit 0, no output, so the REPORT's remark « never built strictly » is now settled. #print axioms on 30 declarations (every one under labels, and the main extra_decls): propext, Classical.choice, Quot.sound only. The probe also proved the draft's three statements in its own words; it is deleted."
+ },
+ "checks": [
+  "Layer 1: the transitive imports of CurveSpaceUniform contain no Causal.Model.*, Causal.Minkowski or other model. Only CurveSpaceExample imports Causal.Minkowski. Mathlib.Topology.MetricSpace.Closeds is used for metrizability and the Hausdorff-distance remark; no metric in a statement on a causality.",
+  "Not vacuous: minkowski_isCompact_causalSegments (S(p,q) compact, non-empty if p <= q) and minkowski_exists_subseq_tendstoUniformlyOn satisfy all the hypotheses, in every dimension.",
+  "Proofs of the draft derived by hand: thm:curve-limits (1), (2) and thm:curve-space are correct; no false mathematical sentence. Gaps are in `edits`.",
+  "Sorkin-Woolgar, read in gr-qc_9508018.txt. Definition 17: a causal curve is the image of a C^0 map, locally increasing for K^+ of the open sets. Theorem 20: in a K-causal manifold, a subset is a causal curve iff compact, connected, linearly ordered by K^+. Theorem 21: a compact Vietoris limit of causal curves of a K-causal C^0-Lorentzian manifold is one. Theorem 23: for a globally hyperbolic (K-causal, K(p,q) compact) open subset of a C^0-Lorentzian manifold, hence also for smooth metrics, the space of causal curves from P to Q (compact sets) is compact Hausdorff. The converse is announced after Theorem 23, without proof. For C^2 metrics, Appendix B: same curves and same global hyperbolicity as usual. So « defined as a set which is connected, compact and totally ordered » is a theorem, not the definition, and the order is K^+.",
+  "Leray. Verified: Minguzzi-Sanchez, arXiv gr-qc/0609119v3, Section 3.11.4, « The first definition of global hyperbolicity was given by Leray [31], and involves the compactness of the space of causal curves which connects any two points », with [31] = Leray, Hyperbolic differential equations, Princeton, IAS, 1952 (other papers in /tmp/re/prior date it 1953); their Theorem 3.79: (M,g) is globally hyperbolic iff it is causal and every C(p,q) is compact, where the proof of one direction refers to Hawking-Ellis, p. 208-9. NOT verified: the text of Hawking-Ellis itself (no copy here), so neither « Section 6.6 » nor its wording; and the notes of Leray, so neither his exact curves nor his topology.",
+  "Scope: git status shows from this target only scaffold/CausalScaffold/Hierarchy/CurveSpace*.lean and campaign/T-abs-curve-space/; Steps.lean and the lean-gx files belong to other targets.",
+  "Docstrings (kb/0006): title, checklist, SCOPE, provenance present and true in the three files; no mark, rightly. REPORT.json is true; its statuses `closed` are justified."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "/tmp/re/hier/curves.tex, paragraph after thm:curve-space",
+   "what": "The sentence on Sorkin-Woolgar is inexact: their definition is the image of a locally increasing map, as in Definition def:segment; « compact, connected, totally ordered » is their Theorem 20, without loop for K^+, and for K^+ and not <=. It also does not say that the method (Vietoris limits, then the order characterisation) is theirs, nor that the theorem for smooth metrics is Minguzzi-Sanchez, Theorem 3.79.",
+   "fix": "edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "/tmp/re/hier/curves.tex, proofs",
+   "what": "Small gaps: non-empty closed subsets; parameter on [0,1] and case p=q; (2) for every T, existence and uniqueness of c_Gamma(s), continuity; the subsequence in the converse of thm:curve-space.",
+   "fix": "edits[1] to edits[4]"
+  },
+  {
+   "severity": "minor",
+   "where": "/tmp/re/hier/curves.tex, \\lean list of thm:curve-limits",
+   "what": "The list omits mem_causalSegments_of_tendsto and IsClockCurve.eqOn, on which (2) rests for the whole sequence.",
+   "fix": "edits[5], edits[6]"
+  }
+ ],
+ "edits": [
+  {
+   "why": "Attribution. In SW a causal curve is DEFINED (Definition 17) as the image of a locally increasing map; « compact, connected, totally ordered » is their Theorem 20, for a K-causal manifold, and the order is K^+ (smallest closed transitive relation containing I^+), not <=. Their global hyperbolicity is for K^+ too. « First definition, by Leray » is said word for word in Minguzzi-Sanchez, Section 3.11.4 (already in the bibliography), whose Theorem 3.79 is thm:curve-space for smooth metrics.",
+   "old": "This compactness was the first definition of global hyperbolicity, by Leray \\cite[Section 6.6]{HE}. For smooth metrics, and for metrics which are only continuous, the compactness is in \\cite{SW}, where a causal curve is, as here, a set which is connected, compact and totally ordered.",
+   "new": "The first definition of global hyperbolicity, by Leray, was by this compactness \\cite[Section 3.11.4]{MS}, \\cite[Section 6.6]{HE}. For smooth metrics, Theorem \\ref{thm:curve-space} is \\cite[Theorem 3.79]{MS}, where the topology is given by the open neighbourhoods of the curves. For metrics which are only continuous, Sorkin and Woolgar have proved that the causal curves between two compact sets form a compact space, if the spacetime is globally hyperbolic \\cite[Theorem 23]{SW}. Their causal curves and their global hyperbolicity are defined with the smallest closed transitive relation which contains $\\ll$, in place of $\\leq$. As here, a causal curve is for them the image of a locally increasing map; if their relation has no loop, they show that the causal curves are the sets which are compact, connected and totally ordered by it \\cite[Theorem 20]{SW}, and that a limit of causal curves is a causal curve. The proof below follows theirs, with a clock to find the parameter."
+  },
+  {
+   "why": "The Hausdorff distance is defined for non-empty compact sets only.",
+   "old": "The closed subsets of a compact metric space form a compact space",
+   "new": "The non-empty closed subsets of a compact metric space form a compact space"
+  },
+  {
+   "why": "Gap: Definition def:segment asks for a curve on [0,1]; the proof gives one on [T(p),T(q)], which is a point if p=q.",
+   "old": "So $c(s)\\leq_Uc(s')$.",
+   "new": "So $c(s)\\leq_Uc(s')$. An affine change of parameter gives a curve on $[0,1]$; if $p=q$, it is constant."
+  },
+  {
+   "why": "Gap: (1) was proved with one function T, (2) is for every T; the existence and uniqueness of c_Gamma(s) is used in the statement and not proved; the continuity of c_Gamma is used at the end.",
+   "old": "(2) We have just seen that $c_\\Gamma$ is a causal curve.",
+   "new": "(2) A causal segment from $a$ to $b$ is compact, connected and totally ordered, from $a$ to $b$. In the proof of (1) we have used only the properties of $T$ given in (2). So, for each such set, the point $c_\\Gamma(s)$ exists and is unique, and $c_\\Gamma$ is a causal curve; in particular it is continuous. By (1), the limit $\\Gamma$ is a causal segment from $p$ to $q$."
+  },
+  {
+   "why": "The converse must say that the subsequence exists, by compactness, and that two curves are put end to end.",
+   "old": "Conversely, $J(p,q)$ is the union of the elements of $\\mathcal S(p,q)$, since $M$ is causally arc-connected. Let $z_n\\in\\Gamma_n\\in\\mathcal S(p,q)$. If a subsequence of $(\\Gamma_n)$ converges to $\\Gamma\\in\\mathcal S(p,q)$, the corresponding points",
+   "new": "Conversely, let $\\mathcal S(p,q)$ be compact. The set $J(p,q)$ is the union of the elements of $\\mathcal S(p,q)$: if $p\\leq z\\leq q$, we put end to end a causal curve from $p$ to $z$ and one from $z$ to $q$. Let $z_n\\in\\Gamma_n\\in\\mathcal S(p,q)$. A subsequence of $(\\Gamma_n)$ converges to some $\\Gamma\\in\\mathcal S(p,q)$, and the corresponding points"
+  },
+  {
+   "why": "The convergence of the whole sequence, and « the limit is a causal segment from p to q », rest on mem_causalSegments_of_tendsto with the equivalence; the uniqueness of c_Gamma is IsClockCurve.eqOn. exists_subseq_tendstoUniformlyOn alone gives a subsequence.",
+   "old": "Causal.Causality.exists_subseq_tendsto_causalSegment, Causal.Causality.exists_subseq_tendstoUniformlyOn,",
+   "new": "Causal.Causality.exists_subseq_tendsto_causalSegment, Causal.Causality.mem_causalSegments_of_tendsto, Causal.Causality.IsClockCurve.eqOn, Causal.Causality.exists_subseq_tendstoUniformlyOn,"
+  },
+  {
+   "why": "Definitions of these notes carry their Lean name; the remark that the topology does not depend on d is tendsto_nonemptyCompacts_iff.",
+   "old": "\\label{def:segment}",
+   "new": "\\label{def:segment}\\lean{Causal.Causality.IsCausalSegment, Causal.Causality.causalSegments, Causal.tendsto_nonemptyCompacts_iff}"
+  }
+ ]
+}

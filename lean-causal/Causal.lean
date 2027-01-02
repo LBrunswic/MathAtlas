@@ -11,9 +11,15 @@ import Causal.Category.LocalProduct
 import Causal.Category.Maximal
 import Causal.Category.Nachbin
 import Causal.Causality
+import Causal.Hierarchy.CurveSpace
+import Causal.Hierarchy.CurveSpaceUniform
+import Causal.Hierarchy.Steps
+import Causal.Hierarchy.Wider
 import Causal.Model.CategoryCircle
 import Causal.Model.CategoryClocks
 import Causal.Model.CategoryFunctions
+import Causal.Model.HierarchyCurveSpace
+import Causal.Model.HierarchyFork
 import Causal.Properties
 import Causal.StrongCausality
 import Causal.GlobalHyperbolicity
