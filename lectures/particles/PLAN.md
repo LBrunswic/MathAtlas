@@ -69,6 +69,7 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | the vertex at κ = 0, the closed causal curves | Chapter 6 | T-gx-flat-futures, proved: `GX.LiftedSingularHSStructure.ownChronFuture_vertex_all` and the three others (every κ), `GX.IsSingularHSSurface.bbslem_CTC_flat`. By hand: at a singular point of Σ, that the causal curves defined by the unit vectors are those of Lean |
 | the converse in `prop:cylinder` (2) | Chapter 1 | proved: `GX.cylinder_regular_iff` |
 | from the total momentum to the lifted holonomy (Theorem G) | Chapter 7 | proved for massive particles, of angles < 2π, without singular point on the circle: `GX.ScatterPair.isSlow_or_fixed`; scaffold: with photons on the circle, or angles equal to 2π (`GX.types_of_pair`) |
+| a collision in the place of a point of a particle, and the freedom | Chapter 13 | proved when one particle arrives (T-gx-surgery-any-collision: `GX.SurgeryAnyCollision.surgery_any_collision`, `GX.SurgeryAnyCollision.exists_iso_of_common`, `GX.SurgeryAnyCollision.exists_circle_of_universes`). In the text only: several arriving particles (T-gx-surgery-several-particles); the rigidity of a disc of three particles or more |
 
 ## State
 | ch. | text | audit |
