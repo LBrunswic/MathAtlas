@@ -1506,3 +1506,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1501](entries/1501-gluing-the-faces-of-a-closed-set-gx-sect.md) | pattern | Gluing the faces of a closed set: GX.SectorData, and the image of a proper map (GX.secondCountableTopology_of_isProperMap) |
 | [1502](entries/1502-for-a-family-of-wedges-prove-the-hypothe.md) | pattern | For a family of wedges prove the hypotheses once: GX.Leaf.sectorData_wedges; then each example is a proof that closed wedges are disjoint |
 | [1503](entries/1503-an-isomorphism-given-by-composed-homeomo.md) | pattern | An isomorphism given by composed homeomorphisms and one given by composed OpenPartialHomeomorphs are equal as functions, not by rfl: GX.Leaf.isIso_of_eq_homeo |
+| [1504](entries/1504-vertex-germ-rigidity-for-every-compact-e.md) | pattern | Vertex germ rigidity for every compact Σ, every κ: the chart changes of an isomorphism of germs at the vertices of two cones fix p₀, a parabolic holonomy included (GX.SphereOfCollision.Germ.base_eq) |
+| [1505](entries/1505-to-follow-a-path-near-a-point-of-a-compa.md) | pattern | To follow a path near a point of a compact singular HS-surface, singular points included: GX.SphereOfCollision.exists_good |
+| [1506](entries/1506-a-change-of-local-model-at-an-interactio.md) | pattern | A change of local model at an interaction keeps p₀ only if the surface is compact |
+| [1507](entries/1507-a-curve-through-an-interaction-of-any-m.md) | pattern | A curve through an interaction of any M: pass to e(Σ) with GX.mem_futInSurf_iff |

@@ -1,0 +1,349 @@
+{
+ "target": "T-bbs-interaction-futures",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "l.1040–1042 is proved at every interaction of a singular AdS spacetime, singular points included, with no hidden hypothesis. The reading « the local models are suspensions of singular HS-surfaces » is exactly the text's (l.957–961, l.1029). No strict statement and no mark changes. By hand, the reading even changes nothing: the two notions of curve are the same in every singular spacetime. One lemma was already in the library; it is removed.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "SphereOfCollision, InteractionClauseCompact and InteractionFutures, the last two after the lean_edits, renamed GXScaffold -> GX, compiled in this order with -DwarningAsError=true in a temporary directory on the oleans of GX, then loaded with import GX: no name clash, standard axioms on eight declarations. causal_import_gate: ok. The module docstring is 4531 characters."
+ },
+ "checks": {
+  "statement_by_hand": "At an interaction x a local model exists by the definition of a singular spacetime; x is at its vertex, because every other singular point of e(Σ) is on a singular line; Σ is compact because x has a compact neighbourhood in M, and this contains a sphere {r = c}. A curve of M from x in U_ε is carried to a curve of e(Σ) in the ball; its clause at the vertex, read in any model of a surface, is true in e(Σ) (ClauseIn.transfer); so it is an own curve, and it ends in e(ℍ⁺) (trapping, VertexOwnFutures). Conversely the radial curve of a point of the ball stays in the ball, r increasing. Same for the past and for ≤, where the constant curve gives x. Agrees with the Lean.",
+  "balls": "« Every ball U_ε contained in the model »: U_ε = φ⁻¹{r < ε} with {r < ε} in the image of φ. Right: there is such an ε₀, all the smaller ones are allowed, and they are a basis at x. A larger ball is allowed too, since the trapping in e(Σ) is global. r depends on the lifts, and the statement is for all of them.",
+  "singular_rays": "IsCurveVSurf and IsOwnCurve have, off the vertex, the same clauses word for word: regular points RegClause, singular-line points LineClauseS in some model e(𝔢(L)); IsOwnCurve asks the second only off the vertex, and the hypothesis that the vertex is on no singular line makes this the same. So only the vertex is left, and germ_independence_all is not needed: the closer is right.",
+  "hypotheses": "interaction_futures: a singular AdS spacetime and an interaction. Nothing else.",
+  "instance": "instance_hypDouble_futures, three singular points of time-like type; HypTriangle has elements (exists_double_bigBang). Every hypothesis at once. It is a Big Bang: the future is everything but the vertex.",
+  "reading": {
+   "exactly_the_paper": "Yes for the class of models: l.957–961 and l.1029 say « the suspension of a singular HS-surface ». Three things are still choices, old ones: the clause itself (DEC-269 (c)), the lifts (DEC-331 (c); they exist), « some » model. The last one is no choice any more: I checked in Lean, in a temporary file, that in a locally compact M a clause true in one model of a surface is true in all of them (ten lines, ClauseIn.transfer with compactSpace_of_model).",
+   "strict_uses_of_IsCurveV": "None changes if IsCurveV is kept as it is, which is what I recommend. Its clause is carried by changes of parameter and by isomorphisms (InteractionExtension), which keep the model. The theorems which produce it at an interaction (InteractionClauseCauchy.hasClause_of_near, IsCollisionChart.isCurveV_iff, IsOwnCurve.isCurveV) do so in the suspension of a surface, so the same proofs would give IsCurveVSurf (read, not compiled). ClassisingPrinted and AdSCoverCausality use it off the interactions, BigBangFuture through IsOwnCurve.isCurveV. To put the condition in VertexClause itself would ask « Σ is a surface » in InteractionClause § 6 (isCurveV_of_isVCurve, suspCone_subset_chronFutureV and their neighbours) and a build of 322 modules, for no new content.",
+   "marks": "The rows which use these curves (bbsrem:uniqueness_maximal_globally_hyperbolic, DEC-352; bbsdef:space_like_surface_cauchy_surface; bbslem:CTC; bbsrem:theorem_despite_terminology_inspired) stay as they are."
+  },
+  "hand_route": "Right, and it gives more than the closer says: h p₀ = p₀ for every isomorphism of vertex germs Ψ : e(Σ) → e(Σ′), Σ a compact lifted surface, Σ′ any lifted singular HS-structure. So in every singular κ-spacetime IsCurveV = IsCurveVSurf. By hand, for a later closer: (1) Let (1, w) be h⁻¹p₀, read in the charts of Σ: w is a parallel section over Reg Σ, so one vector on each connected chart or page. For σ′ fixed and r′ → 0 the point Ψ⁻¹[σ′, r′] = [σ, r] goes to the vertex, and the lifts V of Σ are bounded, so the coordinate x₀ tends to 1: x₀(h⁻¹p₀) = 1 and Q(w) = 0. (2) Up to a positive factor r V(σ) = X′w + M′r′u′, and β′ = ⟨w, u′⟩ is constant on the ray. Germ.not_neg, applied to Ψ⁻¹, uses good charts on Σ only, so β′ ≥ 0 on every ray if w ≠ 0. So ⟨V, w⟩ ≥ 0 on Reg Σ, and > 0 because charts are open. (3) Take a ray, and a limit σ* of σ(r′) in Σ. Q(V) ≈ 2β′r′/r² is > 0 and bounded, so ⟨V, w⟩ ≈ β′r′/r → 0. At a regular σ* this is against ⟨V, w⟩ > 0. So σ* is singular, of direction v*, with ⟨v*, w⟩ = 0, Q(v*) ≥ 0, and all the directions t of its link have ⟨t, w⟩ > 0: the development of the cover of the link is in an open half circle, hence injective. If v* is space-like, the holonomy fixes v* and the null w, so it is trivial, against injectivity. So v* = αw, and α > 0 because Q(V) > 0: a light-like point with parabolic holonomy, and the link develops onto the half circle. (4) The directions with ⟨V, w⟩ > 0, Q(V) > 0, ⟨V, w⟩²/Q(V) < c are in the development of the cover of a small neighbourhood of σ*, and ⟨V, w⟩²/Q(V) ≈ β′r′/2 decreases to 0 along the ray. So σ(r′) stays in this neighbourhood, in one branch, where the direction of w + r′u′ tends to [w] along the fixed direction u′ of the link: one page, V bounded, r → 0, so r V → 0, and w = 0. The same for κ = 0. Germ.continue_reads and exists_good are made for steps like (4).",
+  "duplicates": "mem_O_of_isInteraction is SingularChartStructure.IsInteraction.map_mem_O (SingularLinesType.lean), already imported: removed. IsTopologicalManifold.locallyCompact is SurgerySlab.locallyCompactSpace_of_manifold, and compactSpace_of_model contains InteractionClauseCauchy.compactSpace_of_vertex: these two files are not imported here, so the new ones stay.",
+  "scope": "The closer wrote only the file and its campaign directory."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean, mem_O_of_isInteraction",
+   "what": "Duplicate of SingularChartStructure.IsInteraction.map_mem_O, which the file already imports.",
+   "fix": "lean_edits 3 to 7: the lemma is removed and its three uses call the old one."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean, SCOPE (a)",
+   "what": "The reading is a ruling to come and the header does not name it. It should also say that « some » and « every » model are the same with surfaces, and that the two notions agree by hand.",
+   "fix": "lean_edits 1 and 2."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean, SCOPE (b)",
+   "what": "« is not stated here »: it is in the new file.",
+   "fix": "The last lean_edit."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean",
+   "old": "| causal curves through an interaction (l.1032–1034) | ⚠ reading: `IsCurveVSurf`, DEC-269 (c) and SCOPE (a) |",
+   "new": "| causal curves through an interaction (l.1032–1034) | ⚠ reading: `IsCurveVSurf`, DEC-269 (c), DEC-396 and SCOPE (a) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean",
+   "old": "  singular HS-structure `Σ'`; `VertexClauseSurf` asks that `Σ'` be a surface, as the paper's are. For `𝒮 = ∅` this changes\n  nothing (`isCurveV_iff_isVCurve`). With singular points it is not proved that such a `Σ'` is a surface, so the theorem is not\n  stated for `IsCurveV`; only `⊇` follows, by `IsCurveVSurf.isCurveV`.",
+   "new": "  singular HS-structure `Σ'`; `VertexClauseSurf` asks that `Σ'` be a surface, as the paper's are (l.957–961, DEC-396).\n  With surfaces, « some local model » and « every local model » are the same at an interaction (`ClauseIn.transfer`,\n  `compactSpace_of_model`). For `𝒮 = ∅` the restriction changes nothing (`isCurveV_iff_isVCurve`). With singular points\n  it is not proved in Lean that it changes nothing, so the theorem is not stated for `IsCurveV`; only `⊇` follows, by\n  `IsCurveVSurf.isCurveV`. By hand the two notions agree in every singular AdS spacetime."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean",
+   "old": "  interactions. `GX.compactSpace_of_model`, `GX.mem_O_of_isInteraction`.",
+   "new": "  interactions. `GX.compactSpace_of_model`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean",
+   "old": "/-- An interaction goes to the vertex in every local model which is the suspension of a singular HS-surface. -/\ntheorem mem_O_of_isInteraction {A : SingularKStructure κ M} (hB : IsLiftedSingularHSSurface S B)\n    {φ : OpenPartialHomeomorph M (Susp S)} (hφ : A.IsIso (B.kSuspStructure κ) φ) {x : M} (hx : x ∈ φ.source)\n    (hi : A.IsInteraction x) : φ x ∈ (Susp.O : Set (Susp S)) := by\n  obtain ⟨hsing, hnl⟩ := SingularChartStructure.isInteraction_iff.1 ((hφ.isInteraction_iff hx).2 hi)\n  by_contra hO\n  obtain ⟨-, -, -, -, -, L, tL, C, Δ, -, -, -, hv⟩ := B.isSingLinePoint_of_notMem_O κ hB hsing hO\n  exact hnl ⟨hsing, L, tL, C, Δ, hv⟩\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean",
+   "old": "    rw [Susp.eq_of_mem_O hy (mem_O_of_isInteraction hB hφ hx hi)]",
+   "new": "    rw [Susp.eq_of_mem_O hy (hi.map_mem_O hB hφ hx)]"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean",
+   "old": "        insert x (φ.source ∩ φ ⁻¹' (suspCone (B.causPart false) ∩ Susp.ball ε)) := by\n  have hO := mem_O_of_isInteraction hB hφ hx hi",
+   "new": "        insert x (φ.source ∩ φ ⁻¹' (suspCone (B.causPart false) ∩ Susp.ball ε)) := by\n  have hO := hi.map_mem_O hB hφ hx"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean",
+   "old": "  · have hO := mem_O_of_isInteraction hB hφ hx hi\n    haveI := compactSpace_of_model",
+   "new": "  · have hO := hi.map_mem_O hB hφ hx\n    haveI := compactSpace_of_model"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean",
+   "old": "  point; the library declares it singular. With singular points, `ClauseIn.transfer` gives the vertex, and the own curves\n  are in `GX.BBS.VertexOwnFutures`; that the two notions agree along the singular rays is not stated here.",
+   "new": "  point; the library declares it singular. With singular points, `ClauseIn.transfer` gives the vertex, the own curves are\n  in `GX.BBS.VertexOwnFutures`, and the two equalities, at every interaction, in `GX.BBS.InteractionFutures`, for the\n  curves read in the suspensions of singular HS-surfaces."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-interaction-futures/REPORT.json",
+   "old": "ba5088b3070567823446600e9b224c68592463d828fedd66857bd17e8bcf3270",
+   "new": "7be7b53d71f5cf1dd12dfcffe50c36a95d25a00b89c1aae76d0f374bdb3f81a8",
+   "why": "The sha256 after the lean_edits."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-interaction-futures/REPORT.json",
+   "old": "   \"GX.compactSpace_of_model\",\n   \"GX.mem_O_of_isInteraction\"\n",
+   "new": "   \"GX.compactSpace_of_model\"\n",
+   "why": "The duplicate is removed."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-interaction-futures/REPORT.json",
+   "old": "Route by hand, not checked: with good charts",
+   "new": "Route by hand, recomputed in AUDIT-1 (checks, hand_route) and right: with good charts"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-germ-rigidity-general/REPORT.json",
+   "old": "9795223fbf5f2b3fab1a6d39972d77e808d58b5adab757ad77339d124a75b07f",
+   "new": "6eb85a0f40f89c529932bbe0437fb0a3f37116657e78ff838b5ee2b073013d00",
+   "why": "The sha256 after the lean_edit of InteractionClauseCompact.lean."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/InteractionFutures.lean": {
+   "before": "ba5088b3070567823446600e9b224c68592463d828fedd66857bd17e8bcf3270",
+   "after": "7be7b53d71f5cf1dd12dfcffe50c36a95d25a00b89c1aae76d0f374bdb3f81a8"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean": {
+   "before": "9795223fbf5f2b3fab1a6d39972d77e808d58b5adab757ad77339d124a75b07f",
+   "after": "6eb85a0f40f89c529932bbe0437fb0a3f37116657e78ff838b5ee2b073013d00"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/SphereOfCollision.lean": {
+   "before": "87bfc3b2a9ce81504a03ab402b2e9f6cbff90facbe8348ec5310cb96e6ad9e46",
+   "after": "unchanged"
+  },
+  "lean-gx/campaign/T-bbs-interaction-futures/REPORT.json": {
+   "before": "b00a55d3cb2d1b5e37b955757fa92fed97cf13e2484984e83f6527b31b8a20bf",
+   "after": "e8d3998fa30b63a88048585c1fe57e484fa94bf9f4cd4d094a050a73c5cb8d2d"
+  },
+  "lean-gx/campaign/T-bbs-vertex-germ-rigidity-general/REPORT.json": {
+   "before": "06bf89e37306f411f42af791e61016927eded89d4004fd6177955055a57d565f",
+   "after": "6e1b1cc28dd882e1588f1dd9949e274187b8b99419851e6fa38e0de00dc84104"
+  }
+ },
+ "edits_note": "The files after the edits are those which were compiled.",
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean: one lemma is removed for an older one with the same statement, and the kernel has accepted the three files.",
+ "master_text": {
+  "0_order": "This block is complete for the three files. It replaces the master_text of T-gx-collision-determines-sphere/AUDIT-1.json and of T-bbs-vertex-germ-rigidity-general/AUDIT-1.json: what is still right in them is copied here. One commit: the three graduations, the deletion, the scaffold root, the registers.",
+  "1_dec": {
+   "row": "| DEC-396 | 2027-01-02 | BBS § 3.6, the local models at an interaction, after T-bbs-interaction-futures (GX/BBS/InteractionFutures.lean); DEC-213, DEC-255, DEC-269, DEC-331 and DEC-352 are kept: (a) l.957–961 ask that every singular point have « a neighborhood AdS-isomorphic to the suspension e(Σ) of a singular HS-surface », and l.1029 says, of x singular, « a neighborhood U of x is isomorphic to the suspension of a singular HS-surface Σ_x »; no condition on the passage through an interaction is printed: facts. DEC-269 (c) reads the clause of a curve at an interaction « in some local model », and GX.SingularChartStructure.VertexClause admits the suspension of any lifted singular HS-structure, a surface or not. The choice is that, for l.1040–1042 at an interaction x of a singular AdS spacetime M, the local models are those of the text, the suspensions of singular HS-surfaces, with the lifts of DEC-331 (c): the curves of record are GX.SingularChartStructure.IsCurveVSurf. « The local future of x » is the set reached in U_ε, for every ball U_ε of a local model which is contained in it, as at the points of a line (DEC-213); (b) two notions are defined and kept. GX.SingularChartStructure.IsCurveV is not changed, and the statements and the marks which use it (the Cauchy surfaces of DEC-352 (c), § 6) are not changed; (c) that every IsCurveVSurf is an IsCurveV, that at an interaction of a locally compact M a clause true in one such model is true in every one, so that « some » and « every » are the same, and l.1040–1042 itself (GX.interaction_futures), are theorems and not part of this ruling; that the two notions are the same in every singular AdS spacetime is proved by hand only, and is proved in Lean for the curves of e(Σ), Σ compact without singular points. Not ruled: an M which is not a singular spacetime, and a neighbourhood which is not a ball of a model | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds and on a conceptual distinction, the local models being those of the definition of the text; the author may reverse it by a later DEC row (session 2027-01-02) |",
+   "place": "registers/DECISIONS.md, after DEC-395. If the number is taken, change it also in InteractionFutures.lean (checklist, SCOPE (a)), in the curation text, in the README row and in the strict docstrings."
+  },
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Not in l.531–546, and open: l.1040–1042 at an interaction of an arbitrary M (T-bbs-vertex-germ-rigidity-general, one tagged sorry in scaffold GXScaffold.BBS.InteractionClauseOpen), «",
+    "new": "Not in l.531–546, and proved: l.1040–1042 at every interaction x of a singular AdS spacetime: in every ball U_ε of a local model e(Σ_x) contained in it, the local future of x is e(ℍ⁺_x) and its local past e(ℍ⁻_x), singular points included (GX.interaction_futures, GX/BBS/InteractionFutures.lean), a curve being read at an interaction in the suspension of a singular HS-surface (DEC-396). Not in l.531–546, and open: «",
+    "why": "bbsprop:classising, notes. The row stays closed; no file and no declaration is added to it."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "for M's curves of record the ⊆ half is one tagged sorry in scaffold InteractionClauseOpen (germ rigidity for a general Σ′).",
+    "new": "for M's curves of record the ⊆ half was then one tagged sorry in the scaffold (germ rigidity for a general Σ′), closed on 2027-01-02.",
+    "why": "Same row, the dated history: the file it names is deleted."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "l.1040–1042 (« easy to see »): germ independence, the hidden step, holds for every link (germ_independence_all); a gap in the paper's argument, not a refutation.",
+    "new": "l.1040–1042 (« easy to see »): germ independence, the hidden step, holds for every link (germ_independence_all); a gap in the paper's argument, not a refutation. At an interaction l.1040–1042 is true too (GX.interaction_futures), and the hidden step, that two local models at x give the vertex the same place in the development, uses that Σ_x is compact, which the paper has (l.964–965).",
+    "why": "Optional: a useful sentence for the author."
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.PairTable\n",
+    "new": "import GX.BBS.PairTable\nimport GX.BBS.SphereOfCollision\nimport GX.BBS.InteractionClauseCompact\nimport GX.BBS.InteractionFutures\n",
+    "why": "In this order."
+   }
+  ],
+  "3_scaffold": {
+   "delete": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseOpen.lean",
+   "pair": {
+    "file": "lean-gx/scaffold/GXScaffold.lean",
+    "old": "import GXScaffold.BBS.InteractionClauseOpen\n",
+    "new": "",
+    "why": "Nothing else imports the deleted module. The three new files are not in the scaffold root."
+   }
+  },
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.PairTable` |",
+    "new": "| `GX.BBS.SphereOfCollision` | none marked: a collision determines its sphere, for Chapters 6 and 8 of lectures/particles | every κ, compact singular HS-surfaces Σ, Σ′: an isomorphism of neighbourhoods of the vertices of e(Σ) and e(Σ′), vertex to vertex, is [σ, r] ↦ [f σ, ρ(σ) r] near the vertex, f : Σ ≃ Σ′ an isomorphism, with no hypothesis on the holonomy; in the cone charts it is an element of G_κ which fixes p₀; two local models at one point of a spacetime have isomorphic surfaces; the converse, on lifted surfaces |\n| `GX.BBS.InteractionClauseCompact` | none marked: `sub.futpast` l.1040–1042 at an interaction (`colI_v1.tex`) | two local models e(Σ), e(Σ′) at one point of a singular κ-spacetime, both of surfaces, Σ compact, singular points allowed, every κ: a curve which satisfies the vertex clause in e(Σ′) satisfies it in e(Σ); for Σ compact and Hausdorff with 𝒮 = ∅ the curves of record of e(Σ) are its own curves, no closed causal one passes through the vertex, and at κ = −1 the future and the past of the vertex are e(ℍ⁺) and e(ℍ⁻); instance Σ = HS². Without compactness the last equality is false (by hand) |\n| `GX.BBS.InteractionFutures` | none marked: `sub.futpast` l.1040–1042 at every interaction (`colI_v1.tex`; DEC-396) | M a singular AdS spacetime, x an interaction: in every local model e(Σ_x), Σ_x a singular HS-surface, Σ_x is compact, x is at the vertex, and in every ball contained in the model the local future of x is e(ℍ⁺_x), its local past e(ℍ⁻_x), and the causal ones are {x} with the cones over ℍ^± ∪ ∂ℍ^±, singular points included; for every κ the curves read in such models are the own curves of e(Σ_x); instance the double of a hyperbolic triangle |"
+   }
+  ],
+  "4_strict_docstrings": {
+   "pairs": [
+    {
+     "file": "lean-gx/GX/BBS/InteractionClause.lean",
+     "old": "  `vertex_germ_rigidity_all`; for a general `Σ` it is not proved): the statement is the scaffold\n  module `GXScaffold.BBS.InteractionClauseOpen`, with its tagged `sorry`. This file is sorry-free.",
+     "new": "  `vertex_germ_rigidity_all`). For `Σ` compact and Hausdorff, `𝒮 = ∅`, it is proved in\n  `GX.BBS.InteractionClauseCompact` (`chronFutureV_vertex_of_compact`); without compactness `⊆` is\n  false (by hand, SCOPE (a) there). At every interaction of a singular AdS spacetime, singular points\n  included, for the curves read in the suspensions of singular HS-surfaces (DEC-396):\n  `GX.BBS.InteractionFutures` (`interaction_futures`)."
+    },
+    {
+     "file": "lean-gx/GX/BBS/CTCOnlyIf.lean",
+     "old": "for `M`'s curves the\n  open half is scaffold `InteractionClauseOpen`. The curves",
+     "new": "for the curves\n  of record, `Σ` compact, `𝒮 = ∅`: `GX.BBS.InteractionClauseCompact` (`notMem_O_of_isClosedCurveV`). The curves"
+    },
+    {
+     "file": "lean-gx/GX/BBS/ClassisingAssembly.lean",
+     "old": "* **(b) Not here.** l.1040–1042 at an interaction, for `M`'s curves of record (scaffold\n  `InteractionClauseOpen`), «",
+     "new": "* **(b) Not here.** l.1040–1042 at an interaction (`GX.BBS.InteractionFutures`,\n  `interaction_futures`), «"
+    },
+    {
+     "file": "lean-gx/GX/BBS/VertexOwnFutures.lean",
+     "old": "  that `IsCurveV` implies `IsOwnCurve` in `e(Σ)` is not proved (T-bbs-vertex-germ-rigidity-general).",
+     "new": "  when this model is the suspension of a singular HS-surface (`IsCurveVSurf`, DEC-396) and `Σ` is compact, these\n  curves are the own ones: `GX.BBS.InteractionFutures` (`isCurveVSurf_iff_isOwnCurve`)."
+    }
+   ],
+   "cost": "Modules built again: CTCOnlyIf 331, InteractionClause 322, ClassisingAssembly 96, VertexOwnFutures 67.",
+   "when": "The four can wait for the next change of a low BBS module: they are comments, and until then they claim too little, never too much; three of them name the deleted file. Together they cost one build of 331 modules."
+  },
+  "5_kb": {
+   "new": [
+    {
+     "title": "Vertex germ rigidity for every compact Σ, every κ: the chart changes of an isomorphism of germs at the vertices of two cones fix p₀, a parabolic holonomy included (GX.SphereOfCollision.Germ.base_eq)",
+     "kind": "pattern",
+     "body": "GX/BBS/SphereOfCollision.lean. If h p₀ = (1, w), then Q(w) = 0 because the lifts are bounded on the compact target (Along.null). β = ⟨w, u⟩ is constant along a ray; β < 0 makes the direction of the image tend to [w] inside one chart, so r′V′ → 0 (not_neg); β changes its sign for the inverse (beta_inv). vertex_germ_eq_scaledSusp gives the conical form, exists_iso_of_charts two models at one point. For Σ = 𝔢(L) the older theorems are vertex_germ_rigidity_all and GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp."
+    },
+    {
+     "title": "To follow a path near a point of a compact singular HS-surface, singular points included: GX.SphereOfCollision.exists_good",
+     "kind": "pattern",
+     "body": "For an ultrafilter of regular points, one lifted chart which fits the structure, with a bounded lift of limit x₀ ≠ 0, whose image contains the directions α x₀ + γ V(σ), α ≥ 0, γ > 0, for σ near the limit: a ball at a regular point, a page-neighbourhood at a singular one (page_star). Germ.continue_reads: one reading goes on along a ray as long as the image stays in the chart."
+    },
+    {
+     "title": "A change of local model at an interaction keeps p₀ only if the surface is compact",
+     "kind": "trap",
+     "body": "The neighbourhoods of the vertex of e(Σ) are the balls {r < ε}, uniform on Σ. If the lifts V(σ) are not bounded, a ball contains points far from p₀, and an element of G_κ which moves p₀ can preserve it: Σ = {y > 0, |t| < 2y} lifted on y = 1, a boost of the plane (X, x) (GX/BBS/InteractionClauseCompact.lean, SCOPE (a), by hand). So a statement about e(Σ) at its vertex for the curves of record needs CompactSpace Σ. In a spacetime it is free: GX.compactSpace_of_model."
+    },
+    {
+     "title": "A curve through an interaction of any M: pass to e(Σ) with GX.mem_futInSurf_iff",
+     "kind": "pattern",
+     "body": "GX/BBS/InteractionFutures.lean, every κ. IsCurveVSurf is the curve of record whose clause at an interaction is read in the suspension of a singular HS-surface; IsIso.isCurveVSurf carries it, and in e(Σ), Σ compact, it is the own curve (isCurveVSurf_iff_isOwnCurve), for which the futures are known (ownChronFuture_vertex). Off the vertex the clauses are already the same, so the singular rays need nothing. Two local models at x read the same clause at x: LiftedSingularHSStructure.ClauseIn.transfer. An interaction is at the vertex of every model: IsInteraction.map_mem_O."
+    }
+   ]
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "title = \"The spacetime near a collision determines its sphere of directions, unless the holonomies around the particles fix one same vector; so a space of spheres is a space of collisions\"",
+    "new": "title = \"The spacetime near a collision determines its sphere of directions: an isomorphism between neighbourhoods of the vertices of two cones, vertex to vertex, comes from an isomorphism of the two surfaces; so a space of spheres is a space of collisions\"",
+    "why": "T-gx-collision-determines-sphere can be set done."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "title = \"Germ rigidity at the vertex for a general Σ′, research: every isomorphism of vertex germs e(Σ) → e(Σ′) of lifted singular HS-structures develops the vertex at p₀ in both (its cone-chart changes fix p₀), or a counterexample; it closes the sorry of scaffold InteractionClauseOpen (l.1040–1042 at interactions for the curves of record)\"",
+    "new": "title = \"Germ rigidity at the vertex of e(Σ): for compact surfaces every isomorphism of vertex germs e(Σ) → e(Σ′) fixes p₀ in the cone charts; so the curves of record of e(Σ), Σ compact without singular points, give the vertex the future e(ℍ⁺) (l.1040–1042); without compactness both are false\"",
+    "why": "T-bbs-vertex-germ-rigidity-general can be set done."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "It stays the open half of l.1040–1042 at an interaction of an arbitrary M.",
+    "new": "It stays the open half of l.1040–1042 at an interaction of an arbitrary M. ANSWERED 2027-01-02: proved for compact surfaces, every κ, a parabolic holonomy included (GX.SphereOfCollision.Germ.base_eq), and with it the statement of scaffold InteractionClauseOpen for Σ compact and Hausdorff (GX.LiftedSingularHSStructure.chronFutureV_vertex_of_compact). Without compactness that statement is false (by hand, InteractionClauseCompact.lean SCOPE (a)), so the scaffold file is deleted. At every interaction of a singular AdS spacetime: T-bbs-interaction-futures."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the singular rays should follow from germ_independence_all.",
+    "new": "the singular rays should follow from germ_independence_all. They need nothing: the clauses off the vertex are the same in both notions.",
+    "why": "T-bbs-interaction-futures: its title is right, it can be set done."
+   }
+  ],
+  "6_result": {
+   "T-gx-collision-determines-sphere": "Proved (GX/BBS/SphereOfCollision.lean), every κ, compact surfaces, no hypothesis on the holonomy: GX.SphereOfCollision.vertex_germ_eq_scaledSusp, exists_iso_of_vertex_germ, exists_iso_of_charts, exists_germ_iff.",
+   "T-bbs-vertex-germ-rigidity-general": "Proved (GX/BBS/InteractionClauseCompact.lean, on GX/BBS/SphereOfCollision.lean): ClauseIn.transfer, isCurveV_iff_isVCurve, chronFutureV_vertex_of_compact, chronPastV_vertex_of_compact, notMem_O_of_isClosedCurveV, Σ compact. False without compactness (by hand).",
+   "T-bbs-interaction-futures": "Proved (GX/BBS/InteractionFutures.lean), κ = −1, M a singular AdS spacetime, x any interaction: GX.interaction_futures, futInSurf_ball_eq; every κ: isCurveVSurf_iff_isOwnCurve, mem_futInSurf_iff. The local models are suspensions of singular HS-surfaces (DEC-396). By hand only: the same for IsCurveV."
+  },
+  "7_lecture": [
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "every such sphere gives a collision, and in general the collision determines the sphere (",
+    "new": "every such sphere gives a collision, and the collision determines the sphere (",
+    "why": "No exception."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "For a collision it is true, unless all the turns around the particles fix one same vector.",
+    "new": "For a collision it is true too.",
+    "why": "No exception. Shorter than the proposed sentence."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "\\begin{proposition}[The sphere is known]\\label{prop:sphere-known}\\admitted{proved in the text only}\nLet $\\Sigma$ and $\\Sigma'$ be surfaces of directions homeomorphic to the sphere. Suppose that no vector of $\\R^{1,2}$ other than $0$ is fixed by the whole holonomy of $\\Reg(\\Sigma)$. If a neighbourhood of the vertex of $e(\\Sigma)$ is isomorphic to a neighbourhood of the vertex of $e(\\Sigma')$, by an isomorphism which sends vertex to vertex, then $\\Sigma$ and $\\Sigma'$ are isomorphic.\n\\end{proposition}\n\\begin{proof} Let $\\Psi$ be this isomorphism, defined on $\\{r<\\varepsilon\\}$. The lifts $V_i$ give one map $V$ from the universal covering of $\\Reg(\\Sigma)$ to $\\R^{1,2}$, whose holonomy $\\rho$ has its values in $G_0$, and $D(\\widetilde\\sigma,r)=rV(\\widetilde\\sigma)$ is a developing map of $e(\\Sigma)$ outside its singular set; let $V'$, $\\rho'$ and $D'$ be those of $\\Sigma'$. By Theorem \\ref{thm:develop}, $D'\\circ\\widetilde\\Psi=gD$ with $g\\in G$, and $g\\rho(\\gamma)g^{-1}$ is an element of the image of $\\rho'$ for every loop $\\gamma$. So it is linear, it fixes $0$, and $\\rho(\\gamma)$ fixes $g^{-1}(0)$. By hypothesis $g^{-1}(0)=0$: $g$ is linear.\n\nLet $\\widetilde\\Psi(\\widetilde\\sigma,r)=(\\widetilde\\sigma',r')$. Then $r'V'(\\widetilde\\sigma')=rgV(\\widetilde\\sigma)$",
+    "new": "\\begin{proposition}[The sphere is known]\\label{prop:sphere-known}\\lean{GX.SphereOfCollision.vertex_germ_eq_scaledSusp, GX.SphereOfCollision.exists_iso_of_vertex_germ, GX.SphereOfCollision.exists_iso_of_charts}\nLet $\\Sigma$ and $\\Sigma'$ be surfaces of directions homeomorphic to the sphere. If a neighbourhood of the vertex of $e(\\Sigma)$ is isomorphic to a neighbourhood of the vertex of $e(\\Sigma')$, by an isomorphism which sends vertex to vertex, then $\\Sigma$ and $\\Sigma'$ are isomorphic.\n\\end{proposition}\n\\begin{proof} Let $\\Psi$ be this isomorphism, defined on $\\{r<\\varepsilon\\}$. The lifts $V_i$ give one map $V$ from the universal covering of $\\Reg(\\Sigma)$ to $\\R^{1,2}$, whose holonomy has its values in $G_0$, and $D(\\widetilde\\sigma,r)=rV(\\widetilde\\sigma)$ is a developing map of $e(\\Sigma)$ outside its singular set; let $V'$ and $D'$ be those of $\\Sigma'$. By Theorem \\ref{thm:develop}, $D'\\circ\\widetilde\\Psi=gD$ with $g\\in G$. Let $w=g(0)$, and let $g_0$ be the linear part of $g$. The holonomy of $\\Sigma'$ is linear, and $g$ carries to it that of $\\Sigma$, which fixes $0$: so it fixes $w$. Let $\\widetilde\\Psi(\\widetilde\\sigma,r)=(\\widetilde\\sigma',r')$ and $u=g_0V(\\widetilde\\sigma)$. Then\n$$r'V'(\\widetilde\\sigma')=w+ru,\\mean{and}r'\\to0\\ \\text{ when }r\\to0.$$\n\n\\emph{We have $w=0$.} The functions $Q(V')$ and $B(V',w)$ are defined on $\\Reg(\\Sigma')$, since the holonomy fixes $w$, and bounded, since $\\Sigma'$ is compact. So $Q(w)=\\lim r'^2Q(V')=0$. Suppose that $w\\neq0$: it is light-like. We choose $\\widetilde\\sigma$ with $B(u,w)\\neq0$.\n\nSuppose first that $B(u,w)<0$. As $r'^2Q(V')=2rB(u,w)+r^2Q(u)$, for $r$ small $V'$ is time-like, and $\\frac r{r'^2}$ is bounded. So $B(V',w)=\\frac r{r'}B(u,w)$ is negative and tends to $0$. Let $s\\in\\Sigma'$ be a limit of the image $\\sigma'$ of $\\widetilde\\sigma'$ when $r\\to0$. Near $s$, and in one page if $s$ is singular, we take one branch of $V'$; it is bounded, and it has a limit $x_0\\neq0$ for a sequence $r_n\\to0$. We have $B(x_0,w)=0$ and $Q(x_0)\\leq0$, so $x_0$ is a multiple of $w$, and a positive one, because $V'$ is on the same side as $w$. So $s$ has the direction of $w$. When $r$ decreases, the direction of $w+ru$ goes towards that of $w$, in the disc around $s$, or in the page. So from some $r_n$ on, $\\sigma'$ stays near $s$, in the same branch, $V'$ stays bounded, and $r'V'\\to0$. But $r'V'\\to w$: this is a contradiction.\n\nIf $B(u,w)>0$, we exchange $\\Psi$ and $\\Psi^{-1}$. Then $w$ and $u$ are replaced by $-g_0^{-1}w$ and $g_0^{-1}V'(\\widetilde\\sigma')$, whose product is $-B(V',w)=-\\frac r{r'}B(u,w)<0$.\n\n\\emph{End.} Now $r'V'(\\widetilde\\sigma')=rgV(\\widetilde\\sigma)$",
+    "why": "The hypothesis is removed, the Lean names are given, « proved in the text only » goes. The proof of the light-like case is complete, in two short paragraphs: about half of the text proposed by the closer, with the same steps."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "And $F$ extends to the singular points, because $\\Psi$ sends the rays over them to singular rays.",
+    "new": "And $F$ extends to the singular points: for $r$ fixed, $F(\\sigma)$ is the direction of $\\Psi([\\sigma,r])$, which is continuous in $\\sigma\\in\\Sigma$.",
+    "why": "The closer is right: the old reason did not give the continuity."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "The hypothesis is true for the spheres of Section \\ref{sec:triangles}: if $s_1s_2$ and $s_0s_1$ fix $v$, then $s_0v=s_1v=s_2v$, so $v$ is orthogonal to $n_0$, $n_1$ and $n_2$, and $v=0$.\n\n",
+    "new": "",
+    "why": "No hypothesis is left. The sentence proposed in its place is used by nothing."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "\\item \\emph{A question, answered in part.} Does the spacetime near a collision determine the surface $\\Sigma$? Yes if the holonomy of $\\Sigma$ fixes no vector (Proposition \\ref{prop:sphere-known}). If it fixes one, the particles turn things around one line only, and I have neither a proof nor a counter-example. In Lean it is open in general, in the form \\enquote{the curves do not depend on the model chosen at the vertex}.",
+    "new": "\\item \\emph{A question, answered.} The spacetime near a collision determines the surface $\\Sigma$ (Proposition \\ref{prop:sphere-known}), in every curvature. It is proved in Lean. \\emph{Collisions} does not state it. So the condition on a curve at a collision does not depend on the cone chosen near it (\\texttt{GX.LiftedSingularHSStructure.\\allowbreak ClauseIn.\\allowbreak transfer}), and Theorem \\ref{thm:vertex}~(1) is true at every collision of a spacetime, in the balls around it: for $\\kappa=-1$ it is \\texttt{GX.interaction\\_futures}. This is your \\enquote{it is easy to see} on the local future of an interaction.",
+    "why": "The question is settled, and its consequence is in Lean now. Replaces the pair of the other audit."
+   },
+   {
+    "file": "lectures/particles/08-scattering.tex",
+    "old": "different elements are different collisions, and not only different spheres: two particles of one disc turn around different points, so Proposition \\ref{prop:sphere-known} applies.",
+    "new": "different elements are different collisions, and not only different spheres, by Proposition \\ref{prop:sphere-known}.",
+    "why": "Nothing is to be checked any more."
+   },
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "| the table of Δ | Chapter 6 | proved: `GX.PairTable.IsPairTriangle.table`, `GX.PairTable.pair_table`; by hand: that the light-like vertex is an end if Δ = 1 |\n",
+    "new": "| the table of Δ | Chapter 6 | proved: `GX.PairTable.IsPairTriangle.table`, `GX.PairTable.pair_table`; by hand: that the light-like vertex is an end if Δ = 1 |\n| a collision determines its sphere | Chapters 6 and 8 | proved, every κ: `GX.SphereOfCollision.vertex_germ_eq_scaledSusp`, `GX.SphereOfCollision.exists_iso_of_charts` |\n| the local future of a collision, in any spacetime | Chapter 6 | proved, κ = −1: `GX.interaction_futures`; every κ, the curves do not depend on the cone: `GX.isCurveVSurf_iff_isOwnCurve` |\n",
+    "why": "The state."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "where $D$ is a developing map of $e(\\Sigma)$ outside its singular set, and $D(o)=0$.",
+    "new": "where $D$ is a developing map of $e(\\Sigma)$ outside its singular set, and $D(o)=0$. This does not depend on the cone $e(\\Sigma)$ chosen near the collision: by the proof of Proposition \\ref{prop:sphere-known}, another cone replaces $D$ by $gD$ with $g\\in G_0$.",
+    "why": "The definition needs it, and the proposition gives it."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "GX.IsSingularHSSurface.bbslem_CTC}\\admitted{In Lean, for every $\\kappa$: the first",
+    "new": "GX.IsSingularHSSurface.bbslem_CTC, GX.interaction_futures}\\admitted{In Lean, for every $\\kappa$: the first",
+    "why": "The theorem in a spacetime."
+   }
+  ],
+  "7_lecture_note": "Ten pairs, on the chapters as they are now; each old is there once; any order. Tested on a copy with the three files in GX/BBS: the gate passes (122 statements, 387 names), LaTeX passes, without error.",
+  "7_others": [
+   {
+    "file": "lectures/particles/audit/dossier-3-collisions.md",
+    "old": "* That a collision inside an arbitrary singular spacetime has the future given by S2 for curves defined without choosing a model: the independence of the model at an interaction is open in general (one `sorry`, **scaffold** `GXScaffold/BBS/InteractionClauseOpen.lean`). For the points of the lines it is proved.\n",
+    "new": "",
+    "why": "It is proved: GX.interaction_futures, κ = −1."
+   },
+   {
+    "file": "papers/bbs/NOTES-3+1.md",
+    "old": "  It stays research: T-bbs-vertex-germ-rigidity-general (planner).",
+    "new": "  It stays research: T-bbs-vertex-germ-rigidity-general (planner). *Answered 2027-01-02*: proved for compact surfaces, parabolic holonomy included (`GX.SphereOfCollision.Germ.base_eq`, `GX.BBS.InteractionClauseCompact`), false without compactness (SCOPE (a) of the second file); l.1040–1042 at every interaction is `GX.interaction_futures`. The same answer holds for every later entry which calls it open.",
+    "why": "One pointer is enough; the entries are dated."
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "package": "T-bbs-vertex-germ-rigidity-general",
+ "target": "T-bbs-vertex-germ-rigidity-general",
+ "files": [
+  "scaffold/GXScaffold/BBS/InteractionClauseCompact.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/InteractionClauseCompact.lean": "6eb85a0f40f89c529932bbe0437fb0a3f37116657e78ff838b5ee2b073013d00"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound on the nine declarations (axioms.out), read on a copy renamed by the graduation rules, loaded with every GX module (no name clash). Clean under -DwarningAsError=true. causal_import_gate: ok.",
+ "labels": [],
+ "labels_note": "No ledger row is claimed or marked.",
+ "verdict": "The statement of InteractionClauseOpen.lean is proved for Σ compact and Hausdorff (𝒮 = ∅, κ = −1), with nothing asked of the other models. Without compactness it is false (counterexample by hand).",
+ "declarations": {
+  "the_statement": [
+   "GX.LiftedSingularHSStructure.chronFutureV_vertex_of_compact"
+  ],
+  "more": [
+   "GX.LiftedSingularHSStructure.chronPastV_vertex_of_compact",
+   "GX.LiftedSingularHSStructure.isCurveV_iff_isVCurve (every κ)",
+   "GX.LiftedSingularHSStructure.notMem_O_of_isClosedCurveV (every κ)",
+   "GX.LiftedSingularHSStructure.ClauseIn.transfer (germ independence at an interaction of any singular κ-spacetime; singular points allowed; both models surfaces, the first one compact)"
+  ],
+  "tools": [
+   "GX.compactSpace_of_vertex_germ",
+   "GX.t2Space_of_vertex_germ",
+   "GX.sing_eq_empty_of_vertex_germ",
+   "GX.isLiftedSingularHSSurface_of_sing_eq_empty",
+   "GX.eventually_exists_devVal"
+  ],
+  "instance": [
+   "GX.chronFutureV_vertex_hs2 (Σ = HS², the future not empty)"
+  ]
+ },
+ "is_the_model_compact": "The hypothesis « the local models of the curves are compact » of AUDIT-1 is not needed: it follows from Σ compact (compactSpace_of_vertex_germ). For 𝒮 = ∅ it also follows that Σ' is Hausdorff and has no singular point, so it is a surface, although VertexClause admits any lifted structure.",
+ "is_compact_what_the_paper_has": "Yes. colI_v1.tex l.964-965: « each surface Σ must be actually homeomorphic to the 2-sphere »; l.987 « the HS-sphere Σ_x ». Compact and Hausdorff is weaker.",
+ "non_compact_statement_false": {
+  "status": "by hand, not in Lean",
+  "where": "SCOPE (a) of the file",
+  "text": "Σ = the open disc of directions (t,x,y) with y > 0, |t| < 2y, lifted on the plane y = 1, so that r = y(u) goes to 0 along the whole line t = y = 0. A boost h of the plane (X,x) of ℝ^{2,2} fixes t and y, preserves {X > 0, |t| < 2y, 0 < y < 1/2} (there X² − x² = 1 + y² − t² > 0), and y/r is bounded above and below there; so h, vertex to vertex, is an isomorphism of a neighbourhood of the vertex of e(Σ) onto itself, with h p₀ = (c,0,s,0) ≠ p₀ in the coordinates (X,t,x,y). The curve h⁻¹Ξ(sτ(3/2,0,1)), τ small, is a curve of record from the vertex (clause read in the model h); its end has X > 1, so its direction from p₀ is space-like: it is in chronFutureV and not in e(ℍ⁺). It refutes vertex germ rigidity for non-compact lifted surfaces too. For κ = 0 a translation by w with y(w) = 0 does the same on the half-sphere y > 0."
+ },
+ "how_to_replace_InteractionClauseOpen": {
+  "recommended": "Graduate SphereOfCollision.lean, then this file as GX/BBS/InteractionClauseCompact.lean; then delete scaffold/GXScaffold/BBS/InteractionClauseOpen.lean and its import in scaffold/GXScaffold.lean:12. Its statement is false as it stands, so its sorry can never be closed; nothing imports it but the scaffold root.",
+  "docstrings_of_the_strict_library_to_change": [
+   "GX/BBS/InteractionClause.lean:107-113, SCOPE (c): « for a general Σ it is not proved » and « the statement is the scaffold module … InteractionClauseOpen » -> proved for Σ compact in GX.BBS.InteractionClauseCompact, false without compactness",
+   "GX/BBS/CTCOnlyIf.lean:102: « open half is scaffold InteractionClauseOpen »",
+   "GX/BBS/ClassisingAssembly.lean:78: the list of what is open"
+  ]
+ },
+ "rows_concerned": {
+  "bbsprop:classising": "curation.toml l.36, notes: « open: l.1040–1042 at an interaction of an arbitrary M (T-bbs-vertex-germ-rigidity-general, one tagged sorry in scaffold …) ». The item is not in l.531–546 and the row is closed: only the note changes. New text proposed: « l.1040–1042 at an interaction: the local models read the same curves (GX.LiftedSingularHSStructure.ClauseIn.transfer), and the future of the vertex of e(Σ) for the curves of record is e(ℍ⁺) for Σ compact without singular points (chronFutureV_vertex_of_compact); with singular points the last equality is proved for the own curves only (GX.BBS.VertexOwnFutures) ».",
+  "its_paper_findings": "« a step is hidden, passing from e(Σ_x) to M needs all local models at x to read the same curves »: proved now at interactions too.",
+  "others": "bbslem:CTC cites InteractionClause.lean for the model's curves: nothing changes. No other row names this target. NOTES-3+1.md N14 § 1 (the parabolic case open) is answered for compact surfaces."
+ },
+ "not_proved": [
+  "With 𝒮 ≠ ∅, that the curves of record of e(Σ) are the own curves of GX.BBS.VertexOwnFutures: ClauseIn.transfer gives the vertex (models that are surfaces), the singular rays need the germ independence of lines (germ_independence_all). Then l.1040-1042 would hold at every interaction of the paper, whose surfaces have singular points. Possible next target.",
+  "For 𝒮 ≠ ∅, that a model Σ' of a surface Σ is a surface is a hypothesis of ClauseIn.transfer.",
+  "The counterexample is not formalized."
+ ],
+ "findings": [
+  "The statement held open since 2026-11-29 omits a hypothesis: it is false for a non-compact Σ. The paper's Σ_x is a sphere, so the paper is not concerned.",
+  "l.1040-1042 « it is easy to see » hides the independence of the local model; at an interaction it is true, and it uses that Σ_x is compact."
+ ],
+ "questions": [
+  "For the paper the vertex with Σ = HS² is a regular point; for the library it is declared singular, so 𝒮 = ∅ is the case « interaction » of the Lean statement only. Reading kept from InteractionClauseOpen."
+ ],
+ "notes": "The file imports GXScaffold.BBS.SphereOfCollision (sha 87bfc3b2…); at graduation the import becomes GX.BBS.SphereOfCollision. GXScaffold.lean was not edited: the two new modules are not imported by the scaffold root."
+}

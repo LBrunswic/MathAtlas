@@ -1544,7 +1544,7 @@ entry is edited.*
   general `Σ` has no such cover in the library. Two partial results hold **[r]**. With `𝒮 = ∅`,
   also `𝒮′ = ∅`. Granted a global reading, `h⁻¹ e₀` is fixed by the holonomy of `Σ`. The
   residual case is a holonomy fixing a null vector, which is N12 § 2's parabolic winding again.
-  It stays research: T-bbs-vertex-germ-rigidity-general (planner).
+  It stays research: T-bbs-vertex-germ-rigidity-general (planner). *Answered 2027-01-02*: proved for compact surfaces, parabolic holonomy included (`GX.SphereOfCollision.Germ.base_eq`, `GX.BBS.InteractionClauseCompact`), false without compactness (SCOPE (a) of the second file); l.1040–1042 at every interaction is `GX.interaction_futures`. The same answer holds for every later entry which calls it open.
 - **§ 2.** The push-off of l.2442–2444 has a local form near a time-like line that is proved by
   **chords** (plane sections of the quadric), with no winding estimate **[r]**. One chord runs in
   the page of `a`, from `a` in the past cone of the line point to a point just above it. Further

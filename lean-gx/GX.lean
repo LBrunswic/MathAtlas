@@ -575,6 +575,9 @@ import GX.BBS.BTZLikeNoCylinder
 import GX.BBS.ScatterSubsystem
 import GX.BBS.ScatterPairAngle
 import GX.BBS.PairTable
+import GX.BBS.SphereOfCollision
+import GX.BBS.InteractionClauseCompact
+import GX.BBS.InteractionFutures
 import GX.BBS.ScatterSubmersion
 import GX.BBS.ScatterQuotient
 import GX.BBS.ScatterGlueDisc

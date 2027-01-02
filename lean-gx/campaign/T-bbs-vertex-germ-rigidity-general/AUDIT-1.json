@@ -1,0 +1,213 @@
+{
+ "target": "T-bbs-vertex-germ-rigidity-general",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The theorem is right: for Σ compact and Hausdorff without singular points, the curves of record of e(Σ) give its vertex the future e(ℍ⁺) and the past e(ℍ⁻). The counterexample without compactness is right too, recomputed by hand and with numbers, so the old statement is false and its file can be deleted. One coordinate was misplaced in the description of the counterexample.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "SphereOfCollision.lean and the file after the lean_edits, renamed GXScaffold -> GX, compiled with -DwarningAsError=true in a temporary directory on the oleans of GX, then loaded with import GX: no name clash, #print axioms on eleven declarations. causal_import_gate: ok; the file imports no Causal module. The module docstring is 5035 characters."
+ },
+ "checks": {
+  "compact_statement_by_hand": "Σ compact: the closed ball {r ≤ ε/2} of e(Σ) is compact, its image contains a ball of e(Σ′), and {r′ = c} is closed in this image; its projection to Σ′ is continuous, so Σ′ is compact; σ′ ↦ Ψ⁻¹[σ′, c] is injective and continuous, so Σ′ is Hausdorff. A singular point of Σ′ would give a whole singular ray, and e(Σ) has one singular point only. So Σ′ is a compact surface, and h p₀ = p₀ (SphereOfCollision). Then R(p₀, q) iff R(h p₀, h q) = R(p₀, h q). The rest is vChronFuture_vertex. Agrees with the Lean.",
+  "transfer": "Right, and the direction is the useful one (from any model to the compact one). The developed values of one point in the two models differ by an h which depends on the point and on the charts: no more is used, because one of the two ends is always the vertex. IsKInvariant asks the first point in X_κ: given. Points of singular rays have no developed value, in both models: no condition there, as the docstring says.",
+  "counterexample": "Right. In the coordinates (X, t, x, y), X² + t² − x² − y² = 1. The chart is Ξ(u) = (X, ((1+X)/2) u) for Q(u) ≤ 0 and (X, u) for Q(u) ≥ 0, so on X > 0, y ≤ r ≤ 2y with r = y(u). The set U: X > 0, |t| < 2y, 0 < y < 1/2 contains a ball {0 < r < ε}, uniform in x. On U, X² − x² = 1 + y² − t² > 1 − 3y² > 1/4, so X > |x| and the boost h of (X, x) preserves U, with t and y. r′ ≤ 2y ≤ 2r: h and h⁻¹ are continuous at the vertex. h is in G₋₁, and Σ is a lifted singular HS-surface with 𝒮 = ∅. The vertex is not a singular-line point, so the curve h⁻¹Ξ(sτ(3/2, 0, 1)) has to satisfy the regular clause for s > 0 (true: h⁻¹ of a time-like ray) and the vertex clause in some model (true in the model h). Its end has X = cosh(a) X(q) > 1 for τ small, t and y unchanged, so Q > 0 from p₀: outside e(ℍ⁺). Numbers: 200000 points of the ball {r < 0.24} stay in U under the boost of parameter 1.3, with r′/r between 0.96 and 1.05; end of the curve at τ = 0.1: X = 1.96. The remark at κ = 0 is right too (a translation by w with y(w) = 0 preserves y = r).",
+  "consequence": "The statement of InteractionClauseOpen.lean is for every S : Type with its topology, 𝒮 = ∅ and κ = −1: the example meets all of it. Its sorry cannot be closed. Nothing imports it but scaffold/GXScaffold.lean.",
+  "hypotheses": "Compact and Hausdorff, 𝒮 = ∅: nothing hidden. The paper has a sphere (l.964–965, l.987).",
+  "instance": "chronFutureV_vertex_hs2: every hypothesis at once, the future not empty. For ClauseIn.transfer with singular points, GX.SphereOfCollision.instance_link gives two different models e(Σ), e(Σ′) of compact surfaces and a change between them, for every link.",
+  "duplicates": "None on the statements. eventually_parWin is eventually_icc_of_continuousOn_susp of InteractionClause.lean, in any space and for parWin; GX.BBS.InteractionClauseCauchy has compactSpace_of_vertex, for the link of a point of a manifold: another hypothesis. Nothing to change.",
+  "scope": "The closer wrote only the file and its campaign directory."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean:56",
+   "what": "« h p₀ = (c, s, 0, 0) »: in the order (X, t, x, y) of the line before, a boost of the plane (X, x) gives (c, 0, s, 0). As printed the point is not on X₋₁ and t moves. Same in the REPORT.",
+   "fix": "lean_edits 2 and 3, report_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean:14, :62",
+   "what": "The docstring refers to the scaffold module InteractionClauseOpen, which the graduation deletes.",
+   "fix": "lean_edits 1 and 5: the history in one sentence."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean:57",
+   "what": "« have a bounded ratio »: the exact bound is as short.",
+   "fix": "lean_edits 4: y ≤ r ≤ 2y."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-vertex-germ-rigidity-general/REPORT.json, rows_concerned",
+   "what": "The proposed note says that the local models « read the same curves ». Only the clause at the vertex is transferred; along the singular rays it is not written.",
+   "fix": "master_text 2_curation."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean",
+   "old": "A curve of record (`GX.SingularChartStructure.IsCurveV`, DEC-269 (c)) reads its clause at an interaction in some local\nmodel `e(Σ')`. `GX.LiftedSingularHSStructure.chronFutureV_vertex_of_sing_eq_empty` (scaffold `InteractionClauseOpen`)\nsays what the future of the vertex of `e(Σ)` is for these curves, with one `sorry` and no hypothesis on `Σ`. It is\nproved here for `Σ` compact and Hausdorff. Without compactness it is false: SCOPE (a).\n",
+   "new": "A curve of record (`GX.SingularChartStructure.IsCurveV`, DEC-269 (c)) reads its clause at an interaction in some local\nmodel `e(Σ')`. This file says what the future of the vertex of `e(Σ)` is for these curves, `Σ` compact and Hausdorff,\n`𝒮 = ∅`. A scaffold module stated it for every `Σ`, with one `sorry`, from 2026-11-29 to 2027-01-02: without\ncompactness it is false, SCOPE (a).\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean",
+   "old": "* **(a) Compactness is needed** (by hand, not in Lean). `X₋₁ = {−X² − t² + x² + y² = −1}`, `p₀ = (1, 0, 0, 0)`. Let `Σ`",
+   "new": "* **(a) Compactness is needed** (by hand, not in Lean). `X₋₁ = {−X² − t² + x² + y² = −1}`, the coordinates of a point\n  are written `(X, t, x, y)`, `p₀ = (1, 0, 0, 0)`. Let `Σ`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean",
+   "old": "  `h p₀ = (c, s, 0, 0) ≠ p₀`.",
+   "new": "  `h p₀ = (c, 0, s, 0) ≠ p₀`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean",
+   "old": "  `X > 0`, `|t| < 2y`, `0 < y < 1/2`. There `y` and `r` have a bounded ratio. So `h`, with vertex to vertex, is an",
+   "new": "  `X > 0`, `|t| < 2y`, `0 < y < 1/2`. There `y ≤ r ≤ 2y`. So `h`, with vertex to vertex, is an"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean",
+   "old": "* **(b) `𝒮 = ∅`** in the equalities, as in `InteractionClauseOpen`. For the paper",
+   "new": "* **(b) `𝒮 = ∅`** in the equalities. For the paper"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-germ-rigidity-general/REPORT.json",
+   "old": "b1fa5d0139b7cc7892ad377ce674649d7b11143632cdfb8bb4674220475f8b99",
+   "new": "9795223fbf5f2b3fab1a6d39972d77e808d58b5adab757ad77339d124a75b07f",
+   "why": "The sha256 after the lean_edits."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-germ-rigidity-general/REPORT.json",
+   "old": "with h p₀ = (c,s,0,0) ≠ p₀.",
+   "new": "with h p₀ = (c,0,s,0) ≠ p₀ in the coordinates (X,t,x,y).",
+   "why": "The boost moves x, the third coordinate."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseCompact.lean": {
+   "before": "b1fa5d0139b7cc7892ad377ce674649d7b11143632cdfb8bb4674220475f8b99",
+   "after": "9795223fbf5f2b3fab1a6d39972d77e808d58b5adab757ad77339d124a75b07f"
+  },
+  "lean-gx/campaign/T-bbs-vertex-germ-rigidity-general/REPORT.json": {
+   "before": "53e754a860e89780e6588713de4a30016b3a24f921edf95f516b2993c40da20b",
+   "after": "06bf89e37306f411f42af791e61016927eded89d4004fd6177955055a57d565f"
+  }
+ },
+ "edits_note": "Docstring only; the file after the edits is the one which was compiled. At the graduation: GXScaffold -> GX in the import; `open GX.SphereOfCollision` stays.",
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "l.1040–1042 at an interaction of an arbitrary M (T-bbs-vertex-germ-rigidity-general, one tagged sorry in scaffold GXScaffold.BBS.InteractionClauseOpen), «",
+    "new": "l.1040–1042 at an interaction whose surface Σ_x has singular points, for the curves of record (T-bbs-interaction-futures; what is proved: two local models of surfaces, one of them compact, read the same clause at the interaction, GX.LiftedSingularHSStructure.ClauseIn.transfer; for Σ compact without singular points the future of the vertex of e(Σ) is e(ℍ⁺), chronFutureV_vertex_of_compact; with singular points, the same for the own curves of e(Σ), GX.BBS.VertexOwnFutures), «",
+    "why": "bbsprop:classising, notes. The row stays closed; no file and no declaration is added to it. The closer's sentence said that the models read « the same curves »: only the clause at the vertex is transferred, and both models are surfaces."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "l.1040–1042 (« easy to see »): germ independence, the hidden step, holds for every link (germ_independence_all); a gap in the paper's argument, not a refutation.",
+    "new": "l.1040–1042 (« easy to see »): germ independence, the hidden step, holds for every link (germ_independence_all); a gap in the paper's argument, not a refutation. At an interaction it holds for the clause at the vertex, and the proof uses that Σ_x is compact, which the paper has (l.964–965); by hand, it is false for some surfaces that are not compact (GX.BBS.InteractionClauseCompact, SCOPE (a)).",
+    "why": "Optional: a useful sentence for the author."
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.PairTable\n",
+    "new": "import GX.BBS.PairTable\nimport GX.BBS.SphereOfCollision\nimport GX.BBS.InteractionClauseCompact\n",
+    "why": "REPLACES the pair of T-gx-collision-determines-sphere/AUDIT-1.json (same old string): the two modules together, in this order."
+   }
+  ],
+  "3_scaffold": {
+   "delete": "lean-gx/scaffold/GXScaffold/BBS/InteractionClauseOpen.lean",
+   "pair": {
+    "file": "lean-gx/scaffold/GXScaffold.lean",
+    "old": "import GXScaffold.BBS.InteractionClauseOpen\n",
+    "new": "",
+    "why": "Nothing else imports the deleted module."
+   }
+  },
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.SphereOfCollision` |",
+    "new": "| `GX.BBS.InteractionClauseCompact` | none marked: `sub.futpast` l.1040–1042 at an interaction (`colI_v1.tex`) | two local models e(Σ), e(Σ′) at one point of a singular κ-spacetime, both of surfaces, Σ compact, singular points allowed, every κ: a curve which satisfies the vertex clause in e(Σ′) satisfies it in e(Σ); for Σ compact and Hausdorff with 𝒮 = ∅ the curves of record of e(Σ) are its own curves, no closed causal one passes through the vertex, and at κ = −1 the future and the past of the vertex are e(ℍ⁺) and e(ℍ⁻); instance Σ = HS². Without compactness the last equality is false (by hand) |",
+    "note": "After the row of SphereOfCollision, which goes after the row of PairTable."
+   }
+  ],
+  "4_strict_docstrings": {
+   "pairs": [
+    {
+     "file": "lean-gx/GX/BBS/InteractionClause.lean",
+     "old": "  `vertex_germ_rigidity_all`; for a general `Σ` it is not proved): the statement is the scaffold\n  module `GXScaffold.BBS.InteractionClauseOpen`, with its tagged `sorry`. This file is sorry-free.",
+     "new": "  `vertex_germ_rigidity_all`). For `Σ` compact and Hausdorff, `𝒮 = ∅`, it is proved in\n  `GX.BBS.InteractionClauseCompact` (`chronFutureV_vertex_of_compact`); without compactness `⊆` is\n  false (by hand, SCOPE (a) there)."
+    },
+    {
+     "file": "lean-gx/GX/BBS/CTCOnlyIf.lean",
+     "old": "for `M`'s curves the\n  open half is scaffold `InteractionClauseOpen`. The curves",
+     "new": "for the curves\n  of record, `Σ` compact, `𝒮 = ∅`: `GX.BBS.InteractionClauseCompact` (`notMem_O_of_isClosedCurveV`). The curves"
+    },
+    {
+     "file": "lean-gx/GX/BBS/ClassisingAssembly.lean",
+     "old": "for `M`'s curves of record (scaffold\n  `InteractionClauseOpen`), «",
+     "new": "for `M`'s curves of record (`Σ` compact,\n  `𝒮 = ∅`: `GX.BBS.InteractionClauseCompact`), «"
+    },
+    {
+     "file": "lean-gx/GX/BBS/VertexOwnFutures.lean",
+     "old": "  that `IsCurveV` implies `IsOwnCurve` in `e(Σ)` is not proved (T-bbs-vertex-germ-rigidity-general).",
+     "new": "  that `IsCurveV` implies `IsOwnCurve` in `e(Σ)` is proved for `Σ` compact with `𝒮 = ∅`\n  (`GX.BBS.InteractionClauseCompact`, `isCurveV_iff_isVCurve`), and not with singular points (T-bbs-interaction-futures)."
+    }
+   ],
+   "cost": "Modules built again after an edit: CTCOnlyIf 331, InteractionClause 322, ClassisingAssembly 96, VertexOwnFutures 67 (the importers, counted on the import lines of today).",
+   "when": "All four can wait. They are four comments, and nothing that is proved depends on them. Until then InteractionClause, CTCOnlyIf and ClassisingAssembly name a file which does not exist any more, and say « not proved » where something is: no claim is too strong. Apply the four together, at the next change of a low BBS module, or at the graduation of T-bbs-interaction-futures, which will change the same sentences. If the master wants part of it now, VertexOwnFutures and ClassisingAssembly are the cheap ones."
+  },
+  "5_kb": {
+   "new": [
+    {
+     "title": "A change of local model at an interaction keeps p₀ only if the surface is compact",
+     "kind": "trap",
+     "body": "The neighbourhoods of the vertex of e(Σ) are the balls {r < ε}, uniform on Σ. If the lifts V(σ) are not bounded, a ball contains points far from p₀, and an element of G_κ which moves p₀ can preserve it: Σ = {y > 0, |t| < 2y} lifted on y = 1, a boost of the plane (X, x) (GX/BBS/InteractionClauseCompact.lean, SCOPE (a), by hand). So a statement about e(Σ) at its vertex for the curves of record needs CompactSpace Σ. For Σ compact: GX.SphereOfCollision.Germ.base_eq, and for curves GX.LiftedSingularHSStructure.ClauseIn.transfer. The other model is then compact and, if Σ has no singular point, a surface: GX.compactSpace_of_vertex_germ, t2Space_of_vertex_germ, sing_eq_empty_of_vertex_germ."
+    }
+   ]
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "title = \"Germ rigidity at the vertex for a general Σ′, research: every isomorphism of vertex germs e(Σ) → e(Σ′) of lifted singular HS-structures develops the vertex at p₀ in both (its cone-chart changes fix p₀), or a counterexample; it closes the sorry of scaffold InteractionClauseOpen (l.1040–1042 at interactions for the curves of record)\"",
+    "new": "title = \"Germ rigidity at the vertex of e(Σ): for compact surfaces every isomorphism of vertex germs e(Σ) → e(Σ′) fixes p₀ in the cone charts; so the curves of record of e(Σ), Σ compact without singular points, give the vertex the future e(ℍ⁺) (l.1040–1042); without compactness both are false\"",
+    "why": "With this title the target can be set done."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "It stays the open half of l.1040–1042 at an interaction of an arbitrary M.",
+    "new": "It stays the open half of l.1040–1042 at an interaction of an arbitrary M. ANSWERED 2027-01-02: proved for compact surfaces, every κ, a parabolic holonomy included (GX.SphereOfCollision.Germ.base_eq), and with it the statement of scaffold InteractionClauseOpen for Σ compact and Hausdorff (GX.LiftedSingularHSStructure.chronFutureV_vertex_of_compact). Without compactness that statement is false (by hand, InteractionClauseCompact.lean SCOPE (a)), so the scaffold file is deleted.",
+    "why": "REPLACES the pair of T-gx-collision-determines-sphere/AUDIT-1.json with the same old string: its « Left » is done."
+   }
+  ],
+  "6_result": "Proved (GX/BBS/InteractionClauseCompact.lean, on GX/BBS/SphereOfCollision.lean): ClauseIn.transfer, isCurveV_iff_isVCurve, chronFutureV_vertex_of_compact, chronPastV_vertex_of_compact, notMem_O_of_isClosedCurveV, Σ compact. False without compactness (by hand). Left: the singular rays, T-bbs-interaction-futures.",
+  "6_consumer": "T-bbs-interaction-futures: its text is right. Two things for its closer: in ClauseIn.transfer the second model must be a surface, and VertexClause gives any lifted structure, so with singular points « Σ′ is a surface » is to be proved first; and the κ of the last equality is −1.",
+  "7_others": [
+   {
+    "file": "lectures/particles/audit/dossier-3-collisions.md",
+    "old": "the independence of the model at an interaction is open in general (one `sorry`, **scaffold** `GXScaffold/BBS/InteractionClauseOpen.lean`).",
+    "new": "the clause at the collision does not depend on the model, the sphere being compact (`GX/BBS/InteractionClauseCompact.lean`); that the same holds along the lines of the particles, for a curve near the collision, is not written (T-bbs-interaction-futures).",
+    "why": "The dossier's sentence becomes false."
+   },
+   {
+    "file": "papers/bbs/NOTES-3+1.md",
+    "old": "  It stays research: T-bbs-vertex-germ-rigidity-general (planner).",
+    "new": "  It stays research: T-bbs-vertex-germ-rigidity-general (planner). *Answered 2027-01-02*: proved for compact surfaces, parabolic holonomy included (`GX.SphereOfCollision.Germ.base_eq`, `GX.BBS.InteractionClauseCompact`), false without compactness (SCOPE (a) of the second file); the same answer holds for every later entry which calls it open.",
+    "why": "One pointer is enough; the entries are dated."
+   }
+  ],
+  "7_lecture_note": "In the pair of T-gx-collision-determines-sphere/AUDIT-1.json on lectures/particles/06-sphere.tex, the last sentence « Its consequence, that the curves at a collision do not depend on the model chosen at the vertex, is not written in Lean yet » becomes: « Its consequence, that the condition on a curve at a collision does not depend on the model chosen at the vertex, is proved in Lean too » (name: GX.LiftedSingularHSStructure.ClauseIn.transfer).",
+  "commit": "The graduation of the two files, the deletion and the scaffold root go in one commit: then no moment has the statement twice."
+ }
+}

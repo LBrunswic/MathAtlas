@@ -1,0 +1,190 @@
+{
+ "target": "T-gx-collision-determines-sphere",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "clean",
+ "auditor": "the reader of Chapter 6, who wrote prop:sphere-known with its hypothesis; not the closer",
+ "summary": "The theorem is true and the Lean says it. The hypothesis on the holonomy was superfluous, and the light-like case, which I had left open, is closed by a right argument. It also answers, for compact surfaces, the planned target T-bbs-vertex-germ-rigidity-general, which the report did not see.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "propext, Classical.choice, Quot.sound on the five main statements (printed here) and on all in axioms.out",
+  "note": "lake env lean -DwarningAsError=true on a renamed copy, cores 16-19, 25 s: clean, before and after lean_edits. sha256 of the report is right. Header 4350 characters. No public name starts with not_. causal_import_gate ok."
+ },
+ "checks": {
+  "1_light_like_case_by_hand": "kappa = 0. r'V' = w + ru, r' -> 0, w fixed by the holonomy of Sigma', so Q(V') and <V',w> are functions on the compact Sigma', bounded: Q(w) = lim r'^2 Q(V') = 0. Let <u,w> < 0. r'^2 Q(V') = 2r<u,w> + r^2 Q(u) < 0 for r small, and |Q(V')| <= C gives r <= C' r'^2, so <V',w> = (r/r')<u,w> tends to 0 and is negative. A limit x0 of a bounded branch of V' near a limit s of sigma' has <x0,w> = 0, Q(x0) <= 0, x0 not 0: x0 = a w, and a > 0 since V' is time-like on the side of w. Then w + ru = (1 - r/r_n) w + (r/r_n)(w + r_n u) is a positive combination of x0 and V'(r_n): its direction stays in the image of a small disc around s, or in the page if s is singular, so the path stays there with the same branch, V' is bounded, r'V' -> 0, against w not 0. If <u,w> > 0, for the inverse the vectors are -g0^{-1}w and g0^{-1}V', and the product is -<V',w> = -(r/r')<u,w> < 0. If <u,w> = 0 on an open set of directions, w = 0. No hole.",
+  "2_lean_of_it": "Germ.not_neg follows these steps, with the ultrafilter in place of a sequence, and X, M (kStrX, kStrM) for the curvature: hB1 is the two equations, hx0B and hx0Q the limits, same_time the side, exists_good the disc or the page, continue_reads the path. beta_inv is the change of sign, exists_beta_ne the last case. Along.null gives first coordinate 1 and Q(w) = 0 for every kappa.",
+  "3_statements": {
+   "vertex_germ_eq_scaledSusp": "Compact and Hausdorff surfaces (Hausdorff in IsLiftedSingularHSSurface), any isomorphism of the cones near the vertices, vertex to vertex. Conclusion on the isomorphism itself. IsScaledLiftedIso is the structure of record of VertexGermSuspension. No hidden hypothesis.",
+   "exists_iso_of_vertex_germ": "isomorphism of record of singular HS-surfaces.",
+   "exists_iso_of_charts": "two local models of one point of a singular spacetime, every kappa: this is the use for a collision.",
+   "exists_germ_iff": "the converse is the scaled suspension. The bounds a <= rho <= b are in the statement; they follow from compactness, harmless.",
+   "instance_link": "all the hypotheses at once, for every link, kappa any, a map which is not the identity; the holonomy fixes the vector of the line, so the old hypothesis fails there. Its docstring says it."
+  },
+  "4_against_the_text": "The surfaces of the chapter are homeomorphic to the sphere, hence compact; a lift exists (exists_lifted_of_compact), and the text takes any lift. In the text an isomorphism sends singular points to singular points by Theorem 1.15 (1): so the declared singular sets of Lean are respected.",
+  "5_duplicates": "GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp and GX.GammaLinkCircle.DevData.vertex_germ_rigidity_all are the case of one line, by another proof (the universal covering of the book); strict, used by many files: leave them. Nothing else is proved twice.",
+  "6_scope": "Right: declared singular points, compactness, two lifts of one surface.",
+  "7_files": "The closer touched its file and its campaign directory only."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "header, first item",
+   "what": "It says that GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp shows that the factor is necessary; it is GX.not_vertexGerm_eq_suspMap.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, consumers",
+   "what": "T-bbs-vertex-germ-rigidity-general (planned since 2026-11-29, « open: a holonomy fixing a null vector ») is answered: h p0 = p0 for every holonomy, if both surfaces are compact. The sorry of scaffold InteractionClauseOpen waits for it.",
+   "fix": "report_edits, master_text.6_roadmap"
+  },
+  {
+   "severity": "note",
+   "where": "tex_edits of the report",
+   "what": "Right, and long: the new part of the proof had five paragraphs. Written again in two, with every step. One proposed sentence was of no use. His remark on the extension of F to the singular points is right: my reason was not enough.",
+   "fix": "master_text.7_lecture"
+  }
+ ],
+ "questions": [],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SphereOfCollision.lean",
+   "old": "`GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp`, where the factor `ρ` is shown to be necessary.",
+   "new": "`GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp`; there `GX.not_vertexGerm_eq_suspMap` shows that the factor `ρ` is needed.",
+   "why": "The theorem named does not show that the factor is necessary; GX.not_vertexGerm_eq_suspMap of the same file does."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SphereOfCollision.lean",
+   "old": "* `instance_link`: for every link `L`,",
+   "new": "* `Germ.base_eq`, `h p₀ = p₀` in every reading: for compact surfaces it answers the target `T-bbs-vertex-germ-rigidity-general`.\n* `instance_link`: for every link `L`,",
+   "why": "An older open target asks exactly this statement."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-collision-determines-sphere/REPORT.json",
+   "old": "That the curves at a collision do not depend on the model chosen at the vertex: it should follow from vertex_germ_eq_scaledSusp; not written.",
+   "new": "That the curves at a collision do not depend on the model chosen at the vertex: it should follow from Germ.base_eq; not written. It is the sorry of scaffold InteractionClauseOpen, for a compact Σ and compact models; that statement does not ask compactness today.",
+   "why": "The consumer which was missed."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-collision-determines-sphere/REPORT.json",
+   "old": "GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp is the case Σ = 𝔢(L).",
+   "new": "GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp is the case Σ = 𝔢(L). Germ.base_eq settles T-bbs-vertex-germ-rigidity-general (planned, held as open mathematics for its parabolic case) for compact surfaces.",
+   "why": "The same."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/SphereOfCollision.lean": {
+   "before": "e257abe3284de4127653c9345fc258ecb7c466ec826a762075d9edc9fd47c8e7",
+   "after": "87bfc3b2a9ce81504a03ab402b2e9f6cbff90facbe8348ec5310cb96e6ad9e46"
+  },
+  "lean-gx/campaign/T-gx-collision-determines-sphere/REPORT.json": {
+   "before": "d7440db8bd44583e2cd09cbb24fa27dfad7450df923a0f36723818ba7ae5c46e",
+   "after": "5ec72798118036c63646fcaf3335067018f62c4a86011510c6809f1e7e8a6996"
+  }
+ },
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.PairTable\n",
+    "new": "import GX.BBS.PairTable\nimport GX.BBS.SphereOfCollision\n",
+    "why": "Its imports, VertexGermSuspension, ConeValue, GerochRegular and Singular.Compare, are before."
+   }
+  ],
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.PairTable` |",
+    "new": "| `GX.BBS.SphereOfCollision` | none marked: a collision determines its sphere, for Chapters 6 and 8 of lectures/particles | every κ, compact singular HS-surfaces Σ, Σ′: an isomorphism of neighbourhoods of the vertices of e(Σ) and e(Σ′), vertex to vertex, is [σ, r] ↦ [f σ, ρ(σ) r] near the vertex, f : Σ ≃ Σ′ an isomorphism, with no hypothesis on the holonomy; in the cone charts it is an element of G_κ which fixes p₀; two local models at one point of a spacetime have isomorphic surfaces; the converse, on lifted surfaces |"
+   }
+  ],
+  "4_strict_docstrings": "none",
+  "5_kb": [
+   {
+    "title": "Vertex germ rigidity for every compact Σ, every κ: the chart changes of an isomorphism of germs at the vertices of two cones fix p₀, a parabolic holonomy included (GX.SphereOfCollision.Germ.base_eq)",
+    "kind": "pattern",
+    "body": "GX/BBS/SphereOfCollision.lean. If h p₀ = (1, w), then Q(w) = 0 because the lifts are bounded on the compact target (Along.null). β = ⟨w, u⟩ is constant along a ray; β < 0 makes the direction of the image tend to [w] inside one chart, so r′V′ → 0 (not_neg); β changes its sign for the inverse (beta_inv). vertex_germ_eq_scaledSusp gives the conical form, exists_iso_of_charts two models at one point. For Σ = 𝔢(L) the older theorems are vertex_germ_rigidity_all and GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp."
+   },
+   {
+    "title": "To follow a path near a point of a compact singular HS-surface, singular points included: GX.SphereOfCollision.exists_good",
+    "kind": "pattern",
+    "body": "For an ultrafilter of regular points, one lifted chart which fits the structure, with a bounded lift of limit x₀ ≠ 0, whose image contains the directions α x₀ + γ V(σ), α ≥ 0, γ > 0, for σ near the limit: a ball at a regular point, a page-neighbourhood at a singular one (page_star). Germ.continue_reads: one reading goes on along a ray as long as the image stays in the chart."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "title = \"The spacetime near a collision determines its sphere of directions, unless the holonomies around the particles fix one same vector; so a space of spheres is a space of collisions\"",
+    "new": "title = \"The spacetime near a collision determines its sphere of directions: an isomorphism between neighbourhoods of the vertices of two cones, vertex to vertex, comes from an isomorphism of the two surfaces; so a space of spheres is a space of collisions\"",
+    "why": "The exception is gone: with this title the target can be set done."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "It stays the open half of l.1040–1042 at an interaction of an arbitrary M.",
+    "new": "It stays the open half of l.1040–1042 at an interaction of an arbitrary M. ANSWERED 2027-01-02 for compact Σ and Σ′, every κ, a parabolic holonomy included: h p₀ = p₀ (GX.SphereOfCollision.Germ.base_eq, T-gx-collision-determines-sphere). Left: to state chronFutureV_vertex_of_sing_eq_empty of scaffold InteractionClauseOpen with Σ compact, and with the local models of the curves compact (automatic at an interaction of a 3-manifold, to be checked), and to close its sorry: now one dispatch for a closer.",
+    "why": "T-bbs-vertex-germ-rigidity-general: the mathematics which it waited for is there."
+   }
+  ],
+  "6_result": "Proved (GX/BBS/SphereOfCollision.lean), every κ, compact surfaces, no hypothesis on the holonomy: GX.SphereOfCollision.vertex_germ_eq_scaledSusp, exists_iso_of_vertex_germ, exists_iso_of_charts, exists_germ_iff.",
+  "6_note": "papers/bbs/NOTES-3+1.md, N14 § 1, keeps the parabolic case as open: one line could say that it is closed.",
+  "7_lecture": [
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "every such sphere gives a collision, and in general the collision determines the sphere (",
+    "new": "every such sphere gives a collision, and the collision determines the sphere (",
+    "why": "No exception."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "For a collision it is true, unless all the turns around the particles fix one same vector.",
+    "new": "For a collision it is true too.",
+    "why": "No exception. Shorter than the proposed sentence."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "\\begin{proposition}[The sphere is known]\\label{prop:sphere-known}\\admitted{proved in the text only}\nLet $\\Sigma$ and $\\Sigma'$ be surfaces of directions homeomorphic to the sphere. Suppose that no vector of $\\R^{1,2}$ other than $0$ is fixed by the whole holonomy of $\\Reg(\\Sigma)$. If a neighbourhood of the vertex of $e(\\Sigma)$ is isomorphic to a neighbourhood of the vertex of $e(\\Sigma')$, by an isomorphism which sends vertex to vertex, then $\\Sigma$ and $\\Sigma'$ are isomorphic.\n\\end{proposition}\n\\begin{proof} Let $\\Psi$ be this isomorphism, defined on $\\{r<\\varepsilon\\}$. The lifts $V_i$ give one map $V$ from the universal covering of $\\Reg(\\Sigma)$ to $\\R^{1,2}$, whose holonomy $\\rho$ has its values in $G_0$, and $D(\\widetilde\\sigma,r)=rV(\\widetilde\\sigma)$ is a developing map of $e(\\Sigma)$ outside its singular set; let $V'$, $\\rho'$ and $D'$ be those of $\\Sigma'$. By Theorem \\ref{thm:develop}, $D'\\circ\\widetilde\\Psi=gD$ with $g\\in G$, and $g\\rho(\\gamma)g^{-1}$ is an element of the image of $\\rho'$ for every loop $\\gamma$. So it is linear, it fixes $0$, and $\\rho(\\gamma)$ fixes $g^{-1}(0)$. By hypothesis $g^{-1}(0)=0$: $g$ is linear.\n\nLet $\\widetilde\\Psi(\\widetilde\\sigma,r)=(\\widetilde\\sigma',r')$. Then $r'V'(\\widetilde\\sigma')=rgV(\\widetilde\\sigma)$",
+    "new": "\\begin{proposition}[The sphere is known]\\label{prop:sphere-known}\\lean{GX.SphereOfCollision.vertex_germ_eq_scaledSusp, GX.SphereOfCollision.exists_iso_of_vertex_germ, GX.SphereOfCollision.exists_iso_of_charts}\nLet $\\Sigma$ and $\\Sigma'$ be surfaces of directions homeomorphic to the sphere. If a neighbourhood of the vertex of $e(\\Sigma)$ is isomorphic to a neighbourhood of the vertex of $e(\\Sigma')$, by an isomorphism which sends vertex to vertex, then $\\Sigma$ and $\\Sigma'$ are isomorphic.\n\\end{proposition}\n\\begin{proof} Let $\\Psi$ be this isomorphism, defined on $\\{r<\\varepsilon\\}$. The lifts $V_i$ give one map $V$ from the universal covering of $\\Reg(\\Sigma)$ to $\\R^{1,2}$, whose holonomy has its values in $G_0$, and $D(\\widetilde\\sigma,r)=rV(\\widetilde\\sigma)$ is a developing map of $e(\\Sigma)$ outside its singular set; let $V'$ and $D'$ be those of $\\Sigma'$. By Theorem \\ref{thm:develop}, $D'\\circ\\widetilde\\Psi=gD$ with $g\\in G$. Let $w=g(0)$, and let $g_0$ be the linear part of $g$. The holonomy of $\\Sigma'$ is linear, and $g$ carries to it that of $\\Sigma$, which fixes $0$: so it fixes $w$. Let $\\widetilde\\Psi(\\widetilde\\sigma,r)=(\\widetilde\\sigma',r')$ and $u=g_0V(\\widetilde\\sigma)$. Then\n$$r'V'(\\widetilde\\sigma')=w+ru,\\mean{and}r'\\to0\\ \\text{ when }r\\to0.$$\n\n\\emph{We have $w=0$.} The functions $Q(V')$ and $B(V',w)$ are defined on $\\Reg(\\Sigma')$, since the holonomy fixes $w$, and bounded, since $\\Sigma'$ is compact. So $Q(w)=\\lim r'^2Q(V')=0$. Suppose that $w\\neq0$: it is light-like. We choose $\\widetilde\\sigma$ with $B(u,w)\\neq0$.\n\nSuppose first that $B(u,w)<0$. As $r'^2Q(V')=2rB(u,w)+r^2Q(u)$, for $r$ small $V'$ is time-like, and $\\frac r{r'^2}$ is bounded. So $B(V',w)=\\frac r{r'}B(u,w)$ is negative and tends to $0$. Let $s\\in\\Sigma'$ be a limit of the image $\\sigma'$ of $\\widetilde\\sigma'$ when $r\\to0$. Near $s$, and in one page if $s$ is singular, we take one branch of $V'$; it is bounded, and it has a limit $x_0\\neq0$ for a sequence $r_n\\to0$. We have $B(x_0,w)=0$ and $Q(x_0)\\leq0$, so $x_0$ is a multiple of $w$, and a positive one, because $V'$ is on the same side as $w$. So $s$ has the direction of $w$. When $r$ decreases, the direction of $w+ru$ goes towards that of $w$, in the disc around $s$, or in the page. So from some $r_n$ on, $\\sigma'$ stays near $s$, in the same branch, $V'$ stays bounded, and $r'V'\\to0$. But $r'V'\\to w$: this is a contradiction.\n\nIf $B(u,w)>0$, we exchange $\\Psi$ and $\\Psi^{-1}$. Then $w$ and $u$ are replaced by $-g_0^{-1}w$ and $g_0^{-1}V'(\\widetilde\\sigma')$, whose product is $-B(V',w)=-\\frac r{r'}B(u,w)<0$.\n\n\\emph{End.} Now $r'V'(\\widetilde\\sigma')=rgV(\\widetilde\\sigma)$",
+    "why": "The hypothesis is removed, the Lean names are given, « proved in the text only » goes. The proof of the light-like case is complete, in two short paragraphs: about half of the text proposed by the closer, with the same steps."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "And $F$ extends to the singular points, because $\\Psi$ sends the rays over them to singular rays.",
+    "new": "And $F$ extends to the singular points: for $r$ fixed, $F(\\sigma)$ is the direction of $\\Psi([\\sigma,r])$, which is continuous in $\\sigma\\in\\Sigma$.",
+    "why": "The closer is right: the old reason did not give the continuity."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "The hypothesis is true for the spheres of Section \\ref{sec:triangles}: if $s_1s_2$ and $s_0s_1$ fix $v$, then $s_0v=s_1v=s_2v$, so $v$ is orthogonal to $n_0$, $n_1$ and $n_2$, and $v=0$.\n\n",
+    "new": "",
+    "why": "No hypothesis is left. The sentence proposed in its place is used by nothing."
+   },
+   {
+    "file": "lectures/particles/06-sphere.tex",
+    "old": "\\item \\emph{A question, answered in part.} Does the spacetime near a collision determine the surface $\\Sigma$? Yes if the holonomy of $\\Sigma$ fixes no vector (Proposition \\ref{prop:sphere-known}). If it fixes one, the particles turn things around one line only, and I have neither a proof nor a counter-example. In Lean it is open in general, in the form \\enquote{the curves do not depend on the model chosen at the vertex}.",
+    "new": "\\item \\emph{A question, answered.} The spacetime near a collision determines the surface $\\Sigma$ (Proposition \\ref{prop:sphere-known}), in every curvature. It is proved in Lean. \\emph{Collisions} does not state it. Its consequence, that the curves at a collision do not depend on the model chosen at the vertex, is not written in Lean yet.",
+    "why": "The question is settled."
+   },
+   {
+    "file": "lectures/particles/08-scattering.tex",
+    "old": "different elements are different collisions, and not only different spheres: two particles of one disc turn around different points, so Proposition \\ref{prop:sphere-known} applies.",
+    "new": "different elements are different collisions, and not only different spheres, by Proposition \\ref{prop:sphere-known}.",
+    "why": "Nothing is to be checked any more."
+   },
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "| the table of Δ | Chapter 6 | proved: `GX.PairTable.IsPairTriangle.table`, `GX.PairTable.pair_table`; by hand: that the light-like vertex is an end if Δ = 1 |\n",
+    "new": "| the table of Δ | Chapter 6 | proved: `GX.PairTable.IsPairTriangle.table`, `GX.PairTable.pair_table`; by hand: that the light-like vertex is an end if Δ = 1 |\n| a collision determines its sphere | Chapters 6 and 8 | proved, every κ: `GX.SphereOfCollision.vertex_germ_eq_scaledSusp`, `GX.SphereOfCollision.exists_iso_of_charts` |\n",
+    "why": "The state."
+   }
+  ],
+  "7_lecture_note": "On the chapters as they are in the repository now; each old is there once; any order. Tested with SphereOfCollision.lean put in GX/BBS: the gate passes (92 statements, 304 names), LaTeX passes, 93 pages, the page was looked at. They replace the tex_edits of the report."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "Edits of words only; no new Lean by the auditor."
+}
