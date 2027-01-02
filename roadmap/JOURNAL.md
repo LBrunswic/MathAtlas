@@ -3646,3 +3646,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - can wait for the next change of a low module: the strict docstrings listed in T-bbs-interaction-futures/AUDIT-1.json (4_strict_docstrings) and the pair on GTilde.lean of T-gx-scatter-quotient/AUDIT-1.json.
 - for the author: OQ-202, OQ-212, OQ-216; may the Interaction modules of the scaffold (total momentum) become strict, with Chapters 7 and 8 as the way the author reads them?
 - commits: f5c4d9aa, 27e468ef, fc4e1bd8, f89dca58, 51811f45
+
+## 2027-01-02 14:28 · lectures/particles, the last theorems: T-gx-scatter-product, -pair-double, -pair-more, T-gx-momentum-decides, T-gx-flat-futures, T-gx-surgery-any-collision, T-gx-surgery-several-particles
+- the thirteen chapters are written, read one by one and then in a row (lectures/particles/audit/whole-1.json). Questions 2 and 3 of the author meet in Chapter 13, and this is in Lean: for one past and one initial surface, a collision leaves a circle of universes.
+- without a Lean proof: what is quoted (the tangent bundle of Teichmüller space; the step from momenta to collisions for more than two into two), the count 12g − 12 + 4s, discs of three particles or more are rigid, examples and exercises. Each is marked in the table of the notes.
+- the scaffold modules on total momentum (Interaction) were not used and stay there until the author reads them.
+- for the author: the story of the introduction; named particles, mirror images; the words beginning, end, page; Chapter 2 and the end of Chapter 3; the title page; three cuts; OQ-202, OQ-212, OQ-216.
