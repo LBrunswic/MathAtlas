@@ -1,0 +1,284 @@
+\section{The categorical view}\label{ch:categories}
+
+\begin{spine}{Gluing, coverings, quotients, amalgams, the maximal extension: each gives one causality, or one spacetime, and only one. Is it each time for the same reason?}
+\item The maps between two causalities are the \emph{causal maps} (Definition \ref{def:causal-map}). A causal curve is a causal map from an interval of the line, and a clock is a causal map to the line (Theorem \ref{thm:line}).
+\item For a family of maps to one space, there is a smallest causality for which they are causal, the \emph{final} one. For a family of maps from one space, there is a largest one, the \emph{initial} one (Theorem \ref{thm:universal}). So every diagram has a limit and a colimit (Corollary \ref{cor:limits}).
+\item The constructions of Chapter~\ref{ch:constructions} which start from another causality are of this kind (Theorem \ref{thm:local-universal}).
+\item A causality which is given by its curves is the smallest one with these curves. On a locally compact Hausdorff space, a causality which is locally closed is the largest one with its clocks (Theorem \ref{thm:curves-clocks}).
+\item A local property can be read on \emph{germs} (Theorem \ref{thm:germs}).
+\item The maximal Cauchy extension is the last object of a category, and the colimit of all the extensions (Theorem \ref{thm:terminal}).
+\end{spine}
+
+\noindent This chapter serves the third reason of the introduction. It is a second reading of Part I, and no later proof needs it. The reader should know what a category, a functor, a limit and a colimit are. 
+
+\medskip
+\noindent\textbf{What is known.} A topological space with a causality is called a \emph{stream} in directed algebraic topology, and the category of this chapter is that of Krishnan \cite{Kri}, where Theorem \ref{thm:universal} (1) and (2) and Corollary \ref{cor:limits} are proved; Proposition \ref{prop:product}, with the same proof, is there for a subcategory. Spacetimes are among the examples in \cite{KN}. The streams which are given by their paths, as in Theorem \ref{thm:curves-clocks} (1), are studied in \cite{Hau}; for chronological relations, this condition is an axiom of \cite{Gun}. In \cite{Hir} the structure is a set of paths, and the question is when these are all the paths along which certain local functions do not decrease: compare Theorem \ref{thm:curves-clocks} (2). We give the proofs, in the language of this course.
+
+\subsection{Causal maps, and the line}\label{sec:causal-maps}
+
+\begin{structural}
+\begin{definition}[Causal map]\label{def:causal-map}
+Let $M$ and $N$ be topological spaces with causalities $(\leq_U)$ and $(\leq'_V)$. A \defn{causal map} from $M$ to $N$ is a continuous map $f:M\to N$ such that, for every open set $V$ of $N$ and all $x,y\in f^{-1}(V)$,
+$$x\leq_{f^{-1}(V)}y\enspace\text{ implies }\enspace f(x)\leq'_Vf(y).$$
+\end{definition}
+\end{structural}
+
+The identity of $M$ is a causal map, and so is the composite of two causal maps. So the topological spaces with a causality, and the causal maps, form a category. We denote it by $\mathbf{Caus}$. Its isomorphisms are those of Definition \ref{def:isomorphism}. We do not ask the spaces to be Hausdorff, or to have a countable basis: a colimit may lose these properties, and they have to be checked at the end. The definitions of Chapter~\ref{ch:local} have a meaning without them, and what we use from that chapter does not need them. An open set has the induced causality.
+
+\begin{proposition}\label{prop:causal-local}\lean{Causal.CausalMap, Causal.CausalMap.of_cover, Causal.CausalMap.of_opens, Causal.causalMap_val, Causal.isIso_iff_causalMap, Causal.LocalIsomorphism.localIsoLe, Causal.LocalIsoLe.causalMap}
+Let $M$ and $N$ be topological spaces with causalities, and $f:M\to N$ a map.
+\begin{assertions}
+\item If $(O_i)_{i\in I}$ is a family of open sets with union $M$, and if $f_{|O_i}$ is a causal map for every $i\in I$, then $f$ is a causal map. So the causal maps from the open sets of $M$ to $N$ form a sheaf of sets on $M$.
+\item If $f$ is a local isomorphism (Definition \ref{def:isomorphism}), then $f$ is a causal map.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) The map $f$ is continuous. Let $x\leq_{f^{-1}(V)}y$. By gluing, there is a chain from $x$ to $y$ with steps $z\leq_{f^{-1}(V)\cap O_i}z'$, and $f(z)\leq'_Vf(z')$ for each of them.
+
+(2) By (1), we may assume that $f$ is an isomorphism onto an open set of $N$. Then $x\leq_{f^{-1}(V)}y$ gives $f(x)\leq'_{V\cap f(M)}f(y)$, and $f(x)\leq'_Vf(y)$ by monotonicity.
+\end{proof}
+
+Let $\mathbb L$ be the \defn{line}: the space $\R$ with the causality for which $x\leq_Uy$ if and only if $x\leq y$ and $[x,y]\subset U$. It is the static spacetime over a point (Definition \ref{def:static}). On an interval $I$ of $\R$, we take the same formula, for the open sets of $I$.
+
+\begin{structural}
+\begin{definition}[Clock]\label{def:clock}
+Let $M$ be a topological space with a causality, and $U$ an open set of $M$. In this chapter, a \defn{clock} of $U$ is a causal map from $U$ to $\mathbb L$.
+\end{definition}
+\begin{theorem}[From the line, and to the line]\label{thm:line}\lean{Causal.causalCurveOn_iff_causalMap, Causal.causalMap_lineOn_iff, Causal.causalMap_line_iff, Causal.Causality.isClock_iff_causalMap}
+Let $M$ be a topological space with a causality.
+\begin{assertions}
+\item Let $I$ be a non-empty interval of $\R$. A map $c:I\to M$ is a causal curve (Definition \ref{def:curve}) if and only if it is a causal map.
+\item Let $U$ be an open set of $M$. A map $f:U\to\R$ is a clock of $U$ if and only if it is continuous and, for all $x,y\in U$, $x\leq_Uy$ implies $f(x)\leq f(y)$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) Let $c$ be a causal curve, $V$ an open set of $M$, and $[s,s']\subset c^{-1}(V)$. The restriction of $c$ to $[s,s']$ is a causal curve of $V$, so $c(s)\leq_Vc(s')$ by Proposition \ref{prop:curve} (2); and $c$ is continuous. Conversely, let $c$ be a causal map, $t\in I$ and $V$ an open set with $c(t)\in V$. As $c$ is continuous, there is $\varepsilon>0$ such that $c(s)\in V$ if $s\in I$ and $\abs{s-t}<\varepsilon$. So $c(s)\leq_Vc(s')$ for $s\leq s'$ in this interval.
+
+(2) If $f$ is a clock, we take $V=\R$ in Definition \ref{def:causal-map}. Conversely, let $f$ be continuous and non-decreasing, $V$ an open set of $\R$, and $x\leq_{f^{-1}(V)}y$. Let $(V_k)$ be the connected components of $V$. The open sets $f^{-1}(V_k)$ are disjoint, and they cover $f^{-1}(V)$. A step of a chain for this cover stays in one of them, so $x$ and $y$ are in the same $f^{-1}(V_k)$. By monotonicity, $x\leq_Uy$, so $f(x)\leq f(y)$. As $V_k$ is an interval, $[f(x),f(y)]\subset V$.
+\end{proof}
+
+So the two notions on which the theory works, the history of a signal and the date of an event, are the maps from the line, or from one of its intervals, and the maps to the line. By Proposition \ref{prop:causal-local} (1), the clocks of the open sets of $M$ form a sheaf. A time function (Definition \ref{def:time-function}) is a clock of $M$ which is an open map.
+
+\subsection{The smallest causality, and the largest one}\label{sec:universal}
+
+Let $\mathscr C=(\leq_U)$ and $\mathscr C'=(\leq'_U)$ be two causalities on $M$. We say that $\mathscr C$ is \emph{smaller} than $\mathscr C'$ if $x\leq_Uy$ implies $x\leq'_Uy$ for every open set $U$ and all $x,y\in U$. This means that the identity of $M$ is causal from $\mathscr C$ to $\mathscr C'$.
+
+\begin{structural}
+\begin{theorem}[Final and initial causalities]\label{thm:universal}\lean{Causal.Causality.final_below, Causal.Causality.causalMap_final_iff, Causal.Causality.below_initial, Causal.Causality.causalMap_initial_iff, Causal.Causality.onOpen_final, Causal.Causality.onOpen_initial}
+Let $(M_i)_{i\in I}$ be a family of topological spaces with causalities.
+\begin{assertions}
+\item Let $N$ be a topological space, and $f_i:M_i\to N$ a continuous map for each $i\in I$. Among the causalities on $N$ for which all the $f_i$ are causal maps, there is a smallest one, the \defn[causality!final]{final causality} of the $f_i$. For this causality, a continuous map $g$ from $N$ to a space with a causality is causal if and only if $g\circ f_i$ is causal for every $i\in I$.
+\item Let $M$ be a topological space, and $f_i:M\to M_i$ a continuous map for each $i\in I$. Among the causalities on $M$ for which all the $f_i$ are causal maps, there is a largest one, the \defn[causality!initial]{initial causality} of the $f_i$. For this causality, a continuous map $g$ to $M$ from a space with a causality is causal if and only if $f_i\circ g$ is causal for every $i\in I$.
+\item Let $W$ be an open set of $N$. The final causality induces on $W$ the final causality of the maps $f_i^{-1}(W)\to W$ given by the $f_i$. Let $W$ be an open set of $M$. The initial causality induces on $W$ the initial causality of the restrictions $W\to M_i$ of the $f_i$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) For $V$ open in $N$ and $x,y\in V$, let $x\leq_Vy$ if $x=y$, or if there is a chain from $x$ to $y$ with steps $f_i(a),f_i(b)$, where $i\in I$ and $a\leq_{f_i^{-1}(V)}b$. \emph{Order} and \emph{monotonicity} are clear. \emph{Gluing:} let $(O_k)$ be a cover of $V$. We cut $a\leq_{f_i^{-1}(V)}b$ along the cover of $f_i^{-1}(V)$ by the $f_i^{-1}(V\cap O_k)$, and take the images by $f_i$. So this is a causality, and the $f_i$ are causal maps for it.
+Let $g$ be continuous from $N$ to $P$, such that the $g\circ f_i$ are causal, and let $x\leq_{g^{-1}(V)}y$, for $V$ open in $P$. For a step, $a\leq_{(g\circ f_i)^{-1}(V)}b$, so $g(f_i(a))$ acts on $g(f_i(b))$ in $V$, and $g$ is causal. If the $f_i$ are causal for another causality of $N$, we apply this to the identity of $N$: the first one is smaller.
+
+(2) Let $(\mathscr C_a)$ be the family of all the causalities on $M$ for which the $f_i$ are causal maps, and let $\mathscr C$ be the final causality of the identities $(M,\mathscr C_a)\to M$. By (1), the $f_i$ are causal maps for $\mathscr C$, and each $\mathscr C_a$ is smaller than $\mathscr C$. Let $g:P\to M$ be continuous, such that the $f_i\circ g$ are causal. By (1), the $f_i$ are causal for the final causality of $g$. So it is one of the $\mathscr C_a$, and $g$ is causal for $\mathscr C$.
+
+(3) The first statement is clear from the formula in (1). For the second one, let $\mathscr D=(\leq'_V)$ be a causality on $W$ for which the $f_{i|W}$ are causal. We extend it to $M$ by equality: for $U$ open in $M$, let $x\leq''_Uy$ if $x=y$, or if $x,y\in W$ and $x\leq'_{U\cap W}y$. This is a causality on $M$, because a cover of $U$ gives one of $U\cap W$. The $f_i$ are causal for it. So it is smaller than the initial causality of the $f_i$, and $\mathscr D$ is smaller than the causality which this one induces on $W$. The $f_{i|W}$ are causal for this induced causality, as composites; so it is the largest one.
+\end{proof}
+
+For the identities of one space, the theorem says that the causalities on $M$ form a \emph{complete lattice}: every family has a least upper bound and a greatest lower bound. By (3), both commute with the restriction to open sets. The smallest causality on $M$ is the equality. If $M$ is locally connected, the largest one is: $x\leq_Uy$ if $x$ and $y$ are in the same connected component of $U$. Indeed the components of $U$ are open and disjoint, so for every causality no step goes from one to another. And this family is a causality: in a component of $U$, two points are joined by a chain whose steps are in the components of the sets $U\cap O_i$, because the points which are reached in this way from one point form an open set, and so do the others.
+
+\begin{corollary}[Limits and colimits]\label{cor:limits}\lean{Causal.CausTop.instHasLimits, Causal.CausTop.instHasColimits, Causal.CausTop.isLimitLiftCone, Causal.CausTop.isColimitLiftCocone, Causal.CausTop.nonempty_isLimit_iff, Causal.CausTop.nonempty_isColimit_iff}
+Let $D$ be a diagram of topological spaces with causalities and of causal maps, indexed by a small category.
+\begin{assertions}
+\item $D$ has a limit in $\mathbf{Caus}$: the limit of the topological spaces, with the initial causality of its projections.
+\item $D$ has a colimit in $\mathbf{Caus}$: the colimit of the topological spaces, with the final causality of its structural maps.
+\end{assertions}
+\end{corollary}
+\begin{proof} A cone over $D$ gives one continuous map to the limit of the spaces, and it is causal by Theorem \ref{thm:universal} (2). For colimits we use (1).
+\end{proof}
+
+The product of two spacetimes is thus the product space, with the largest causality for which the two projections are causal.
+
+\begin{proposition}[Products]\label{prop:product}\lean{Causal.Causality.prod_eq_initial, Causal.Causality.prod_le_prod_iff, Causal.Causality.forget_eq_prod_of_box}
+Let $M$ and $N$ be topological spaces with causalities, and let $M\times N$ have the initial causality of the two projections. For $U$ open in $M$ and $V$ open in $N$, and $x,x'\in U$, $y,y'\in V$,
+$$(x,y)\leq_{U\times V}(x',y')\iff x\leq_Ux'\text{ and }y\leq_Vy'.$$
+\end{proposition}
+\begin{proof} The projections are causal, and $U\times V=(U\times N)\cap(M\times V)$: this gives one direction. Conversely, the map $z\mapsto(z,y)$ from $M$ to $M\times N$ is causal, because its composites with the projections are the identity and a constant map. So $(x,y)\leq_{U\times V}(x',y)$, and in the same way $(x',y)\leq_{U\times V}(x',y')$.
+\end{proof}
+
+\begin{illustration}[Two lines]{Minkowski's plane is the product of two rays of light.}\label{ex:two-lines}\lean{Causal.minkowskiOne_isIso_prod}
+On $\Mink1$, let $u=t+x$ and $v=t-x$. Then $(u,v)$ is an isomorphism from $\Mink1$ to $\mathbb L\times\mathbb L$. Indeed, $(t,x)\leq(t',x')$ means $u\leq u'$ and $v\leq v'$, and this is also the relation of each open set $\{a<u<b,\,c<v<d\}$, which is convex. For the order on the whole plane, this is in \cite{GM}. So, by Proposition \ref{prop:product}, the two causalities agree on these sets, which form a basis of open sets; hence they are equal, by gluing.
+\end{illustration}
+
+In higher dimension there are more rays, and the product is replaced by an initial causality.
+
+\begin{proposition}[Spacetimes given by functions]\label{prop:functions}\lean{Causal.forget_eq_initial_of_separating}
+Let $M$ be a topological space with a causality, and $(f_i)_{i\in I}$ a family of clocks of $M$. Assume that, for every open set $U$ of $M$ and every $p\in U$, there is an open set $R$ with $p\in R\subset U$ such that, for all $x,y\in R$, if $f_i(x)\leq f_i(y)$ for every $i\in I$, then $x\leq_Uy$. Then the causality of $M$ is the initial causality of the maps $f_i:M\to\mathbb L$.
+\end{proposition}
+\begin{proof} Let $(\leq'_U)$ be a causality for which the $f_i$ are causal, and let $x\leq'_Uy$. We cut this relation along a cover of $U$ by such sets $R$. For a step $z\leq'_Rz'$, we have $f_i(z)\leq f_i(z')$ for every $i$, so $z\leq_Uz'$. Hence $x\leq_Uy$.
+\end{proof}
+
+\begin{illustration}[Clocks at the speed of light]{Static spacetimes are given by functions.}\label{ex:light-clocks}\lean{Causal.minkowski_eq_initial_inner, Causal.staticCausality_eq_initial}
+For $\Mink n$, $n\geq1$, we may take the functions $t-\langle e,x\rangle$, where $e$ is a unit vector of $\R^n$: on a convex open set, $p\leq q$ means that all of them do not decrease from $p$ to $q$. The value at $(t,x)$ of such a function is the date at which the plane wave of light which goes in the direction $e$, and is at $x$ at the time $t$, passes at the origin. So the causality of $\Mink n$ is the largest one for which these dates do not decrease. For a static spacetime $\R\times X$, we take the functions $t+h(x)$, where $h:X\to\R$ is $1$-Lipschitz. If none of them decreases from $(t,x)$ to $(t',x')$, then $h=-d(x,\cdot)$ gives $d(x,x')\leq t'-t$; and if both events are in a small ball, the shortest path from $x$ to $x'$ stays in the ball of the same centre with three times its radius. For $h=-d(x_0,\cdot)$, this is the date at which the light received at $x$ left $x_0$.
+\end{illustration}
+
+\begin{illustration}[Two rotations]{The greatest lower bound of two causalities is not their intersection.}\label{ex:winds}\lean{Causal.circleCausality_le_iff, Causal.circleCausality_le_top, Causal.not_inter_glues, Causal.inf_circle_eq_bot}
+On the circle, let $x\leq^1_Uy$ if the arc from $x$ to $y$ in the direct sense is in $U$, and $x\leq^2_Uy$ if the arc in the other sense is in $U$; if $x=y$, both arcs are this point. These are two causalities, and on the whole circle each point acts on every other one for both of them. But on an arc $U$ which is not the whole circle, $x\leq^1_Uy$ and $x\leq^2_Uy$ imply $x=y$. So the relation \enquote{$x\leq^1_Uy$ and $x\leq^2_Uy$} does not glue, and the greatest lower bound of the two causalities is the equality. \emph{That $x$ acts on $y$ for two causalities does not give a signal which both allow at each moment.}
+\end{illustration}
+
+\subsection{The constructions, read again}\label{sec:constructions-again}
+
+\begin{structural}
+\begin{theorem}[Local isomorphisms]\label{thm:local-universal}\lean{Causal.LocalIsoLe.forget_eq_initial, Causal.forget_eq_final_of_localIsoLe, Causal.forget_eq_final_of_cover, Causal.Gluing.forget_eq_final, Causal.CausTop.isPushout_gluing, Causal.localIsoLe_final_of_isQuotientCoveringMap, Causal.forget_eq_final_of_isQuotientCoveringMap}
+\begin{assertions}
+\item Let $N$ and $M$ be topological spaces with causalities, and $\varphi:N\to M$ a local isomorphism. The causality of $N$ is the initial causality of $\varphi$.
+\item Let $N$ and $M_i$, $i\in I$, be topological spaces with causalities, and $f_i:M_i\to N$ local isomorphisms, such that $N=\bigcup_{i\in I}f_i(M_i)$. The causality of $N$ is the final causality of the $f_i$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} In both cases the maps are causal (Proposition \ref{prop:causal-local} (2)), and one inclusion is left.
+
+(1) Let $(\leq'_U)$ be a causality on $N$ for which $\varphi$ is causal, and let $x\leq'_Uy$. We cut it along a cover of $U$ by open sets $O\subset U$ such that $\varphi$ is an isomorphism from $O$ onto an open set, for the causality of $N$. For a step $z\leq'_Oz'$, we have $z\leq'_{\varphi^{-1}(\varphi(O))}z'$ by monotonicity. So $\varphi(z)$ acts on $\varphi(z')$ in $\varphi(O)$, and $z\leq_Oz'$.
+
+(2) Let $x\leq_Vy$ in $N$. We cut it along a cover of $V$ by open sets $f_i(O)\subset V$, where $f_i$ is an isomorphism from the open set $O$ of $M_i$ onto $f_i(O)$. Each step is $f_i(a),f_i(b)$ with $a\leq_Ob$, and $O\subset f_i^{-1}(V)$.
+\end{proof}
+
+So there is nothing to choose in Corollary \ref{cor:transport}. Each construction solves a universal problem:
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.6cm}p{6.1cm}p{4.5cm}@{}}
+\textbf{construction} & \textbf{diagram} & \textbf{the causality is}\\[2pt]\hline\\[-8pt]
+An open set, a covering & one local isomorphism $N\to M$ & initial: what $M$ allows\\[2pt]
+Gluing over a cover & the $O_i$ and the $O_i\cap O_j$, with the inclusions & final: a colimit (compare Proposition \ref{prop:cosheaf})\\[2pt]
+A quotient $\Gamma\backslash N$ & $N$, with the maps $x\mapsto\gamma x$, $\gamma\in\Gamma$ & final: a colimit\\[2pt]
+An amalgam $M_1\cup_fM_2$ & $M_1\leftarrow U_1\xrightarrow{\;f\;}M_2$ & final: a colimit (a pushout)\\
+\end{tabular}
+\end{center}
+
+\noindent To give a causal map from a quotient or from an amalgam is thus to give causal maps from the pieces which agree. For a more general group action, with fixed points for instance, the final causality still exists, and the projection is causal; but it need not be a local isomorphism, and the local properties of $N$ need not pass.
+
+\begin{caution} The construction by continuity along a closed set $S$ (Section \ref{sec:continuity}) is not of this kind. It asks the relation at $S$ to be the limit of the relation outside $S$. On the line, for $S=\{0\}$, no causality with the same relations outside $0$ has this property (Example \ref{ex:no-closure}). But the causalities of $\R$ which induce on $\R\wo\{0\}$ a causality smaller than that of the line have a least upper bound: it is the line itself (Exercise \ref{ex:put-back}). An initial or a final causality always exists; it need not be the one which was wanted.
+\end{caution}
+
+\subsection{Curves from below, clocks from above}\label{sec:curves-clocks}
+
+Two of the local properties of Chapter~\ref{ch:local} say how a causality is determined by the line.
+
+\begin{structural}
+\begin{theorem}[Curves and clocks]\label{thm:curves-clocks}\lean{Causal.Causality.causallyArcConnected_iff_ofCurves, Causal.Causality.below_of_curves, Causal.Causality.determinedByClocks_of_locallyClosed, Causal.Causality.DeterminedByClocks.below_iff}
+Let $M$ be a topological space with a causality $\mathscr C$.
+\begin{assertions}
+\item $M$ is causally arc-connected (Definition \ref{def:arc}) if and only if $\mathscr C$ is the final causality of the causal curves $c:[0,1]\to M$ of $M$. So it is then the smallest causality for which these curves are causal.
+\item Assume that $M$ is Hausdorff and locally compact, and that $\leq$ is locally closed (Definition \ref{def:locally-closed}). Let $\mathscr C'$ be a causality on $M$ such that, for every open set $U$ of $M$, every clock of $U$ for $\mathscr C$ is a clock of $U$ for $\mathscr C'$. Then $\mathscr C'$ is smaller than $\mathscr C$. So $\mathscr C$ is the largest causality which has these clocks.
+\end{assertions}
+\end{theorem}
+\end{structural}
+
+A causality given by velocities satisfies both hypotheses (Theorems \ref{thm:conefield-causality} and \ref{thm:conefield-limits} (2)). So it can be described by its signals or by its clocks, and the two descriptions are dual. For (2) we need enough clocks. They come from a theorem of Nachbin \cite{Nac}, which is Urysohn's lemma for an ordered space; for a closed relation on a whole space which is not compact, there is a theorem of Levin \cite{Lev}.
+
+\begin{lemma}[Nachbin]\label{lem:nachbin}\lean{Causal.Nachbin.nachbin}
+Let $K$ be a compact Hausdorff space, and $\leq$ a reflexive and transitive relation on $K$ which is closed in $K\times K$. Let $x,y\in K$ be such that $x\leq y$ does not hold. There is a continuous map $f:K\to[0,1]$ with $f(x)=1$, $f(y)=0$, and $f(a)\leq f(b)$ for all $a,b\in K$ with $a\leq b$.
+\end{lemma}
+\begin{proof} We say that $A\subset K$ is \emph{increasing} if $a\in A$ and $a\leq b$ imply $b\in A$, and \emph{decreasing} for the opposite relation. Let $\uparrow\! A$ and $\downarrow\! A$ be the smallest increasing and decreasing sets which contain $A$. If $A$ is closed, they are closed, by compactness.
+
+\emph{Let $F$ be closed, $O$ open, both increasing, with $F\subset O$. There are an open set $O'$ and a closed set $F'$, both increasing, with $F\subset O'\subset F'\subset O$.} As $K$ is normal, there are disjoint open sets $G\supset F$ and $H\supset K\wo O$. Let $O'=K\wo\downarrow\!(K\wo G)$ and $F'=\uparrow\!(K\wo H)$. They are increasing, and $O'\subset G\subset F'$. If $z\in F$ and $z\leq w$, then $w\in F\subset G$; so $F\subset O'$. If $z\in F'$, there is $w\leq z$ with $w\notin H$, so $w\in O$, and $z\in O$.
+
+Let $F=\uparrow\!\{x\}$ and $O=K\wo\downarrow\!\{y\}$. We have $F\subset O$, because $x\leq z\leq y$ is impossible. Urysohn's construction, where each new set is chosen increasing, gives $f$; it is non-decreasing because its level sets $\{f>r\}$ are unions of increasing sets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:curves-clocks}] (1) Let $\leq^f$ be the relations of the final causality of the causal curves. They imply those of $\mathscr C$. If $M$ is causally arc-connected and $x\leq_Uy$, there is a causal curve $c:[0,1]\to U$ from $x$ to $y$. As $c^{-1}(U)=[0,1]$, $x\leq^f_Uy$. Conversely, assume that $\mathscr C$ is the final causality, and let $x\leq_Uy$ with $x\neq y$. There is a chain from $x$ to $y$ with steps $c(s),c(s')$, where $c$ is a causal curve and $c([s,s'])\subset U$. We put these curves end to end, as in the proof of Theorem \ref{thm:arc-local}.
+
+(2) Let $(\leq'_U)$ be the relations of $\mathscr C'$, and $x\leq'_Vy$. Each point of $V$ has an open neighbourhood $U\subset V$ for which $\leq_U$ is closed in $U\times U$, and a compact neighbourhood $K\subset U$. We cut $x\leq'_Vy$ along the interiors $W$ of these sets $K$. Let $z\leq'_Wz'$ be a step, and assume that $z\leq_Uz'$ does not hold. By Lemma \ref{lem:nachbin}, for the relation $\leq_U$ on $K$, there is a continuous map $f:K\to[0,1]$ which does not decrease along $\leq_U$, with $f(z)>f(z')$. As $W\subset U$, $f_{|W}$ is a clock of $W$ for $\mathscr C$ (Theorem \ref{thm:line} (2)). So it is one for $\mathscr C'$, and $f(z)\leq f(z')$: a contradiction. Hence $z\leq_Uz'$, and $x\leq_Vy$.
+\end{proof}
+
+\begin{illustration}[Slower than light]{Clocks do not see whether the speed of light is reached.}\label{ex:same-clocks}\lean{Causal.minkowski_chronoOrEq}
+On $\Mink n$, $n\geq1$, let $p\leq'_Uq$ if $p\leq_Uq$ by a path $\xi$ as in Definition \ref{def:static} which is $k$-Lipschitz for some $k<1$. This is a causality, smaller than that of $\Mink n$ and different from it. It is given by its curves. But it has the same clocks. Let $f$ be a clock of $U$ for it, and let $p=(t,x)\leq_Uq$ by the path $\xi$. For $k<1$, let $\xi_k=x+k(\xi-x)$. The graph of $\xi$ is a compact subset of $U$, and $\xi_k\to\xi$ uniformly when $k\to1$. So, for $k$ close to $1$, the graph of $\xi_k$ is in $U$, and its end $q_k$ tends to $q$. So $f(p)\leq f(q_k)$, and $f(p)\leq f(q)$. The relation $\leq'$ is not locally closed: Theorem \ref{thm:curves-clocks} (2) is false without this hypothesis.
+\end{illustration}
+
+\begin{illustration}[A spiral]{Clocks may determine a relation which is not locally closed.}\label{ex:clock-spiral}\lean{Causal.Spiral.determined_not_locallyClosed, Causal.Spiral.not_isClosed_le, Causal.Spiral.isClock_clock, Causal.Spiral.ne_zero_of_le}
+On $\C\times\R$, a wind turns around the axis and goes towards the plane $h=0$: after the time $s$, it has carried $(z,h)$ to $(e^{is}z,e^{-s}h)$. This gives a causality: $x$ acts on $y$ in $U$ if the wind carries $x$ to $y$ inside $U$. Let $\leq$ be the largest causality which has the same clocks. It exists by Theorem \ref{thm:universal}: it is the least upper bound of the causalities for which these clocks are clocks. After each turn, an event $(z,h)$ with $z\neq0$ and $h\neq0$ is carried back to the same $z$, closer to the point $(z,0)$. If $\leq_U$ was closed, for an open set $U$ which contains $(z,0)$ and this whole history, the event would act on $(z,0)$. \emph{It does not.} The functions $\abs z$ and $-\abs z$ are clocks, so $\abs z$ does not change along $\leq$. And a clock can be read in an open set which is smaller than a turn. For $z_0\neq0$, on the open set where $2\operatorname{Re}(z/z_0)>1$, the function $\abs h\,e^{2\operatorname{Im}(z/z_0)}$ does not decrease along the wind. So it is a clock there, and it is zero for $h=0$ only. These open sets cover $\{z\neq0\}$, so no step of a chain goes from $h\neq0$ to $h=0$. There are such events as close to $0$ as we like, and their histories stay close to $0$: so $\leq_U$ is closed for no open set $U$ which contains $0$. \emph{The hypothesis of Theorem \ref{thm:curves-clocks} (2) is sufficient, and not necessary.}
+\end{illustration}
+
+\subsection{Germs}\label{sec:germs}
+
+Let $\mathcal F$ be a sheaf of sets on $M$: the causalities of the open sets (Theorem \ref{thm:gluing}), the clocks, or the causal maps to a fixed space (Proposition \ref{prop:causal-local}). Two elements $s\in\mathcal F(V)$ and $s'\in\mathcal F(V')$, where $V$ and $V'$ are open neighbourhoods of $x$, have the same \defn{germ} at $x$ if they have the same restriction to an open neighbourhood of $x$. The germs at $x$ form the \defn{stalk} $\mathcal F_x$, which is the colimit of the sets $\mathcal F(V)$, $x\in V$. The germ of $s$ at $x$ is denoted by $s_x$. The \emph{space of germs} of $\mathcal F$ is the set of the pairs $(x,\gamma)$, $x\in M$, $\gamma\in\mathcal F_x$, with the topology generated by the sets $\{(x,s_x):x\in V\}$, $V$ open in $M$ and $s\in\mathcal F(V)$.
+
+The germ at $x$ of a causality is \emph{not} the relation at $x$: if the points of $M$ are closed, the limit of the ordered sets $(V,\leq_V)$, $x\in V$, is one point. It is what the relation is in all the small neighbourhoods of $x$.
+
+Let us say that a property of the spaces with a causality is \defn[property!local]{local} if it passes to isomorphic spaces, if it passes from a space to its open sets, and if a space has it as soon as each of its points has an open neighbourhood which has it.
+
+\begin{structural}
+\begin{theorem}[What a germ sees]\label{thm:germs}\lean{Causal.eq_iff_forall_causalityGerm_eq, Causal.existsUnique_causality_of_germs_iff, Causal.IsGermProperty.of_germIso, Causal.IsGermProperty.congr, Causal.isGermProperty_forget_causallyArcConnected, Causal.isGermProperty_causallyOpen, Causal.isGermProperty_interiorNeighbours, Causal.isGermProperty_leLocallyClosed}
+\begin{assertions}
+\item Let $M$ be a topological space, and $W$ an open set of $M$. Two causalities on $W$ which have the same germ at each point of $W$ are equal. Let $\gamma_x$ be a germ of causality at $x$ for each $x\in W$. There is a causality on $W$ with these germs if and only if each point of $W$ has an open neighbourhood $V\subset W$, with a causality on $V$ whose germ at $y$ is $\gamma_y$ for every $y\in V$.
+\item Let $M$ and $N$ be topological spaces with causalities such that, for each $x\in M$, there are an open neighbourhood of $x$ and an isomorphism from it onto an open set of $N$, and for each $y\in N$, an open neighbourhood of $y$ and an isomorphism from it onto an open set of $M$. Then $M$ and $N$ have the same local properties.
+\item The following properties are local: causally arc-connected, causally open, strongly tarentin, locally closed.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) The first statement is Theorem \ref{thm:gluing} (1), for a cover of $W$ by open sets on which the two causalities agree. In the second one, two of the causalities on open sets $V$ have the same germs at the points of their intersection, so they agree there, and we glue them by Theorem \ref{thm:gluing} (2).
+
+(2) Let $N$ have a local property, and let $x\in M$. Some open neighbourhood of $x$ is isomorphic to an open set $V$ of $N$. As the property passes to $V$, each point of $M$ has an open neighbourhood with it, and $M$ has it. We exchange $M$ and $N$.
+
+(3) All four definitions are about all the open sets, or about small ones, so these properties pass to open sets. Conversely, the first two are Theorems \ref{thm:arc-local} and \ref{thm:open-local}. For the two others, it suffices to look at small neighbourhoods: if $x\in O\cap U$ is in the closure of $\Int\Jm{O\cap U}(x)$, it is in the closure of $\Int\Jm U(x)$.
+\end{proof}
+
+Let us say that the germs of $M$ at $x$ and of $N$ at $y$ are \emph{isomorphic} if there is an isomorphism from an open neighbourhood of $x$ onto an open neighbourhood of $y$ which sends $x$ to $y$. The proof of (2) shows that a space has a local property as soon as each of its germs is isomorphic to a germ of some space which has it. So a local property says that all the germs of the space are in a given class, which is closed by isomorphism. \emph{Tarentin} is not local in this sense, because it need not pass to open sets: for the two circles of Section \ref{sec:transport}, a small neighbourhood of the common point is not tarentin. \emph{Without time loop} and \emph{globally hyperbolic} (Chapter~\ref{ch:global}) are not local either. The line and its quotient by $\Z$ have the same germs; the first one is globally hyperbolic, and the second one has a time loop.
+
+\begin{proposition}[Rigidity is a separation axiom]\label{prop:etale}\lean{Causal.isRigidSheaf_iff_t2Space, Causal.CBG.t2Space_germs_iff}
+Assume that $M$ is Hausdorff and locally connected. Let $N$ be a set, and $\mathcal F$ a sheaf on $M$ such that $\mathcal F(V)$ is a set of maps from $V$ to $N$ for every open set $V$, with the restriction of maps. The space of germs of $\mathcal F$ is Hausdorff if and only if, for every connected open set $V$ and all $f,g\in\mathcal F(V)$ which are equal on a non-empty open subset of $V$, we have $f=g$.
+\end{proposition}
+\begin{proof} For $f\in\mathcal F(V)$, let $[f]$ be the set of the germs of $f$. Assume that the second condition holds. Two germs at different points are separated, since $M$ is Hausdorff. Let $f_x\neq g_x$ be two germs at $x$; we may assume that $f$ and $g$ are in $\mathcal F(V)$, where $V$ is connected. If $[f]$ and $[g]$ had a common point, $f$ and $g$ would be equal near a point of $V$, hence on $V$, and $f_x=g_x$. So these neighbourhoods are disjoint.
+
+Conversely, let the space of germs be Hausdorff, and $f,g\in\mathcal F(V)$. The set of the $x\in V$ with $f_x=g_x$ is open. It is closed in $V$, because $x\mapsto f_x$ and $x\mapsto g_x$ are continuous. If $V$ is connected and this set is not empty, it is $V$.
+\end{proof}
+
+\noindent So a geometry is rigid (Definition \ref{def:rigid}) if the morphisms to a Hausdorff space have a Hausdorff space of germs. Then a morphism can be continued along a path in at most one way, as an analytic function.
+
+\subsection{The maximal extension is a last object}\label{sec:terminal}
+
+We take the setting of Chapter~\ref{ch:maximal}: a geometry which is rigid and has the restart property, and a globally hyperbolic spacetime $M_0$ which has a Cauchy surface. Let $\mathbf{Ext}(M_0)$ be the category whose objects are the Cauchy extensions of $M_0$, and whose morphisms are their embeddings (Definition \ref{def:cauchy-extension}).
+
+\begin{structural}
+\begin{theorem}[The category of the extensions]\label{thm:terminal}\lean{Causal.CBG.CauchyExt.isThin_of_rigid, Causal.CBG.CauchyExt.isColimitAmalgam, Causal.CBG.CauchyExt.isPullback_common, Causal.CBG.mem_mcghdOpens_iff_of_isMorphism, Causal.CBG.eqOn_mcghd_of_isMorphism, Causal.CBG.CauchyExt.isLimitCommon, Causal.CBG.CauchyExt.isLUB_amalgam, Causal.CBG.CauchyExt.isGLB_common, Causal.CBG.CauchyExt.hasTerminal, Causal.CBG.CauchyExt.isUniversal_iff_isTerminal, Causal.CBG.CauchyExt.isUniversal_iff_isColimit_id}
+\begin{assertions}
+\item There is at most one embedding of an extension in another one.
+\item Let $M_1$ and $M_2$ be extensions, $(U,f)$ their greatest common part, and $P=M_1\cup_UM_2$. Then $P$ is the coproduct of $M_1$ and $M_2$ in $\mathbf{Ext}(M_0)$.
+\item Let $e_1:M_1\to Q$ and $e_2:M_2\to Q$ be embeddings in an extension $Q$. Then $U=e_1^{-1}(e_2(M_2))$, and $e_2\circ f=e_{1|U}$. So the greatest common part is the fibre product of $M_1$ and $M_2$ over $Q$.
+\item The maximal Cauchy extension is the terminal object of $\mathbf{Ext}(M_0)$. It is the colimit of the diagram of all the extensions and all their embeddings.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) was shown in the proof of Theorem \ref{thm:cbg}, and (2) is Theorem \ref{thm:pushout} (2) and (3).
+
+(3) The open set $U$ is connected and contains $M_0$ (Lemma \ref{lem:convex} (3)), and the morphisms $e_2\circ f$ and $e_1$ agree on $M_0$. By rigidity, they agree on $U$. So $U\subset V=e_1^{-1}(e_2(M_2))$. Conversely, $e_1(M_1)$ and $e_2(M_2)$ are causally convex open sets of $Q$ (Lemma \ref{lem:injective}), and they contain the image of $M_0$. So $V$ is causally convex in $M_1$ and contains $M_0$, and $(V,e_2^{-1}\circ e_1)$ is a common part of the two extensions. Hence $V\subset U$.
+
+(4) There is a maximal extension by Theorem \ref{thm:cbg}, and the first statement is its definition. A terminal object $E$, with the morphisms from all the objects to it, is the colimit of the diagram of all the objects: a cocone with vertex $Q$ contains a morphism $E\to Q$, and by (1) everything commutes.
+\end{proof}
+
+\noindent The restart property is not used in (1) and (3). The greatest common part is also the product of $M_1$ and $M_2$ in $\mathbf{Ext}(M_0)$: if $g_1$ and $g_2$ are embeddings of an extension $Q$ in $M_1$ and in $M_2$, then $(g_1(Q),g_2\circ g_1^{-1})$ is a common part. By (1), two extensions which embed in each other are isomorphic. So the isomorphism classes of extensions, with $M_1$ before $M_2$ if $M_1$ embeds in $M_2$, form an ordered set in which two elements have a least upper bound, the amalgam, and a greatest lower bound, the greatest common part. Its smallest element is $M_0$, with the identity: the only embedding of $M_0$ in an extension $(M,\iota)$ is $\iota$. Its largest element is the maximal extension.
+
+\noindent \emph{What the categories do not give.} They explain the word \enquote{one}: a solution of a universal problem is unique, up to one isomorphism. They also say how to compute, by gluing. They do not say that the result is a spacetime of the kind which is wanted. An amalgam always exists in $\mathbf{Caus}$; that the amalgam along the greatest common part is Hausdorff comes from the restart property (Theorem \ref{thm:pushout} (1)). A quotient always exists; that it has no time loop is a question on the group. An extension which is a terminal object exists by Theorem \ref{thm:cbg}, whose proof uses that two extensions are always contained in a third one (Theorem \ref{thm:pushout}). This comes from the restart property too, and this is where the equation, or the model, enters.
+
+\subsection{Exercises}\label{sec:exo-cat}
+
+\begin{exercise}[Everything acts on everything]\label{ex:largest} Let $M$ be a topological space with its largest causality. Show that every continuous map from a space with a causality to $M$ is causal. Which are the clocks of $M$, if $M$ is locally connected?
+\end{exercise}
+
+\begin{exercise}[The point put back]\label{ex:put-back}\lean{Causal.line_isGreatest_punctured} Let $\mathscr C'=(\leq'_U)$ be a causality on $\R$ such that, for every open set $U$ which does not contain $0$, $x\leq'_Uy$ implies $x\leq y$ and $[x,y]\subset U$. Show that $\mathscr C'$ is smaller than the causality of the line.
+\end{exercise}
+
+\begin{exercise}[Space]\label{ex:space} Let $S=\{t=0\}$ in $\Mink n$. Show that the initial causality of the inclusion $S\to\Mink n$ is the equality. What is it for the light cone $\{t=\norm x\}$?
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:largest} Let $g:P\to M$ be continuous. It is causal for its final causality on $M$, which is smaller than the largest one. A clock $f$ of $M$ satisfies $f(x)\leq f(y)$ and $f(y)\leq f(x)$ if $x$ and $y$ are in the same connected component of $M$. So the clocks are the continuous functions which are constant on each component: all of these are clocks, by Theorem \ref{thm:line} (2).
+
+\solution{ex:put-back} Let $x\leq'_Uy$. We first show that $x\leq y$. Let $x>0$, and $0<\varepsilon<x$. We cover $U$ by $U\wo\{0\}$ and $U\cap{]-\varepsilon,\varepsilon[}$. By induction, all the points of a chain from $x$ to $y$ are $\geq x$: a step from $z\geq x$ is not in $]-\varepsilon,\varepsilon[$, so it is in $U\wo\{0\}$, and it goes up. Hence $y\geq x$. If $y<0$, we use the same argument backwards, from $y$. There remains the case $x\leq0\leq y$, which is clear. Now if $[x,y]\not\subset U$, let $a\in[x,y]\wo U$. The open sets $U\cap{]-\infty,a[}$ and $U\cap{]a,+\infty[}$ cover $U$, and no step goes from one to the other: a contradiction.
+
+\solution{ex:space} The inclusion is causal: if $x\leq'_Uy$ in $S$, then $y\in\Jp{}(x)\cap S=\{x\}$. For the light cone $C$, let $p=(\norm x,x)$ and $q=(\norm y,y)$ be in $C$, with $p\leq q$: then $\norm{y-x}\leq\norm y-\norm x$, so $p$ and $q$ are in this order on one half-line from the origin $0$. Let $p$ act on $q$ in $U$ for the initial causality, with $p\neq q$, and let $L$ be the half-line of $q$. The points of a chain from $p$ to $q$ are in order on $L$. Let us assume that a point $a=(\norm z,z)$ of the segment from $p$ to $q$ is not in $U$. We cover $U$ by the three open sets where $t<\norm z$, where $t>\norm z$, and $U\wo L$. The chain begins in the first one and ends in the second one. But no step is in $U\wo L$, and no step goes from the first one to the second one: a contradiction. Conversely, \enquote{$p\leq q$, and the segment from $p$ to $q$ is in $U$} is a causality, by compactness of the segment, and the inclusion is causal for it, because the segment is a ray of light. Hence it is the initial one: a family of half-lines which begin at one point.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:categories}}
+
+\begin{forauthor} This page is not part of the notes. You asked for this chapter on 2027-01-02: \enquote{a Category theoretical, sheaf, stem, limit of diagram view point would clarify things in part I}.
+\begin{itemize}
+\item \emph{Stem.} We have read this word as the French \emph{tige}, which is \emph{stalk} in English (Section \ref{sec:germs}).
+\item \emph{Two notions of morphism.} In your paper a morphism of spacetimes is moreover an open map. Here it is only continuous: with open maps, a causal curve of a surface is not a morphism, and the limits do not exist. Nothing of the paper is changed.
+\end{itemize}
+\end{forauthor}

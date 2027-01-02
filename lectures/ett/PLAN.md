@@ -36,6 +36,7 @@ Audits: `audit/one-relation-{A,…,F}.json`.
 | 7. Geroch | `07-geroch` | `def:cauchy-time`, `prop:levels`, `thm:geroch`, `cor:geroch`, `thm:cauchy-closed`, `thm:geroch-converse`, `cor:three-forms` |
 | 8. The splitting | `08-splitting` | `thm:splitting`; `def:conefield-hyperbolic`, `thm:conefield-stability`, `thm:smooth-clock`, `cor:smooth-splitting`, `cor:metric` |
 | 9. The maximal extension | `09-maximal` | `def:geometry`, `def:cauchy-extension`, `def:rigid`, `def:restart`, `thm:common-part`, `thm:pushout`, `thm:cbg` |
+| 10. The categorical view | `09b-categories` | asked on 2027-01-02: `def:causal-map`, `thm:line`, `thm:universal`, `cor:limits`, `thm:local-universal`, `thm:curves-clocks`, `thm:germs`, `prop:etale`, `thm:terminal` |
 
 **The global hierarchy is not a list of definitions copied from the smooth case.** Three facts.
 * *It is not a line.* E₀ is globally hyperbolic and not past-distinguishing: the points of its line all have the same chronological past, the empty set (`Causal.E0.not_pastDistinguishing`). In Part I, where there is no particle, the light-like line says the same.
@@ -50,10 +51,10 @@ Audits: `audit/one-relation-{A,…,F}.json`.
 ### Part II. Geometrical constructions
 | ch. | file | state |
 |---|---|---|
-| 10. Manifolds modelled on a spacetime | `10-quotients` | `def:gx`, `cor:gx`, flat spacetimes, Misner's cone |
-| 11. The flat models | `11-flat-models` | E_α, E₀ |
-| 12. Particles | `12-particles` | the local properties, Geroch, maximal extension, a smooth clock; polyhedra with a correspondence of facets (`thm:polyhedra`, by hand, read by a second reader; not in Lean) |
-| 13. Adding lines | `13-adding-lines` | the regular part determines the causality, branched coverings, BTZ-extensions, three steps |
+| 11. Manifolds modelled on a spacetime | `10-quotients` | `def:gx`, `cor:gx`, flat spacetimes, Misner's cone |
+| 12. The flat models | `11-flat-models` | E_α, E₀ |
+| 13. Particles | `12-particles` | the local properties, Geroch, maximal extension, a smooth clock; polyhedra with a correspondence of facets (`thm:polyhedra`, by hand, read by a second reader; not in Lean) |
+| 14. Adding lines | `13-adding-lines` | the regular part determines the causality, branched coverings, BTZ-extensions, three steps |
 
 Its theme: **complicated points, easy restart.** The local structure can be bad (a point without chronological past), but a morphism is an isometry of a model: it is determined by a small open set, and
 continued by hand (`prop:singular-restart`).
@@ -62,11 +63,11 @@ continued by hand (`prop:singular-restart`).
 Its theme, the opposite one: **ordinary points, difficult restart.** The points are those of a manifold; rigidity and restart are the local uniqueness and the local existence of an equation.
 | ch. | file | structural points |
 |---|---|---|
-| 14. Ordinary differential equations | `14-ode` | `thm:ode-maximal`: the maximal solution is an instance of Choquet-Bruhat and Geroch; `thm:ode-events`: the events form a globally hyperbolic spacetime; `thm:ode-domain`: the domain of the flow is the domain of dependence, and a product. In Lean (`Causal.Ode.*`) |
-| 15. What an initial condition determines | `15-determination` | `def:equation`, `def:dependence`, `def:determined`, `thm:determination`: determined near each event ⟹ determined on D⁺(S); only curves are needed. In Lean (`Causal.Determination`). `thm:linear-waves` is proved in 16, and in Lean for a metric of class C¹ (`Lorentz.Dominating.LinearWave`) |
-| 16. Dominating causalities | `16-dominating` | `def:dominating`: the solution is determined by the past and by the future (DEC-386); `thm:bridge` and `thm:bridge-converse`: unique across the hypersurfaces of a cone field ⟺ its causality dominates; `thm:energy`: the energy current is in the cones; `thm:slab`: a bound on the speed ⟹ a static dominating causality, and each slice is a Cauchy surface. In Lean (`Causal.Dominating`, `Causal.Cone.DominatingBridge`, `Causal.DominatingSlab`, and in lean-lorentz `Lorentz.Dominating` for `thm:energy` and what follows from it, 2026-12-31) |
-| 17. Non-linear waves | `17-waves` | Eperon, Reall, Sbierski |
-| 18. Equations on metrics | `18-two-causalities` | `thm:two`: what passes from a faster causality to a slower one. Cases: vacuum, f(R) (LeFloch, Ma: conformal metrics, one causality), fluids, Lovelock and Horndeski, extensions of low regularity |
+| 15. Ordinary differential equations | `14-ode` | `thm:ode-maximal`: the maximal solution is an instance of Choquet-Bruhat and Geroch; `thm:ode-events`: the events form a globally hyperbolic spacetime; `thm:ode-domain`: the domain of the flow is the domain of dependence, and a product. In Lean (`Causal.Ode.*`) |
+| 16. What an initial condition determines | `15-determination` | `def:equation`, `def:dependence`, `def:determined`, `thm:determination`: determined near each event ⟹ determined on D⁺(S); only curves are needed. In Lean (`Causal.Determination`). `thm:linear-waves` is proved in 16, and in Lean for a metric of class C¹ (`Lorentz.Dominating.LinearWave`) |
+| 17. Dominating causalities | `16-dominating` | `def:dominating`: the solution is determined by the past and by the future (DEC-386); `thm:bridge` and `thm:bridge-converse`: unique across the hypersurfaces of a cone field ⟺ its causality dominates; `thm:energy`: the energy current is in the cones; `thm:slab`: a bound on the speed ⟹ a static dominating causality, and each slice is a Cauchy surface. In Lean (`Causal.Dominating`, `Causal.Cone.DominatingBridge`, `Causal.DominatingSlab`, and in lean-lorentz `Lorentz.Dominating` for `thm:energy` and what follows from it, 2026-12-31) |
+| 18. Non-linear waves | `17-waves` | Eperon, Reall, Sbierski |
+| 19. Equations on metrics | `18-two-causalities` | `thm:two`: what passes from a faster causality to a slower one. Cases: vacuum, f(R) (LeFloch, Ma: conformal metrics, one causality), fluids, Lovelock and Horndeski, extensions of low regularity |
 
 « The causality of the equation is the slowest one which controls it » was proposed and given up: there may be no slowest one (du = 0, `ex:no-slowest`). Instead: the causalities which dominate the equation (`def:dominating`), and a faster causality determines less (`prop:faster`).
 
