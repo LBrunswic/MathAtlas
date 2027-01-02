@@ -63,13 +63,14 @@
 
 % ---- the Lean statements. \lean{Full.Name, Other.Name} inside a statement: a small L in the margin of
 % the text, linked to the table at the end of the notes. \scaffold{names}{OQ-n}: proved, not in the main
-% library, waiting on the question. \admitted{reason or reference}: quoted, not proved in Lean.
+% library, waiting on the question. \admitted{reason or reference}: not proved in Lean, or only in part; a star.
 % tools/lecture.py reads the three and refuses a statement which has none.
 \newcommand{\lec@row}[3]{\addtocontents{leanrows}{\protect\leanrow{#1}{#2}{#3}{\thepage}}}
 \newcommand{\lec@mark}[1]{\hyperlink{leantable}{\textsuperscript{\normalfont\tiny\textsf{\color{black!55}#1}}}\ignorespaces}
 \newcommand{\lean}[1]{\lec@mark{L}\lec@row{\@currentlabel}{\detokenize{#1}}{}}
 \newcommand{\scaffold}[2]{\lec@mark{L?}\lec@row{\@currentlabel}{\detokenize{#1}}{waits on #2}}
-\newcommand{\admitted}[1]{\lec@row{\@currentlabel}{}{#1}}
+\newcommand{\lec@star}{\hyperlink{leantable}{\textcolor{red!75!black}{$^{\boldsymbol\star}$}}\ignorespaces}
+\newcommand{\admitted}[1]{\lec@star\lec@row{\@currentlabel}{}{#1}}
 \newcommand{\leanrow}[4]{\noindent\hbox to 3.2em{\textbf{#1}\hfil}\begin{minipage}[t]{\dimexpr\linewidth-3.4em}%
   \raggedright\ifstrempty{#2}{}{\texttt{\small\breakdots{#2}}}\ifstrempty{#3}{}{ {\small\itshape #3}}\end{minipage}\par\smallskip}
 \ExplSyntaxOn
