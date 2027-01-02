@@ -41,7 +41,7 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | 9. Surfaces and spears (`09-surfaces`) | `def:initial`, `def:spear`, `thm:spears`, `thm:graph`, `thm:cusp`, `thm:cap` | dossier 4, P1 to P3 |
 | 10. Maximality (`10-maximality`) | `def:absolute`, `thm:no-room`, `thm:star-maximal`, `thm:regular-part`, `thm:lines-free` | dossier 4, P4 to P6 |
 | 11. From a spacetime to a group (`11-to-a-group`) | `thm:uniform`, `def:marking`, `def:deformation`, `def:admissible`, `thm:holonomy-map`, `thm:hol-injective` | dossier 4, P7, P8 |
-| 12. From a group to a spacetime | horoballs, counting triangles, the surface κx + f(x), filling; the main theorem | dossier 4, P9 |
+| 12. From a group to a spacetime (`12-from-a-group`) | `thm:cusps`, `thm:kappa`, `thm:fill`, `thm:main`, `thm:teichmuller` | dossier 4, P9 |
 | 13. Particles in anti-de Sitter space | clock, one maximal extension; two when collisions are allowed; surgery | dossier 4, P10 |
 
 ## Choices made, which the author can change
@@ -80,3 +80,4 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | 9 | written 2027-01-02 | `audit/09.json` |
 | 10 | written 2027-01-02 | `audit/10.json` |
 | 11 | written 2027-01-02 | `audit/11.json` |
+| 12 | written 2027-01-02 | `audit/12.json` |
