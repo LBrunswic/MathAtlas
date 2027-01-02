@@ -197,7 +197,7 @@ The answer: one turns once around the line, and one counts the pages. Everything
 ## 5. Generality: state the general form
 * **Every κ**: S1, S2, S3, S4, S5 as a list of types of links, S7, the inclusion `I^±(vertex) ⊆ e(ℍ²_±)`, the closed time-like curves near a Misner line, « closed causal curves of e(Σ) iff of Σ » for the curves off the singular sets, the branched covers, germ independence, the gluing and adjoining theorems. κ = −1 only: the equality
   for `I^±` and the counts, the full lemma on closed causal curves, and all the spaces made from `ũAdS₃`.
-* **The model of a line exists for every κ**: `e(𝔢(L))`. At κ = 0 it *is* the flat spacetime with one line of type L, the whole of it; so flat photons, tachyons, Misner and extreme BTZ-like lines exist with no surgery. `𝔼_α` of the first course is the time-like case and `𝔼₀` the light-like one of degree 0 without past **[by hand: no Lean bridge found]**.
+* **The model of a line exists for every κ**: `e(𝔢(L))`. At κ = 0 it *is* the flat spacetime with one line of type L, the whole of it; so flat photons, tachyons, Misner and extreme BTZ-like lines exist with no surgery. `𝔼_α` of the first course is the time-like case and `𝔼₀` the light-like one of degree 0 without past (`GX.FlatCones.massive_cone`, `GX.FlatCones.btz_cone`).
 * **Every dimension d** for the model and the regular part of the suspension (`GX.kSuspReg_functorial`).
 * **Every Σ** paracompact, not only compact (`GX.IsSingularHSSurface.exists_lifted`).
 * **Every geodesic c**, space-like or light-like, and every pair of planes or half-planes, for 𝒯, ℬ, the complement of V, V, 𝒩, 𝒲 and the photon cut. Only the cut along `L₁⁺` and the insertion of V are at one geodesic of record.

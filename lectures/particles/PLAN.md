@@ -35,19 +35,19 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 
 ## Choices made, which the author can change
 * One course for the three papers. Benzécri is not in it. The 3+1 notes enter where their results are in the strict library, and are said to be theirs.
-* A singular manifold is the one of gx (maximal atlas). In bbs the singular set is declared; the comparison is T-gx-singular-compare.
+* A singular manifold is the one of gx (maximal atlas). In bbs the singular set is declared. The comparison is `cor:datum` (Chapter 1) and, for the spacetimes of bbs, GX/BBS/SingularCompare.lean: the declared set is skeletal, and the singular points are the declared points which are not removable.
 * « Positive » is attracting (DEC-388). The word « BTZ line » is kept for the light-like line of btz; the space-like lines of bbs § 7.3 get another name.
 * The black hole theorem is stated in place of `bbsprop:hyphyp`: it is stronger, with the same proof.
 
 ## Lean still missing for the course
 | what | where it is needed | state |
 |---|---|---|
-| the two notions of singular manifold compared | every chapter which quotes bbs | T-gx-singular-compare, in progress |
-| the flat cones are the flat models | Chapter 4, and the bridge to the first course | T-gx-flat-cones, in progress |
+| the two notions of singular manifold compared | every chapter which quotes bbs | proved: `GX.existsUnique_maximalAEAtlas_of_isSkeletal`, `GX.IsSingularKSpacetime.existsUnique_singularGXStructure`, `GX.IsSingularKSpacetime.isIso_iff` |
+| the flat cones are the flat models | Chapter 4, and the bridge to the first course | T-gx-flat-cones, proved: GX.FlatCones.massive_cone, GX.FlatCones.btz_cone; for the types GX.FlatCones.hasType_iff_hasLineClass, GX.FlatCones.hasType_zero_iff_hasLineType. Not proved: that the causal relations agree |
 | adjoining lines with any link (Theorem 1 of dossier 2 § 8); sectors (Theorem 2) | Chapter 5 | the gluing is general (`GX.Adjoin`); the whole for BTZ-like lines only |
 | the complete invariants of a line | Chapter 4 | by hand |
 | the table of Δ: the case Δ = 1, and the table as one statement | Chapter 6 | by hand |
-| the converse in `prop:cylinder` (2) | Chapter 1 | by hand, ten lines |
+| the converse in `prop:cylinder` (2) | Chapter 1 | proved: `GX.cylinder_regular_iff` |
 | from the total momentum to the lifted holonomy (Theorem G) | Chapter 7 | scaffold |
 
 ## State

@@ -2,7 +2,7 @@
 
 \begin{spine}{A space has a geometry outside a thin set. What does the geometry determine on this set?}
 \item The set must not separate the space, even locally: it is \emph{skeletal} (Definition \ref{def:portly}).
-\item The charts extend as far as they can, in one way. The \emph{singular points} are those which no chart reaches (Theorem \ref{thm:maximal}, Definition \ref{def:singular}).
+\item The charts extend as far as they can, in one way. The \emph{singular points} are those which no chart reaches (Theorem \ref{thm:maximal}, Definition \ref{def:singular}). To define them, it is enough to give charts outside a skeletal set (Corollary \ref{cor:datum}).
 \item A map which respects the geometry is known everywhere as soon as it is known on a small open set (Theorem \ref{thm:rigidity}); and the geometry comes back along such maps, in one way (Theorem \ref{thm:pullback}).
 \item New singular manifolds are made with one formula and one element of the group (Proposition \ref{prop:cylinder}), as quotients (Theorem \ref{thm:quotient}), and by gluing models (Definition \ref{def:type}, Theorem \ref{thm:glue}).
 \end{spine}
@@ -89,7 +89,7 @@ Let $M$ be a topological space.
 
 If $\bigcup O_\varphi=M$, this is the usual notion of a $(G,X)$-atlas. We say that two maps $u$ and $v$ with values in $X$ \emph{differ by an element of} $G$ on a set if there is $g\in G$ with $v=gu$ on this set.
 
-\begin{lemma}[One element on a connected set]\label{lem:one}\lean{GX.exists_smul_eq_on_of_isLocalHomeomorphOn, GX.exists_smul_eq_on_of_isPreconnected}
+\begin{lemma}[One element on a connected set]\label{lem:one}\lean{GX.exists_smul_eq_on_of_isLocalHomeomorphOn}
 Let $C$ be a connected subset of a topological space $E$, let $O$ be an open set of $E$ which contains $C$, let $u:O\to X$ be a local homeomorphism, and $v:O\to X$ a map. Suppose that, for every $x\in C$, there is $g\in G$ with $v=gu$ near $x$. Then there is $g\in G$ with $v=gu$ on $C$.
 \end{lemma}
 \begin{proof} For $x\in C$, let $\gamma(x)$ be the homeomorphism $p\mapsto gp$ of $X$, where $v=gu$ near $x$. It is well defined: if $v=gu=hu$ near $x$, then $g$ and $h$ agree on the image by $u$ of a small open set, which is open, hence on $X$. And $\gamma$ is locally constant, hence constant, since $C$ is connected.
@@ -130,14 +130,26 @@ So $\widehat{\mathcal A}$ is an almost everywhere atlas: it contains $\mathcal A
 
 So $\Reg(M)$ is portly, and $\Sing(M)$ is skeletal. If $\Sing(M)=\varnothing$, $M$ is a $(G,X)$-manifold.
 
-\emph{The singular set is not a datum.} Suppose that somebody gives a skeletal set $S$ and a $(G,X)$-atlas of $M\wo S$. By the theorem, there is one structure of singular manifold on $M$ which contains it. Its singular points are in $S$, but they may be fewer: a point of $S$ is regular as soon as one chart, compatible with the atlas, reaches it. To define a structure of singular manifold on $M$, it is thus enough to give charts, two by two compatible, whose domains have a portly union.
+\begin{structural}
+\begin{corollary}[Charts outside a skeletal set]\label{cor:datum}\lean{GX.existsUnique_maximalAEAtlas_of_isSkeletal}
+Let $M$ be a Hausdorff and locally connected space with a countable basis, and $S$ a skeletal set of $M$. Let $\mathcal A$ be a set of charts of the topological space $M$, two by two compatible, the union of whose domains is $M\wo S$.
+\begin{assertions}
+\item There is one and only one structure of singular $(G,X)$-manifold on $M$ whose atlas contains $\mathcal A$.
+\item For this structure, a point of $M$ is regular if and only if it is in the domain of a chart of the topological space $M$ which is compatible with every element of $\mathcal A$.
+\end{assertions}
+\end{corollary}
+\end{structural}
+\begin{proof} The set $\mathcal A$ is an almost everywhere atlas, since $M\wo S$ is portly. By Theorem \ref{thm:maximal}, the only maximal one which contains it is the set $\widehat{\mathcal A}$ of the charts compatible with every element of $\mathcal A$.
+\end{proof}
+
+So $\Sing(M)\subset S$, but a point of $S$ can be regular: \emph{the singular set is not a datum.} Let $S$ be the axis of $\R^3$, and let the identity of $\R^3\wo S$ be the only chart given. The identity of $\R^3$ is compatible with it, and no point is singular.
 
 \subsection{One formula and one element of the group}\label{sec:cylinder}
 
 One turns around an axis $\{0\}\times Z$, and after one turn one finds the same thing, up to an element of $G$.
 
 \begin{structural}
-\begin{proposition}\label{prop:cylinder}\lean{GX.quotientBase_of_holonomy, GX.quotientBase_sing_subset, GX.quotientBase_chart_eq, GX.quotientBase_topology, GX.cylHomeomorph, GX.quotientBase_support_eq_univ}\admitted{(2) is proved in the text only. In Lean: the case where $\psi$ is a homeomorphism of $\C\times Z$ onto $X$.}
+\begin{proposition}\label{prop:cylinder}\lean{GX.cylinder_existsUnique, GX.exists_mem_cylCharts, GX.cylinder_regular_iff}
 Let $Z$ be a Hausdorff and locally connected space with a countable basis. Let $D:{]0,+\infty[}\times\R\times Z\to X$ be a local homeomorphism, and $\rho\in G$, such that
 $$D(r,\theta+1,z)=\rho\,D(r,\theta,z)\qquad\text{for all }r>0,\ \theta\in\R,\ z\in Z.$$
 Let $p(r,\theta,z)=(re^{2i\pi\theta},z)\in\C\times Z$.
@@ -147,24 +159,24 @@ Let $p(r,\theta,z)=(re^{2i\pi\theta},z)\in\C\times Z$.
 \end{assertions}
 \end{proposition}
 \end{structural}
-\begin{proof} (1) The maps of the statement are charts of $\C\times Z$ in the sense of Definition \ref{def:atlas}, since $p$ and $D$ are local homeomorphisms. Two of them are compatible: if $p(y)=p(y')$, then $y$ and $y'$ differ by a translation of $\theta$ by an integer $k$, and $D(y')=\rho^kD(y)$, also for the points near $y$. Their domains cover $(\C\wo\{0\})\times Z$. This set is portly by the local test, Proposition \ref{prop:portly}~(2): if $V$ is open and connected in $Z$, the set $\{0<\abs w<\varepsilon\}\times V$ is connected. We apply Theorem \ref{thm:maximal}.
+\begin{proof} (1) The maps of the statement are charts of $\C\times Z$ in the sense of Definition \ref{def:atlas}, since $p$ and $D$ are local homeomorphisms. Two of them are compatible: if $p(y)=p(y')$, then $y$ and $y'$ differ by a translation of $\theta$ by an integer $k$, and $D(y')=\rho^kD(y)$, also for the points near $y$. Their domains cover $(\C\wo\{0\})\times Z$. This set is portly by the local test, Proposition \ref{prop:portly}~(2): if $V$ is open and connected in $Z$, the set $\{0<\abs w<\varepsilon\}\times V$ is connected. We apply Corollary \ref{cor:datum}, with $S=\{0\}\times Z$.
 
 (2) Such a $\psi$ is compatible with the charts of (1), hence it is a chart. Conversely, let $\varphi$ be a chart at $(0,z_0)$. Its domain contains a set $W=\{\abs w<\varepsilon\}\times V$, where $V$ is an open connected neighbourhood of $z_0$. The set $C=p^{-1}(W)={]0,\varepsilon[}\times\R\times V$ is connected, and near each of its points $\varphi\circ p$ and $D$ differ by an element of $G$. By Lemma \ref{lem:one}, $\varphi\circ p=gD$ on $C$ for one $g\in G$, and $\psi=g^{-1}\varphi$ is what we want.
 \end{proof}
 
 Two things happen near a regular point of the axis. The map $D$ takes the same value after one turn, so $\rho$ acts as the identity, since the action is rigid; and $D$ takes different values before the end of the turn. The second condition is not a condition on $\rho$.
 
-\begin{proposition}[The cone of angle $\alpha$]\label{prop:cone}\lean{GX.conical, GX.conicalDev}
+\begin{proposition}[The cone of angle $\alpha$]\label{prop:cone}\lean{GX.cylinder_cone_regular_iff, GX.isLocalHomeomorph_coneFormula, GX.coneFormula_add_one, GX.cylinder_existsUnique}
 Let $Z$ be as in Proposition \ref{prop:cylinder}, and $X=\C\times Z$. Suppose that $G$ contains, for every $\alpha\in\R$, an element $R_\alpha$ with $R_\alpha(w,z)=(e^{i\alpha}w,z)$ for all $(w,z)\in X$. Let $\alpha>0$. The formula
 $$D_\alpha(r,\theta,z)=(re^{i\alpha\theta},z)\mean{and the element}\rho=R_\alpha$$
-define a singular manifold $\mathbb C_\alpha\times Z$. If $\alpha=2\pi$, it has no singular point, and the identity of $\C\times Z$ is a chart. If $\alpha\neq2\pi$, its singular points are all the points of the axis $\{0\}\times Z$.
+define a singular manifold $\mathbb C_\alpha\times Z$. If $\alpha=2\pi$, it has no singular point. If $\alpha\neq2\pi$, its singular points are all the points of the axis $\{0\}\times Z$.
 \end{proposition}
 \begin{proof} For $\alpha=2\pi$, $D_\alpha=p$, and the identity of $\C\times Z$ is a chart. Suppose that a point $(0,z_0)$ is regular, and let $\psi$ be as in Proposition \ref{prop:cylinder}~(2). As $p(r,1,z_0)=p(r,0,z_0)$, we have $e^{i\alpha}=1$, so $\alpha=2\pi m$ with $m\geq1$. If $m\geq2$, then $D_\alpha(r,\frac1m,z_0)=D_\alpha(r,0,z_0)$, and $p(r,\frac1m,z_0)\neq p(r,0,z_0)$: for $r$ small, this contradicts that $\psi$ is injective.
 \end{proof}
 
 We say that $\alpha$ is the \defn[angle of a cone]{angle} of the cone. If $\alpha<2\pi$, the cone is obtained from a sector of angle $\alpha$ of the plane, by gluing its two sides; if $\alpha>2\pi$, one needs several sheets.
 
-\begin{illustration}[The angle $4\pi$]{The element $\rho$ does not see all the singularities.}\label{ex:fourpi}\lean{GX.conical_holonomy_eq_one_iff, GX.conical}
+\begin{illustration}[The angle $4\pi$]{The element $\rho$ does not see all the singularities.}\label{ex:fourpi}\lean{GX.cylinder_cone_regular_iff, GX.conical_holonomy_eq_one_iff, GX.exists_cylinder_cone}
 For $\alpha=4\pi$, we have $\rho=R_{4\pi}=\mathrm{id}$. Nevertheless the axis is singular. After one turn, the formula $D_\alpha$ has made two turns around the axis of $X$.
 \end{illustration}
 
@@ -301,7 +313,7 @@ Let $\Gamma$ be the group of the maps $w\mapsto\pm w+a$ of $\C$, with $a\in\Z+i\
 
 \begin{forauthor} This page is not part of the notes. The chapter is the general theory of \emph{On branched coverings of singular $(G,X)$-manifolds}, Section 2, in its corrected form.
 \begin{itemize}
-\item \emph{The definition.} Your papers have two: here, and in the BTZ paper, the singular set is what the maximal atlas does not reach; in \emph{Collisions}, it is declared, so a regular point may be declared singular. The course takes the first one. The comparison of the two is being proved in Lean (T-gx-singular-compare).
+\item \emph{The definition.} Your papers have two: here, and in the BTZ paper, the singular set is what the maximal atlas does not reach; in \emph{Collisions}, it is declared, so a regular point may be declared singular. The course takes the first one. The two are compared in Lean. For the spacetimes of \emph{Collisions} the declared set is always skeletal, so Corollary \ref{cor:datum} applies: the singular points, in the sense of the course, are the declared points which no compatible chart reaches. On a time-like line, the points are singular exactly when the angle is not $2\pi$.
 \item \emph{What differs from the paper.} The structure is unique among the \emph{maximal} atlases; two morphisms which agree on a small open set are equal if $M$ is connected; a group has to act by isomorphisms for its quotient to have a structure; and in the family of Proposition \ref{prop:cylinder} the axis can be regular, as the angle $2\pi$ shows.
 \item \emph{What is not used.} That $X$ is connected, and that an element of $G$ which acts trivially is the neutral one.
 \item \emph{Types.} The paper asks more of a family of models, that each isomorphism between small pieces extend to an automorphism of the model. We ask it only where it serves. In curvature different from $0$ it does not hold for the models of lines, because translations along a line are then defined near it only.
