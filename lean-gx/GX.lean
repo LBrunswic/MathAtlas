@@ -593,6 +593,10 @@ import GX.BBS.ScatterPairLeast
 import GX.BBS.ScatterPairDouble
 import GX.BBS.ScatterPairMore
 import GX.BBS.MomentumDecides
+import GX.BBS.SurgeryAnyTime
+import GX.BBS.SurgeryAnyReading
+import GX.BBS.SurgeryAnyAttach
+import GX.BBS.SurgeryAnyCollision
 import GX.Topology.ThreeArcs
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
