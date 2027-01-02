@@ -23,8 +23,8 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | ch. | file | structural points | material |
 |---|---|---|---|
 | 1. Singular manifolds | `01-singular` | `def:portly`, `thm:maximal`, `def:singular`, `prop:cylinder`, `thm:rigidity`, `thm:pullback`, `thm:quotient`, `def:type`, `thm:glue` | dossier 1, P1 to P5 |
-| 2. Coverings which branch | | spreads and their completion, what makes a branched covering (paths), the universal one; Galois theory may be left out | dossier 1, P6 to P9 |
-| 3. Developing maps | | developing map and holonomy of a singular manifold; tame is local; wild: the sphere, the cusp | dossier 1, P10 |
+| 2. Coverings which branch | `02-branched` | `def:spread`, `def:end`, `def:completion`, `thm:completion`, `def:branched`, `thm:paths`, `prop:over`, `thm:universal`, `thm:lift`. Galois theory is left out; what is kept of it is `prop:deck` (a tool): the automorphisms, and their transitivity on a discrete fibre | dossier 1, P6 to P8 |
+| 3. Developing maps | `03-developing` | `thm:develop`, `def:pair`, `thm:pair`, `thm:image`, `cor:same-image`, `def:tame`, `thm:tame`, `cor:models`, `thm:isolated`. The topologies which tame the extreme lines are left out | dossier 1, P10; T-gx-leaf-codim-three |
 
 ### Part II. Around a point
 | ch. | structural points | material |
@@ -57,7 +57,7 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | the flat cones are the flat models | Chapter 4, and the bridge to the first course | T-gx-flat-cones, proved: GX.FlatCones.massive_cone, GX.FlatCones.btz_cone; for the types GX.FlatCones.hasType_iff_hasLineClass, GX.FlatCones.hasType_zero_iff_hasLineType. Not proved: that the causal relations agree |
 | adjoining lines with any link (Theorem 1 of dossier 2 § 8); sectors (Theorem 2) | Chapter 5 | the gluing is general (`GX.Adjoin`); the whole for BTZ-like lines only |
 | a sheet of codimension 2 of ℝ^{1,n}, and a space-like junction of codimension 3, are 2+1 models times a Euclidean space | Chapter 4, introduction | T-gx-leaf-reduction |
-| an isolated sheet of codimension ≥ 3 is regular | Chapter 4, introduction | T-gx-leaf-codim-three |
+| a sheet of codimension ≥ 3 along which the space is a cone is regular; an isolated singular point in dimension ≥ 3 | Chapter 4, introduction; Chapter 3 | T-gx-leaf-codim-three, proved: `GX.mem_support_of_cone_charts`, `GX.mem_support_of_leaf`; `GX.exists_dev_not_tendsto_of_isolated` |
 | the scattering space | Chapter 8, introduction | dossier 5 § 10, nine targets in order of use: T-gx-scatter-submersion (the count), T-gx-scatter-pair-angle, T-gx-scatter-subsystem first; then the gluing of two discs, the twist, two into two |
 | the complete invariants of a line | Chapter 4 | by hand |
 | the table of Δ: the case Δ = 1, and the table as one statement | Chapter 6 | by hand |
@@ -68,3 +68,5 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | ch. | text | audit |
 |---|---|---|
 | introduction, 1 | written 2027-01-02 | `audit/01.json` |
+| 2 | written 2027-01-02 | `audit/02.json`, `audit/02-second.json` |
+| 3 | written 2027-01-02 | `audit/03.json`, `audit/03-second.json` |

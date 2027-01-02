@@ -1,0 +1,89 @@
+{
+ "chapter": "02-branched.tex",
+ "date": "2027-01-02",
+ "reader": "second reading of thm:lift, ex:fibre and MaxBranchedCountable.lean (the writer of the chapter, who wrote none of the three)",
+ "verdict": "right: no statement is false, no hypothesis is missing, the Lean says at least what the text says. Small corrections, exact pairs. After them, nothing more to read.",
+ "scope": [
+  "thm:lift (1), (2), (3): statement and proof, line by line, and against the Lean",
+  "ex:fibre",
+  "lean-gx/scaffold/GXScaffold/Branched/MaxBranchedCountable.lean"
+ ],
+ "thm_lift": {
+  "(1)": "Right. V is portly because ordinary points and Reg(M) are portly sets, and prop:open (1) uses only prop:portly (3), (4), with N locally connected as the source of a spread. Neither path-connected nor first countable is used, as the sentence after the theorem says.",
+  "(2)": "Right. O ∩ O' ∩ Reg(M) is portly, so V' is, by prop:open (1) for pi'. pi∘Phi = pi' gives Phi(V') ⊂ V. Near x in V', Phi = (pi|A)^{-1}∘pi' with A a small neighbourhood of Phi(x): a local homeomorphism. Phi(V') ⊂ V ⊂ Reg(N), so thm:pullback applies with the portly set V'. Composition by thm:rigidity (3), uniqueness by (1) for pi'. For gamma: a homeomorphism which is a morphism is an isomorphism by Definition def:morphism (3). One reference made precise (pair).",
+  "(3)": "Right. M∖S semi-locally simply connected: S is closed, each point has a chart inside M∖S; the two sets V' ⊂ V are needed and are there. Existence by thm:universal: M is Hausdorff, locally path-connected, and has countable bases of neighbourhoods. Countable basis: the U_i are connected and open, hence path-connected, so the class of a loop is given by a word and by components of U_i ∩ U_j, countably many data; prop:deck (2) needs exactly this theorem's hypotheses; the components over a countable basis of connected open sets form a basis because pi is a spread. The condition on loops was used without being named (pair).",
+  "lean": {
+   "(1)": "GX.singular_manifold_branched_covering (at least: neither Hausdorff nor countable basis asked of N)",
+   "(2)": "GX.morphism_singular_manifolds_branched with f = id, which is a morphism by GX.isAEMorphismOf_id; M locally connected, as in Definition def:singular. At least: N, N' without condition. Instance written and compiled (lean_checks)",
+   "(3)": "GX.analytical_structure_locally_unloopable, GX.singular_manifold_skeletal_subset, and GX.maxBranched_secondCountableTopology with Y = M: connected, Hausdorff, locally path-connected, countable basis, S skeletal, the condition on loops from the first. At least."
+  }
+ },
+ "ex_fibre": {
+  "statement": "Right. GX.fibS is {0} ∪ {1/(n+1)}, the S of the text. ℤ^ℕ has the product topology; it is not countable, an orbit of a countable group is.",
+  "star": "Can go: countable_deck_maxBranched and alternative_countable give the last sentence in the library (pair, and lean_checks).",
+  "place": "Right after prop:deck (3), which it bounds. Nothing rests on it, as it should."
+ },
+ "lean_file": {
+  "build": "lake env lean -DwarningAsError=true on a copy outside the repository: clean. Axioms: propext, Classical.choice, Quot.sound.",
+  "hypotheses": "All used, none missing. countable_fiber does not ask connected or Hausdorff, and treats the empty fibre. The theorem is stated for every base point.",
+  "duplicates": "None for the two statements. Near: GX.SpreadEnd.secondCountableTopology (asks a countable basis of the source, here the universal covering, which no file proves for a general space: Causal.Flat has it for flat manifolds only, in the other direction); GX.countable_isCompOf (asks a countable basis of the total space, which is what is being proved; the proof rightly uses separable and Set.PairwiseDisjoint.countable_of_isOpen); the step hfib in the proof of GX.countable_deck_maxBranched is countable_fiber at the base point, and could be rewritten with it one day. Not worth a change now.",
+  "names": "GX.UniversalCover.countable_fiber, GX.maxBranched_secondCountableTopology: free in GX and in Causal.",
+  "uses": "Two instances compiled: MaxBranchedCover {0} over ℂ (S = {0} closed and countable, complement open in a normed space), which is D_infinity; and D_infinity × V for V a real normed space with a countable basis, through the homeomorphism of GX.previous_examples_maxBranched. So the hypotheses are not void.",
+  "docstrings": "The header gives both statements the hypotheses of the second. Pairs."
+ },
+ "edits": [
+  {
+   "file": "02-branched.tex",
+   "old": "As $M\\wo S$ has a countable basis, it is the union of a sequence $(U_i)$ of connected open sets in which every loop is homotopic in $M\\wo S$ to a constant loop, and $U_i\\cap U_j$ has at most countably many components.",
+   "new": "As $M\\wo S$ has a countable basis and is semi-locally simply connected, it is the union of a sequence $(U_i)$ of connected open sets in which every loop is homotopic in $M\\wo S$ to a constant loop: in the definition the loops are based at one point, but a path of $U_i$ brings every loop of $U_i$ to this point. And $U_i\\cap U_j$ has at most countably many components.",
+   "why": "The hypothesis used (loops) was not named in the sentence which uses it, and the definition speaks of the loops at one point only."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "And $V\\subset\\Reg(N)$, by Theorem \\ref{thm:rigidity}~(1).",
+   "new": "And $V\\subset\\Reg(N)$, by Theorem \\ref{thm:rigidity}~(1) for the restriction of $\\pi$ to $V$.",
+   "why": "The second half of the theorem is for a local homeomorphism; pi is one on V only."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "\\lean{GX.fiber_above_homeomorphic}\\admitted{That $\\Gamma$ is not transitive on the fibre is deduced in the text only}\n",
+   "new": "\\lean{GX.fiber_above_homeomorphic, GX.countable_deck_maxBranched, GX.maxBranched_isQuasiGaloisian, GX.alternative_countable}\n",
+   "why": "The star is not needed: Gamma is countable (countable_deck_maxBranched), and for a countable group the fibre is an orbit if and only if it is countable (alternative_countable). The deduction is checked in lean_checks."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "which fixes $\\hat0$. \n\\begin{illustration}[A fibre which is not an orbit]",
+   "new": "which fixes $\\hat0$.\n\n\\begin{illustration}[A fibre which is not an orbit]",
+   "why": "Blank line lost by an edit."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "the isomorphism between unwound cones, the product by a manifold, and that $\\widetilde M^S$ has a countable basis.",
+   "new": "the isomorphism between unwound cones, and the product by a space $Z$.",
+   "why": "The countable basis is in Lean now (GX.maxBranched_secondCountableTopology); the product is no longer by a manifold."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Branched/MaxBranchedCountable.lean",
+   "old": "For lectures/particles, Chapter 2, `thm:lift` (3); no ledger label is marked. `Y` is connected, Hausdorff, locally\npath-connected, with a countable basis, and `S` is a skeletal set of `Y` whose complement is semi-locally simply connected.\n\n* `GX.UniversalCover.countable_fiber`: the fibres of the universal covering of a space with a countable basis are countable.\n* `GX.maxBranched_secondCountableTopology`: `GX.MaxBranchedCover S y₀` has a countable basis.",
+   "new": "For lectures/particles, Chapter 2, `thm:lift` (3); no ledger label is marked.\n\n* `GX.UniversalCover.countable_fiber`: the fibres of the universal covering of `Y` are countable, if `Y` has a countable basis,\n  is locally path-connected and semi-locally simply connected. (For the fibre over the base point this is also a step of the\n  proof of `GX.countable_deck_maxBranched`.)\n* `GX.maxBranched_secondCountableTopology`: let `Y` be connected, Hausdorff, locally path-connected, with a countable basis, and\n  `S` a skeletal set of `Y` whose complement is semi-locally simply connected. Then `GX.MaxBranchedCover S y₀` has a countable basis.",
+   "why": "The header gives to the two statements the hypotheses of the second one; the first one does not ask connected nor Hausdorff, and its line in the list forgets the condition on loops."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Branched/MaxBranchedCountable.lean",
+   "old": "/-- The fibres of the universal covering are countable. -/",
+   "new": "/-- The fibres of the universal covering of `Y` are countable, if `Y` has a countable basis, is locally path-connected and\nsemi-locally simply connected. `Y` need not be connected: a fibre may be empty. -/",
+   "why": "Hypotheses said."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Branched/MaxBranchedCountable.lean",
+   "old": "/-- `\\widetilde Y^S` has a countable basis if `Y` has one. -/",
+   "new": "/-- `\\widetilde Y^S` has a countable basis if `Y` has one (`Y` connected, Hausdorff, locally path-connected, `S` skeletal, `Y ∖ S`\nsemi-locally simply connected). `GX.SpreadEnd.secondCountableTopology` asks that the source of the spread, here the universal\ncovering of `Y ∖ S`, have a countable basis; this is not needed here. -/",
+   "why": "Hypotheses said, and the relation with the theorem of the library which a reader would find first."
+  }
+ ],
+ "lean_checks": {
+  "ex_fibre_and_lift2": "import GX.Branched.Paths\nimport GX.Branched.Galois\nimport GX.Branched.GaloisExamples\nimport GX.SingularII.Developing\nopen GX Set\n\n/-- ex:fibre: the fibre above 0 is not an orbit -/\nexample (y₀ : (fibSᶜ : Set ℂ)) :\n    ¬ ∀ x ∈ (SpreadEnd.base : MaxBranchedCover fibS y₀ → ℂ) ⁻¹' {0},\n      ∀ x' ∈ (SpreadEnd.base : MaxBranchedCover fibS y₀ → ℂ) ⁻¹' {0},\n      ∃ φ ∈ deckGroup (SpreadEnd.base : MaxBranchedCover fibS y₀ → ℂ), φ x = x' := by\n  obtain ⟨hS, hSc, ⟨e⟩, -⟩ := fiber_above_homeomorphic y₀\n  intro h\n  have hc := (alternative_countable (maxBranched_isQuasiGaloisian hS hSc y₀)\n    (countable_deck_maxBranched hS hSc y₀) 0).2.2 h\n  haveI := hc.to_subtype\n  haveI : Countable (ℕ → ℤ) := e.symm.injective.countable\n  obtain ⟨f, hf⟩ := exists_surjective_nat (ℕ → ℤ)\n  obtain ⟨n, hn⟩ := hf fun n => f n n + 1\n  have := congrFun hn n\n  simp at this\n\n#print axioms GX.morphism_singular_manifolds_branched\n/-- thm:lift (2) in the words of the notes: `Φ` over `M` is a morphism -/\nexample {G X M N N' : Type*} [TopologicalSpace X] [Group G] [MulAction G X] [ContinuousConstSMul G X]\n    [LocallyConnectedSpace X] [T2Space X] [IsRigidAction G X]\n    [TopologicalSpace M] [LocallyConnectedSpace M] [TopologicalSpace N] [TopologicalSpace N']\n    {B : Set (OpenPartialHomeomorph M X)} (hB : IsMaximalAEAtlas G B) {p' : N' → M} (hp' : IsBranchedCovering p')\n    {p : N → M} (hp : IsBranchedCovering p) {Φ : N' → N} (hΦ : Continuous Φ) (h : ∀ x, p (Φ x) = p' x)\n    (hid : IsAEMorphismOf G B B (id : M → M)) :\n    IsAEMorphismOf G (aePullback G B p') (aePullback G B p) Φ :=\n  morphism_singular_manifolds_branched hB.1 hB.1 hid hp' hp hΦ h\n",
+  "uses_on_Dinfty": "\nopen GX in\n/-- a use on `𝔻_∞`: the universal covering of `ℂ` possibly branched over `0` has a countable basis -/\nexample (y₀ : (({0} : Set ℂ)ᶜ : Set ℂ)) : SecondCountableTopology (MaxBranchedCover ({0} : Set ℂ) y₀) :=\n  maxBranched_secondCountableTopology\n    (isSkeletal_of_countable_complex isClosed_singleton (Set.countable_singleton _))\n    (semilocallySimplyConnected_of_isOpen isClosed_singleton.isOpen_compl) y₀\n\nopen GX in\n/-- and so has `𝔻_∞ × V`, through the homeomorphism of `previous_examples_maxBranched` -/\nexample {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [SecondCountableTopology V]\n    [SecondCountableTopology (Orbits (GammaA 1) (DInfty × V))]\n    : SecondCountableTopology (DInfty × V) := by\n  have hα : (1 : ℝ) ≠ 0 := one_ne_zero\n  obtain ⟨hS, hSc, -, h⟩ := previous_examples_maxBranched.{0} (V := V) hα\n  obtain ⟨h1, h2, h3, h4, -, -⟩ := cyl_instances (V := V) hα\n  haveI := h1; haveI := h2; haveI := h3; haveI := h4\n  obtain ⟨y⟩ := (nonempty_compl_of_isSkeletal hS).to_subtype\n  obtain ⟨Φ, -⟩ := h y\n  haveI := maxBranched_secondCountableTopology hS hSc y\n  exact Φ.symm.isInducing.secondCountableTopology\n\nopen GX in\n/-- the direct route: countably many deck transformations, or the source of the spread -/\nexample {Y : Type} [TopologicalSpace Y] [T2Space Y] [LocPathConnectedSpace Y] [SecondCountableTopology Y] [ConnectedSpace Y]\n    {S : Set Y} (hS : IsSkeletal S) (hSc : SemilocallySimplyConnected (Sᶜ : Set Y)) (y₀ : (Sᶜ : Set Y))\n    [SecondCountableTopology (UniversalCover (Sᶜ : Set Y) y₀)] :\n    SecondCountableTopology (MaxBranchedCover S y₀) :=\n  SpreadEnd.secondCountableTopology (maxBranched_basic hS hSc y₀).2.2.2.2.2\n\n#print axioms GX.maxBranched_secondCountableTopology\n#print axioms GX.UniversalCover.countable_fiber\n"
+ },
+ "further_round_needed": false
+}

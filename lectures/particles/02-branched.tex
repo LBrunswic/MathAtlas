@@ -1,0 +1,343 @@
+\section{Coverings which branch}\label{ch:branched}
+
+\begin{spine}{One can turn around a singular set. Can one unwind the turns, and which points are then above the singular ones?}
+\item A missing point is a choice: above each neighbourhood of a point $y$, one chooses a piece. Such a choice is an \emph{end} of a \emph{spread} (Definitions \ref{def:spread} and \ref{def:end}).
+\item Add a point for each end which has none: a spread has one \emph{completion}, and the maps extend to it in one way (Definition \ref{def:completion}, Theorem \ref{thm:completion}).
+\item A \emph{branched covering} is a complete spread which is a covering outside skeletal sets (Definition \ref{def:branched}). Complete means: if a path arrives at the thin set, its lifts arrive somewhere (Theorem \ref{thm:paths}). It is known from its part outside the thin set (Proposition \ref{prop:over}).
+\item There is a branched covering above all the others: the turns are unwound as much as possible (Theorem \ref{thm:universal}).
+\item The geometry comes back along a branched covering, in one way, and the automorphisms respect it (Theorem \ref{thm:lift}).
+\end{spine}
+
+\noindent This chapter serves the second idea of the introduction. References: \cite{Fox}, \cite{Mon}, \cite{Bru2}. A \emph{covering} is here a continuous surjective map $p:E\to B$ such that each point of $B$ has an open neighbourhood whose inverse image is a union of pairwise disjoint open sets, each of which $p$ sends homeomorphically onto this neighbourhood. The space $E$ need not be connected.
+
+\subsection{A missing point}\label{sec:spread}
+
+Let $P={]0,+\infty[}\times\R$, and let $q:P\to\C$ be the map $q(r,\theta)=re^{2i\pi\theta}$. It is a covering of $\C\wo\{0\}$, in which one turns around $0$ without coming back. Is there a point above $0$? When $r$ tends to $0$, the point $(r,\theta)$ leaves every compact set of $P$. But above the disc $\{\abs w<\varepsilon\}$ there is only one piece, $\{r<\varepsilon\}$. So there is only one place for a point above $0$. This is the idea of Fox: a point above $y$ is known if one knows, above each neighbourhood of $y$, in which piece it is.
+
+\begin{structural}
+\begin{definition}[Spread]\label{def:spread}
+Let $p:E\to B$ be a continuous map between topological spaces. For an open set $U$ of $B$, a \emph{component over} $U$ is a connected component of $p^{-1}(U)$. The map $p$ is a \defn{spread} if, for every open set $U$ of $B$, the components over $U$ are open in $E$, and if the components over all the open sets of $B$ form a basis of the topology of $E$.
+\end{definition}
+\end{structural}
+
+So the source of a spread is locally connected. The inclusion in $B$ of a locally connected subspace is a spread, and so is a covering whose source is locally connected. The projection of the plane onto a line is not a spread: the components over an interval are strips, and they are not small.
+
+\begin{structural}
+\begin{definition}[Ends]\label{def:end}
+Let $p:E\to B$ be a spread, where $B$ is Hausdorff and locally connected.
+\begin{assertions}
+\item Let $y\in B$. An \defn[end of a spread]{end} of $p$ at $y$ is a map $\chi$ which associates to every connected open neighbourhood $U$ of $y$ a component $\chi(U)$ over $U$, such that $\chi(U)\subset\chi(V)$ if $U\subset V$.
+\item The \emph{end of a point} $x\in E$ is the end at $p(x)$ which associates to $U$ the component over $U$ which contains $x$.
+\item The spread $p$ is \defn[complete spread]{complete} if, for every $y\in B$ and every end $\chi$ of $p$ at $y$, there is $x\in E$ with $x\in\chi(U)$ for every connected open neighbourhood $U$ of $y$.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+In \assertion{3}, $p(x)$ is in every $U$. So $p(x)=y$, since $B$ is Hausdorff, and $\chi$ is the end of $x$: a spread is complete if and only if every end is the end of a point. If $E$ is Hausdorff, this point is unique, because the components which contain it form a basis of its neighbourhoods.
+
+\begin{illustration}[One side or two]{The ends see whether a point separates.}\label{ex:sides}\lean{GX.isSpreadCompletion_compl_singleton, GX.isSpread_exp, GX.not_isCompleteSpread_exp}\admitted{In Lean: the plane, and the exponential. The line, and the general skeletal set, are treated in the text only}
+\begin{itemize}
+\item The inclusion of $\C\wo\{0\}$ in $\C$ has one end at $0$. In the same way, if $S$ is a skeletal set of $B$, the inclusion of $B\wo S$ has one end at each point of $S$, because $U\wo S$ is connected if $U$ is.
+\item The inclusion of $\R\wo\{0\}$ in $\R$ has two ends at $0$, one for each side.
+\item The exponential $\R\to\R$ is a spread. Its only end at $0$ is $U\mapsto\exp^{-1}(U)$, and it is not the end of a point: one would like to add $-\infty$.
+\end{itemize}
+\end{illustration}
+
+\begin{structural}
+\begin{definition}[Completion]\label{def:completion}
+Let $p:E\to B$ be a spread, where $E$ and $B$ are Hausdorff and $B$ is locally connected. A \defn[completion of a spread]{completion} of $p$ is a complete spread $p':E'\to B$, where $E'$ is Hausdorff, with a homeomorphism $j$ from $E$ onto a dense subset of $E'$, such that $p'\circ j=p$, and such that $W\cap j(E)$ is connected for every connected open set $W$ of $E'$.
+\end{definition}
+\end{structural}
+
+The last condition is the one of Definition \ref{def:portly}: the new points do not separate the old ones. Without it, the inclusion of $\R\wo\{0\}$ in $\R$ could be completed in two ways, by one point or by two.
+
+\begin{structural}
+\begin{theorem}[Fox]\label{thm:completion}\lean{GX.SpreadEnd.isFoxCompletion_base, GX.SpreadEnd.t2Space, GX.SpreadEnd.isOpen_basicSet, GX.SpreadEnd.mem_basicSet_iff, GX.SpreadEnd.hasBasis_nhds, GX.IsFoxCompletion.existsUnique_homeomorph, GX.IsFoxCompletion.existsUnique_extend, GX.SpreadEnd.isSpreadCompletion_id, GX.isSpreadCompletion_ends_of_isCoveringMap, GX.spread_partial_covering}
+Let $p:E\to B$ be a spread, where $E$ and $B$ are Hausdorff and $B$ is locally connected. Let $\widehat E$ be the set of the ends of $p$, let $\widehat p:\widehat E\to B$ be the map which sends an end at $y$ to $y$, and $\iota:E\to\widehat E$ the map which sends a point to its end.
+\begin{assertions}
+\item For a connected open set $U$ of $B$ and a component $C$ over $U$, let $\widehat C$ be the set of the ends $\chi$ of $p$ at the points of $U$ such that $\chi(U)=C$. The sets $\widehat C$ form a basis of a topology on $\widehat E$. With this topology, $\widehat p$ and $\iota$ are a completion of $p$.
+\item If $p'$ and $j$ are another completion of $p$, there is one and only one homeomorphism $\varphi:\widehat E\to E'$ such that $\varphi\circ\iota=j$ and $p'\circ\varphi=\widehat p$.
+\item Let $p':E'\to B'$ be a complete spread, where $E'$ and $B'$ are Hausdorff and $B'$ is locally connected, and let $f:B\to B'$ and $g:E\to E'$ be continuous maps with $p'\circ g=f\circ p$. There is one and only one continuous map $\widehat g:\widehat E\to E'$ such that $\widehat g\circ\iota=g$. It satisfies $p'\circ\widehat g=f\circ\widehat p$.
+\item If $O=p(E)$ is portly in $B$ and $E\to O$ is a covering, then $\iota(E)=\widehat p^{\,-1}(O)$, and this set is portly in $\widehat E$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} In this proof, $U$, $V$, $W$ are connected open sets of $B$.
+
+(1) \emph{A basis.} Let $\chi\in\widehat C\cap\widehat D$ be an end at $y$, with $C$ over $U$ and $D$ over $V$. Let $W\subset U\cap V$ be a neighbourhood of $y$, and $A=\chi(W)$. If $\psi\in\widehat A$, then $A=\psi(W)\subset\psi(U)$, and $A\subset\chi(U)=C$, so $\psi(U)=C$. Hence $\chi\in\widehat A\subset\widehat C\cap\widehat D$.
+Two distinct ends at the same point have different components over some $U$, and $\widehat C\cap\widehat D=\varnothing$ if $C$ and $D$ are distinct components over $U$. As $\widehat p$ is continuous, $\widehat E$ is Hausdorff.
+
+\emph{The embedding.} We have $\iota^{-1}(\widehat C)=C$. The sets $C$ form a basis of $E$, since $B$ is locally connected. So $\iota$ is a homeomorphism onto $\iota(E)$, injective because $E$ is Hausdorff. It is dense, since $\widehat C$ contains $\iota(C)$.
+
+\emph{A spread.} If $\chi\in\widehat C$, each small $\widehat A$ around $\chi$, as above, contains $\iota(A)$ with $A\subset C$. So $\iota(C)\subset\widehat C\subset\overline{\iota(C)}$, and $\widehat C$ is connected. The sets $\widehat C$, for $C$ over $U$, are open, disjoint, and cover $\widehat p^{\,-1}(U)$: they are the components over $U$ of $\widehat p$. So $\widehat E$ is locally connected, and $\widehat p$ is a spread. And $\widehat C\cap\iota(E)=\iota(C)$ is connected. So $W'\cap\iota(E)$ is connected for every connected open set $W'$ of $\widehat E$, by the proof of Proposition \ref{prop:portly}~(2), in which $S$ need not be closed for this.
+
+\emph{Complete.} An end of $\widehat p$ at $y$ is of the form $U\mapsto\widehat{C_U}$, where $C_U$ is a component of $p$ over $U$. As $C_U=\iota^{-1}(\widehat{C_U})$, the map $U\mapsto C_U$ is an end of $p$ at $y$, and it is the point of $\widehat E$ which we need.
+
+(3) Let $\chi\in\widehat E$ be an end at $y$. Let $V'$ be a connected open neighbourhood of $f(y)$, and $W$ a neighbourhood of $y$ with $f(W)\subset V'$. The set $g(\chi(W))$ is connected, so it is contained in one component $\chi'(V')$ over $V'$. This component does not depend on $W$, since $\chi(W\!_1)\subset\chi(W)$ if $W\!_1\subset W$. So $\chi'$ is an end of $p'$ at $f(y)$. It is the end of a unique point, which we call $\widehat g(\chi)$, and $p'(\widehat g(\chi))=f(y)$. If $\chi=\iota(x)$, then $g(x)$ is in $g(\chi(W))$ for all $W$, so $\widehat g(\chi)=g(x)$. For every $\psi$ in the neighbourhood $\widehat{\chi(W)}$ of $\chi$, the point $\widehat g(\psi)$ is in the same component $\chi'(V')$; so $\widehat g$ is continuous. It is the only one, because $\iota(E)$ is dense and $E'$ is Hausdorff.
+
+(2) By (3), there is a continuous map $\varphi:\widehat E\to E'$ with $\varphi\circ\iota=j$ and $p'\circ\varphi=\widehat p$, and it is unique. For $x'\in E'$, let $K_U$ be the component over $U$ of $p'$ which contains $x'$. The set $K_U\cap j(E)$ is connected, and a component $C$ of $p$ over $U$ with $j(C)\cap K_U\neq\varnothing$ satisfies $j(C)\subset K_U$. So $j^{-1}(K_U)$ is one component over $U$, and $\psi(x'):U\mapsto j^{-1}(K_U)$ is an end of $p$. The map $\psi:E'\to\widehat E$ is continuous, since $\psi^{-1}(\widehat C)$ is the component which contains $j(C)$, and $\psi\circ j=\iota$. So $\varphi$ and $\psi$ are inverse to each other on dense subsets, hence everywhere.
+
+(4) Let $\chi$ be an end of $p$ at $y\in O$. Let $U\subset O$ be a neighbourhood of $y$ such that the components over $U$ are sent homeomorphically onto $U$, and let $x$ be the point of $\chi(U)$ above $y$. For $W\subset U$, $\chi(W)$ is $\chi(U)\cap p^{-1}(W)$, which contains $x$. So $x\in\chi(V)$ for all $V$, and $\chi=\iota(x)$. Hence $\iota(E)=\widehat p^{\,-1}(O)$, which is open. By (1), it is portly.
+\end{proof}
+
+\begin{illustration}[The unwound disc]{After an infinite number of turns, one point is missing, and its neighbourhoods are large.}\label{ex:disc}\lean{GX.isBranchedCovering_qDisc, GX.previous_examples_foxCompletion}\admitted{That $\mathbb D_\infty$ is not locally compact is proved in the text only}
+The completion of $q:P\to\C$ has one more point than $P$, its only end at $0$. We denote it by $\hat0$, and the completion by $\mathbb D_\infty=P\cup\{\hat0\}$, with $q(\hat0)=0$. A basis of neighbourhoods of $\hat0$ is given by the sets $\{\hat0\}\cup\{r<\varepsilon\}$, $\varepsilon>0$: these are the sets $\widehat C$ over the discs around $0$. Each of them contains closed lines $\{r=\delta\}$, so $\mathbb D_\infty$ is not locally compact at $\hat0$.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.95]
+\fill[blue!8] (0,-1.5) rectangle (3.4,1.5); \fill[blue!28] (0,-1.5) rectangle (0.75,1.5);
+\draw[dashed] (0,-1.5)--(0,1.5); \foreach \y in {-1,0,1} \draw[black!45] (0,\y)--(3.4,\y);
+\draw[->] (3.0,-1.25)--(3.9,-1.25) node[right]{$r$}; \draw[->] (3.0,-1.25)--(3.0,-0.5) node[right]{$\theta$};
+\fill[blue!28] (-1.3,0)--(0,1.5)--(0,-1.5)--cycle; \fill[red!75!black] (-1.3,0) circle(2pt) node[left]{$\hat0$};
+\node[font=\small] at (0.38,1.75) {$r<\varepsilon$};
+\draw[-{Stealth}] (4.6,0.1)--node[above]{$q$}(5.9,0.1);
+\fill[blue!8] (7.7,0) circle(1.3); \fill[blue!28] (7.7,0) circle(0.42); \draw[black!45] (7.7,0)--(9,0); \draw (7.7,0) circle(1.3);
+\fill[red!75!black] (7.7,0) circle(2pt) node[left=6pt,black,font=\small]{$0$};
+\draw[-{Stealth}] (8.55,0.18) arc(12:330:0.87);
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\subsection{Branched coverings}\label{sec:branched}
+
+\noindent\textbf{In the rest of the chapter}, the spaces denoted by $B$, $E$ or $E'$ are Hausdorff and locally path-connected, and each of their points has a countable basis of neighbourhoods. Manifolds are spaces of this kind.
+
+\begin{structural}
+\begin{definition}[Branched covering]\label{def:branched}
+Let $p:E\to B$ be a continuous map.
+\begin{assertions}
+\item A point $y$ of $B$ is \defn[ordinary point]{ordinary} for $p$ if it has an open neighbourhood $U$ such that $p^{-1}(U)\neq\varnothing$, and such that $p$ sends each component over $U$ homeomorphically onto $U$. A point $x$ of $E$ is ordinary for $p$ if $p(x)$ is ordinary for $p$.
+\item The map $p$ is a \defn{branched covering} if it is a complete surjective spread, if $E$ and $B$ are connected, if the set of the ordinary points of $B$ is portly in $B$, and if the set of the ordinary points of $E$ is portly in $E$.
+\item Let $S$ be a subset of $B$. A branched covering $p$ is \emph{possibly branched over} $S$ if every point of $B\wo S$ is ordinary for $p$.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+Let $O$ be the set of the ordinary points of $B$. It is open, and $p^{-1}(O)\to O$ is a covering, because the components over an open set are open. The points of $B\wo O$ are the \emph{branching points}.
+
+\begin{illustration}[Turning $k$ times, and folding]{A complete spread can branch or fold.}\label{ex:power}\lean{GX.isBranchedCovering_qDisc, GX.isSpread_abs, GX.zero_notMem_ordY_abs, GX.not_isPreconnected_ordX_abs}\admitted{In Lean, the fold has its values in $\R$. The power maps, the fact that the fold is complete, and the fact that $q$ branches at $0$, are treated in the text only}
+\begin{itemize}
+\item Let $k\geq2$. The map $w\mapsto w^k$ from $\C$ to $\C$ is a branched covering, and $0$ is its only branching point. Over a disc $\{\abs w<\varepsilon\}$ there is only one component, so the only end at $0$ is the end of the point $0$. Over a small disc which avoids $0$ there are $k$ of them.
+\item The map $q:\mathbb D_\infty\to\C$ is a branched covering, and $0$ is its only branching point.
+\item The fold $x\mapsto\abs x$ from $\R$ to $[0,+\infty[$ is a complete surjective spread. Its ordinary points are those of $]0,+\infty[$, which is portly in $[0,+\infty[$, and those of $\R\wo\{0\}$, which is not portly in $\R$. It is not a branched covering. One does not turn around the point $0$ of $\R$: it has two sides.
+\end{itemize}
+\end{illustration}
+
+How can one recognise that a spread is complete, without the list of its ends? One follows paths. This is possible because every point can be reached by a path which stays outside the thin set until it arrives.
+
+\begin{lemma}[Paths and thin sets]\label{lem:paths}\lean{GX.exists_path_of_isPortly_of_isOpen, GX.SpreadEnd.locPathConnectedSpace, GX.SpreadEnd.firstCountableTopology}
+\begin{assertions}
+\item Let $O$ be a portly set of $B$, $W$ a connected open set of $B$, $a\in W\cap O$ and $b\in W$. There is a path $\gamma:[0,1]\to W$ from $a$ to $b$ with $\gamma(t)\in O$ for all $t<1$.
+\item If $p:E\to B$ is a spread, the space $\widehat E$ of Theorem \ref{thm:completion} is locally path-connected, and each of its points has a countable basis of neighbourhoods.
+\end{assertions}
+\end{lemma}
+\begin{proof} (1) Let $(U_n)_{n\geq1}$ be a decreasing basis of neighbourhoods of $b$, formed of connected open sets contained in $W$. The sets $W\cap O$ and $U_n\cap O$ are open and connected, hence path-connected. Let $c_0=a$, and $c_n\in U_n\cap O$ for $n\geq1$. We join $c_0$ to $c_1$ in $W\cap O$, and $c_n$ to $c_{n+1}$ in $U_n\cap O$. We put these paths end to end on $[0,1[$, and we add the value $b$ at $1$.
+
+(2) Let $\chi$ be an end at $y$, and $(U_n)$ a decreasing basis of neighbourhoods of $y$ formed of connected open sets. The sets $\widehat{\chi(U_n)}$ form a basis of neighbourhoods of $\chi$, by the proof of Theorem \ref{thm:completion}~(1). Let $C$ be a component over $U$ with $\chi\in\widehat C$. We may suppose that $U_n\subset U$. We choose $c_n\in\chi(U_n)$, and join $c_n$ to $c_{n+1}$ in $\chi(U_n)$, which is open and connected in $E$. This gives a path in $C$, whose image by $\iota$ tends to $\chi$. So each point of $\widehat C$ is joined in $\widehat C$ to a point of $\iota(C)$, which is path-connected.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[Lifts which arrive]\label{thm:paths}\lean{GX.complete_path_carac, GX.spread_partial_covering}
+Let $p:E\to B$ be a spread, with $E$ connected. Let $O$ be a portly set of $B$ such that $p^{-1}(O)$ is portly in $E$ and $p^{-1}(O)\to O$ is a covering. The following assertions are equivalent:
+\begin{assertions}
+\item $p$ is a branched covering;
+\item $p$ is complete;
+\item for every path $\gamma:[0,1]\to B$ with $\gamma([0,1[)\subset O$, every continuous map $c:[0,1[\to p^{-1}(O)$ such that $p\circ c=\gamma$ on $[0,1[$ has a limit in $E$ at $1$.
+\end{assertions}
+In this case, $p$ is possibly branched over $B\wo O$.
+\end{theorem}
+\end{structural}
+\begin{proof} The points of $O$ are ordinary, since $O$ is open. So the sets of the ordinary points of $B$ and of $E$ are open and contain the portly sets $O$ and $p^{-1}(O)$: they are portly by Proposition \ref{prop:portly}~(1). Moreover $O=p(p^{-1}(O))$ is connected and dense in $B$, so $B$ is connected. By definition, (1) implies (2).
+
+\emph{(2) implies (3).} Let $y=\gamma(1)$. For a connected open neighbourhood $U$ of $y$, let $t_U<1$ be such that $\gamma([t_U,1])\subset U$. The set $c([t_U,1[)$ is connected, so it is contained in one component $\chi(U)$ over $U$. This defines an end $\chi$ at $y$. Let $x$ be the point of which it is the end. The sets $\chi(U)$ form a basis of neighbourhoods of $x$, and $c(t)$ tends to $x$.
+
+\emph{(3) implies (1).} Let $y\in B$. By Lemma \ref{lem:paths}~(1), there is a path from a point of $O$ to $y$, which is in $O$ until it arrives. It has a lift on $[0,1[$, since $p^{-1}(O)\to O$ is a covering. By (3), this lift has a limit, which is above $y$. So $p$ is surjective.
+
+Let $\chi$ be an end at $y$, and $(U_n)$ a decreasing basis of neighbourhoods of $y$ formed of connected open sets. The sets $\chi(U_n)\cap p^{-1}(O)$ are open and connected, hence path-connected, and they decrease. We choose a point $c_n$ in each, and join $c_n$ to $c_{n+1}$ in it. We obtain $c:[0,1[\to p^{-1}(O)$, and $p\circ c(t)$ tends to $y$. By (3), $c$ has a limit $x$, and $p(x)=y$. For every $n$, the point $x$ is in the closure of $\chi(U_n)$ and in $p^{-1}(U_n)$. The components over $U_n$ are open and disjoint, so $x\in\chi(U_n)$. Every $U$ contains a $U_n$, so $x\in\chi(U)$, and $p$ is complete.
+\end{proof}
+
+For instance, if $p:E\to B$ is a branched covering and $Z$ is connected, Hausdorff, locally path-connected, and each of its points has a countable basis of neighbourhoods, then $(x,z)\mapsto(p(x),z)$ is a branched covering from $E\times Z$ to $B\times Z$: if $c$ has a limit, $(c,\zeta)$ has one for every path $\zeta$ of $Z$. So $\mathbb D_\infty\times Z\to\C\times Z$ is a branched covering, possibly branched over $\{0\}\times Z$.
+
+\begin{proposition}[What a branched covering does to open sets]\label{prop:open}\lean{GX.IsBranchedCovering.isPortly_preimage, GX.spread_connected_image, GX.branched_covering_restriction}
+Let $p:E\to B$ be a branched covering.
+\begin{assertions}
+\item If $O$ is portly in $B$, then $p^{-1}(O)$ is portly in $E$.
+\item The map $p$ is open. If $U$ is a connected open set of $B$ and $C$ a component over $U$, then $p(C)=U$, and $p:C\to U$ is a branched covering.
+\end{assertions}
+\end{proposition}
+\begin{proof} Let $O_0$ be the set of the ordinary points of $B$, and $E_0=p^{-1}(O_0)$ that of $E$.
+
+(1) The map $E_0\to O_0$ is a local homeomorphism, so $p^{-1}(O\cap O_0)$ is portly in $E_0$, by Proposition \ref{prop:portly}~(4), hence in $E$, by Proposition \ref{prop:portly}~(3). The open set $p^{-1}(O)$ contains it.
+
+(2) Let $a\in C\cap E_0$, which is not empty, and $y\in U$. Let $\gamma$ be a path in $U$ from $p(a)$ to $y$, with $\gamma(t)\in O_0$ for $t<1$. Its lift from $a$ on $[0,1[$ has a limit $x$ above $y$, by Theorem \ref{thm:paths}. With $x$, it is a connected set which contains $a$ and is contained in $p^{-1}(U)$. So $x\in C$, and $p(C)=U$. As the components form a basis of $E$, $p$ is open.
+
+The map $C\to U$ is a spread. The set $U\cap O_0$ is portly in $U$, its inverse image $C\cap E_0$ is portly in $C$, and $C\cap E_0\to U\cap O_0$ is a covering: over a small connected open set, its components are some of those of $p$, and there is at least one. It satisfies (3) of Theorem \ref{thm:paths}, since a limit in $E$ of a path of $C$, if it is above a point of $U$, is in $C$.
+\end{proof}
+
+\subsection{To unwind all the turns}\label{sec:universal}
+
+Let $S$ be a skeletal set of $B$. Nothing has to be chosen over $S$: a branched covering possibly branched over $S$ is known from its part over $B\wo S$, which can be any connected covering of $B\wo S$.
+
+\begin{structural}
+\begin{proposition}[Coverings outside $S$]\label{prop:over}\lean{GX.isBranchedCovering_of_isSpreadCompletion, GX.isSpreadCompletion_ends_of_isCoveringMap, GX.IsBranchedCovering.restrict_isCoveringMap}
+Let $B$ be connected, $S$ a skeletal set of $B$, and $O=B\wo S$.
+\begin{assertions}
+\item Let $p:E\to O$ be a covering, with $E$ connected. The completion $\widehat p:\widehat E\to B$ of $p$, seen as a map to $B$, is a branched covering, possibly branched over $S$, and $\iota(E)=\widehat p^{\,-1}(O)$.
+\item Let $p:E\to B$ be a branched covering, possibly branched over $S$. Then $p^{-1}(O)$ is connected, $p^{-1}(O)\to O$ is a covering, and $p$ is a completion of $p^{-1}(O)\to B$.
+\end{assertions}
+\end{proposition}
+\end{structural}
+\begin{proof} (1) The map $p:E\to B$ is a spread, since $O$ is open and $E$ is locally connected. By Theorem \ref{thm:completion}~(4), $\iota(E)=\widehat p^{\,-1}(O)$, and it is portly in $\widehat E$. So $\widehat E$ is connected. By Lemma \ref{lem:paths}~(2), $\widehat E$ is one of our spaces. As $\widehat p$ is complete, Theorem \ref{thm:paths} applies.
+
+(2) The points of $O$ are ordinary, so $p^{-1}(O)\to O$ is a covering. By Proposition \ref{prop:open}~(1), $p^{-1}(O)$ is portly in $E$. So it is connected and dense, and $W\cap p^{-1}(O)$ is connected for every connected open set $W$ of $E$. As $p$ is complete, the conditions of Definition \ref{def:completion} hold.
+\end{proof}
+
+A space $O$ is \emph{semi-locally simply connected} if each $y\in O$ has a neighbourhood $U$ such that every loop at $y$ contained in $U$ is homotopic in $O$ to a constant loop, with fixed endpoints. For a connected and locally path-connected space, this is the condition under which it has a universal covering. Every manifold satisfies it, so it holds when $B$ is a manifold, whatever $S$ is.
+
+\begin{structural}
+\begin{theorem}[The universal branched covering]\label{thm:universal}\lean{GX.maxBranched_basic, GX.maxBranched_isBranchedCovering, GX.maxBranched_universal, GX.maxBranched_unique}
+Let $B$ be connected, and $S$ a skeletal set of $B$ such that $O=B\wo S$ is semi-locally simply connected. Let $\widetilde O\to O$ be the universal covering of $O$, and let $\pi:\widetilde B^S\to B$ be the completion of $\widetilde O\to B$.
+\begin{assertions}
+\item The map $\pi$ is a branched covering, possibly branched over $S$, and $\pi^{-1}(O)=\widetilde O$, where $\widetilde O$ is identified with its image in $\widetilde B^S$.
+\item Let $p:E\to B$ be a branched covering, possibly branched over $S$. There is a branched covering $\Phi:\widetilde B^S\to E$, possibly branched over $p^{-1}(S)$, such that $p\circ\Phi=\pi$.
+\item Let $p$ be as in \assertion{2}. If there is a continuous map $\Psi:E\to\widetilde B^S$ such that $\pi\circ\Psi=p$, then there is a homeomorphism $\varphi:\widetilde B^S\to E$ such that $p\circ\varphi=\pi$.
+\end{assertions}
+We call $\widetilde B^S$ the \defn[universal branched covering]{universal covering of $B$ possibly branched over $S$}.
+\end{theorem}
+\end{structural}
+\begin{proof} (1) is Proposition \ref{prop:over}~(1).
+
+(2) Let $E_1=p^{-1}(O)$. By Proposition \ref{prop:over}~(2), it is a connected covering of $O$. So there is a covering $F:\widetilde O\to E_1$ over $O$. By Theorem \ref{thm:completion}~(3), it extends to a continuous map $\Phi:\widetilde B^S\to E$ with $p\circ\Phi=\pi$. We apply Theorem \ref{thm:paths} to $\Phi$ and to the set $E_1$, which is portly in $E$ by Proposition \ref{prop:open}~(1). First, $\Phi$ is a spread: a component over $U$ for $\pi$ is a component over $p^{-1}(U)$ for $\Phi$, and $\widetilde B^S$ is locally connected. Next, $\Phi^{-1}(E_1)=\pi^{-1}(O)=\widetilde O$ is portly, and $\Phi$ is the covering $F$ there. Let $\gamma$ be a path of $E$ which is in $E_1$ until it arrives, and $c$ a lift of it on $[0,1[$. Then $\pi\circ c=p\circ\gamma$ on $[0,1[$, so $c$ has a limit, because $\pi$ is a branched covering.
+
+(3) Over $O$, $\Psi$ is a map of coverings of $O$, from the connected space $E_1$ to $\widetilde O$, which is simply connected. So it is a homeomorphism from $E_1$ onto $\widetilde O$. Its inverse is a homeomorphism from $\widetilde O$ onto the portly set $E_1$ of $E$, over $B$. So $p$ is a completion of $\widetilde O\to B$, and we apply Theorem \ref{thm:completion}~(2).
+\end{proof}
+
+\begin{illustration}[The plane with one point, the sphere with one, two or three]{The number of points above a point of $S$, and the turns around it, are read on $B\wo S$.}\label{ex:universal}\lean{GX.previous_examples_maxBranched, GX.sphere2_maxBranched_trivial, GX.maxBranched_trivial_of_simplyConnected}\admitted{The sphere with two or three points, and the list of the coverings of the plane, are treated in the text only}
+\begin{itemize}
+\item \emph{$B=\C$, $S=\{0\}$.} As $P\to\C\wo\{0\}$ is the universal covering, $\widetilde B^S=\mathbb D_\infty$. By Proposition \ref{prop:over}, the other branched coverings of $\C$ possibly branched over $0$ come from the connected coverings of $\C\wo\{0\}$. So they are the maps $w\mapsto w^k$, $k\geq1$, up to a homeomorphism over $\C$. One turns $k$ times, or without end.
+\item \emph{$B=\mathbb S^2$, $S$ a point.} The complement of a point is simply connected, so $\widetilde O=O$ and $\widetilde B^S=B$: nothing branches over $S$. This is why one says \enquote{possibly}.
+\item \emph{$B=\mathbb S^2$, $S$ two points.} The space $\mathbb S^2\wo S$ is a cylinder, $\widetilde O$ is a strip, and $\widetilde B^S$ has one point above each point of $S$. Near each of these two points, it is $\mathbb D_\infty$.
+\item \emph{$B=\mathbb S^2$, $S=\{s_1,s_2,s_3\}$.} The sphere is made of two triangles with vertices $s_1$, $s_2$, $s_3$, glued along their sides. Then $\widetilde O$ is a disc, made of infinitely many triangles without their vertices, and the added points are their vertices. There are infinitely many of them above each $s_i$, and infinitely many triangles around each of them (Exercise \ref{ex:sphere-points}).
+\end{itemize}
+\begin{lecfigure}[The sphere with three points, unwound: the first triangles. A vertex has the neighbourhoods of the point $\hat0$ of $\mathbb D_\infty$, and not those of a point of the closed disc.]
+\begin{tikzpicture}[scale=1.5]
+\def\geo#1#2{({cos(#1)},{sin(#1)}) arc[start angle={#1+270},end angle={#2+90},radius={tan((#2-#1)/2)}]}
+\fill[blue!7] (0,0) circle(1);
+\begin{scope}\clip (0,0) circle(1);
+\fill[blue!24] (0,0) circle(1);
+\foreach \a/\b in {90/210,210/330,330/450} \fill[white] \geo{\a}{\b} -- ({1.6*cos(\b)},{1.6*sin(\b)}) -- ({2.4*cos((\a+\b)/2)},{2.4*sin((\a+\b)/2)}) -- ({1.6*cos(\a)},{1.6*sin(\a)}) -- cycle;
+\foreach \a/\b in {90/150,150/210,210/270,270/330,330/390,390/450} \fill[blue!24] \geo{\a}{\b} -- ({1.5*cos(\b)},{1.5*sin(\b)}) -- ({1.5*cos(\a)},{1.5*sin(\a)}) -- cycle;
+\foreach \a in {90,120,...,420} \fill[white] \geo{\a}{\a+30} -- ({1.5*cos(\a+30)},{1.5*sin(\a+30)}) -- ({1.5*cos(\a)},{1.5*sin(\a)}) -- cycle;
+\end{scope}
+\draw[black!40] (0,0) circle(1);
+\foreach \a/\b in {90/210,210/330,330/450} \draw \geo{\a}{\b};
+\foreach \a/\b in {90/150,150/210,210/270,270/330,330/390,390/450} \draw \geo{\a}{\b};
+\foreach \a in {90,120,...,420} \draw \geo{\a}{\a+30};
+\foreach \a/\l in {90/1,270/1,0/1,180/1,210/2,30/2,120/2,300/2,330/3,150/3,60/3,240/3} \node[font=\scriptsize] at ({1.16*cos(\a)},{1.16*sin(\a)}) {$\l$};
+\draw[-{Stealth}] (1.6,0)--node[above]{$\pi$}(2.5,0);
+\begin{scope}[xshift=3.6cm]
+\fill[white] (0,0) circle(0.88); \draw[black!40] (0,0) circle(0.88);
+\filldraw[fill=blue!24] (-0.5,-0.3) to[out=35,in=145] (0.5,-0.3) to[out=100,in=-30] (0,0.5) to[out=210,in=80] (-0.5,-0.3);
+\fill (-0.5,-0.3) circle(0.9pt) node[below,font=\scriptsize]{$s_2$} (0.5,-0.3) circle(0.9pt) node[below,font=\scriptsize]{$s_3$} (0,0.5) circle(0.9pt) node[above,font=\scriptsize]{$s_1$};
+\end{scope}
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+An \defn[automorphism of a branched covering]{automorphism} of a branched covering $p:E\to B$ is a homeomorphism $\gamma$ of $E$ such that $p\circ\gamma=p$. They form a group, $\mathrm{Aut}(E/B)$.
+
+\begin{proposition}[Automorphisms]\label{prop:deck}\lean{GX.branched_covering_group_automorphisms, GX.maxBranched_transitive, GX.maxBranched_isQuasiGaloisian, GX.IsQuasiGaloisian.exists_image_eq, GX.IsQuasiGaloisian.exists_mem_nhds, GX.exists_eq_of_discreteTopology_fiber}
+\begin{assertions}
+\item Let $p:E\to B$ be a branched covering, and $O$ a portly set of $B$. Every homeomorphism $\gamma$ of $p^{-1}(O)$ such that $p\circ\gamma=p$ is the restriction of one and only one automorphism of $p$.
+\item Let $B$, $S$ and $\pi:\widetilde B^S\to B$ be as in Theorem \ref{thm:universal}, and $\Gamma=\mathrm{Aut}(\widetilde B^S/B)$. Two points of $\widetilde B^S$ above the same point of $B\wo S$ are in the same orbit of $\Gamma$. For every connected open set $U$ of $B$, the group $\Gamma$ permutes transitively the components over $U$.
+\item Let moreover $y\in B$. If $\pi^{-1}(y)$ is a discrete subspace of $\widetilde B^S$, it is an orbit of $\Gamma$.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) By Proposition \ref{prop:open}~(1), $p$ is a completion of $p^{-1}(O)\to B$. By Theorem \ref{thm:completion}~(3), $\gamma$ and $\gamma^{-1}$ extend to continuous maps of $E$ over $B$, in one way. They are inverse to each other, because $p^{-1}(O)$ is dense.
+
+(2) The automorphisms of the universal covering $\widetilde O$ are transitive on its fibres, and they extend by (1). Let $C$ and $D$ be two components over $U$, and $y\in U\wo S$. By Proposition \ref{prop:open}~(2), $C$ and $D$ contain points $x$ and $x'$ above $y$. Let $\gamma\in\Gamma$ with $\gamma(x)=x'$. Then $\gamma(C)$ is a component over $U$ which contains $x'$: it is $D$.
+
+(3) Let $x$ and $x'$ be above $y$. There are a connected open neighbourhood $U$ of $y$ and a component $D$ over $U$ with $D\cap\pi^{-1}(y)=\{x'\}$. Let $C$ be the component over $U$ which contains $x$, and $\gamma\in\Gamma$ with $\gamma(C)=D$. Then $\gamma(x)\in D\cap\pi^{-1}(y)$, so $\gamma(x)=x'$.
+\end{proof}
+
+So $\Gamma$ is the group of the automorphisms of $\widetilde O$, which is isomorphic to the fundamental group of $B\wo S$. On $\mathbb D_\infty$, it is generated by the turn $(r,\theta)\mapsto(r,\theta+1)$, which fixes $\hat0$.
+
+\begin{illustration}[A fibre which is not an orbit]{In Proposition \ref{prop:deck}~(3), the fibre has to be discrete.}\label{ex:fibre}\lean{GX.fiber_above_homeomorphic, GX.countable_deck_maxBranched, GX.maxBranched_isQuasiGaloisian, GX.alternative_countable}
+Let $B=\C$ and $S=\{0\}\cup\{\frac1n:n\geq1\}$. In each disc around $0$ there are new points $\frac1n$ around which one can turn, and each of them leaves an infinite choice. The fibre of $\widetilde B^S$ above $0$ is homeomorphic to $\Z^{\N}$, which is not countable. But $\Gamma$ is countable, as the fundamental group of an open set of $\C$. So the fibre is not an orbit.
+\end{illustration}
+
+\subsection{The geometry comes back}\label{sec:lift}
+
+We take $(G,X)$ as in Chapter \ref{ch:singular}.
+
+\begin{structural}
+\begin{theorem}[The structure of a branched covering]\label{thm:lift}\lean{GX.singular_manifold_branched_covering, GX.morphism_singular_manifolds_branched, GX.analytical_structure_locally_unloopable, GX.singular_manifold_skeletal_subset, GX.maxBranched_secondCountableTopology}
+Let $M$ be a singular $(G,X)$-manifold.
+\begin{assertions}
+\item Let $N$ be a Hausdorff space with a countable basis, and $\pi:N\to M$ a branched covering. There is one and only one structure of singular $(G,X)$-manifold on $N$ for which $\pi$ is a morphism.
+\item Let $\pi:N\to M$ and $\pi':N'\to M$ be as in \assertion{1}, with these structures. Every continuous map $\Phi:N'\to N$ such that $\pi\circ\Phi=\pi'$ is a morphism. In particular, every homeomorphism $\gamma$ of $N$ such that $\pi\circ\gamma=\pi$ is an isomorphism.
+\item Suppose that $X$ is locally path-connected, and that each point of $X$ has arbitrarily small open neighbourhoods which are semi-locally simply connected. Suppose that $M$ is connected and locally path-connected. Then $M\wo S$ is semi-locally simply connected for every skeletal set $S$ of $M$ which contains $\Sing(M)$. So the universal covering $\widetilde M^S$ of $M$ possibly branched over $S$ exists. It has a countable basis, so \assertion{1} and \assertion{2} apply to it.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\noindent In \assertion{1}, $M$ and $N$ need not be locally path-connected, and Definition \ref{def:branched} is used as it is.
+\begin{proof} (1) Let $O$ be the set of the ordinary points of $M$. The set $O\cap\Reg(M)$ is portly. By Proposition \ref{prop:open}~(1), whose proof does not use paths, $V=\pi^{-1}(O\cap\Reg(M))$ is portly in $N$. On $V$, $\pi$ is a local homeomorphism with values in $\Reg(M)$. As $N$ is the source of a spread, it is locally connected, and Theorem \ref{thm:pullback} applies.
+
+(2) Let $O'$ be the set of the points of $M$ which are ordinary for $\pi'$, and $V'=\pi'^{-1}(O\cap O'\cap\Reg(M))$. It is portly in $N'$, and $\Phi(V')\subset V$. On $V$ and on $V'$, $\pi$ and $\pi'$ are local homeomorphisms, so $\Phi$ is one on $V'$. And $V\subset\Reg(N)$, by Theorem \ref{thm:rigidity}~(1) for the restriction of $\pi$ to $V$. By Theorem \ref{thm:pullback}, there is a structure on $N'$ for which $\Phi$ is a morphism. For it, $\pi'=\pi\circ\Phi$ is a morphism, by Theorem \ref{thm:rigidity}~(3). By the uniqueness in (1), it is the structure of $N'$. For $\gamma$, take $\pi'=\pi$.
+
+(3) Let $y\in M\wo S$. It is regular, so there is a chart $\varphi$ with $y\in O_\varphi\subset M\wo S$. Let $V$ be an open neighbourhood of $\varphi(y)$, contained in the image of $\varphi$ and semi-locally simply connected. There is a neighbourhood $V'\subset V$ of $\varphi(y)$ in which the loops at $\varphi(y)$ are homotopic in $V$ to a constant loop. Then $\varphi^{-1}(V')$ is a neighbourhood of $y$ in which the loops at $y$ are homotopic in $\varphi^{-1}(V)\subset M\wo S$ to a constant loop. We apply Theorem \ref{thm:universal}.
+
+\emph{A countable basis.} As $M\wo S$ has a countable basis and is semi-locally simply connected, it is the union of a sequence $(U_i)$ of connected open sets in which every loop is homotopic in $M\wo S$ to a constant loop: in the definition the loops are based at one point, but a path of $U_i$ brings every loop of $U_i$ to this point. And $U_i\cap U_j$ has at most countably many components. A loop of $M\wo S$ is a finite sequence of paths, each in one $U_i$. Its class depends only on the sequence of these $U_i$, and on the components of the $U_i\cap U_j$ in which one goes from one path to the next. So the fundamental group of $M\wo S$ is countable, and so is $\mathrm{Aut}(\widetilde M^S/M)$. By Proposition \ref{prop:deck}~(2), there are at most countably many components of $\widetilde M^S$ over each connected open set of $M$. Those over the sets of a countable basis of $M$, formed of connected open sets, form a basis.
+\end{proof}
+
+The condition on $X$ holds if $X$ is a manifold. For $S=\Sing(M)$, we write $\widetilde M$.
+
+If $x$ is ordinary for $\pi$, then $x$ is regular if and only if $\pi(x)$ is, by Theorem \ref{thm:rigidity}~(1), because $\pi$ is a local homeomorphism near $x$. At a point where $\pi$ branches, $x$ can be regular above a singular point, as the plane above the cone of angle $2\pi/k$.
+
+\begin{illustration}[The cones, unwound]{After all the turns, the angle is no longer in the space. It is in the group.}\label{ex:unwound}\lean{GX.previous_examples_maxBranched, GX.isBranchedCovering_orbitMk_cyl, GX.branchingLocus_orbitMk_cyl, GX.continuous_conicalDev}\admitted{In Lean: the universal covering, and $D_\alpha$. The comparison of two angles, and the fact that the axis stays singular, are proved in the text only}
+Let $Z$ be a real normed vector space with a countable basis, and $M=\mathbb C_\alpha\times Z$ the cone of Proposition \ref{prop:cone}, with $\alpha\neq2\pi$. Its singular set is $\{0\}\times Z$, and $\widetilde M=\mathbb D_\infty\times Z$, by Proposition \ref{prop:over}~(2), since ${]0,+\infty[}\times\R\times Z$ is simply connected. The formula $D_\alpha(r,\theta,z)=(re^{i\alpha\theta},z)$ was made for this space: it has a continuous extension $D_\alpha:\widetilde M\to\C\times Z$, with $D_\alpha(\hat0,z)=(0,z)$, whose restrictions to small open sets of $\{r>0\}$ are charts of $\widetilde M$.
+\begin{itemize}
+\item \emph{Two unwound cones are isomorphic.} Let $\beta>0$ with $\beta\neq2\pi$. The homeomorphism $h(r,\theta,z)=(r,\frac\beta\alpha\theta,z)$ of $\mathbb D_\infty\times Z$ satisfies $D_\alpha\circ h=D_\beta$.
+\item \emph{What is left of the angle} is the group $\mathrm{Aut}(\widetilde M/M)$, generated by the turn $\gamma(r,\theta,z)=(r,\theta+1,z)$. We have $D_\alpha\circ\gamma=R_\alpha D_\alpha$. All these spaces can be identified with $\mathbb D_\infty\times Z$ with the formula $D_1$, by $(r,\theta,z)\mapsto(r,\alpha\theta,z)$. Then $\gamma$ becomes $(r,\theta,z)\mapsto(r,\theta+\alpha,z)$.
+\item \emph{The axis is still singular.} Let $\varphi$ be a chart of $\widetilde M$ at $(\hat0,z)$, and let $W=\{r<\varepsilon\}\times V$ be in its domain, with $V$ connected. By Lemma \ref{lem:one}, $\varphi=gD_\alpha$ on $W\cap\{r>0\}$ for one $g\in G$. But $D_\alpha(r,\theta+\frac{2\pi}\alpha,z)=D_\alpha(r,\theta,z)$, and $\varphi$ is injective.
+\end{itemize}
+\end{illustration}
+
+On the sphere with one chart (Example \ref{ex:sphere}), the complement of the singular point is simply connected, so $\widetilde M=M$. This singular point is not made by turning, and unwinding does not change it.
+
+In general, let $M=\C\times Z$ be made with a formula $D$ and an element $\rho$ of $G$, as in Proposition \ref{prop:cylinder}, where $Z$ is a real normed vector space. Its universal covering possibly branched over $\{0\}\times Z$ is $\mathbb D_\infty\times Z$. The formula $D$ is defined there, outside $\{\hat0\}\times Z$, and one turn $\gamma$ satisfies $D\circ\gamma=\rho D$. Whether $D$ has a limit on $\{\hat0\}\times Z$ is another question. It is the subject of the next chapter.
+
+\subsection*{Exercises}
+
+\begin{exercise}[A cut disc]\label{ex:slit}
+Let $B=\{w\in\C:\abs w\leq1\}$ and $E=\{\abs w<1\}\wo[0,1[$, and let $p$ be the inclusion of $E$ in $B$. Show that $p$ has two ends at each point of $]0,1]$ and one end at each other point of $B$. Show that the completion $\widehat p:\widehat E\to B$ is not a branched covering.
+\end{exercise}
+\begin{exercise}[Coverings with $k$ sheets of a cone]\label{ex:kfold}
+Let $Z$ be as in Proposition \ref{prop:cone}, $\alpha>0$ and $k\geq1$, and let $f(se^{i\beta},z)=(se^{ik\beta},z)$.
+\begin{assertions}
+\item Show that the structure on $\C\times Z$ for which $f:\C\times Z\to\mathbb C_\alpha\times Z$ is a morphism is that of $\mathbb C_{k\alpha}\times Z$.
+\item Let $Z$ be a point. For which $\alpha$ is there a branched covering $N\to\mathbb C_\alpha$ with finite fibres, possibly branched over the vertex, such that $N$, with the structure of Theorem \ref{thm:lift}, has no singular point?
+\end{assertions}
+\end{exercise}
+\begin{exercise}[The sphere with $n$ points]\label{ex:sphere-points}
+Let $S$ be a set of $n\geq2$ points of $\mathbb S^2$, let $s\in S$, and let $D$ be an open disc with $D\cap S=\{s\}$. Show that each component over $D$ of the universal covering $\widetilde B^S$ of $B=\mathbb S^2$ possibly branched over $S$ is homeomorphic to $\mathbb D_\infty$, by a homeomorphism over $D\simeq\C$. Show that $\widetilde B^S$ has one point above $s$ if $n=2$, and infinitely many if $n\geq3$.
+\end{exercise}
+
+\solution{ex:slit} Let $y\in B$, and let $U$ be the intersection of $B$ with a small disc around $y$. If $y\in{]0,1]}$, then $U\cap E$ has two components, one on each side of the cut, and each contains exactly one component over a smaller $U$. So there are two ends. If $y$ is another point, $U\cap E$ is connected; for $y=0$, it is a disc without a radius. So there is one end. Suppose now that $\widehat p$ is a branched covering. Then $\widehat p$ is open, by Proposition \ref{prop:open}~(2). But let $y\in{]0,1[}$ and let $C$ be the part of a small disc around $y$ which is on one side of the cut. The image by $\widehat p$ of the open set $\widehat C$ is $C$ and the piece of the cut which bounds it. It is not open. The cut is not skeletal: one can cross it, and not turn around it.
+
+\solution{ex:kfold} (1) With $p(r,\theta,z)=(re^{2i\pi\theta},z)$, we have $f(p(r,\theta,z))=p(r,k\theta,z)$. A chart of $\mathbb C_\alpha\times Z$ sends this point to $D_\alpha(r,k\theta,z)=(re^{ik\alpha\theta},z)=D_{k\alpha}(r,\theta,z)$. So $f$ is regular, for the structure of $\mathbb C_{k\alpha}\times Z$, at each point which is not on the axis, and Theorem \ref{thm:pullback} gives the uniqueness.
+
+(2) By Proposition \ref{prop:over}, $N$ comes from a connected covering of $\C\wo\{0\}$ with $k$ sheets, and $f$ is one. There is only one, up to a homeomorphism over $\C\wo\{0\}$. So $N$ is isomorphic to $\mathbb C_{k\alpha}$, and it has no singular point if and only if $k\alpha=2\pi$, by Proposition \ref{prop:cone}. The answer is: $\alpha=2\pi/k$ with $k\geq1$. For the other angles, a finite number of turns does not remove the singularity, nor does an infinite one, by Example \ref{ex:unwound}.
+
+\solution{ex:sphere-points} Let $C$ be a component over $D$, and $C_1=C\cap\widetilde O$, where $O=\mathbb S^2\wo S$. By Propositions \ref{prop:open}~(2) and \ref{prop:over}~(2), $C_1$ is a connected covering of $D\wo\{s\}$, and $C$ is its completion over $D$. The fundamental group of $C_1$ is the kernel of the map from that of $D\wo\{s\}$, which is generated by a loop $c$ around $s$, to that of $O$. The group of $O$ is free on $n-1$ generators, and $c$ can be taken as one of them. So the kernel is trivial, $C_1$ is the universal covering of $D\wo\{s\}$, and $C$ is $\mathbb D_\infty$. In particular, $C$ has one point above $s$. So the points above $s$ correspond to the components over $D$. By Proposition \ref{prop:deck}~(2), the group $\Gamma$ permutes them transitively, and the stabiliser of one of them is the subgroup generated by a conjugate of $c$. Its index in $\Gamma$ is $1$ if $n=2$, and infinite if $n\geq3$.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:branched}}
+
+\begin{forauthor} This page is not part of the notes. The chapter is Section 3 of \emph{On branched coverings of singular $(G,X)$-manifolds} without its Galois theory, and the proposition of Section 4 on the structure of a branched covering.
+\begin{itemize}
+\item \emph{What differs from the paper.} (a) The paper says that every spread has a completion in which it is open, and this is false: the inclusion of $\C\wo\{\frac1n:n\geq1\}$ in $\C$ has none (\texttt{GX.not\_exists\_\allowbreak isSpreadCompletion\_\allowbreak foxSeq}). We ask, as Fox does, that the new points do not separate the old ones, and the source is open when it is a covering of a portly set. (b) The completion of maps is unique, but a map of the completions need not come from a map of the spreads. (c) In Theorem \ref{thm:lift}, we ask that $N$ have a countable basis, because a singular manifold has one. In (3), the countable basis of $\widetilde M^S$ has to be proved. And the automorphisms are those of $N\to M$, where the paper writes those of $\widetilde M^S$.
+\item \emph{What is left out, because nothing uses it later.} The composition of two branched coverings; there, one has to take the closure of the image of the branching points. The points of $\widetilde B^S$ as classes of paths, up to a homotopy which forgets the loops which can be made small. The criterion for $\Gamma$ to be transitive on all the fibres, and the Galois correspondence. The form with homotopies of Theorem \ref{thm:paths}. All of this is in Lean.
+\item \emph{What replaces the Galois theory.} To write $M$ as a quotient of $\widetilde M$, one needs that $\Gamma$ be transitive on the fibres above the singular points. Proposition \ref{prop:deck}~(3) gives it when these fibres are discrete. They are for a model of Proposition \ref{prop:cylinder}, where there is one point above each point of the axis. They are not always (Example \ref{ex:fibre}).
+\item \emph{Two remarks which are not in the paper.} The unwound disc and the cut disc (Exercise \ref{ex:slit}) are completions in the same way; only the first one branches, because one turns around a point and crosses a cut. And the unwound cones of all the angles are isomorphic (Example \ref{ex:unwound}): the angle is a property of the group.
+\item \emph{Not in Lean}, and only in examples, exercises or in the text: the power maps, the sphere with two or three points, the isomorphism between unwound cones, and the product by a space $Z$.
+\end{itemize}
+\end{forauthor}

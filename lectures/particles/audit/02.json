@@ -1,0 +1,267 @@
+{
+ "verdict": "minor corrections: no statement of Chapter 2 is false. Two gaps in proofs, one clause which the next chapter needs and which has neither a statement nor a star, four examples whose star says too little, and a word used with two meanings. Exact pairs for all of them; with them the chapter can be released after a short second reading of Theorem thm:lift.",
+ "summary": "Every proof was redone by hand before opening the Lean: Theorem thm:completion (basis, embedding, spread, complete, extension, uniqueness, part over O), Lemma lem:paths, Theorem thm:paths in both directions, Propositions prop:open, prop:over, prop:deck, Theorems thm:universal and thm:lift, the examples and the three solutions. They hold with the hypotheses written, except the points below. The Lean was compared hypothesis by hypothesis: for the theorems it says at least what the text says; the missing clauses are in examples, and in the paragraph after thm:lift. The chapter is raw (no spacetime, no particle), its question is clear on the first page, and its first case (one turns around 0 without coming back) comes before the definition. With the 26 edits and the 2 cuts applied together in a copy, the gate passes (28 statements, 91 names) and the document builds without overfull line (30 pages); pages 17 to 25 were looked at.",
+ "major": [
+  "Theorem thm:lift, paragraph after the proof: that the universal covering has a countable basis is what makes it a singular manifold, so the whole next chapter rests on it. It is in no numbered statement, it has no star, and its reason is not complete ('M has a countable basis, so the fundamental group of M minus S is countable' needs the condition on loops, and an argument). Moved into assertion (3), with a proof. I also proved it in Lean, without sorry (field lean_proof, 90 lines, checked against the built library): if it enters the library, the star goes.",
+  "Theorem thm:completion (3): the proof never shows that the map extends g, nor that it is over f, which are the two equalities of the statement. Both are one line; exact pair given. The statement itself can be read in two ways (is the second equality a condition of the uniqueness, or a consequence?); the proof gives the stronger one.",
+  "Use in the next chapter: to compare the developing maps of two branched coverings of M, the map between them has to be a morphism (Lean: exists_developing_maxBranched_of_branchedCovering uses it for the two maps which come from Theorem thm:universal (2)). The chapter gives this only for the homeomorphisms. Assertion (2) of thm:lift now gives it for every continuous map over M, as GX.morphism_singular_manifolds_branched does, and the automorphisms are a particular case."
+ ],
+ "minor": [
+  "'End' is a defined word (Definition def:end), and is then used for the end of a path (four times) and for the two ends of a strip. In 'every point is the end of a path which avoids the thin set' a first reader is lost, and the sentence is also false at the last point of the path.",
+  "Product by Z: stated for a connected manifold Z, used for a real normed vector space with a countable basis, which may have infinite dimension. The proof needs only that Z be connected, Hausdorff, locally path-connected, with countable bases of neighbourhoods.",
+  "Example ex:unwound: the equality of the unwound cone with D_infinity x Z had no reason; and 'two unwound cones are isomorphic' must exclude the angle 2 pi, for which there is no singular point and the covering is the plane.",
+  "Introduction of Section 2.3: 'a branched covering is a covering of B minus S' is false as written.",
+  "The condition 'semi-locally simply connected' comes without a case: every manifold satisfies it.",
+  "The fibre homeomorphic to Z^N, which shows why Proposition prop:deck (3) asks for a discrete fibre, was only in the notes for the author. STYLE asks that a counter-example follow the statement which it bounds: a short example is added.",
+  "Spine, item 2: a point is added for each end which has none, not for each end.",
+  "Not changed: in thm:completion (4), only 'O open' is used, not 'O portly'; in thm:lift (3), the hypothesis 'X locally path-connected' is not used in the proof (M is assumed locally path-connected). In both cases the Lean has the hypothesis, so the text is right to keep it."
+ ],
+ "edits": [
+  {
+   "file": "02-branched.tex",
+   "old": "\\item Add a point for each end: a spread has one",
+   "new": "\\item Add a point for each end which has none: a spread has one",
+   "why": "The end of a point of E already has its point."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "\\admitted{In Lean: the plane, and the exponential. The line is treated in the text only}",
+   "new": "\\admitted{In Lean: the plane, and the exponential. The line, and the general skeletal set, are treated in the text only}",
+   "why": "The clause on a skeletal set S of B has no declaration, and the star did not say it."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "GX.SpreadEnd.t2Space, GX.SpreadEnd.mem_basicSet_iff,",
+   "new": "GX.SpreadEnd.t2Space, GX.SpreadEnd.isOpen_basicSet, GX.SpreadEnd.mem_basicSet_iff,",
+   "why": "'The sets form a basis of a topology' needs that they are open; hasBasis_nhds alone says that they are neighbourhoods."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "There is one and only one continuous map $\\widehat g:\\widehat E\\to E'$ such that $\\widehat g\\circ\\iota=g$, and $p'\\circ\\widehat g=f\\circ\\widehat p$.",
+   "new": "There is one and only one continuous map $\\widehat g:\\widehat E\\to E'$ such that $\\widehat g\\circ\\iota=g$. It satisfies $p'\\circ\\widehat g=f\\circ\\widehat p$.",
+   "why": "Two readings: one condition or two in 'one and only one'. The proof gives the stronger one."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "It is the end of a unique point, which we call $\\widehat g(\\chi)$.",
+   "new": "It is the end of a unique point, which we call $\\widehat g(\\chi)$, and $p'(\\widehat g(\\chi))=f(y)$. If $\\chi=\\iota(x)$, then $g(x)$ is in $g(\\chi(W))$ for all $W$, so $\\widehat g(\\chi)=g(x)$.",
+   "why": "The proof never says that the map extends g, nor that it is over f. These are the two equalities of the statement."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "\\lean{GX.isBranchedCovering_qDisc, GX.previous_examples_foxCompletion}\n",
+   "new": "\\lean{GX.isBranchedCovering_qDisc, GX.previous_examples_foxCompletion}\\admitted{That $\\mathbb D_\\infty$ is not locally compact is proved in the text only}\n",
+   "why": "No declaration says it; the clause had no star."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "\\admitted{The power maps, and the fact that the fold is complete, are treated in the text only}",
+   "new": "\\admitted{In Lean, the fold has its values in $\\R$. The power maps, the fact that the fold is complete, and the fact that $q$ branches at $0$, are treated in the text only}",
+   "why": "GX.isSpread_abs is about R -> R, which is not surjective; GX.isBranchedCovering_qDisc says that q branches at most over 0, not that it does."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "This is possible because every point is the end of a path which avoids the thin set.",
+   "new": "This is possible because every point can be reached by a path which stays outside the thin set until it arrives.",
+   "why": "'End' has been defined in Definition def:end with another meaning; and the path does not avoid the thin set at its last point."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "from a point of $O$ to $y$, which is in $O$ before its end. It has",
+   "new": "from a point of $O$ to $y$, which is in $O$ until it arrives. It has",
+   "why": "Same word."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "be a path of $E$ which is in $E_1$ before its end, and",
+   "new": "be a path of $E$ which is in $E_1$ until it arrives, and",
+   "why": "Same word."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "homotopic in $O$ to a constant loop, with fixed ends. For a connected and locally path-connected space, this is the condition under which it has a universal covering.",
+   "new": "homotopic in $O$ to a constant loop, with fixed endpoints. For a connected and locally path-connected space, this is the condition under which it has a universal covering. Every manifold satisfies it, so it holds when $B$ is a manifold, whatever $S$ is.",
+   "why": "Same word; and a condition without any case. The reader must know at once that it costs nothing in a manifold."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "For instance, if $p:E\\to B$ is a branched covering and $Z$ is a connected manifold, then",
+   "new": "For instance, if $p:E\\to B$ is a branched covering and $Z$ is connected, Hausdorff, locally path-connected, and each of its points has a countable basis of neighbourhoods, then",
+   "why": "Example ex:unwound uses it when Z is a real normed vector space with a countable basis, which need not be of finite dimension. The proof asks only this of Z."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "Let $S$ be a skeletal set of $B$. The next proposition says that nothing has to be chosen over $S$: a branched covering is a covering of $B\\wo S$.",
+   "new": "Let $S$ be a skeletal set of $B$. Nothing has to be chosen over $S$: a branched covering possibly branched over $S$ is known from its part over $B\\wo S$, which can be any connected covering of $B\\wo S$.",
+   "why": "'A branched covering is a covering of B minus S' is false as it is written; and the sentence announced."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "\\item If there is moreover a continuous map $\\Psi:E\\to\\widetilde B^S$ such that",
+   "new": "\\item Let $p$ be as in \\assertion{2}. If there is a continuous map $\\Psi:E\\to\\widetilde B^S$ such that",
+   "why": "'Moreover' leaves p and E without a quantifier in (3)."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "$\\widetilde B^S$ has one point above each point of $S$: it is $\\mathbb D_\\infty$ at each of its two ends.",
+   "new": "$\\widetilde B^S$ has one point above each point of $S$. Near each of these two points, it is $\\mathbb D_\\infty$.",
+   "why": "'Ends' again."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "In general, an automorphism fixes an end $\\chi$ if and only if it sends $\\chi(U)$ to itself for every $U$.\n",
+   "new": "\n\\begin{illustration}[A fibre which is not an orbit]{In Proposition \\ref{prop:deck}~(3), the fibre has to be discrete.}\\label{ex:fibre}\\lean{GX.fiber_above_homeomorphic}\\admitted{That $\\Gamma$ is not transitive on the fibre is deduced in the text only}\nLet $B=\\C$ and $S=\\{0\\}\\cup\\{\\frac1n:n\\geq1\\}$. In each disc around $0$ there are new points $\\frac1n$ around which one can turn, and each of them leaves an infinite choice. The fibre of $\\widetilde B^S$ above $0$ is homeomorphic to $\\Z^{\\N}$, which is not countable. But $\\Gamma$ is countable, as the fundamental group of an open set of $\\C$. So the fibre is not an orbit.\n\\end{illustration}\n",
+   "why": "STYLE: a counter-example follows the statement which it bounds. It was only in the notes for the author. The sentence removed is used nowhere."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "\\item With this structure, every homeomorphism $\\gamma$ of $N$ such that $\\pi\\circ\\gamma=\\pi$ is an isomorphism.",
+   "new": "\\item Let $\\pi:N\\to M$ and $\\pi':N'\\to M$ be as in \\assertion{1}, with these structures. Every continuous map $\\Phi:N'\\to N$ such that $\\pi\\circ\\Phi=\\pi'$ is a morphism. In particular, every homeomorphism $\\gamma$ of $N$ such that $\\pi\\circ\\gamma=\\pi$ is an isomorphism.",
+   "why": "Needed in the next chapter: the map Phi of Theorem thm:universal (2) has to be a morphism to carry a developing map from one branched covering to another (GX.exists_developing_maxBranched_of_branchedCovering). The chapter did not give it. The proof has the same length."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "\\lean{GX.singular_manifold_branched_covering, GX.analytical_structure_locally_unloopable, GX.singular_manifold_skeletal_subset}",
+   "new": "\\lean{GX.singular_manifold_branched_covering, GX.morphism_singular_manifolds_branched, GX.analytical_structure_locally_unloopable, GX.singular_manifold_skeletal_subset}\\admitted{That $\\widetilde M^S$ has a countable basis is proved in the text only}",
+   "why": "The name for (2), and the star for the new clause of (3). The star goes when the proof in the field lean_proof enters the library (GX.maxBranched_secondCountableTopology)."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "So the universal covering $\\widetilde M^S$ of $M$ possibly branched over $S$ exists.\n",
+   "new": "So the universal covering $\\widetilde M^S$ of $M$ possibly branched over $S$ exists. It has a countable basis, so \\assertion{1} and \\assertion{2} apply to it.\n",
+   "why": "The next chapter rests on it: without a countable basis, the universal covering is not a singular manifold. It was in the text after the proof, with no star."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "(2) Let $N'$ be the space $N$ with the structure for which $\\gamma:N'\\to N$ is an isomorphism. By Theorem \\ref{thm:rigidity}~(3), $\\pi=\\pi\\circ\\gamma:N'\\to M$ is a morphism. By the uniqueness in (1), $N'=N$.",
+   "new": "(2) Let $O'$ be the set of the points of $M$ which are ordinary for $\\pi'$, and $V'=\\pi'^{-1}(O\\cap O'\\cap\\Reg(M))$. It is portly in $N'$, and $\\Phi(V')\\subset V$. On $V$ and on $V'$, $\\pi$ and $\\pi'$ are local homeomorphisms, so $\\Phi$ is one on $V'$. And $V\\subset\\Reg(N)$, by Theorem \\ref{thm:rigidity}~(1). By Theorem \\ref{thm:pullback}, there is a structure on $N'$ for which $\\Phi$ is a morphism. For it, $\\pi'=\\pi\\circ\\Phi$ is a morphism, by Theorem \\ref{thm:rigidity}~(3). By the uniqueness in (1), it is the structure of $N'$. For $\\gamma$, take $\\pi'=\\pi$.",
+   "why": "Proof of the new (2)."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "We apply Theorem \\ref{thm:universal}.\n\\end{proof}",
+   "new": "We apply Theorem \\ref{thm:universal}.\n\n\\emph{A countable basis.} As $M\\wo S$ has a countable basis, it is the union of a sequence $(U_i)$ of connected open sets in which every loop is homotopic in $M\\wo S$ to a constant loop, and $U_i\\cap U_j$ has at most countably many components. A loop of $M\\wo S$ is a finite sequence of paths, each in one $U_i$. Its class depends only on the sequence of these $U_i$, and on the components of the $U_i\\cap U_j$ in which one goes from one path to the next. So the fundamental group of $M\\wo S$ is countable, and so is $\\mathrm{Aut}(\\widetilde M^S/M)$. By Proposition \\ref{prop:deck}~(2), there are at most countably many components of $\\widetilde M^S$ over each connected open set of $M$. Those over the sets of a countable basis of $M$, formed of connected open sets, form a basis.\n\\end{proof}",
+   "why": "'M has a countable basis, so the fundamental group is countable' is true only with the condition on loops, and had no proof and no reference."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": " The space $\\widetilde M^S$ has a countable basis, so \\assertion{1} and \\assertion{2} apply to it. Indeed $M$ has a countable basis, so the fundamental group of $M\\wo S$ is countable. So there are at most countably many components of $\\widetilde M^S$ over each connected open set of a countable basis of $M$, and all these components form a basis. For $S=",
+   "new": " For $S=",
+   "why": "Now in the statement and in its proof."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "and $\\widetilde M=\\mathbb D_\\infty\\times Z$. The formula",
+   "new": "and $\\widetilde M=\\mathbb D_\\infty\\times Z$, by Proposition \\ref{prop:over}~(2), since ${]0,+\\infty[}\\times\\R\\times Z$ is simply connected. The formula",
+   "why": "The equality had no reason."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "\\emph{Two unwound cones are isomorphic.} Let $\\beta>0$. The",
+   "new": "\\emph{Two unwound cones are isomorphic.} Let $\\beta>0$ with $\\beta\\neq2\\pi$. The",
+   "why": "For the angle 2 pi there is no singular point, and the covering is the plane itself: it is not isomorphic to the others."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "And the automorphisms are those of $N\\to M$,",
+   "new": "In (3), the countable basis of $\\widetilde M^S$ has to be proved. And the automorphisms are those of $N\\to M$,",
+   "why": "Follows the change of (3)."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "They are not always: if $S=\\{0\\}\\cup\\{\\frac1n:n\\geq1\\}$ in $\\C$, the fibre above $0$ is homeomorphic to $\\Z^{\\N}$ (\\texttt{GX.fiber\\_above\\_homeomorphic}), and $\\Gamma$, which is countable, is not transitive on it.",
+   "new": "They are not always (Example \\ref{ex:fibre}).",
+   "why": "The example is now in the chapter."
+  }
+ ],
+ "cuts": [
+  {
+   "file": "02-branched.tex",
+   "old": "\\begin{caution}\n\\enquote{Possibly} is needed. If $B\\wo S$ is simply connected, then $\\widetilde O=O$ and $\\widetilde B^S=B$: nothing branches over $S$.\n\\end{caution}\n\n",
+   "new": "",
+   "why": "It says the same thing as the second item of the next example, a few lines below."
+  },
+  {
+   "file": "02-branched.tex",
+   "old": "The complement of a point is simply connected. There is nothing to unwind.",
+   "new": "The complement of a point is simply connected, so $\\widetilde O=O$ and $\\widetilde B^S=B$: nothing branches over $S$. This is why one says \\enquote{possibly}.",
+   "why": "Goes with the cut of the caution."
+  }
+ ],
+ "lean": [
+  {
+   "label": "ex:sides",
+   "status": "less",
+   "missing": "The clause on a general skeletal set. Star completed."
+  },
+  {
+   "label": "thm:completion",
+   "status": "at least",
+   "missing": "(1): isOpen_basicSet added. Lean asks E only to be T0. (3): the target is a completion in Lean; isSpreadCompletion_id gives it for a complete spread. The uniqueness under 'extends g' alone is immediate by density. (4): isSpreadCompletion_ends_of_isCoveringMap and spread_partial_covering."
+  },
+  {
+   "label": "ex:disc",
+   "status": "less",
+   "missing": "Not locally compact: no declaration. Star added. The completion itself: from isBranchedCovering_qDisc; previous_examples_foxCompletion is about the quotient of D_infinity x V by the turn."
+  },
+  {
+   "label": "ex:power",
+   "status": "less",
+   "missing": "The fold is R to R in Lean, not onto [0,infinity[; that q does branch at 0 is in Lean only for the quotient (branchingLocus_orbitMk_cyl). Star completed."
+  },
+  {
+   "label": "lem:paths",
+   "status": "at least",
+   "missing": ""
+  },
+  {
+   "label": "thm:paths",
+   "status": "at least",
+   "missing": "PathLiftExtends is assertion (3) exactly; the inverse image of O is given by spread_partial_covering. Lean has also the form with homotopies."
+  },
+  {
+   "label": "prop:open",
+   "status": "at least",
+   "missing": "(1) asks no path hypothesis in Lean either, as the text of thm:lift says."
+  },
+  {
+   "label": "prop:over",
+   "status": "at least",
+   "missing": "(1) with SpreadEnd.locPathConnectedSpace, named in Lemma lem:paths."
+  },
+  {
+   "label": "thm:universal",
+   "status": "at least",
+   "missing": ""
+  },
+  {
+   "label": "ex:universal",
+   "status": "less",
+   "missing": "As the star says."
+  },
+  {
+   "label": "prop:deck",
+   "status": "at least",
+   "missing": "(3): exists_mem_nhds and exists_eq_of_discreteTopology_fiber together."
+  },
+  {
+   "label": "thm:lift",
+   "status": "at least, except the countable basis",
+   "missing": "(1) and (2): Lean asks neither Hausdorff nor countable basis for N. (2): GX.morphism_singular_manifolds_branched, with the identity of M, is the new form. Countable basis: field lean_proof."
+  },
+  {
+   "label": "ex:unwound",
+   "status": "less",
+   "missing": "As the star says."
+  }
+ ],
+ "use_in_chapter_3": "What it needs from here is present after the edits: the universal covering and its structure (thm:lift), the domination of any branched covering possibly branched over a larger S (thm:universal (2), thm:lift (3)), that this map is a morphism (new thm:lift (2)) and open (prop:open (2)), the restriction to a component over an open set (prop:open (2), for 'tame is local'), the automorphisms (thm:lift (2)), and, to write M as a quotient, prop:deck (3). Nothing uses thm:universal (3).",
+ "questions": [
+  "Theorem thm:universal (3) (a covering with a map back to the universal one is the universal one) is used nowhere, here or in what the next chapter needs. By the test 'can this point be removed?', it can. It is the uniqueness part of the proposition of the paper. Keep it?",
+  "Proposition prop:over (to give a branched covering possibly branched over S is to give a connected covering of B minus S) is what the theorem, the automorphisms and all the examples rest on, and it has no rule in the margin. I would make it structural, with its own line in the spine, in place of thm:universal (3). Agreed?",
+  "All the unwound cones are isomorphic: the angle is a property of the group, not of the space. This is not in the paper. Should it be a numbered proposition, used in the chapter on the types of particles?",
+  "May GX.maxBranched_secondCountableTopology (lean_proof) enter lean-gx/GX/Branched/Galois.lean before the release? It removes the star of Theorem thm:lift."
+ ],
+ "lean_proof": "import GX.Branched.Galois\nopen Set Filter Topology Function\nnamespace GX\nuniverse u\nvariable {Y : Type u} [TopologicalSpace Y]\n\n/-- The fibres of the universal covering are countable. -/\ntheorem UniversalCover.countable_fiber [SecondCountableTopology Y] [LocPathConnectedSpace Y]\n    (hY : SemilocallySimplyConnected Y) (y₀ y : Y) :\n    {c : UniversalCover Y y₀ | c.pt = y}.Countable := by\n  haveI := UniversalCover.countable_fundamentalGroup hY y₀\n  rcases isEmpty_or_nonempty (Path.Homotopic.Quotient y₀ y) with h | ⟨⟨δ⟩⟩\n  · refine Set.Countable.mono (s₂ := ∅) ?_ countable_empty\n    rintro ⟨_, c⟩ rfl\n    exact h.elim c\n  · haveI : Countable (Path.Homotopic.Quotient y₀ y) := by\n      refine Function.Injective.countable\n        (f := fun c : Path.Homotopic.Quotient y₀ y =>\n          FundamentalGroup.fromPath (c.trans δ.symm)) ?_\n      intro a b hab\n      have h1 : a.trans δ.symm = b.trans δ.symm := hab\n      have h2 := congrArg (fun q => Path.Homotopic.Quotient.trans q δ) h1\n      simpa [Path.Homotopic.Quotient.trans_assoc] using h2\n    refine (countable_range\n      (fun c : Path.Homotopic.Quotient y₀ y => (⟨y, c⟩ : UniversalCover Y y₀))).mono ?_\n    rintro ⟨_, c⟩ rfl\n    exact ⟨c, rfl⟩\n\n/-- `\\widetilde Y^S` has a countable basis if `Y` has one. -/\ntheorem maxBranched_secondCountableTopology [T2Space Y] [LocPathConnectedSpace Y]\n    [SecondCountableTopology Y] [ConnectedSpace Y] {S : Set Y} (hS : IsSkeletal S)\n    (hSc : SemilocallySimplyConnected (Sᶜ : Set Y)) (y₀ : (Sᶜ : Set Y)) :\n    SecondCountableTopology (MaxBranchedCover S y₀) := by\n  obtain ⟨-, hb, -, hpre, hl, -⟩ := maxBranched_basic hS hSc y₀\n  haveI := hl\n  have hO : IsPortly (Sᶜ : Set Y) := isSkeletal_iff.1 hS\n  haveI : LocPathConnectedSpace (Sᶜ : Set Y) := hO.isOpen.locPathConnectedSpace\n  set p : MaxBranchedCover S y₀ → Y := SpreadEnd.base\n  -- the space is separable\n  haveI : TopologicalSpace.SeparableSpace (MaxBranchedCover S y₀) := by\n    obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense (Sᶜ : Set Y)\n    have hD' : Dense (((↑) : (Sᶜ : Set Y) → Y) '' D) := by\n      refine DenseRange.dense_image ?_ continuous_subtype_val hDd\n      rw [DenseRange, Subtype.range_coe]; exact hO.dense\n    refine ⟨⟨p ⁻¹' (((↑) : (Sᶜ : Set Y) → Y) '' D), ?_,\n      hD'.preimage (spread_connected_image hb).1⟩⟩\n    have : p ⁻¹' (((↑) : (Sᶜ : Set Y) → Y) '' D) ⊆\n        ⋃ d ∈ D, SpreadEnd.ofPoint (univCoverProj S y₀) ''\n          {c : UniversalCover (Sᶜ : Set Y) y₀ | c.pt = d} := by\n      rintro e ⟨d, hd, hde⟩\n      have he : e ∈ p ⁻¹' Sᶜ := by\n        show p e ∈ Sᶜ\n        rw [← hde]; exact d.2\n      rw [hpre] at he\n      obtain ⟨c, rfl⟩ := he\n      exact mem_biUnion hd ⟨c, Subtype.ext hde.symm, rfl⟩\n    exact (hDc.biUnion fun d _ =>\n      (UniversalCover.countable_fiber hSc y₀ d).image _).mono this\n  -- the components over the sets of a countable basis\n  let 𝓑 : Set (Set (MaxBranchedCover S y₀)) :=\n    ⋃ U ∈ TopologicalSpace.countableBasis Y,\n      {V | ∃ x ∈ p ⁻¹' U, V = connectedComponentIn (p ⁻¹' U) x}\n  have hopen : ∀ V ∈ 𝓑, IsOpen V := by\n    intro V hV\n    obtain ⟨U, hU, x, -, rfl⟩ := mem_iUnion₂.1 hV\n    exact ((TopologicalSpace.isOpen_of_mem_countableBasis hU).preimage\n      hb.isSpread.continuous).connectedComponentIn\n  have h𝓑 : 𝓑.Countable := by\n    refine (TopologicalSpace.countable_countableBasis Y).biUnion fun U hU => ?_\n    refine Set.PairwiseDisjoint.countable_of_isOpen (s := id) ?_ ?_ ?_\n    · rintro _ ⟨x, hx, rfl⟩ _ ⟨x', hx', rfl⟩ hne\n      rw [Function.onFun, id, id, disjoint_left]\n      intro z hz hz'\n      exact hne ((connectedComponentIn_eq hz).trans (connectedComponentIn_eq hz').symm)\n    · rintro _ ⟨x, hx, rfl⟩\n      exact ((TopologicalSpace.isOpen_of_mem_countableBasis hU).preimage\n        hb.isSpread.continuous).connectedComponentIn\n    · rintro _ ⟨x, hx, rfl⟩\n      exact ⟨x, mem_connectedComponentIn hx⟩\n  refine (TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds hopen ?_).secondCountableTopology\n    h𝓑\n  intro a O haO hO\n  obtain ⟨U, hU, haU, h⟩ := (isSpread_iff.1 hb.isSpread).2.2 a O hO haO\n  obtain ⟨W, hW, haW, hWU⟩ :=\n    (TopologicalSpace.isBasis_countableBasis Y).exists_subset_of_mem_open haU hU\n  exact ⟨_, mem_iUnion₂.2 ⟨W, hW, a, haW, rfl⟩, mem_connectedComponentIn haW,\n    (connectedComponentIn_mono a (preimage_mono hWU)).trans h⟩\n\nend GX\n",
+ "lean_proof_note": "Checked with `lake env lean` on a file outside the repository, no build. Axioms: propext, Classical.choice, Quot.sound."
+}

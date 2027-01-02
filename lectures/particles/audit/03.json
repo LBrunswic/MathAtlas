@@ -1,0 +1,341 @@
+{
+ "chapter": "03-developing.tex",
+ "date": "2027-01-02",
+ "reader": "independent reader; wrote neither the chapter nor DevelopingPair.lean",
+ "verdict": "minor corrections, then a short second reading of what is new. No theorem of Chapter 3 is false, and DevelopingPair.lean is right. Three sentences outside the theorems are false as written, one example has no star where it needs one, and three sentences which the rest of the course uses (or which the first page announces) were prose: they become two corollaries and one assertion, all proved in Lean here.",
+ "summary": "Every proof was redone by hand before the Lean: thm:develop, def:pair, prop:fixed, thm:pair, thm:image, prop:group, thm:tame (both parts, with the map which goes down), thm:isolated (2), the examples and the three solutions. Then the Lean, hypothesis by hypothesis. With the 36 edits the gate passes (41 statements, 119 names), the document builds without overfull line or undefined reference (39 pages; 38 before), pages 27 to 34 were looked at. The same with the cut.",
+ "truth": {
+  "thm:develop": "Right. (1) The germs of charts form a covering, because two charts at a point differ by exactly one element of G (rigid and faithful); connectedness of V is not used. (2) Reg(N) is portly, hence connected. (3) Right.",
+  "thm:pair": "Right. Existence and uniqueness through cor:datum. Local path-connectedness and the condition on loops serve only to have the universal covering; faithful is not used. That D is a morphism says near each point that D is an element of G times a chart read through pi: this gives the uniqueness.",
+  "thm:image": "Right. The orbits are the fibres because D is injective and the fibres are orbits. pi is open by prop:open (2), which Chapter 2 proves for locally path-connected spaces: def:pair did not ask it of N (edit). Uniqueness as in thm:quotient, with the set of the points where pi is a local homeomorphism.",
+  "prop:group": "Right. « Free » turns (1) of thm:quotient into a covering, and (3) holds with P = Omega. « X has a countable basis » belongs to the conventions of the chapter (edit).",
+  "thm:tame": "Right. (1) S' is skeletal; Phi and Psi exist by thm:universal (2), because pi is possibly branched over S' and M-tilde over Sing(M), which is in S'; they are morphisms by thm:lift (2); Psi is open and onto, so the continuous map goes down. (2) Two local extensions agree on a dense set. Any branched covering whose base is one of our spaces has a locally path-connected source (it is the completion of its ordinary part), so the hypothesis on N costs nothing.",
+  "thm:isolated": "Right. (2), the direction « limit gives regular »: the fibre of p is countable, so a small sphere avoids it; D is proper from the component A to W; without the fibre it is a finite covering of a simply connected set, hence a homeomorphism; a second point of the fibre would break injectivity near x. Two reasons were not written (A is open and closed; the charts which avoid x form an almost everywhere atlas): edits. « Wild » was announced on the first page and not stated (edit).",
+  "examples": "The cones: the title was wrong (the unwound cones of all the angles are isomorphic, so the map alone does not know the angle). The two circles: right. The cusp: right; the reason why 0 is singular was missing, in X and in the closed disc. The inversion and the quotient: right.",
+  "exercises": "ex:pillow: one step missing (the element of Gamma could depend on the point). ex:compact and ex:horodisc: right."
+ },
+ "major": [
+  "Convention of the chapter: « X is a (G,X)-manifold, whose charts are the restrictions of the elements of G ». Not true: a singular manifold has a countable basis, which X was not asked to have, so « morphism to X » was not defined; and a chart with a domain in two pieces can use two elements of G. Edit.",
+  "Text after thm:isolated: « two kinds of isolated singular points: those around which one sees a turn, and the wild ones ». False: around the cusp one sees a turn, and it is wild. Edit.",
+  "Example ex:dev-cone: « the map knows the angle » contradicts Example ex:unwound. Edit: the pair knows it.",
+  "Example ex:inversion has no star, but « wild », « regular for the sphere », « tame » are in no declaration named, and antipodal_quotient is for a group of two elements. Edit.",
+  "The fifth structural point, « always wild (Theorem thm:isolated) », is not in the theorem. It becomes assertion (3). Proved in Lean (lean_new, GX.wild_of_isolated).",
+  "« Same image and same group: isomorphic » and « one looks at the models only » are what Part III and Chapter 4 use, says lecture.toml. They were prose, without number, star or Lean name; in the second one the models were not asked to be locally path-connected. They become cor:same-image and cor:models. Proved in Lean (GX.exists_homeomorph_of_range_eq, GX.isTame_of_forall_hasXAType)."
+ ],
+ "minor": [
+  "The question of the first page speaks of « the group » before any group is there. New question, with one action.",
+  "« rho is injective if D is », used in Part III, was not said. One line, after thm:image, with the warning that the topology of D(N) is not that of X.",
+  "Stars: the cones are in Lean (tame_conical) for a Euclidean Z and the isometries which preserve the orientation; the text takes any group which contains the rotations. In ex:dev-cone other names give the general case; in ex:cusp the star says it.",
+  "mem_support_iff_exists_tendsto asks that M be locally compact, and the text does not. It is applied to V, and reg_opensSingular is added to the names.",
+  "Proposition prop:cylinder as a case of thm:pair needs Z locally path-connected too."
+ ],
+ "lean_check": {
+  "thm:develop": "At least. (1) exists_developing_of_simplyConnected with Z = O-tilde; (2) aeMorphism_model_unique; (3) existsUnique_holonomy.",
+  "prop:fixed": "At least.",
+  "thm:pair": "At least: p is the universal covering followed by the inclusion, gamma an automorphism, g = rho(gamma). That Sing(M) is in S is contained in the last clause (each p z is in the domain of a chart).",
+  "thm:image": "At least: M need only be T1, locally path-connected, with countable bases of neighbourhoods; D need not be a morphism; the uniqueness is the last clause of tamely_singular_manifold_admits_aeIso.",
+  "prop:group": "The star is right.",
+  "ex:halflines": "The star is right.",
+  "thm:tame": "At least. isTame_iff links IsTame (some covering branched over Sing(M)) to the definition of the text. IsLocallyTame asks an open neighbourhood; a tame one is connected.",
+  "thm:isolated": "(1), (2) at least, on V. (3) with lean_new.",
+  "ex:cusp, ex:inversion, ex:dev-cone": "See the edits."
+ },
+ "lean_file": {
+  "build": "lake env lean -DwarningAsError=true on a copy: clean. Axioms: propext, Classical.choice, Quot.sound.",
+  "statement_against_docstring": "The same. The docstring did not say what « developing map » is in the conclusion: edit.",
+  "hypotheses": "None missing. Not asked, rightly: M Hausdorff or connected, S closed (portly gives it), G faithful. gamma need only be continuous at x.",
+  "instances": "Two instances compiled. (a) The cone of angle alpha > 0 on C x Z, for every rigid group which contains the rotation: cylProj, coneFormula, isSkeletal_axis, cylShift. (b) The form of the text: p with transitive automorphisms (IsDeckTransitive) and a homomorphism rho : Deck p -> G (IsHolonomyOf).",
+  "duplicates": "No duplicate. Neighbours: cylinder_existsUnique is a special case, with explicit charts; pushAtlas and HasDecks (GX.Singular.Quotient) do the same for a map onto and an atlas above, and could give a shorter proof. Not worth a change.",
+  "names": "Free in GX, Causal, Lorentz."
+ },
+ "pedagogy": {
+  "raw": "Yes: no spacetime, no particle; the dimension appears in the last section only. The half-plane of the cusp is a set with a group, no metric is used.",
+  "order": "Each notion has its case at once: pair and cones; group to manifold and two circles; tame, wild and the cone beside the cusp, with one figure. This figure is the best page of the chapter.",
+  "can_it_be_removed": {
+   "thm:develop, def:pair": "no, all rests on them",
+   "prop:fixed": "One line, but keep it: the cusp uses it, and Part III uses it for a loop around a particle.",
+   "thm:pair": "no: Chapter 4 makes its models with it",
+   "thm:image": "no: cor:same-image",
+   "prop:group": "no: from a group to a spacetime",
+   "ex:halflines": "yes, as every example; it is short, and it is the reason why Part III needs the image and not only the group",
+   "thm:tame": "no: cor:models",
+   "thm:isolated": "no: why two",
+   "ex:pillow": "yes; it is the only case where the developing map is not injective and the holonomy is a known group. Keep.",
+   "ex:compact": "yes, nothing uses it: cut proposed",
+   "ex:horodisc": "Keep: it is the reason of the topology in thm:image"
+  }
+ },
+ "use": {
+  "part_III (dossier 4)": "Found: developing pair of the regular part, unique up to G (P7); rho injective (edit); same image and same group, with the names of the elements (P9, I1 and I2: cor:same-image and the sentence after it); isomorphic manifolds have conjugate holonomies (P8, W3); a loop around a line fixes a point (P8, prop:fixed); the quotient of a domain by a group (prop:group). M-tilde and its topology are not needed there.",
+  "chapter_4": "Found: models from a pair (thm:pair), models only (cor:models), the isolated point (thm:isolated). Not here, and rightly: a sheet of codimension at least three along which the space is a cone (mem_support_of_cone_charts) belongs to Chapter 4; with a cone the map of the directions is a local homeomorphism of a sphere, and the proof is three lines. The general extension theorem (mem_support_of_leaf) has the proof of thm:isolated (2); Chapter 4 can quote it in one remark.",
+  "used_by_nobody": "Exercise ex:compact only."
+ },
+ "edits_note": "Apply to 03-developing.tex in any order, each old is there once. The pairs of lecture.toml and PLAN.md are for the files after /tmp/lec2_edits.py and /tmp/lec3_edits.py. The gate needs the three new names in strict files: GX.exists_homeomorph_of_range_eq (lean_edits), GX.isTame_of_forall_hasXAType and GX.wild_of_isolated (lean_new).",
+ "edits_without_new_lean": "If the new Lean is not kept: in cor:same-image put \\admitted{in Lean for flat spacetimes only, GX.BTZHolInj.exists_isometry_of_range_eq}; in cor:models, \\lean{GX.isTame_opens, GX.isTame_of_isXAManifold}\\admitted{In Lean, (2) for the manifolds covered by charts of the models}; in thm:isolated, replace wild_of_isolated by exists_dev_not_tendsto_of_isolated with \\admitted{(3) is proved in the text only}; remove wild_of_isolated from ex:inversion.",
+ "edits": [
+  {
+   "file": "03-developing.tex",
+   "old": "\\begin{spine}{What does a singular geometry become when one unwinds it, and what does the group know of it?}",
+   "new": "\\begin{spine}{Follow a chart around a singular point: it does not come back to itself. What does one obtain, and does this determine the geometry?}",
+   "why": "The question used « the group », which a first reader has not met. Now it is one action and two questions."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\item If $D$ is injective, the manifold is the quotient of the image of $D$ by the image of $\\rho$ (Theorem \\ref{thm:image}).",
+   "new": "\\item If $D$ is injective, the manifold is the quotient of the image of $D$ by the image of $\\rho$ (Theorem \\ref{thm:image}). So, without singular points, the same image and the same group give the same manifold (Corollary \\ref{cor:same-image}).",
+   "why": "The sentence which Part III uses becomes a numbered statement."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "This can be seen near each point (Theorem \\ref{thm:tame}).",
+   "new": "This can be seen near each point (Theorem \\ref{thm:tame}), so it is enough to look at the models (Corollary \\ref{cor:models}).",
+   "why": "The sentence which Chapter 4 uses becomes a numbered statement."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "We suppose moreover that the action is \\emph{faithful}, that is, only the neutral element of $G$ fixes all the points of $X$, and that $X$ satisfies the condition of Theorem \\ref{thm:lift}~(3), as every manifold does. The space $X$ is a $(G,X)$-manifold, whose charts are the restrictions of the elements of $G$ to the open sets of $X$.",
+   "new": "We suppose moreover that the action is \\emph{faithful}, that is, only the neutral element of $G$ fixes all the points of $X$, that $X$ has a countable basis, and that it satisfies the condition of Theorem \\ref{thm:lift}~(3), as every manifold does. The space $X$ is a $(G,X)$-manifold: its atlas is the maximal one which contains the identity. Near each point of its domain, a chart of $X$ is the restriction of an element of $G$.",
+   "why": "Two errors. A singular manifold has a countable basis, and X had none: then « morphism to X » is not defined. And a chart of X whose domain is not connected can be given by two elements of G."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "When one leaves the domain of $\\varphi$, one enters that of another chart, and one multiplies this chart by the element of $G$ which makes it agree with $\\varphi$.",
+   "new": "Before one leaves the domain of $\\varphi$, one is in that of another chart, and one multiplies this chart by the element of $G$ which makes it agree with $\\varphi$.",
+   "why": "The two domains have to overlap."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "these sets form a basis of a topology. Suppose that $V$ is connected. The germs of charts",
+   "new": "these sets form a basis of a topology. The germs of charts",
+   "why": "Not used: the germs at each point of V are those of the g phi, whether V is connected or not."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "(2) Let $U$ be a portly set of regular points of $N$. Near each point of $U$, $D$ and $D'$ are charts, so they differ by an element of $G$. As $U$ is connected, Lemma",
+   "new": "(2) Let $U=\\Reg(N)$. Near each point of $U$, $D$ and $D'$ are charts, so they differ by an element of $G$. As $U$ is portly, it is connected, and Lemma",
+   "why": "One set less, and the reason of « connected »."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\item Let $\\pi:N\\to M$ be a branched covering, where $N$ is Hausdorff with a countable basis, with the structure",
+   "new": "\\item Let $\\pi:N\\to M$ be a branched covering, where $N$ is Hausdorff and locally path-connected, with a countable basis, and has the structure",
+   "why": "Theorems thm:image and thm:tame use that pi is open, which Chapter 2 proves for these spaces only. The hypothesis was in thm:tame (1) alone."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\begin{illustration}[The cones]{The group knows the angle up to $2\\pi$, and the map knows the angle.}\\label{ex:dev-cone}\\lean{GX.tame_conical, GX.continuous_conicalDev, GX.conical_holonomy_eq_one_iff}",
+   "new": "\\begin{illustration}[The cones]{The holonomy knows the angle up to $2\\pi$. The pair knows the angle.}\\label{ex:dev-cone}\\lean{GX.continuous_conicalDev, GX.isLocalHomeomorph_coneFormula, GX.coneFormula_add_one, GX.cylinder_cone_regular_iff, GX.conical_holonomy_eq_one_iff}",
+   "why": "« The map knows the angle » contradicts Example ex:unwound: two unwound cones are isomorphic, and the isomorphism sends one map to the other. What knows the angle is the map together with the turn. The names: tame_conical is for the orientation-preserving isometries and a Euclidean Z only; the others are for every group which contains the rotations, as the text."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "The next proposition says why the axis of a rotation is where it is.",
+   "new": "The next proposition says where $D$ sends the points around which one turns.",
+   "why": "The sentence announced something else than the proposition."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "is the case where $M=\\C\\times Z$ and $S=\\{0\\}\\times Z$, if $Z$ is simply connected.",
+   "new": "is the case where $M=\\C\\times Z$ and $S=\\{0\\}\\times Z$, if $Z$ is simply connected and locally path-connected.",
+   "why": "Theorem thm:pair asks that M be locally path-connected; Proposition prop:cylinder does not."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "We transport the structure of $M$ by it: the projection becomes $\\pi$, which is a morphism. There is no other such structure, as in the proof of Theorem \\ref{thm:quotient}.\n\\end{proof}",
+   "new": "We transport the structure of $M$ by it: the projection becomes $\\pi$, which is a morphism. There is no other such structure, as in the proof of Theorem \\ref{thm:quotient}.\n\\end{proof}\n\nIf $D$ is injective, so is $\\rho$: if $\\rho(\\gamma)$ is the neutral element, then $D(\\gamma x)=D(x)$ and $\\gamma x=x$ for all $x$. At the singular points, the topology of $D(N)$ can have more open sets than that of $X$ (Exercise \\ref{ex:horodisc}).",
+   "why": "Part III uses that rho is injective (dossier 4, P7). And a reader takes the topology of X on D(N), unless he is told."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "So \\emph{two manifolds without singular point, whose developing maps are injective with the same image, and whose holonomies have the same image, are isomorphic}. In the other direction, one starts from the group.",
+   "new": "So $M$ depends only on $\\Omega$ and on a subgroup of $G$.\n\n\\begin{structural}\n\\begin{corollary}[Same image, same group]\\label{cor:same-image}\\lean{GX.exists_homeomorph_of_range_eq}\nLet $M$ and $M'$ be connected $(G,X)$-manifolds without singular point, with developing pairs $(D,\\rho)$ and $(D',\\rho')$ of their universal coverings $\\pi:\\widetilde M\\to M$ and $\\pi':\\widetilde M'\\to M'$. Suppose that $D$ and $D'$ are injective, that they have the same image, and that $\\rho$ and $\\rho'$ have the same image. There is one and only one isomorphism $f:M\\to M'$ such that $f(\\pi(x))=\\pi'(x')$ for all $x\\in\\widetilde M$ and $x'\\in\\widetilde M'$ with $D(x)=D'(x')$.\n\\end{corollary}\n\\end{structural}\n\\begin{proof} Let $\\Omega$ be the image and $\\Delta$ the group. By Theorem \\ref{thm:image}, $D(x)\\mapsto\\pi(x)$ and $D'(x')\\mapsto\\pi'(x')$ induce isomorphisms from $\\Delta\\backslash\\Omega$ onto $M$ and onto $M'$. Here $\\Omega$ has the same structure in the two cases, that of an open set of $X$. Every point of $M$ is a $\\pi(x)$, so $f$ is unique.\n\\end{proof}\n\nThe isomorphism $f$ lifts to $\\tilde f=D'^{-1}\\circ D$, and $\\rho'(\\tilde f\\gamma\\tilde f^{-1})=\\rho(\\gamma)$ for every $\\gamma\\in\\mathrm{Aut}(\\widetilde M/M)$. So $f$ respects the names which one has given to the elements of the group. In the other direction, one starts from the group.",
+   "why": "This is the statement which Part III uses (injectivity of the holonomy, dossier 4, P9, I1 and I2), and lecture.toml announces it. It was in italics in the prose, with no number, no star and no Lean name. The Lean is in lean_edits. If it is not kept: \\admitted{in Lean for flat spacetimes, GX.BTZHolInj.exists_isometry_of_range_eq}."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "Suppose that $X$ has a countable basis. Let $\\Omega$ be a simply connected open set of $X$,",
+   "new": "Let $\\Omega$ be a simply connected open set of $X$,",
+   "why": "Now a convention of the chapter."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\admitted{In Lean: the cones; and that each complete hyperbolic surface with finitely many cusps, one point being added in each, is tame if $X$ is the closed disc. The formula is treated in the text only}",
+   "new": "\\admitted{In Lean: the cones, if $Z$ is a Euclidean space and $G$ the group of the isometries which preserve the orientation; and that each complete hyperbolic surface with finitely many cusps, one point being added in each, is tame if $X$ is the closed disc. The formula, and that the cusp is wild, are treated in the text only}",
+   "why": "The star must say that « wild » is by hand, and for which group the cones are in Lean."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "it gives a structure on $\\C$, for which $0$ is singular, and $\\widetilde M=\\mathbb D_\\infty$.",
+   "new": "it gives a structure on $\\C$. The point $0$ is singular, because $D(r,\\theta+1)\\neq D(r,\\theta)$, and $\\widetilde M=\\mathbb D_\\infty$.",
+   "why": "The reason was missing. It is needed first: M-tilde is D_infinity only if 0 is singular."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "As $(G,\\overline X)$-manifold, $M$ is tame, and $D(\\hat0)=\\infty$,",
+   "new": "As $(G,\\overline X)$-manifold, $M$ has the same singular point, for the same reason. It is tame, and $D(\\hat0)=\\infty$,",
+   "why": "More charts are allowed with the larger X, so the singular point could have become regular, as it does in Example ex:inversion."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\item $M$ is tame if and only if there is a branched covering $\\pi:N\\to M$, with $N$ locally path-connected, which has a developing map. It may branch over any set.",
+   "new": "\\item $M$ is tame if and only if there is a branched covering $\\pi:N\\to M$, branched over any set, which has a developing map.",
+   "why": "The hypothesis on N is now in Definition def:pair; one sentence in place of two."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "(2) Suppose that each point has a tame open neighbourhood. Let $x\\in\\widetilde M$, let $V$ be a tame open neighbourhood",
+   "new": "(2) Suppose that each point has a connected open neighbourhood which is tame. Let $x\\in\\widetilde M$, let $V$ be such a neighbourhood",
+   "why": "The words of the statement."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\emph{So one looks at the models only.} A connected open set $V$ of a tame manifold $M$ is tame, by \\assertion{1}: if $C$ is a component of $\\widetilde M$ over $V$, the restriction to $C$ of a developing map is a developing map of $C\\to V$. So, if the models $X_a$ of Definition \\ref{def:type} are connected and tame, every connected manifold modelled on them is tame: a singular point has a neighbourhood which is isomorphic to an open set of a model, so it is not wild.",
+   "new": "\\begin{structural}\n\\begin{corollary}[One looks at the models only]\\label{cor:models}\\lean{GX.isTame_opens, GX.isTame_of_forall_hasXAType}\n\\begin{assertions}\n\\item If $M$ is tame, every connected open set of $M$ is tame.\n\\item Let $(X_a,S_a)_{a\\in A}$ be a family as in Definition \\ref{def:type}, where each $X_a$ is connected, locally path-connected and tame. If $M$ is modelled on this family, $M$ is tame.\n\\end{assertions}\n\\end{corollary}\n\\end{structural}\n\\begin{proof} (1) Let $V$ be a connected open set of $M$, and $C$ a component of $\\widetilde M$ over $V$. By Proposition \\ref{prop:open}~(2), $C\\to V$ is a branched covering. The restriction to $C$ of a developing map is a developing map of it, and we apply Theorem \\ref{thm:tame}~(1).\n\n(2) A singular point of $M$ has a connected open neighbourhood which is isomorphic to an open set of an $X_a$. This set is tame by (1), so the point is not wild. The regular points are not wild either. We apply Theorem \\ref{thm:tame}~(2).\n\\end{proof}",
+   "why": "« One looks at the models only » is the use which lecture.toml announces for thm:tame, and (1) is used again for the isolated point. It was prose, without number or star. Lean: (1) is in the library; (2) was there only for manifolds covered by charts of the models; the general form is in lean_edits. « Locally path-connected » was missing for the models."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\lean{GX.mem_support_iff_exists_tendsto, GX.exists_dev_not_tendsto_of_isolated, GX.exists_dev_of_isSimplyConnected, GX.isSimplyConnected_ball_diff_zero, GX.aeMorphism_model_unique}",
+   "new": "\\lean{GX.exists_dev_of_isSimplyConnected, GX.isSimplyConnected_ball_diff_zero, GX.aeMorphism_model_unique, GX.mem_support_iff_exists_tendsto, GX.reg_opensSingular, GX.wild_of_isolated}",
+   "why": "In the order of the assertions. mem_support_iff_exists_tendsto asks that M be locally compact: it is applied to V, whose regular points are those of M by reg_opensSingular. exists_dev_not_tendsto_of_isolated follows from the others."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\item The point $x$ is regular if and only if $D$ has a limit in $X$ at $x$.\n\\end{assertions}",
+   "new": "\\item The point $x$ is regular if and only if $D$ has a limit in $X$ at $x$.\n\\item If $x$ is singular, it is wild.\n\\end{assertions}",
+   "why": "The fifth structural point of the chapter says « always wild (Theorem thm:isolated) », and the theorem did not say it."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "Let $A$ be the connected component of $x$ in the open set $(K\\wo\\partial K)\\cap D^{-1}(W)$.",
+   "new": "Let $A$ be the connected component of $x$ in the open set $(K\\wo\\partial K)\\cap D^{-1}(W)$. It is open, and closed in this set.",
+   "why": "Used in the next sentence."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "These form an almost everywhere atlas, so it is a chart of the singular manifold $M$, by Theorem \\ref{thm:maximal}.\n\\end{proof}",
+   "new": "The union of their domains is $\\Reg(M)\\wo\\{x\\}$, which is portly because $\\{x\\}$ is skeletal. So it is a chart of the singular manifold $M$, by Theorem \\ref{thm:maximal}.\n\n(3) As $V\\wo\\{x\\}$ is simply connected, $\\widetilde V=V$. A morphism from $V$ to $X$ would be a map $D$ with a limit at $x$, against (2). So $V$ is not tame. In the same way, no open set of $V$ which is a ball around $x$ is tame. By Corollary \\ref{cor:models}~(1), no connected open neighbourhood of $x$ is tame.\n\\end{proof}",
+   "why": "The reason why the charts which avoid x are enough was missing. Then the proof of (3), which was the paragraph after the theorem."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\n\\emph{So, if $x$ is singular, it is wild.} Indeed $\\widetilde V=V$, because $V\\wo\\{x\\}$ is simply connected, and a developing map of $\\widetilde V\\to V$ would be a map $D$ with a limit at $x$. So $V$ is not tame, nor are the small balls around $x$. If $x$ had a connected open neighbourhood which is tame, a small ball in it would be tame too.\n",
+   "new": "",
+   "why": "Now assertion (3) and its proof."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "Without one point, a disc is not simply connected, and there are two kinds of isolated singular points: those around which one sees a turn, as the vertex of a cone, and the wild ones, as in Example \\ref{ex:sphere} and Example \\ref{ex:cusp}.",
+   "new": "Without one point, a disc is not simply connected. An isolated singular point can be tame, as the vertex of a cone, or wild, as in Examples \\ref{ex:sphere} and \\ref{ex:cusp}.",
+   "why": "False as written: around the cusp one sees a turn (its holonomy is a translation), and it is wild. The two kinds are tame and wild."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\label{ex:inversion}\\lean{GX.inversion_support, GX.antipodal_quotient}",
+   "new": "\\label{ex:inversion}\\lean{GX.inversion_support, GX.wild_of_isolated, GX.antipodal_quotient}\\admitted{In Lean: the singular points, for the quotient if $G$ has two elements; and that the first one is wild if $n\\geq3$. The case $n=2$, the sphere as a model, and that the quotient is tame, are treated in the text only}",
+   "why": "A star was missing: « wild », « regular for this model » and « tame » had no declaration, and antipodal_quotient is for the group {1,-1}."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "so $\\rho(\\gamma)$ sends each point of $\\C$ to a point of its orbit, and $\\rho(\\gamma)\\in\\Gamma$.",
+   "new": "so $q\\circ\\rho(\\gamma)=q$. Let $w\\in\\C$ with a trivial stabiliser in $\\Gamma$. There is $\\delta\\in\\Gamma$ with $\\rho(\\gamma)w=\\delta w$. Two automorphisms of a covering with a connected source which agree at a point are equal, so $\\rho(\\gamma)=\\delta\\in\\Gamma$.",
+   "why": "A step was missing: the element of Gamma could depend on the point."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "Then $\\rho(\\gamma)$ and $\\delta$ are two elements of $\\Gamma$ which agree at a point with trivial stabiliser: $\\rho(\\gamma)=\\delta$.",
+   "new": "Then $\\rho(\\gamma)$ and $\\delta$ agree at $\\Phi(z)$, whose stabiliser is trivial, so $\\rho(\\gamma)=\\delta$.",
+   "why": "The point is named."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "It is not in the paper, and it explains the sphere: in dimension three and more, it is the only way for a point alone to be singular.",
+   "new": "It is not in the paper, and it explains the sphere: in dimension three and more, it is the only way for a point alone to be singular. Corollary \\ref{cor:same-image} is the step of the uniformization which does not depend on the geometry.",
+   "why": "New corollary."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "From a spacetime to a group: a developing pair of the regular part, unique up to an element of $G$, and the fact that two manifolds with injective developing maps, the same image and the same group are isomorphic, after Theorem \\ref{thm:image}.",
+   "new": "From a spacetime to a group: a developing pair of the regular part, unique up to an element of $G$; the injectivity of $\\rho$, after Theorem \\ref{thm:image}; Corollary \\ref{cor:same-image}; and Proposition \\ref{prop:fixed}, for a loop around a particle.",
+   "why": "References."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "In Lean, both are written for flat spacetimes (\\texttt{GX.BTZHolInj.\\allowbreak exists\\_\\allowbreak isometry\\_\\allowbreak of\\_\\allowbreak range\\_eq}, \\texttt{GX.DomainQuotient.\\allowbreak exists\\_devPair}).",
+   "new": "In Lean, Proposition \\ref{prop:group} with its pair is written for flat spacetimes (\\texttt{GX.DomainQuotient.\\allowbreak exists\\_devPair}).",
+   "why": "The first one is now general."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "the formula of the cusp; that an isolated singular point in dimension three is wild in the sense of Definition \\ref{def:tame}~(2) (in Lean: the developing map has no limit there); the remark on models after Theorem \\ref{thm:tame} in this generality (in Lean, \\texttt{GX.forall\\_isTame\\_iff}, for manifolds covered by charts of the models).",
+   "new": "the formula of the cusp, and that it is wild; the sphere as a model in Example \\ref{ex:inversion}.",
+   "why": "Both are now in Lean (lean_edits)."
+  },
+  {
+   "file": "lecture.toml",
+   "old": "\"thm:image\" = \"from a spacetime to a group: two spacetimes with the same image and the same group are isomorphic\"\n\"thm:tame\" = \"what is a particle: one looks at the models only\"\n",
+   "new": "\"cor:same-image\" = \"from a spacetime to a group: two spacetimes with the same image and the same group are isomorphic\"\n\"cor:models\" = \"what is a particle: one looks at the models only\"\n",
+   "why": "To apply after /tmp/lec3_edits.py. The theorems are now used in the chapter, and the corollaries are what the later chapters use."
+  },
+  {
+   "file": "PLAN.md",
+   "old": "`thm:develop`, `def:pair`, `thm:pair`, `thm:image`, `def:tame`, `thm:tame`, `thm:isolated`.",
+   "new": "`thm:develop`, `def:pair`, `thm:pair`, `thm:image`, `cor:same-image`, `def:tame`, `thm:tame`, `cor:models`, `thm:isolated`.",
+   "why": "To apply after /tmp/lec3_edits.py."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "{The wild points exist in every dimension; and it is necessary that the space be a manifold.}",
+   "new": "{There are wild points in every dimension from two on; and it is necessary that the space be a manifold.}",
+   "why": "In dimension one a skeletal set is empty."
+  }
+ ],
+ "cuts": [
+  {
+   "file": "03-developing.tex",
+   "old": "\\begin{exercise}[A group which is not trivial]\\label{ex:compact}\nSuppose that $X$ is connected and not compact. Let $M$ be a compact connected $(G,X)$-manifold without singular point. Show that its holonomy is not trivial. Show that this is false if $M$ may have a singular point.\n\\end{exercise}\n",
+   "new": "",
+   "why": "Nothing uses it, here or in PLAN.md. To cut with its solution."
+  },
+  {
+   "file": "03-developing.tex",
+   "old": "\\solution{ex:compact} Let $D:\\widetilde M\\to X$ be a developing map, and suppose that the holonomy is trivial. Then $D$ is constant on the fibres of $\\widetilde M\\to M$, which are the orbits of the automorphisms, so it induces a map $M\\to X$, which is a local homeomorphism. Its image is open and compact, hence closed in $X$. So it is $X$, which is not compact: a contradiction. The sphere of Example \\ref{ex:sphere} is compact, with one singular point, $X=\\R^2$, and there $\\widetilde M=M$ and $\\widetilde O=O$: the holonomy is trivial.\n\n",
+   "new": "",
+   "why": "The solution of the same exercise."
+  }
+ ],
+ "cuts_note": "After the edits. Tested with them.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/DevelopingPair.lean",
+   "old": "# A developing map and its holonomy determine a structure of singular `(G, X)`-manifold\n\nFor `lectures/particles`, Chapter 3. `p : E → M` is a local homeomorphism onto a portly set (for instance the\nuniversal covering of `M ∖ S`, `S` skeletal, followed by the inclusion), and `D : E → X` a local homeomorphism.\n-/",
+   "new": "# A developing map and its holonomy determine a structure of singular `(G, X)`-manifold\n\nFor `lectures/particles/03-developing.tex`, `thm:pair` and `cor:same-image`. 0 `sorry`, standard axioms only. No row\nof a paper is claimed.\n\n* `GX.existsUnique_maximalAEAtlas_of_developing`: `p : E → M` is a local homeomorphism onto a portly set (for\n  instance the universal covering of `M ∖ S`, `S` skeletal, followed by the inclusion), and `D : E → X` a local\n  homeomorphism. Nothing is asked of `M`, neither Hausdorff nor connected, and the action need not be faithful.\n  `GX.cylinder_existsUnique` is the case `E = ]0, +∞[ × ℝ × Z`, `M = ℂ × Z`, with the charts written down.\n* `GX.exists_homeomorph_of_range_eq`: two manifolds without singular point, with injective developing maps, the\n  same image and the same group, are isomorphic. For flat spacetimes, with the isomorphism of the universal\n  coverings: `GX.BTZHolInj.exists_isometry_of_range_eq`.\n-/",
+   "why": "Says which statements the file proves, what is not asked, and the two neighbours in the library."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/DevelopingPair.lean",
+   "old": "maximal almost everywhere atlas on `M` for which `D` is a developing map. -/",
+   "new": "maximal almost everywhere atlas on `M` for which `D` is a developing map, that is, near each point of `E` a chart\nread through `p`, multiplied by an element of `G`. In particular the points of `p(E)` are regular for it. -/",
+   "why": "The conclusion, in words. That Sing(M) is outside p(E) is a clause of thm:pair, and it is contained in the Lean."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/DevelopingPair.lean",
+   "old": "    rw [h3, h2, h1, mul_smul, ← mul_smul g' g, inv_smul_smul]\n\nend GX",
+   "new": "    rw [h3, h2, h1, mul_smul, ← mul_smul g' g, inv_smul_smul]\n\n/-- **Same image and same group: isomorphic.** Let `p : E → M` and `p' : E' → M'` be surjective local\nhomeomorphisms, for instance two universal coverings, and let `D`, `D'` be injective local homeomorphisms to `X`\nwith the same image. Suppose that the fibres of `p` and those of `p'` are, read by `D` and by `D'`, the orbits of\none subgroup `H` of `G`, the image of the two holonomies. If `𝓜` and `𝓜'` are maximal almost everywhere atlases\nfor which `D` and `D'` are developing maps, there is a homeomorphism `M → M'` over `D'⁻¹ ∘ D`, and it is an\nisomorphism of singular manifolds. -/\ntheorem exists_homeomorph_of_range_eq {E' M' : Type*} [TopologicalSpace E'] [TopologicalSpace M']\n    {p : E → M} {p' : E' → M'} {D : E → X} {D' : E' → X} (hp : IsLocalHomeomorph p)\n    (hp' : IsLocalHomeomorph p') (hs : Function.Surjective p) (hs' : Function.Surjective p')\n    (hD : IsLocalHomeomorph D) (hD' : IsLocalHomeomorph D') (hi : Function.Injective D)\n    (hi' : Function.Injective D') (hr : range D = range D') {H : Subgroup G}\n    (h : ∀ x y, p x = p y ↔ ∃ g ∈ H, D y = g • D x) (h' : ∀ x y, p' x = p' y ↔ ∃ g ∈ H, D' y = g • D' x)\n    {𝓜 : Set (OpenPartialHomeomorph M X)} {𝓜' : Set (OpenPartialHomeomorph M' X)}\n    (hm : IsMaximalAEAtlas G 𝓜) (hm' : IsMaximalAEAtlas G 𝓜')\n    (hdev : ∀ z, ∃ e ∈ 𝓜, p z ∈ e.source ∧ ∃ g : G, ∀ᶠ z' in 𝓝 z, D z' = g • e (p z'))\n    (hdev' : ∀ z, ∃ e ∈ 𝓜', p' z ∈ e.source ∧ ∃ g : G, ∀ᶠ z' in 𝓝 z, D' z' = g • e (p' z')) :\n    ∃ f : M ≃ₜ M', (∀ x x', D x = D' x' → f (p x) = p' x') ∧ IsAEMorphismOf G 𝓜 𝓜' f ∧\n      IsAEMorphismOf G 𝓜' 𝓜 f.symm := by\n  let L : E ≃ₜ E' := ((hD.isOpenEmbedding_of_injective hi).toHomeomorph.trans (Homeomorph.setCongr hr)).trans\n    (hD'.isOpenEmbedding_of_injective hi').toHomeomorph.symm\n  have hL : ∀ x, D' (L x) = D x := fun x =>\n    congrArg Subtype.val ((hD'.isOpenEmbedding_of_injective hi').toHomeomorph.apply_symm_apply\n      (Homeomorph.setCongr hr ((hD.isOpenEmbedding_of_injective hi).toHomeomorph x)))\n  have hLp : ∀ x y, p x = p y ↔ p' (L x) = p' (L y) := fun x y => by rw [h, h', hL, hL]\n  have hq := hp.isOpenMap.isQuotientMap hp.continuous hs\n  have hq' := hp'.isOpenMap.isQuotientMap hp'.continuous hs'\n  let f₀ : M → M' := fun y => p' (L (Function.surjInv hs y))\n  let f₁ : M' → M := fun y => p (L.symm (Function.surjInv hs' y))\n  have hf₀ : ∀ x, f₀ (p x) = p' (L x) := fun x => (hLp _ _).1 (Function.surjInv_eq hs (p x))\n  have hf₁ : ∀ x, f₁ (p' x) = p (L.symm x) := fun x => (hLp _ _).2 (by\n    rw [L.apply_symm_apply, L.apply_symm_apply]; exact Function.surjInv_eq hs' (p' x))\n  let f : M ≃ₜ M' :=\n    { toFun := f₀\n      invFun := f₁\n      left_inv := fun y => by obtain ⟨x, rfl⟩ := hs y; rw [hf₀, hf₁, L.symm_apply_apply]\n      right_inv := fun y => by obtain ⟨x, rfl⟩ := hs' y; rw [hf₁, hf₀, L.apply_symm_apply]\n      continuous_toFun := hq.continuous_iff.2\n        ((hp'.continuous.comp L.continuous).congr fun x => (hf₀ x).symm)\n      continuous_invFun := hq'.continuous_iff.2\n        ((hp.continuous.comp L.symm.continuous).congr fun x => (hf₁ x).symm) }\n  have hf : ∀ x, f (p x) = p' (L x) := hf₀\n  have hmor : IsAEMorphismOf G 𝓜 𝓜' f := by\n    refine (isAEMorphismOf_iff hm'.1).2 ⟨f.continuous, univ, isPortly_univ, isOpen_univ, fun y _ => ?_,\n      fun y _ => ?_, f.continuous.continuousOn, fun y _ c hc c' hc' hy hy' => ?_⟩\n    · obtain ⟨z, rfl⟩ := hs y\n      obtain ⟨e, he, hz, -⟩ := hdev z\n      exact mem_support.2 ⟨e, he, hz⟩\n    · obtain ⟨z, rfl⟩ := hs y\n      obtain ⟨e, he, hz, -⟩ := hdev' (L z)\n      exact mem_support.2 ⟨e, he, by rw [hf]; exact hz⟩\n    · obtain ⟨z, rfl⟩ := hs y\n      obtain ⟨e, he, hz, g, hg⟩ := hdev z\n      obtain ⟨e', he', hz', g', hg'⟩ := hdev' (L z)\n      rw [hf] at hy'\n      obtain ⟨a, ha⟩ := hm.1.1.eventually_smul_eq hc he hy hz\n      obtain ⟨b, hb⟩ := hm'.1.1.eventually_smul_eq he' hc' hz' hy'\n      refine ⟨b * (g'⁻¹ * (g * a)), ?_⟩\n      rw [← hp.map_nhds_eq z, eventually_map]\n      filter_upwards [hg, hp.continuous.continuousAt.eventually ha, L.continuous.continuousAt.eventually hg',\n        (hp'.continuous.comp L.continuous).continuousAt.eventually hb] with z' h1 h2 h3 h4\n      have h4' : c' (p' (L z')) = b • e' (p' (L z')) := h4\n      have h5 : e' (p' (L z')) = g'⁻¹ • D z' := by rw [← hL, h3, inv_smul_smul]\n      rw [hf, h4', h5, h1, h2, mul_smul, mul_smul, mul_smul]\n  exact ⟨f, fun x x' hx => by rw [hf, hi' ((hL x).trans hx)], hmor, hmor.symm_of_homeomorph hm hm'⟩\n\nend GX",
+   "why": "cor:same-image, used in Part III. New Lean by the auditor: a second reader is needed."
+  }
+ ],
+ "lean_new": {
+  "file": "lean-gx/scaffold/GXScaffold/SingularII/Wild.lean, then lean-gx/GX/SingularII/Wild.lean",
+  "imports": "GX.SingularII.Models, GX.Singular.LeafCodim (so after LeafCodim is graduated)",
+  "check": "lean -DwarningAsError=true: clean, 0 sorry; axioms propext, Classical.choice, Quot.sound. An instance of wild_of_isolated was compiled: the inversion of F x PUnit, dim F >= 3, for every rigid faithful group. The writer of this file is the auditor: a second reader is needed.",
+  "GX.lean": "import GX.Singular.DevelopingPair after GX.Singular.CylinderRegular; import GX.SingularII.Wild after GX.SingularII.Models",
+  "text": "import GX.SingularII.Models\nimport GX.Singular.LeafCodim\n\n/-!\n# Tame is seen on the models; an isolated singular point in dimension at least three is wild\n\nFor `lectures/particles/03-developing.tex`, `cor:models` (2) and `thm:isolated` (3). 0 `sorry`, standard axioms only.\nNo row of a paper is claimed.\n\n* `GX.isTame_of_forall_hasXAType`, from `GX.isTame_iff_isLocallyTame`: a manifold whose singular points have a type\n  in a family of connected tame models is tame.\n* `GX.wild_of_isolated`, from `GX.mem_support_iff_exists_tendsto`: no open neighbourhood of an isolated singular point\n  of a manifold of dimension at least three is tame, in the sense of `GX.IsTame`.\n-/\n\nnamespace GX\n\nopen Set Filter Topology TopologicalSpace\n\nuniverse u v\n\nvariable {G : Type*} {X : Type*} [TopologicalSpace X] [Group G] [MulAction G X]\n  [ContinuousConstSMul G X] [LocallyConnectedSpace X] [T2Space X] [IsRigidAction G X] [FaithfulSMul G X]\n\nsection Morphism\n\nvariable {M : Type u} [TopologicalSpace M] [T2Space M] [LocPathConnectedSpace M]\n  [FirstCountableTopology M] [ConnectedSpace M] [SingularGXStructure G X M]\n\nomit [FaithfulSMul G X] in\n/-- A connected singular manifold which has a morphism to the model is tame: the identity is a branched\ncovering of it. -/\ntheorem isTame_of_isAEMorphismOf_model {D : M → X}\n    (hD : IsAEMorphismOf G (aeAtlas G X M) (gxModelAtlas G X) D) : IsTame G X M := by\n  refine ⟨M, inferInstance, inferInstance, inferInstance, inferInstance, id, isBranchedCovering_id, ?_, D, ?_⟩\n  · intro y hy\n    exact (hy ⟨univ, isOpen_univ, mem_univ y, ⟨y, mem_univ y⟩, fun x _ =>\n      ⟨Homeomorph.setCongr (isPreconnected_univ.connectedComponentIn (mem_univ x)), fun _ => rfl⟩⟩).elim\n  · exact (isDevelopingMapOf_iff (isMaximalAEAtlas_aeAtlas G X M)\n      (isAEMorphismOf_id (isMaximalAEAtlas_aeAtlas G X M).1)).2 hD\n\nend Morphism\n\nsection Models\n\nvariable {A : Type*} {Xα : A → Type u} [∀ a, TopologicalSpace (Xα a)] [∀ a, T2Space (Xα a)]\n  [∀ a, LocPathConnectedSpace (Xα a)] [∀ a, FirstCountableTopology (Xα a)]\n  [∀ a, SingularGXStructure G X (Xα a)] {S : ∀ a, Set (Xα a)}\n  {M : Type v} [TopologicalSpace M] [T2Space M] [LocPathConnectedSpace M]\n  [FirstCountableTopology M] [ConnectedSpace M] [SingularGXStructure G X M]\n\n/-- **If the models are tame, so is every connected manifold modelled on them.** Each singular point has a\ntype; nothing is asked at the regular points (`GX.isTame_of_isXAManifold` asks that charts of the models cover\nthe manifold). -/\ntheorem isTame_of_forall_hasXAType (hX : IsLocallyUnloopable X) [∀ a, ConnectedSpace (Xα a)]\n    (htame : ∀ a, IsTame G X (Xα a))\n    (hM : ∀ y ∈ Sing G X M, ∃ a, HasXAType (G := G) (X := X) (Xα := Xα) (S := S) a y) : IsTame G X M := by\n  refine isTame_of_isLocallyTame hX fun y => ?_\n  by_cases hy : y ∈ Sing G X M\n  · obtain ⟨a, ⟨c⟩⟩ := hM y hy\n    exact ⟨c.U, c.mem, c.isTame_U hX (htame a)⟩\n  · obtain ⟨e, he, hye⟩ := mem_support.1 (not_not.1 hy : y ∈ support (aeAtlas G X M))\n    obtain ⟨V, ⟨hVo, hyV, hVc⟩, hVe⟩ :=\n      (LocallyConnectedSpace.open_connected_basis y).mem_iff.1 (e.open_source.mem_nhds hye)\n    haveI : ConnectedSpace (⟨V, hVo⟩ : Opens M) := isConnected_iff_connectedSpace.1 hVc\n    refine ⟨⟨V, hVo⟩, hyV, isTame_of_isAEMorphismOf_model (D := fun z => e z) ?_⟩\n    have hreg : Reg G X (⟨V, hVo⟩ : Opens M) = univ := by\n      rw [reg_opensSingular]\n      exact eq_univ_of_forall fun z => mem_support.2 ⟨e, he, hVe z.2⟩\n    have hval := isAEMorphism_opensSingular_val (G := G) (X := X) (⟨V, hVo⟩ : Opens M)\n    refine (isAEMorphismOf_iff (isMaximalAEAtlas_gxModelAtlas (G := G) (X := X)).1).2 ⟨?_, univ, isPortly_univ, ?_⟩\n    · exact continuousOn_iff_continuous_restrict.1 (e.continuousOn.mono hVe)\n    · have h1 : IsRegularOn G (aeAtlas G X (⟨V, hVo⟩ : Opens M)) (aeAtlas G X M) Subtype.val univ := by\n        have h2 := isRegularOn_regLocusOf (G := G) (aeAtlas G X (⟨V, hVo⟩ : Opens M)) (aeAtlas G X M) Subtype.val\n        refine h2.mono (fun z _ => ?_) isOpen_univ\n        rw [hval.regLocusOf_eq (isMaximalAEAtlas_aeAtlas G X _).1 (isMaximalAEAtlas_aeAtlas G X M).1]\n        exact ⟨by have := hreg.ge (mem_univ z); exact this, mem_support.2 ⟨e, he, hVe z.2⟩⟩\n      exact isRegularOn_model_of_eventually_comp (isMaximalAEAtlas_aeAtlas G X _).1.1 h1 fun z _ =>\n        ⟨e, he, hVe z.2, 1, Eventually.of_forall fun _ => (one_smul _ _).symm⟩\n\nend Models\n\nsection Wild\n\nvariable {M : Type u} [TopologicalSpace M] [T2Space M] [LocPathConnectedSpace M] [SecondCountableTopology M]\n  [SingularGXStructure G X M]\n  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [ChartedSpace F X]\n\n/-- A singular point `x` whose complement is regular and simply connected, in a connected manifold of\ndimension at least three: the manifold is not tame. -/\ntheorem wild_of_simplyConnected_compl [ConnectedSpace M] [LocallyCompactSpace M] (hX : IsLocallyUnloopable X)\n    (hF : 2 < Module.rank ℝ F) {x : M} (hx : Sing G X M = {x})\n    [SimplyConnectedSpace ((Sing G X M)ᶜ : Set M)] : ¬ IsTame G X M := by\n  intro h\n  have hS := isSkeletal_sing G X M\n  obtain ⟨y₀⟩ := (nonempty_compl_of_isSkeletal hS).to_subtype\n  obtain ⟨⟨φ, hφ⟩, -⟩ := maxBranched_trivial_of_simplyConnected hS y₀\n  obtain ⟨D, hD⟩ := (isTame_iff hX y₀).1 h\n  have hm := isMaximalAEAtlas_aeAtlas G X M\n  have hφe : (φ : _ → M) = SpreadEnd.base := funext hφ\n  haveI : LocallyConnectedSpace (MaxBranchedCover (Sing G X M) y₀) := φ.isOpenEmbedding.locallyConnectedSpace\n  have hloc : IsAELocalHomeomorph (aeAtlas G X M) (SpreadEnd.base : MaxBranchedCover (Sing G X M) y₀ → M) := by\n    rw [← hφe]\n    refine ⟨φ ⁻¹' Reg G X M, Reg G X M, ?_, isPortly_reg G X M, subset_rfl, fun _ hx => hx,\n      φ.isLocalHomeomorph.isLocalHomeomorphOn⟩\n    rw [← φ.image_symm]\n    exact (isPortly_reg G X M).image_of_isOpenMap φ.symm.continuous φ.symm.isOpenMap φ.symm.surjective\n  have hsp := aePullback_spec_of_isAELocalHomeomorph hm.1 (by rw [← hφe]; exact φ.continuous) hloc\n  have hφm : IsAEMorphismOf G (aePullback G (aeAtlas G X M) SpreadEnd.base) (aeAtlas G X M) φ := by\n    rw [hφe]; exact hsp.2\n  have hD' : IsAEMorphismOf G (aeAtlas G X M) (gxModelAtlas G X) (D ∘ φ.symm) :=\n    IsAEMorphismOf.comp hD (hφm.symm_of_homeomorph hsp.1 hm)\n  have hr := isRegularOn_regLocusOf (G := G) (aeAtlas G X M) (gxModelAtlas G X) (D ∘ φ.symm)\n  have hreq := hD'.regLocusOf_eq hm.1 (isMaximalAEAtlas_gxModelAtlas (G := G) (X := X)).1\n  have hsing : x ∉ support (aeAtlas G X M) := by\n    have : x ∈ Sing G X M := by rw [hx]; rfl\n    exact this\n  refine hsing ((mem_support_iff_exists_tendsto hm hF (O := univ) univ_mem (D := D ∘ φ.symm) fun y hy => ?_).2\n    ⟨_, (hD'.continuous.tendsto x).mono_left nhdsWithin_le_nhds⟩)\n  have hyr : y ∈ support (aeAtlas G X M) := by\n    by_contra hn\n    have : y ∈ Sing G X M := hn\n    rw [hx] at this; exact hy.2 this\n  obtain ⟨e, he, hye⟩ := mem_support.1 hyr\n  exact ⟨e, he, hye, hr.eventually_eq_smul_model\n    (by rw [hreq]; exact ⟨hyr, by rw [support_gxModelAtlas]; trivial⟩) he hye⟩\n\n/-- **An isolated singular point, in dimension at least three, is wild**: none of its connected open\nneighbourhoods is tame (a tame manifold is connected). Only a neighbourhood of `x` has to be homeomorphic\nto an open set of `F`; `M` need not be locally compact elsewhere. -/\ntheorem wild_of_isolated [FiniteDimensional ℝ F] (hX : IsLocallyUnloopable X) (hF : 2 < Module.rank ℝ F) {x : M}\n    (φ : OpenPartialHomeomorph M F) (hxφ : x ∈ φ.source) (hx : x ∈ Sing G X M)\n    (hiso : ∀ᶠ y in 𝓝[≠] x, y ∈ Reg G X M) (U : Opens M) (hxU : x ∈ U) : ¬ IsTame G X U := by\n  intro h\n  haveI := h.connectedSpace\n  rw [eventually_nhdsWithin_iff] at hiso\n  obtain ⟨r, hr, hrN⟩ := Metric.mem_nhds_iff.1 (inter_mem (φ.open_target.mem_nhds (φ.map_source hxφ))\n    ((φ.continuousAt_symm (φ.map_source hxφ)) (by\n      rw [φ.left_inv hxφ]; exact inter_mem hiso (U.isOpen.mem_nhds hxU))))\n  set B := Metric.ball (φ x) r\n  have hBt : B ⊆ φ.target := fun q hq => (hrN hq).1\n  have hO : IsOpen (φ.symm '' B) := φ.symm.isOpen_image_of_subset_source Metric.isOpen_ball hBt\n  have hOU : φ.symm '' B ⊆ U := by rintro _ ⟨q, hq, rfl⟩; exact (hrN hq).2.2\n  let V : Opens U := ⟨Subtype.val ⁻¹' (φ.symm '' B), hO.preimage continuous_subtype_val⟩\n  have hxV : (⟨x, hxU⟩ : U) ∈ V := ⟨φ x, Metric.mem_ball_self hr, φ.left_inv hxφ⟩\n  let ι : V → M := fun v => ((v : U) : M)\n  have hι : IsOpenEmbedding ι := U.isOpen.isOpenEmbedding_subtypeVal.comp V.isOpen.isOpenEmbedding_subtypeVal\n  have hιr : range ι = φ.symm '' B := by\n    ext y; constructor\n    · rintro ⟨v, rfl⟩; exact v.2\n    · intro hy; exact ⟨⟨⟨y, hOU hy⟩, hy⟩, rfl⟩\n  have hsing : Sing G X V = {⟨⟨x, hxU⟩, hxV⟩} := by\n    rw [sing_opensSingular, sing_opensSingular]\n    ext v\n    constructor\n    · intro hv\n      obtain ⟨q, hq, hqv⟩ := v.2\n      have h1 : (φ.symm q ∈ ({x} : Set M)ᶜ → φ.symm q ∈ Reg G X M) := (hrN hq).2.1\n      by_contra hne\n      have h3 : φ.symm q ∈ Reg G X M := h1 fun h4 => hne (Subtype.ext (Subtype.ext (hqv.symm.trans h4)))\n      rw [hqv] at h3\n      exact hv h3\n    · rintro rfl; exact hx\n  let e : B ≃ₜ V := (φ.symm.homeomorphOfImageSubsetSource (s := B) (t := φ.symm '' B) hBt rfl).trans\n    ((Homeomorph.setCongr hιr.symm).trans hι.toHomeomorph.symm)\n  have he : ∀ q : B, ι (e q) = φ.symm q := fun q =>\n    congrArg Subtype.val (hι.toHomeomorph.apply_symm_apply (Homeomorph.setCongr hιr.symm\n      (φ.symm.homeomorphOfImageSubsetSource (s := B) (t := φ.symm '' B) hBt rfl q)))\n  haveI : ConnectedSpace B := isConnected_iff_connectedSpace.1\n    ((convex_ball (φ x) r).isConnected ⟨_, Metric.mem_ball_self hr⟩)\n  haveI : ConnectedSpace V := e.surjective.connectedSpace e.continuous\n  haveI : SimplyConnectedSpace ((Sing G X V)ᶜ : Set V) := by\n    have h0 : IsSimplyConnected (B \\ {φ x}) := by\n      have h2 : Homeomorph.addRight (φ x) '' (Metric.ball (0 : F) r \\ {0}) = B \\ {φ x} := by\n        rw [Set.image_sdiff (Homeomorph.addRight (φ x)).injective]\n        simp [B]\n      rw [← h2, Homeomorph.isSimplyConnected_image]\n      exact isSimplyConnected_ball_diff_zero hF hr\n    have h3 : IsSimplyConnected (e '' {q : B | (q : F) ≠ φ x}) := by\n      rw [Homeomorph.isSimplyConnected_image]\n      have h4 : (Subtype.val : B → F) '' {q : B | (q : F) ≠ φ x} = B \\ {φ x} := by\n        ext q; constructor\n        · rintro ⟨q, hq, rfl⟩; exact ⟨q.2, hq⟩\n        · rintro ⟨hq, hq'⟩; exact ⟨⟨q, hq⟩, hq', rfl⟩\n      haveI := h0.simplyConnectedSpace\n      exact ((Metric.isOpen_ball.isOpenEmbedding_subtypeVal.homeomorphImage _).trans\n        (Homeomorph.setCongr h4)).toHomotopyEquiv.simplyConnectedSpace\n    have h5 : e '' {q : B | (q : F) ≠ φ x} = (Sing G X V)ᶜ := by\n      rw [hsing]\n      ext v\n      constructor\n      · rintro ⟨q, hq, rfl⟩ h6\n        have h7 : φ.symm q = x := (he q).symm.trans (congrArg ι h6)\n        exact hq (by rw [← φ.right_inv (hBt q.2), h7])\n      · intro hv\n        obtain ⟨q, rfl⟩ := e.surjective v\n        refine ⟨q, fun h6 => hv ?_, rfl⟩\n        refine hι.injective ((he q).trans ?_)\n        rw [show (q : F) = φ x from h6, φ.left_inv hxφ]\n    rw [← h5]; exact h3.simplyConnectedSpace\n  haveI := FiniteDimensional.proper ℝ F\n  haveI : LocallyCompactSpace B := Metric.isOpen_ball.locallyCompactSpace\n  haveI : LocallyCompactSpace V := e.symm.isOpenEmbedding.locallyCompactSpace\n  exact wild_of_simplyConnected_compl hX hF hsing (isTame_opens hX h V)\n\nend Wild\n\nend GX\n"
+ },
+ "questions": [
+  "The course calls a point wild when no connected open neighbourhood of it is tame. Your paper defines tame and wild for a manifold only. Do you accept the word for a point?",
+  "An isolated singular point in dimension three or more is always wild, so your geometry with cones has none. Do you want to exclude wild points from the spacetimes with particles by a hypothesis, or is the list of the models enough (Corollary cor:models: if the models are tame, no point is wild)? The extreme BTZ line is then the exception, and Chapter 4 has to say it."
+ ],
+ "further_round_needed": true,
+ "further_round_reason": "New: cor:same-image, cor:models, thm:isolated (3), and the Lean of the three. A short second reading is enough; the rest of the chapter needs none."
+}

@@ -1,0 +1,242 @@
+\section{Developing maps}\label{ch:developing}
+
+\begin{spine}{Follow a chart around a singular point: it may come back changed. What does one obtain, and does this determine the geometry?}
+\item One chart, followed along all the paths, is a map $D$ on the universal covering of the regular part. It is unique up to an element of $G$, and a turn multiplies it by an element of $G$: this is the \emph{holonomy} $\rho$ (Theorem \ref{thm:develop}, Definition \ref{def:pair}).
+\item The pair $(D,\rho)$ determines the geometry, and every such pair gives one (Theorem \ref{thm:pair}).
+\item If $D$ is injective, the manifold is the quotient of the image of $D$ by the image of $\rho$ (Theorem \ref{thm:image}). So, without singular points, the same image and the same group give the same manifold (Corollary \ref{cor:same-image}).
+\item At the singular points, $D$ may have a limit or not: $M$ is \emph{tame} or \emph{wild} (Definition \ref{def:tame}). This can be seen near each point (Theorem \ref{thm:tame}), so it is enough to look at the models (Corollary \ref{cor:models}).
+\item From dimension three on, a singular point of a manifold, alone, is always wild (Theorem \ref{thm:isolated}).
+\end{spine}
+
+\noindent This chapter serves the second idea of the introduction. References: \cite{Thu} for manifolds without singular point, \cite{Bru2}.
+
+\smallskip
+\noindent\textbf{In this chapter}, $(G,X)$ is as in Chapter \ref{ch:singular}. We suppose moreover that the action is \emph{faithful}, that is, only the neutral element of $G$ fixes all the points of $X$, that $X$ has a countable basis, and that it satisfies the condition of Theorem \ref{thm:lift}~(3), as every manifold does. The space $X$ is a $(G,X)$-manifold: its atlas is the maximal one which contains the identity. Near each point of its domain, a chart of $X$ is the restriction of an element of $G$. We denote by $M$ a singular $(G,X)$-manifold, connected and locally path-connected, and by $S$ a skeletal set of $M$ which contains $\Sing(M)$. Let $O=M\wo S$, let $\widetilde O$ be its universal covering, and $\widetilde M^S$ that of $M$ possibly branched over $S$. They have the structures of Theorem \ref{thm:lift}, and $\widetilde O\subset\widetilde M^S$.
+
+\subsection{To follow a chart}\label{sec:develop}
+
+Let $\varphi$ be a chart of $M$ at a point of $O$, and follow a path of $O$ which starts there. Before one leaves the domain of $\varphi$, one is in that of another chart, and one multiplies this chart by the element of $G$ which makes it agree with $\varphi$. After a loop, one comes back with a chart $g\varphi$. So $\varphi$ has a continuation, not on $O$, but on $\widetilde O$.
+
+By Theorem \ref{thm:rigidity}~(1), a continuous map $D:N\to X$ is a morphism if and only if, near each regular point of $N$, it is a chart of $N$.
+
+\begin{structural}
+\begin{theorem}[Developing]\label{thm:develop}\lean{GX.exists_developing_of_simplyConnected, GX.aeMorphism_model_unique, GX.existsUnique_holonomy}
+\begin{assertions}
+\item There is a morphism $D:\widetilde O\to X$.
+\item Let $N$ be a connected singular $(G,X)$-manifold, and let $D,D':N\to X$ be morphisms. There is one and only one $g\in G$ such that $D'=gD$.
+\item Let $\Gamma$ be a group which acts by isomorphisms on a connected singular $(G,X)$-manifold $N$, and $D:N\to X$ a morphism. There is one and only one homomorphism $\rho:\Gamma\to G$ such that $D(\gamma x)=\rho(\gamma)D(x)$ for all $\gamma\in\Gamma$ and $x\in N$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) All the points of $\widetilde O$ are regular. Let $\mathcal G$ be the set of the pairs $(z,f)$ where $z\in\widetilde O$ and $f$ is the germ at $z$ of a chart of $\widetilde O$. A chart $\varphi$ and an open set $V\subset O_\varphi$ give the subset of $\mathcal G$ formed of the germs of $\varphi$ at the points of $V$; these sets form a basis of a topology. The germs of charts at $z\in V$ are those of the $g\varphi$, $g\in G$, and they are different for different $g$, since the action is rigid and faithful. So the part of $\mathcal G$ above $V$ is the union of the disjoint open sets given by the $g\varphi$, and each of them is homeomorphic to $V$. Hence $\mathcal G\to\widetilde O$ is a covering. As $\widetilde O$ is simply connected and locally path-connected, it has a continuous section $s$. Let $D(z)$ be the value at $z$ of the germ $s(z)$. Near each point, $D$ is a chart.
+
+(2) Let $U=\Reg(N)$. Near each point of $U$, $D$ and $D'$ are charts, so they differ by an element of $G$. As $U$ is portly, it is connected, and Lemma \ref{lem:one} gives $g\in G$ with $D'=gD$ on $U$, hence on $N$, since $U$ is dense and $X$ is Hausdorff. If also $D'=hD$, then $g=h$ on an open set of $X$, and $g=h$.
+
+(3) For $\gamma\in\Gamma$, the map $x\mapsto D(\gamma x)$ is a morphism by Theorem \ref{thm:rigidity}~(3). By (2), it is $\rho(\gamma)D$ for a unique $\rho(\gamma)\in G$. And $\rho(\gamma\delta)D(x)=D(\gamma\delta x)=\rho(\gamma)D(\delta x)=\rho(\gamma)\rho(\delta)D(x)$, so $\rho(\gamma\delta)=\rho(\gamma)\rho(\delta)$ by the uniqueness.
+\end{proof}
+
+\begin{structural}
+\begin{definition}[Developing map, holonomy]\label{def:pair}
+\begin{assertions}
+\item Let $\pi:N\to M$ be a branched covering, where $N$ is Hausdorff and locally path-connected, with a countable basis, and has the structure of Theorem \ref{thm:lift}~(1). A \defn{developing map} of $\pi$ is a morphism $D:N\to X$. Its \defn{holonomy} is the homomorphism $\rho:\mathrm{Aut}(N/M)\to G$ such that $D\circ\gamma=\rho(\gamma)D$ for all $\gamma\in\mathrm{Aut}(N/M)$. We say that $(D,\rho)$ is a \defn{developing pair} of $\pi$.
+\item A \emph{developing pair of $M$ outside} $S$ is a developing pair of the covering $\widetilde O\to O$.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+The automorphisms are isomorphisms by Theorem \ref{thm:lift}~(2), so the holonomy exists. By Theorem \ref{thm:develop}, $M$ has a developing pair $(D,\rho)$ outside $S$, and the others are the pairs $(gD,g\rho g^{-1})$ with $g\in G$. Here $\rho$ is defined on $\mathrm{Aut}(\widetilde O/O)$, which is isomorphic to the fundamental group of $O$, and to $\mathrm{Aut}(\widetilde M^S/M)$ by Proposition \ref{prop:deck}~(1). Let $M'$ be another such manifold, with $S'$, $O'$ and $(D',\rho')$. An isomorphism $f:M\to M'$ with $f(S)=S'$ lifts to an isomorphism $\tilde f:\widetilde O\to\widetilde O'$, and $D'\circ\tilde f$ is a developing map of $M$. So isomorphic manifolds have the same pairs, up to $\tilde f$ and $g$.
+
+\begin{illustration}[The cones]{The holonomy knows the angle up to $2\pi$. The pair knows the angle.}\label{ex:dev-cone}\lean{GX.continuous_conicalDev, GX.isLocalHomeomorph_coneFormula, GX.coneFormula_add_one, GX.cylinder_cone_regular_iff, GX.conical_holonomy_eq_one_iff}
+Let $M=\mathbb C_\alpha\times Z$ with $\alpha\neq2\pi$, as in Example \ref{ex:unwound}. The map $D_\alpha(r,\theta,z)=(re^{i\alpha\theta},z)$ is a developing map of $\mathbb D_\infty\times Z\to M$, and the holonomy of the turn $\theta\mapsto\theta+1$ is the rotation $R_\alpha$. For $\alpha=4\pi$, the holonomy is trivial: this is Example \ref{ex:fourpi}.
+\end{illustration}
+
+Let $y\in S$, and let $x\in\widetilde M^S$ be above $y$. The image by $\rho$ of the stabiliser of $x$ in $\mathrm{Aut}(\widetilde M^S/M)$ is the \emph{holonomy around} $y$. If the fibre of $y$ is an orbit, as in Proposition \ref{prop:deck}~(3), another choice of $x$ gives a conjugate subgroup. On the cones, it is generated by $R_\alpha$. The next proposition says where $D$ sends the points around which one turns.
+
+\begin{proposition}[Singular points go to fixed points]\label{prop:fixed}\lean{GX.IsHolonomyOf.smul_eq_of_mem_deckStab, GX.IsHolonomyOf.mem_fixedPoints}
+Let $(D,\rho)$ be a developing pair of a branched covering $\pi:N\to M$, let $x\in N$ and $\gamma\in\mathrm{Aut}(N/M)$. If $\gamma x=x$, then $\rho(\gamma)D(x)=D(x)$.
+\end{proposition}
+\begin{proof} $\rho(\gamma)D(x)=D(\gamma x)=D(x)$.
+\end{proof}
+
+\needspace{12\baselineskip}
+\subsection{What the pair knows}\label{sec:pair}
+
+\begin{structural}
+\begin{theorem}[The pair determines the geometry]\label{thm:pair}\lean{GX.existsUnique_maximalAEAtlas_of_developing}
+Let $M$ be a connected, locally path-connected Hausdorff space with a countable basis, and $S$ a skeletal set of $M$ such that $O=M\wo S$ is semi-locally simply connected. Let $\widetilde O$ be the universal covering of $O$, let $D:\widetilde O\to X$ be a local homeomorphism, and $\rho:\mathrm{Aut}(\widetilde O/O)\to G$ a homomorphism such that
+$$D\circ\gamma=\rho(\gamma)D\qquad\text{for all }\gamma\in\mathrm{Aut}(\widetilde O/O).$$
+There is one and only one structure of singular $(G,X)$-manifold on $M$ for which $\Sing(M)\subset S$ and $D$ is a developing map outside $S$.
+\end{theorem}
+\end{structural}
+\begin{proof} Let $\pi:\widetilde O\to M$ be the covering of $O$ followed by the inclusion. For every open set $V$ of $\widetilde O$ on which $\pi$ and $D$ are injective, we take the chart $D\circ(\pi_{|V})^{-1}$ of $M$. Two of them, with $V$ and $V'$, are compatible: if $\pi(z)=\pi(z')$ with $z\in V$ and $z'\in V'$, there is an automorphism $\gamma$ with $\gamma z=z'$, and near $\pi(z)$ we have $(\pi_{|V'})^{-1}=\gamma\circ(\pi_{|V})^{-1}$. So the second chart is the first one, multiplied by $\rho(\gamma)$. The domains cover $O$. By Corollary \ref{cor:datum}, one and only one structure contains these charts, and for it $\Sing(M)\subset S$ and $D$ is a morphism. Conversely, if $D$ is a morphism for a structure with $\Sing(M)\subset S$, these charts are charts of it.
+\end{proof}
+
+So a singular manifold is a space $M$, a thin set $S$, and a pair $(D,\rho)$. Proposition \ref{prop:cylinder}~(1) is the case where $M=\C\times Z$ and $S=\{0\}\times Z$, if $Z$ is simply connected and locally path-connected. The whole geometry is in the pair; in general it is not in $\rho$, as the angle $4\pi$ shows. But if $D$ is injective, $D$ can be replaced by its image.
+
+\begin{structural}
+\begin{theorem}[An injective developing map]\label{thm:image}\lean{GX.tamely_singular_manifold_admits, GX.tamely_singular_manifold_admits_aeIso}
+Let $(D,\rho)$ be a developing pair of a branched covering $\pi:N\to M$. Suppose that $D$ is injective, and that each fibre of $\pi$ is an orbit of $\mathrm{Aut}(N/M)$. Give $D(N)$ the topology and the structure for which $D:N\to D(N)$ is an isomorphism. The group $\rho(\mathrm{Aut}(N/M))$ acts on $D(N)$ by isomorphisms. Its quotient has one and only one structure for which the projection is a morphism, and $D(x)\mapsto\pi(x)$ induces an isomorphism from this quotient onto $M$.
+\end{theorem}
+\end{structural}
+\begin{proof} The element $\rho(\gamma)$ acts on $D(N)$ as $\gamma$ on $N$. As $D$ is injective, $D(x)$ and $D(x')$ are in the same orbit if and only if $x'=\gamma x$ for some $\gamma$, that is, if $\pi(x)=\pi(x')$. So we have a bijection from the quotient onto $M$. It is a homeomorphism, since $\pi$ is continuous and, by Proposition \ref{prop:open}~(2), open. We transport the structure of $M$ by it: the projection becomes $\pi$, which is a morphism. There is no other such structure, as in the proof of Theorem \ref{thm:quotient}.
+\end{proof}
+
+If $D$ is injective, so is $\rho$: if $\rho(\gamma)$ is the neutral element, then $D(\gamma x)=D(x)$ and $\gamma x=x$ for all $x$. At the singular points, the topology of $D(N)$ can have more open sets than that of $X$ (Exercise \ref{ex:horodisc}).
+
+Suppose that $M$ has no singular point, and take for $\pi$ the universal covering $\widetilde M\to M$. Then $D$ is a local homeomorphism. If it is injective, its image is an open set $\Omega$ of $X$, with the topology and the charts of $X$, and $M$ is isomorphic to $\rho(\mathrm{Aut}(\widetilde M/M))\backslash\Omega$.
+
+\begin{structural}
+\begin{corollary}[Same image, same group]\label{cor:same-image}\lean{GX.exists_homeomorph_of_range_eq}
+Let $M$ and $M'$ be connected $(G,X)$-manifolds without singular point, with developing pairs $(D,\rho)$ and $(D',\rho')$ of their universal coverings $\pi:\widetilde M\to M$ and $\pi':\widetilde M'\to M'$. Suppose that $D$ and $D'$ are injective, that they have the same image, and that $\rho$ and $\rho'$ have the same image. There is one and only one isomorphism $f:M\to M'$ such that $f(\pi(x))=\pi'(x')$ for all $x\in\widetilde M$ and $x'\in\widetilde M'$ with $D(x)=D'(x')$.
+\end{corollary}
+\end{structural}
+\begin{proof} Let $\Omega$ be the image and $\Delta$ the group. The fibres of a universal covering are orbits of its automorphisms. So, by Theorem \ref{thm:image}, $D(x)\mapsto\pi(x)$ and $D'(x')\mapsto\pi'(x')$ induce isomorphisms from $\Delta\backslash\Omega$ onto $M$ and onto $M'$. Here $\Omega$ has the same structure in the two cases, that of an open set of $X$. Every point of $M$ is a $\pi(x)$, so $f$ is unique.
+\end{proof}
+
+The isomorphism $f$ lifts to $\tilde f=D'^{-1}\circ D$, and $\rho'(\tilde f\gamma\tilde f^{-1})=\rho(\gamma)$ for every $\gamma\in\mathrm{Aut}(\widetilde M/M)$. So, if each automorphism is named by its image in $G$, $f$ respects the names. In the other direction, one starts from the group.
+
+\begin{proposition}[From a group to a manifold]\label{prop:group}\lean{GX.gxQuotient, GX.existsUnique_aeGXQuotient}\admitted{In Lean: the structure. That the pair is a developing pair of it is proved in the text only}
+Let $\Omega$ be a simply connected open set of $X$, and $\Delta$ a subgroup of $G$ such that $\delta\Omega=\Omega$ for all $\delta\in\Delta$. Suppose that the action of $\Delta$ on $\Omega$ satisfies \assertion{1} and \assertion{2} of Theorem \ref{thm:quotient}, and that only its neutral element has a fixed point in $\Omega$. Then $\Delta\backslash\Omega$ has one and only one structure of $(G,X)$-manifold for which the projection is a morphism. The projection is its universal covering, and the inclusions $\Omega\to X$ and $\Delta\to G$ form a developing pair of it.
+\end{proposition}
+\begin{proof} Theorem \ref{thm:quotient} gives the structure. Each $x\in\Omega$ has a neighbourhood $V$ such that the sets $\delta V$, $\delta\in\Delta$, are pairwise disjoint. They form the inverse image of the image of $V$, so the projection is a covering, and no point of the quotient is singular, by Theorem \ref{thm:rigidity}~(1). As $\Omega$ is simply connected, this is the universal covering, and its group of automorphisms is $\Delta$. The inclusion $i:\Omega\to X$ is a morphism, and $i(\delta x)=\delta i(x)$.
+\end{proof}
+
+\begin{illustration}[One group, two circles]{The group does not know the image.}\label{ex:halflines}\admitted{proved in the text only}
+Let $X=\R$, let $G$ be the group of the maps $w\mapsto aw+b$ with $a>0$ and $b\in\R$, and $\Delta$ the subgroup generated by $w\mapsto2w$. The sets $\Omega_+={]0,+\infty[}$ and $\Omega_-={]-\infty,0[}$ satisfy the hypotheses of Proposition \ref{prop:group}. The quotients are two circles with the same holonomy. They are not isomorphic. Indeed an isomorphism would lift to a homeomorphism from $\Omega_+$ onto $\Omega_-$ which is a morphism to $X$; by Theorem \ref{thm:develop}~(2), it would be the restriction of an element of $G$, and $a\,\Omega_++b$ is never $\Omega_-$.
+\end{illustration}
+
+\subsection{Tame and wild}\label{sec:tame}
+
+A developing map of $M$ outside $\Sing(M)$ always exists. Does it extend to the points which are above $\Sing(M)$? As in Section \ref{sec:lift}, $\widetilde M$ is $\widetilde M^{\Sing(M)}$.
+
+\begin{structural}
+\begin{definition}[Tame, wild]\label{def:tame}
+\begin{assertions}
+\item The singular manifold $M$ is \defn[tame singular manifold]{tame} if there is a morphism from $\widetilde M$ to $X$, that is, a developing map of $\widetilde M\to M$. It is \defn[wild singular manifold]{wild} if there is none.
+\item A point of $M$ is \emph{wild} if none of its connected open neighbourhoods in $M$ is tame.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+Let $D$ be a developing map of $M$ outside $\Sing(M)$. By Theorem \ref{thm:develop}~(2), $M$ is tame if and only if $D$ has a continuous extension to $\widetilde M$. A regular point is not wild: a chart is a developing map near it.
+
+\begin{illustration}[A cone and a cusp]{If the holonomy around a point has no fixed point, the manifold is wild.}\label{ex:cusp}\lean{GX.tame_conical, GX.take_closed_unit_disc}\admitted{In Lean: the cones, if $Z$ is a Euclidean space and $G$ the group of the isometries which preserve the orientation; and that each complete hyperbolic surface with finitely many cusps, one point being added in each, is tame if $X$ is the closed disc. The formula, and that the cusp is wild, are treated in the text only}
+\begin{itemize}
+\item The cone $\mathbb C_\alpha\times Z$ is tame: $D_\alpha$ is defined on the whole of $\mathbb D_\infty\times Z$.
+\item Let $X=\{w\in\C:\operatorname{Im}w>0\}$, let $G$ be the group of the maps $w\mapsto\frac{aw+b}{cw+d}$ with $a,b,c,d\in\R$ and $ad-bc=1$, and $\rho$ the translation $w\mapsto w+1$. The formula $D(r,\theta)=\theta+\frac ir$ satisfies $D(r,\theta+1)=\rho D(r,\theta)$. By Proposition \ref{prop:cylinder}, it gives a structure on $\C$. The point $0$ is singular, because $D(r,\theta+1)\neq D(r,\theta)$, and $\widetilde M=\mathbb D_\infty$. The turn fixes $\hat0$, and $\rho$ has no fixed point in $X$. So $M$ is wild, by Proposition \ref{prop:fixed}. One sees it on $D$ too: when $r$ tends to $0$, $D(r,\theta)$ leaves every compact set of $X$.
+\item In the second case, what is missing is a point of $X$. Let $\overline X$ be the closed disc $X\cup\R\cup\{\infty\}$, on which $G$ acts too. As $(G,\overline X)$-manifold, $M$ has the same singular point, for the same reason. It is tame, and $D(\hat0)=\infty$, which is the fixed point of $\rho$.
+\end{itemize}
+\begin{lecfigure}[The neighbourhood $\{r<\varepsilon\}$ of $\hat0$, and its images. For the cone, $\hat0$ has an image. For the cusp, it has one only if $\infty$ is added to $X$.]
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!8] (0,-1.3) rectangle (2.2,1.3); \fill[blue!28] (0,-1.3) rectangle (0.6,1.3); \fill[blue!28] (-1,0)--(0,1.3)--(0,-1.3)--cycle;
+\draw[dashed] (0,-1.3)--(0,1.3); \foreach \y in {-0.8,0,0.8} \draw[black!45] (0,\y)--(2.2,\y);
+\fill[red!75!black] (-1,0) circle(2pt) node[below=2pt]{$\hat0$}; \node at (1.1,-1.65) {$\mathbb D_\infty$};
+\draw[-{Stealth},black!60] (1.5,0.1)--node[right,black]{$\gamma$}(1.5,0.7);
+\draw[-{Stealth}] (-1.5,0.2)--node[above]{$D_\alpha$}(-2.5,0.2);
+\begin{scope}[xshift=-4.3cm]
+\fill[blue!8] (0,0) circle(1.3); \fill[blue!28] (0,0) circle(0.45);
+\draw[black!45] (0,0)--(1.3,0) (0,0)--({1.3*cos(75)},{1.3*sin(75)}) (0,0)--({1.3*cos(150)},{1.3*sin(150)}) (0,0)--({1.3*cos(225)},{1.3*sin(225)});
+\draw[-{Stealth}] (0.95,0.12) arc(7:68:0.95); \node at (1.05,0.78) {$R_\alpha$};
+\fill[red!75!black] (0,0) circle(2pt); \node at (0,-1.65) {$\C$};
+\end{scope}
+\draw[-{Stealth}] (2.6,0.2)--node[above]{$D$}(3.6,0.2);
+\begin{scope}[xshift=5.9cm,yshift=-1.3cm]
+\fill[blue!8] (-1.8,0) rectangle (1.8,2.5); \fill[blue!28] (-1.8,1.6) rectangle (1.8,2.5); \draw (-1.8,0)--(1.8,0);
+\foreach \x in {-1.2,-0.4,0.4,1.2} \draw[black!45] (\x,0)--(\x,2.5);
+\draw[-{Stealth}] (-0.35,0.8)--node[below]{$\rho$}(0.35,0.8);
+\fill[red!75!black] (0,2.95) circle(2pt) node[right]{$\infty$}; \node at (0,-0.35) {$X$};
+\end{scope}
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{structural}
+\begin{theorem}[Tame is local]\label{thm:tame}\lean{GX.singular_developing_theorem, GX.isTame_iff, GX.isTame_of_isDevelopingMapOf, GX.isTame_iff_isLocallyTame}
+\begin{assertions}
+\item $M$ is tame if and only if there is a branched covering $\pi:N\to M$ which has a developing map. Its branching points can be any points of $M$.
+\item $M$ is tame if and only if each point of $M$ has a connected open neighbourhood which is tame, that is, if $M$ has no wild point.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} \emph{A map which goes down.} Let $\Psi:A\to B$ be an open and surjective continuous map, $B_0$ a dense subset of $B$, and $h:A\to X$ a continuous map, constant on each fibre $\Psi^{-1}(b)$ with $b\in B_0$. Then $h$ is constant on all the fibres of $\Psi$. Indeed suppose that $\Psi(a)=\Psi(a')$ and $h(a)\neq h(a')$, and let $W$, $W'$ be disjoint neighbourhoods of $h(a)$ and $h(a')$. The set $\Psi(h^{-1}(W))\cap\Psi(h^{-1}(W'))$ is a neighbourhood of $\Psi(a)$, so it contains a point of $B_0$, and $h$ is not constant on its fibre. So $h=h'\circ\Psi$, where $h':B\to X$ is continuous, as $\Psi$ is open and surjective.
+
+Let $O=\Reg(M)$, and let $F:\widetilde O\to X$ be a morphism, given by Theorem \ref{thm:develop}~(1).
+
+(1) Let $D:N\to X$ be a developing map of $\pi$, and let $S'$ be the union of $\Sing(M)$ and of the set of the branching points of $\pi$. It is skeletal, by Proposition \ref{prop:portly}~(1). By Theorem \ref{thm:universal}~(2), there are branched coverings $\Phi:\widetilde M^{S'}\to N$ and $\Psi:\widetilde M^{S'}\to\widetilde M$ over $M$. They are morphisms, by Theorem \ref{thm:lift}~(2). So $D\circ\Phi$ is a morphism to $X$, and so is $F\circ\Psi$ on the set $\Psi^{-1}(\widetilde O)$. This set is portly by Proposition \ref{prop:open}~(1), hence connected. By Theorem \ref{thm:develop}~(2), there is $g\in G$ with $D\circ\Phi=gF\circ\Psi$ on it. So $D\circ\Phi$ is constant on the fibres of $\Psi$ above $\widetilde O$, which is dense, and $\Psi$ is open by Proposition \ref{prop:open}~(2). Hence $D\circ\Phi=D'\circ\Psi$, with $D':\widetilde M\to X$ continuous. On $\widetilde O$, $D'=gF$. So $D'$ is a morphism. The converse is clear.
+
+(2) Suppose that each point has a connected open neighbourhood which is tame. Let $x\in\widetilde M$, let $V$ be such a neighbourhood of its image in $M$, and $C$ the component over $V$ which contains $x$. By Proposition \ref{prop:open}~(2), $C\to V$ is a branched covering, and it is possibly branched over $\Sing(V)$. So there is a branched covering $\Phi:\widetilde V\to C$ over $V$, by Theorem \ref{thm:universal}~(2), and it is a morphism. Let $D_V:\widetilde V\to X$ be a morphism. As in (1), there is $g\in G$ with $D_V=gF\circ\Phi$ above $\Reg(V)$, and $D_V=h\circ\Phi$ with $h:C\to X$ continuous. So $g^{-1}h$ is a continuous extension of $F$ from $C\cap\widetilde O$ to $C$. These extensions agree on $\widetilde O$, which is dense. So they agree, and $F$ has a continuous extension to $\widetilde M$. The converse is clear, with the neighbourhood $M$.
+\end{proof}
+
+\begin{structural}
+\begin{corollary}[One looks at the models only]\label{cor:models}\lean{GX.isTame_opens, GX.isTame_of_forall_hasXAType}
+\begin{assertions}
+\item If $M$ is tame, every connected open set of $M$ is tame.
+\item Let $(X_a,S_a)_{a\in A}$ be a family as in Definition \ref{def:type}, where each $X_a$ is connected, locally path-connected and tame. If $M$ is modelled on this family, $M$ is tame.
+\end{assertions}
+\end{corollary}
+\end{structural}
+\begin{proof} (1) Let $V$ be a connected open set of $M$, and $C$ a component of $\widetilde M$ over $V$. By Proposition \ref{prop:open}~(2), $C\to V$ is a branched covering. The restriction to $C$ of a developing map is a developing map of it, and we apply Theorem \ref{thm:tame}~(1).
+
+(2) A singular point of $M$ has a connected open neighbourhood which is isomorphic to an open set of an $X_a$. This set is tame by (1), so the point is not wild. The regular points are not wild either. We apply Theorem \ref{thm:tame}~(2).
+\end{proof}
+
+\subsection{A point alone}\label{sec:isolated}
+
+Around a point of a surface, one can turn. Around a point of a space of dimension three, one cannot: a small ball without its centre is simply connected. Then the developing map is defined around the point, without any covering, and everything depends on its limit.
+
+\begin{structural}
+\begin{theorem}[An isolated singular point]\label{thm:isolated}\lean{GX.exists_dev_of_isSimplyConnected, GX.isSimplyConnected_ball_diff_zero, GX.aeMorphism_model_unique, GX.mem_support_iff_exists_tendsto, GX.reg_opensSingular, GX.wild_of_isolated}
+Suppose that $X$ is a topological manifold of dimension $n\geq3$. Let $x\in M$, and let $V$ be an open neighbourhood of $x$, homeomorphic to $\R^n$, such that all the points of $V\wo\{x\}$ are regular.
+\begin{assertions}
+\item There is a morphism $D:V\wo\{x\}\to X$, and it is unique up to an element of $G$.
+\item The point $x$ is regular if and only if $D$ has a limit in $X$ at $x$.
+\item If $x$ is singular, it is wild.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) As $n\geq3$, $V\wo\{x\}$ is simply connected. So it is its own universal covering, and we apply Theorem \ref{thm:develop}.
+
+(2) If $x$ is regular, let $\varphi$ be a chart at $x$ and $B$ a small ball around $x$. By Theorem \ref{thm:develop}~(2), $D=g\varphi$ on $B\wo\{x\}$ for one $g\in G$, and the limit is $g\varphi(x)$.
+
+Suppose that $D$ has the limit $p$, and let $D(x)=p$. Then $D:V\to X$ is continuous, and a local homeomorphism outside $x$. \emph{We show that it is a homeomorphism near $x$.} The set $D^{-1}(p)\wo\{x\}$ is discrete, hence countable. So there is a closed ball $K$ around $x$, in the coordinates of $V$, whose boundary $\partial K$ does not meet $D^{-1}(p)$. Let $W$ be an open neighbourhood of $p$, homeomorphic to a ball with centre $p$, which does not meet the compact set $D(\partial K)$. Let $A$ be the connected component of $x$ in the open set $(K\wo\partial K)\cap D^{-1}(W)$. It is open, and closed in this set.
+
+If $Q\subset W$ is compact, $K\cap D^{-1}(Q)$ is compact and avoids $\partial K$, and $A\cap D^{-1}(Q)$ is closed in it. So $D:A\to W$ is proper. The set $T=A\cap D^{-1}(p)$ is countable and closed in $A$. A ball without a countable set is connected, because two of its points are joined by uncountably many arcs without other common point. So $T$ is skeletal in $A$, by Proposition \ref{prop:portly}~(2), and $A\wo T$ is connected and dense in $A$. The map $D:A\wo T\to W\wo\{p\}$ is a proper local homeomorphism, hence a covering with finite fibres, and $W\wo\{p\}$ is simply connected because $n\geq3$. So it is a homeomorphism.
+
+If $T$ contained a point $y\neq x$, then $D$ would send each neighbourhood of $y$ onto a neighbourhood of $p$. So the points of $A\wo T$ which are close to $x$ would have the same images as points which are close to $y$, and $D$ would not be injective on $A\wo T$. So $T=\{x\}$, and $D:A\to W$ is bijective, continuous and proper: it is a homeomorphism. So it is a chart of the topological space $M$, compatible with the charts of $M$ whose domain does not contain $x$. The union of their domains is $\Reg(M)\wo\{x\}$, which is portly because $\{x\}$ is skeletal. So it is a chart of the singular manifold $M$, by Theorem \ref{thm:maximal}.
+
+(3) As $V\wo\{x\}$ is simply connected, $\widetilde V=V$. A morphism from $V$ to $X$ would be a map $D$ with a limit at $x$, against (2). So $V$ is not tame. In the same way, no open set of $V$ which is a ball around $x$ is tame. A connected open neighbourhood of $x$ contains such a ball, so it is not tame, by Corollary \ref{cor:models}~(1).
+\end{proof}
+
+In dimension two, the limit is not enough: the map $D_{4\pi}$ has a limit at the vertex of the cone $\mathbb C_{4\pi}$. Without one point, a disc is not simply connected. An isolated singular point can be wild, as in Examples \ref{ex:sphere} and \ref{ex:cusp}, or not, as the vertex of a cone.
+
+\begin{illustration}[The inversion, and a quotient]{There are wild points in every dimension from two on; and it is necessary that the space be a manifold.}\label{ex:inversion}\lean{GX.inversion_support, GX.wild_of_isolated, GX.antipodal_quotient}\admitted{In Lean: the singular points, for the quotient if $G$ has two elements; and that the first one is wild if $n\geq3$. The case $n=2$, the sphere as a model, and that the quotient is tame, are treated in the text only}
+\begin{itemize}
+\item On $\R^n$, $n\geq2$, let the only chart be $w\mapsto w/\norm w^2$, defined on $\R^n\wo\{0\}$. The point $0$ is singular, and it is wild: this chart, read on the universal covering of $\R^n\wo\{0\}$, is a developing map, and it tends to infinity at $0$. For $n=2$, this is the sphere of Example \ref{ex:sphere} near $N$. If $G$ is the group of the isometries, it also acts on $\R^n\cup\{\infty\}$, a sphere, and for this model the point $0$ is regular.
+\item If $G$ contains $w\mapsto-w$, the quotient of $\R^3$ by this map has one singular point, and it is tame, by Theorem \ref{thm:tame}~(1), because $\R^3$ is a branched covering of it. Near this point the quotient is not a manifold: the directions around it form a projective plane, and one can turn around it.
+\end{itemize}
+\end{illustration}
+
+\subsection*{Exercises}
+
+\begin{exercise}[A sphere with four cones]\label{ex:pillow}
+Let $M=\Gamma\backslash\C$ be the sphere of Exercise \ref{ex:torus}, whose four singular points are cones of angle $\pi$. Show that it is tame. Show that its developing maps $\widetilde M\to\C$ are not injective, and that the image of its holonomy is conjugate to $\Gamma$.
+\end{exercise}
+\begin{exercise}[The image of a neighbourhood]\label{ex:horodisc}
+In the last item of Example \ref{ex:cusp}, show that the developing map $D:\mathbb D_\infty\to\overline X$ is injective, and that the image of the neighbourhood $\{r<\varepsilon\}$ of $\hat0$ is not open in $\overline X$.
+\end{exercise}
+
+\solution{ex:pillow} The projection $q:\C\to M$ is a branched covering. Indeed, a small disc around a point of $M$ has for components over it discs, each of which contains one point above the centre: so every end is the end of a point. And $q$ is a covering outside the four singular points. The identity of $\C$ is a developing map of $q$, so $M$ is tame, by Theorem \ref{thm:tame}~(1). By Theorem \ref{thm:universal}~(2), there is a branched covering $\Phi:\widetilde M\to\C$ with $q\circ\Phi$ the projection. It is a morphism, by Theorem \ref{thm:lift}~(2), so it is a developing map, and the others are the $g\Phi$. By Exercise \ref{ex:sphere-points}, near a point $x$ of $\widetilde M$ above a singular point, $\widetilde M$ is $\mathbb D_\infty$, and $q$ is the quotient by a half-turn. So two turns around $x$ change the points near $x$, and not their images by $\Phi$: the map $\Phi$ is not injective. For $\gamma\in\mathrm{Aut}(\widetilde M/M)$, we have $q\circ\rho(\gamma)\circ\Phi=q\circ\Phi\circ\gamma=q\circ\Phi$, so $q\circ\rho(\gamma)=q$. Let $w\in\C$ with a trivial stabiliser in $\Gamma$. There is $\delta\in\Gamma$ with $\rho(\gamma)w=\delta w$. Two automorphisms of a covering with a connected source which agree at a point are equal, so $\rho(\gamma)=\delta\in\Gamma$. Conversely let $\delta\in\Gamma$, and let $z$, $z'$ be points of $\widetilde M$ with $\Phi(z')=\delta\Phi(z)$, above a regular point of $M$. They are above the same point of $M$, so $z'=\gamma z$ with $\gamma\in\mathrm{Aut}(\widetilde M/M)$, by Proposition \ref{prop:deck}~(2). Then $\rho(\gamma)$ and $\delta$ agree at $\Phi(z)$, whose stabiliser is trivial, so $\rho(\gamma)=\delta$.
+
+\solution{ex:horodisc} From $\theta+\frac ir$ one reads $\theta$ and $r$, and $D(\hat0)=\infty$: so $D$ is injective. The image of $\{r<\varepsilon\}$ is $\{\operatorname{Im}w>\frac1\varepsilon\}\cup\{\infty\}$. It contains no point of $\R$, and every neighbourhood of $\infty$ in $\overline X$ contains some. So $D$ is not open: this is why the topology of $D(N)$ in Theorem \ref{thm:image} is that of $N$.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:developing}}
+
+\begin{forauthor} This page is not part of the notes. The chapter is the first part of Section 4 of \emph{On branched coverings of singular $(G,X)$-manifolds}, in its corrected form.
+\begin{itemize}
+\item \emph{What differs from the paper.} A developing map outside $S$ always exists, and we define it first; the paper defines the one of a branched covering, which may not exist. $M$ is connected and locally path-connected, and the group acts by isomorphisms. That $M$ is the quotient of its developed image by its holonomy needs that the automorphisms be transitive on the fibres, and the topology of $N$ on $D(N)$.
+\item \emph{What is new.} Theorem \ref{thm:pair} is the general form of Proposition \ref{prop:cylinder}~(1). Theorem \ref{thm:isolated} gives the word \enquote{wild} its first theorem. It is not in the paper, and it explains the sphere: in dimension three and more, it is the only way for a point alone to be singular. Corollary \ref{cor:same-image} is the step of the uniformization which does not depend on the geometry.
+\item \emph{What Part III uses.} From a spacetime to a group: a developing pair of the regular part, unique up to an element of $G$; the injectivity of $\rho$, after Theorem \ref{thm:image}; Corollary \ref{cor:same-image}; and Proposition \ref{prop:fixed}, for a loop around a particle. From a group to a spacetime: the quotient of a convex open set by a group, Proposition \ref{prop:group}. No general theorem \enquote{this pair comes from a manifold} is used there. In Lean, Proposition \ref{prop:group} with its pair is written for flat spacetimes (\texttt{GX.DomainQuotient.\allowbreak exists\_devPair}).
+\item \emph{What is left out.} The finer topologies on $\widetilde M$ which make the developing map of an extreme BTZ line continuous. They serve one family of models, the theorem on your deformation space does not use them, and their \enquote{local implies global} is false in general (\texttt{GX.not\_localVirtTameStatement}). Another cure is in the text: to add points to $X$. Also left out: if $M\to M'$ is a morphism and $M'$ is tame, then $M$ is tame (\texttt{GX.isTame\_of\_isAEMorphism}); and the weak morphisms, which are not in the published paper.
+\item \emph{Not in Lean:} that the pair of Proposition \ref{prop:group} is a developing pair, for a general $(G,X)$; the two circles; the formula of the cusp, and that it is wild; the sphere as a model in Example \ref{ex:inversion}.
+\end{itemize}
+\end{forauthor}
