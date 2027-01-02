@@ -3629,3 +3629,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - T-bbs-restate-open-retract: done (f153bed2).
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: gate-lectures and gate-tests red, both only by lectures/ett, the uncommitted rewrite of /ett-programme (Lean names of its private copy); nothing of this iteration.
 - commits: fc8ca15c, fe0e0eb9, f153bed2
+
+## 2027-01-02 08:45 · T-gx-singular-compare, T-gx-flat-cones · for the lecture notes lectures/particles
+- T-gx-singular-compare: done. The two notions of singular manifold agree once the removable marks are forgotten; the cylinder given by one formula and the regular points of its axis. Audits minor, minor; prose edits only after the second.
+- T-gx-flat-cones: done. 𝔼_α and 𝔼₀ are the cones e(𝔢(L)) of bbs at κ = 0. Audits minor, clean. Not proved: that the causal relations of the two sides agree.
+- lectures/particles: plan, general introduction, Chapter 1; every numbered statement of Chapter 1 is proved in Lean. The author is asked whether the three parts and the tone are right before Chapter 2.
+- gates: lean-gx ✓, roadmap ✓, lecture ✓, hub ✓ (no red)
+- commits: c0155e03, 764c320f, 0e3b1175
+- next: Chapter 2; open for the author: OQ-202, OQ-212, OQ-216.
