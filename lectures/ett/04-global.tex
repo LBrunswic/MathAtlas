@@ -5,10 +5,12 @@
 \item \emph{No history stops on the way.} Every causal curve extends to an \emph{inextensible} one (Theorem \ref{thm:extend}). \emph{Complete} means that a bounded monotone sequence of events has a limit (Definition \ref{def:complete}). If the relation is locally closed, this says that an inextensible curve has no event before all its points, and none after all of them (Theorem \ref{thm:escape}).
 \item A \emph{Cauchy surface} is met exactly once by each inextensible causal curve (Definition \ref{def:cauchy}). It cuts $M$ into a past and a future (Theorem \ref{thm:cauchy}).
 \item On a locally compact spacetime, complete becomes \emph{globally hyperbolic}: no time loop, and compact intervals (Definition \ref{def:hyperbolic}, Theorem \ref{thm:hopf-rinow}). If moreover it is tarentin, the relation is closed, and the spacetime is strongly causal (Theorem \ref{thm:gh-consequences}).
-\item \emph{Stably causal}, which for a metric means that the cones can be opened, has a definition without cones. It gives a clock, without any measure (Definition \ref{def:stable}, Theorem \ref{thm:stable}).
+\item \emph{Stably causal}, which for a metric means that the cones can be opened, has a definition without cones. It gives a clock, without any measure (Definition \ref{def:stable}, Theorem \ref{thm:stable}). It also means that a wider order has no loop (Theorem \ref{thm:wider}).
+\item Globally hyperbolic can be read on the curves: the space of the curves between two events is compact (Theorem \ref{thm:curve-space}).
+\item So there are \emph{four hierarchies}, of the topology, of the relation, of the curves and of the clocks. Their lines correspond, with local hypotheses (Section \ref{sec:global-hierarchy}).
 \end{spine}
 
-\noindent This chapter serves the first reason of the introduction: the proofs use the relations and the topology, and never a metric. The steps of the hierarchy are those of Penrose, Hawking, Minguzzi and Sánchez for smooth metrics \cite{MS}. The implications between them use the local properties of Chapter~\ref{ch:local}, and Section \ref{sec:global-hierarchy} says which ones. In this chapter, $M$ is a topological spacetime.
+\noindent This chapter serves the first reason of the introduction: the proofs use the relations and the topology, and never a metric. The steps of the hierarchy are those of Penrose, Hawking, Minguzzi and Sánchez for smooth metrics \cite{MS}. The implications between them use the local properties of Chapter~\ref{ch:local}, and Section \ref{sec:global-hierarchy} says which ones, in one figure. In this chapter, $M$ is a topological spacetime.
 
 \subsection{Histories which come back}\label{sec:loops}
 
@@ -284,35 +286,185 @@ Let $H$ be the set of the pairs $(x,y)$ with $x\preccurlyeq y$ and the following
 Assume now that $x\preccurlyeq y\preccurlyeq x$ with $x\neq y$. As $M$ is locally compact and $\leq$ is locally closed, there are $O$ and $K$ as above with $x\in\Int K$ and $y\notin K$. So there is $w\in\partial K$ with $x\leq_Ow$ and $w\preccurlyeq y\preccurlyeq x$. Then $T(x)<T(w)$, since $w\neq x$, and $T(w)\leq T(x)$: a contradiction. Hence $M$ is stably causal.
 \end{proof}
 
-\subsection{The global hierarchy}\label{sec:global-hierarchy}
+\medskip
+\noindent\textbf{In the space of causalities.} The cones of a metric can be opened; a causality can be made larger. So one can say \enquote{no loop, even if light is a little faster} without cones, and without the closed hull.
 
-Each arrow below is a theorem of this chapter. On its right is what it uses, besides the step from which it starts.
+\begin{structural}
+\begin{definition}[Wider causality]\label{def:wider}\lean{Causal.Causality.WiderRel, Causal.Causality.Wider}
+Let $\leq'$ be a reflexive and transitive relation on $M$. It is \defn[causality!wider]{wider} than $\leq$ if, for all $x,y\in M$ with $x\leq y$ and $x\neq y$, $(x,y)$ is in the interior of the set $\{(z,z')\in M\times M:z\leq'z'\}$. A causality $(\leq'_U)$ on $M$ is \emph{wider} than that of $M$ if its relation $\leq'_M$ is wider than $\leq$.
+\end{definition}
+\begin{theorem}[Stability among causalities]\label{thm:wider}\lean{Causal.Causality.Wider, Causal.Causality.WiderRel.hull, Causal.Causality.LeLocallyClosed.stablyCausal_iff_exists_widerRel, Causal.Causality.Wider.stablyCausal}
+Let $M$ be locally compact and causally arc-connected, with $\leq$ locally closed. 
+\begin{assertions}
+\item Let $\leq'$ be a relation which is wider than $\leq$. If $(x,y)$ is in the closed hull of $\leq$ and $x\neq y$, then $(x,y)$ is in the interior of $\leq'$.
+\item $M$ is stably causal if and only if there is a relation $\leq'$ wider than $\leq$, such that $x\leq'y$ and $y\leq'x$ imply $x=y$. In particular, if a causality which is wider than that of $M$ has no time loop, then $M$ is stably causal.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (2) If there is such a relation, and if $(x,y)$ and $(y,x)$ are in the closed hull with $x\neq y$, then $x\leq'y\leq'x$ by (1): a contradiction. Conversely, if $M$ is stably causal, let $T$ be the function of Theorem \ref{thm:stable} (1). The relation \enquote{$x=y$ or $T(x)<T(y)$} is suitable.
+
+(1) We show that the closed hull is contained in a good relation.
+
+\emph{The exit from a small compact set.} We consider the pairs $(O,K)$, where $O$ is an open set with $\leq_O$ closed in $O\times O$, and $K\subset O$ is compact. We say that a relation $R$ on $M$ \emph{exits through the boundary} if, for all $x,y$ with $x\mathrel Ry$ and all $(O,K)$ with $x\in\Int K$: either $y\in K$ and $x\leq_Oy$, or there is $v\in\partial K$ with $x\leq_Ov$ and $v\mathrel Ry$; and if the same holds for the opposite relations. Let $\mathcal R$ be the set of the transitive relations $R$ which contain $\leq$, exit through the boundary, and are such that, if $x\mathrel Ry$ and $x\neq y$, then $(x,y)$ is in the interior of $\leq'$.
+
+\emph{$\leq$ is in $\mathcal R$}: we take for $v$ the first point at which a causal curve from $x$ to $y$ leaves $K$; if it does not leave $K$, then $y\in K$ and $x\leq_Oy$.
+
+\emph{The closure of $R\in\mathcal R$.} Let $x_n\mathrel Ry_n$, $x_n\to x$ and $y_n\to y$. As $\partial K$ is compact and $\leq_O$ is closed, the closure of $R$ exits through the boundary. Let $x\neq y$. We take two disjoint sets $K\ni x$ and $K'\ni y$ as above, with $x$ and $y$ in their interiors. For $n$ large there are $v_n\in\partial K$ and $w_n\in\partial K'$ with $x_n\leq_Ov_n\mathrel Rw_n\leq_{O'}y_n$, where $O$ and $O'$ are the open sets which go with $K$ and $K'$. We may suppose that $v_n\to v$ and $w_n\to w$. Then $x\leq_Ov$, since $\leq_O$ is closed, and $x\neq v$, since $x\in\Int K$; so $(x,v)$ is in the interior of $\leq'$; in the same way $(w,y)$ is. So, for $\tilde x$ close to $x$, $\tilde y$ close to $y$ and $n$ large, $\tilde x\leq'v_n\leq'w_n\leq'\tilde y$. Hence $(x,y)$ is in the interior of $\leq'$.
+
+\emph{Chains.} Let $R'$ be the set of the pairs which are joined by a chain of the closure of $R$. If $x\leq_Oy$ with $y\in\Int K$, and if the next step of the chain goes from $y$ to $z$, we apply the property to this step, with the same $(O,K)$; and $x\leq_Oy\leq_Ov$ gives $x\leq_Ov$. If $y\in\partial K$, we take $v=y$. So $R'$ exits through the boundary. If $(x,y)$ and $(y,z)$ are in the interior of $\leq'$, so is $(x,z)$. Hence $R'\in\mathcal R$.
+
+\emph{Conclusion.} The union of a totally ordered family of elements of $\mathcal R$ is in $\mathcal R$. By Zorn's lemma, $\mathcal R$ has a maximal element $R$. It is equal to $R'$, so it is closed. As it is reflexive, transitive and closed, and contains $\leq$, it contains the closed hull.
+\end{proof}
+
+\noindent In (2), the wider relation is an order on $M$, and it need not be the relation of a causality: it may have no small steps. For a closed cone field there is a wider causality too: if $M$ is stably causal, the cones can be opened without making a loop \cite{Min}. In general there is none. That $\leq$ is locally closed is needed in (2): Galileo's spacetime (Example \ref{ex:galileo}) is wider than itself and has no time loop, and it is not stably causal.
+
+\begin{illustration}[A road which divides]{Stably causal, and each wider causality has a loop.}\label{ex:fork-road}\lean{Causal.branching_le_iff, Causal.branching_properties, Causal.branching_not_exists_wider_isCausal, Causal.branching_not_tarentin}
+Let $M$ be made of a segment which goes up to a point $0$, and of two segments $B_1$ and $B_2$, which both begin at $0$. Let $x\leq_Uy$ if one goes from $x$ to $y$ upwards, inside $U$. The relation is closed, and there is no time loop. Let $(\leq'_U)$ be a wider causality, and let $y\in B_1$, $y\neq0$. As $0\leq y$, a point $u\neq0$ of $B_2$ which is close to $0$ satisfies $u\leq'y$. We cover $M$ by the open set $B_2\wo\{0\}$ and by the open set $W$ of the points which are not in $B_2$ at $u$ or above it. In a chain from $u$ to $y$ for this cover, the first step which ends outside $B_2\wo\{0\}$ is a relation of $W$. It begins at a point $a\neq0$ of $B_2$, and $a\in W$, so $a$ is closer to $0$ than $u$; and $u\leq'a$. But $a\leq u$, so $a\leq'u$: this is a loop. \emph{Where a road divides, one cannot be a little faster without coming back: for this there should be some space beside it.} This spacetime is not tarentin. We do not know if a tarentin spacetime which is stably causal always has a wider causality without time loop.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.9]
+\draw[-{Stealth},thick,blue!60!black] (0,-1.1)--(0,0)--(-1.1,1.2) node[left]{$B_1$}; \draw[-{Stealth},thick,blue!60!black] (0,0)--(1.1,1.2) node[right]{$B_2$};
+\fill (0,0) circle(1.5pt) node[below right]{$0$}; \fill (-0.73,0.8) circle(1.5pt) node[left]{$y$}; \fill (0.5,0.545) circle(1.5pt) node[right]{$u$}; \fill (0.22,0.24) circle(1.5pt) node[right=1pt]{$a$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\subsection{The space of the curves between two events}\label{sec:curve-space}
+
+A sequence of signals from $p$ to $q$ may have no limit signal: something may be missing on the way. So the curves tell too whether the spacetime has a hole. We look at the curves without their parameters.
+
+\begin{structural}
+\begin{definition}[Causal segments]\label{def:segment}\lean{Causal.Causality.IsCausalSegment, Causal.Causality.causalSegments, Causal.tendsto_nonemptyCompacts_iff}
+Let $M$ be locally compact, and $d$ a distance which defines its topology. Let $p,q\in M$.
+\begin{assertions}
+\item A \defn{causal segment} from $p$ to $q$ is a set $c([0,1])$, where $c:[0,1]\to M$ is a causal curve of $M$ with $c(0)=p$ and $c(1)=q$.
+\item We denote by $\mathcal S(p,q)$ the set of the causal segments from $p$ to $q$, with the Hausdorff distance of $d$: the distance of two non-empty compact sets is the smallest $r\geq0$ such that each point of one of them is at a distance at most $r$ from a point of the other one.
+\end{assertions}
+\end{definition}
+\begin{theorem}[Limits of curves]\label{thm:curve-limits}\lean{Causal.Causality.causalSegments, Causal.Causality.exists_subseq_tendsto_causalSegment, Causal.Causality.mem_causalSegments_of_tendsto, Causal.Causality.IsClockCurve.eqOn, Causal.Causality.exists_subseq_tendstoUniformlyOn, Causal.Causality.tendsto_segments_iff_tendstoUniformlyOn, Causal.Causality.IsCausalSegment.exists_isClockCurve}
+Let $M$ be locally compact, causally arc-connected and without time loop, with $\leq$ closed in $M\times M$. Let $p_n\to p$ and $q_n\to q$ in $M$, and let $\Gamma_n$ be a causal segment from $p_n$ to $q_n$ for each $n\in\N$, such that all the $\Gamma_n$ are contained in one compact set.
+\begin{assertions}
+\item A subsequence of $(\Gamma_n)$ converges, for the Hausdorff distance, to a causal segment from $p$ to $q$.
+\item Let $T:M\to\R$ be a continuous function such that $T(x)<T(y)$ if $x\leq y$ and $x\neq y$. For a causal segment $\Gamma$ from $a$ to $b$, and $s\in[0,1]$, let $c_\Gamma(s)$ be the point of $\Gamma$ at which $T=(1-s)T(a)+sT(b)$. If $(\Gamma_n)$ converges to $\Gamma$, then $c_\Gamma$ is a causal curve, and $c_{\Gamma_n}\to c_\Gamma$ uniformly on $[0,1]$, for the distance $d$.
+\end{assertions}
+\end{theorem}
+\begin{theorem}[Compactness of the space of curves]\label{thm:curve-space}\lean{Causal.Causality.globallyHyperbolic_iff_isCompact_causalSegments}
+Let $M$ be locally compact, causally arc-connected, tarentin and without time loop. Then $M$ is globally hyperbolic if and only if $\mathcal S(p,q)$ is compact for all $p,q\in M$.
+\end{theorem}
+\end{structural}
+
+\noindent The topology of $\mathcal S(p,q)$ does not depend on $d$. The first definition of global hyperbolicity, by Leray, was by this compactness \cite[Section 3.11.4]{MS}. For smooth metrics, Theorem \ref{thm:curve-space} is \cite[Theorem 3.79]{MS}, where the topology is given by the open neighbourhoods of the curves. For metrics which are only continuous, Sorkin and Woolgar have proved that the causal curves between two compact sets form a compact space, if the spacetime is globally hyperbolic \cite[Theorem 23]{SW}. Their causal curves and their global hyperbolicity are defined with the smallest closed transitive relation which contains $\ll$, in place of $\leq$. As here, a causal curve is for them the image of a locally increasing map; if their relation has no loop, they show that the causal curves are the sets which are compact, connected and totally ordered by it \cite[Theorem 20]{SW}, and that a limit of causal curves is a causal curve. The proof below follows theirs, with a clock to find the parameter.
+
+\begin{proof}[Proof of Theorem \ref{thm:curve-limits}] (1) The non-empty closed subsets of a compact metric space form a compact space, for the Hausdorff distance. So we may assume that $(\Gamma_n)$ converges to a compact set $\Gamma$. Each point of $\Gamma$ is a limit of points $z_n\in\Gamma_n$.
+
+\emph{$\Gamma$ is totally ordered, from $p$ to $q$.} Let $z_n\to z$ and $z'_n\to z'$, with $z_n,z'_n\in\Gamma_n$. We have $z_n\leq z'_n$ for infinitely many $n$, or $z'_n\leq z_n$ for infinitely many $n$. As $\leq$ is closed, $z\leq z'$ or $z'\leq z$. In the same way $p\leq z\leq q$, and $p,q\in\Gamma$.
+
+\emph{$\Gamma$ is connected}, as a limit of connected compact sets: if it were contained in the union of two disjoint open sets and met both, so would $\Gamma_n$ for $n$ large.
+
+\emph{$\Gamma$ is a curve.} The spacetime $M$ is stably causal, since $\leq$ is closed and there is no time loop. Let $T$ be a function given by Theorem \ref{thm:stable} (1); it is as in (2). It is continuous, and injective on $\Gamma$, which is totally ordered. So it is a homeomorphism from $\Gamma$ onto the interval $[T(p),T(q)]$. Let $c:[T(p),T(q)]\to\Gamma$ be the inverse map. It is continuous, and $c(s)\leq c(s')$ if $s\leq s'$.
+
+\emph{This curve is causal.} Let $U$ be an open set which contains $c(s_0)$. By Proposition \ref{prop:criterion}, $M$ is strongly causal. So there is a causally convex neighbourhood $V\subset U$ of $c(s_0)$. For $s\leq s'$ close to $s_0$, $c(s)$ and $c(s')$ are in $V$, and a causal curve from $c(s)$ to $c(s')$ stays in $V$. So $c(s)\leq_Uc(s')$. An affine change of parameter gives a curve on $[0,1]$; if $p=q$, it is constant.
+
+(2) A causal segment from $a$ to $b$ is compact, connected and totally ordered, from $a$ to $b$. In the proof of (1) we have used only the properties of $T$ given in (2). So, for each such set, the point $c_\Gamma(s)$ exists and is unique, and $c_\Gamma$ is a causal curve; in particular it is continuous. By (1), the limit $\Gamma$ is a causal segment from $p$ to $q$. If the convergence is not uniform, there are $\varepsilon>0$ and, for infinitely many $n$, $s_n\in[0,1]$ with $d(c_{\Gamma_n}(s_n),c_\Gamma(s_n))\geq\varepsilon$. We may suppose that $s_n\to s$ and that $c_{\Gamma_n}(s_n)$ converges, to a point $z\in\Gamma$. By continuity $T(z)=(1-s)T(p)+sT(q)$, so $z=c_\Gamma(s)$: a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:curve-space}] Let $M$ be globally hyperbolic. By Theorem \ref{thm:gh-consequences}, $\leq$ is closed. A causal segment from $p$ to $q$ is contained in $J(p,q)$, which is compact. So each sequence of $\mathcal S(p,q)$ has a subsequence which converges in $\mathcal S(p,q)$, by Theorem \ref{thm:curve-limits}.
+
+Conversely, let $\mathcal S(p,q)$ be compact. The set $J(p,q)$ is the union of the elements of $\mathcal S(p,q)$: if $p\leq z\leq q$, we put end to end a causal curve from $p$ to $z$ and one from $z$ to $q$. Let $z_n\in\Gamma_n\in\mathcal S(p,q)$. A subsequence of $(\Gamma_n)$ converges to some $\Gamma\in\mathcal S(p,q)$, and the corresponding points $z_n$ are at a distance from $\Gamma$ which tends to $0$. As $\Gamma$ is compact, a subsequence of them converges to a point of $\Gamma\subset J(p,q)$. So $J(p,q)$ is compact.
+\end{proof}
+
+\subsection{Four hierarchies}\label{sec:global-hierarchy}
+
+The same ideas have been said in four languages: with the topology of $M$; with the relation itself, or with the other causalities of $M$; with causal curves; with clocks. Each language has its own hierarchy. Their lines correspond, and it is a theorem, each time, to go from one to another; some places are empty. Some of these passages are short.
+
+\begin{proposition}[Translations]\label{prop:translations}\lean{Causal.Causality.isCausal_iff_curve, Causal.Causality.stronglyCausal_iff_curve_of_forget, Causal.Causality.Tarentin.stronglyCausal_iff_diamond, Causal.Causality.locallyCompactSpace_of_causallyCompact, Causal.Causality.Tarentin.not_isCausal_of_compactSpace, Causal.Causality.StablyCausal.stronglyCausal_of_arcs, Causal.Causality.Tarentin.isTopologicalBasis_openDiamond, Causal.road_openDiamond_basis_not_stronglyCausal}
+\begin{assertions}
+\item Let $M$ be causally arc-connected. Then $M$ has no time loop if and only if every causal curve $c:[0,1]\to M$ with $c(0)=c(1)$ is constant. And $M$ is strongly causal if and only if, for every $x\in M$ and every neighbourhood $U$ of $x$, there is a neighbourhood $V$ of $x$ such that $c([0,1])\subset U$ for every causal curve $c:[0,1]\to M$ with $c(0)\in V$ and $c(1)\in V$.
+\item Let $M$ be tarentin. Then $M$ is strongly causal if and only if, for every $x\in M$ and every neighbourhood $U$ of $x$, there are $p,q\in M$ with $x\in\Int J(p,q)$ and $J(p,q)\subset U$.
+\item Let $M$ be tarentin. If the intervals of $M$ are compact, $M$ is locally compact. If $M$ is compact, not empty and without end point, it has a time loop.
+\item Let $M$ be locally compact and causally arc-connected. If $M$ is stably causal, it is strongly causal.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) If $x\leq y\leq x$, curves from $x$ to $y$ and from $y$ to $x$, put end to end, go from $x$ to $x$. Conversely, $c(0)\leq c(t)\leq c(1)=c(0)$. For the second assertion, if $V\subset U$ is causally convex, a causal curve with both ends in $V$ stays in $V$. Conversely, let $W$ be the union of the intervals $J(a,b)$, $a,b\in V$. It contains $V$, and it is contained in $U$, because each point of $J(a,b)$ is on a causal curve from $a$ to $b$. It is causally convex: if $z\in J(a,b)$, $z'\in J(a',b')$ and $z\leq u\leq z'$, then $u\in J(a,b')$.
+
+(2) Let $x\in U$, where $U$ is open. If $M$ is strongly causal, there is a causally convex neighbourhood $V\subset U$ of $x$, and, as $M$ is tarentin, $a,b\in V$ with $x\in\Int J(a,b)$; then $J(a,b)\subset V$. Conversely, such an interval is a causally convex neighbourhood of $x$.
+
+(3) The first assertion is clear. Let $M$ be compact and without time loop. Each $x\in M$ is in some $\Int\Jm{}(q)$, so $M$ is the union of finitely many sets $\Jm{}(q_i)$. As there is no time loop, one of the $q_i$, say $q_1$, is before no other one. There is $r\neq q_1$ with $q_1\leq r$, and $r\leq q_i$ for some $i$. So $q_1\leq q_i$, hence $q_i=q_1$, and $r\leq q_1\leq r$: a contradiction.
+
+(4) We repeat the proof of Proposition \ref{prop:criterion}. There, \enquote{$\leq$ is closed} is used for the limit point $w$ only. Here $(x,w)$ and $(w,x)$ are in the closed hull of $\leq$, so $w=x$.
+\end{proof}
+
+\noindent In (2), the topology of $M$ is given by the relation: the interiors of the intervals form a basis of it. This alone is not enough. On the plane with the coordinates $(t,x)$, let us add to $\Mink1$ the right to move freely along the line $t=0$. The interiors of the intervals form a basis of the topology, because this line has an empty interior; but any two of its points form a time loop, and the whole line is contained in the small intervals which cross it.
+
+\noindent Here are the four hierarchies together. The hypotheses which allow to go from one to another are of the same four kinds:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\textbf{topology} & \hypl{K} locally compact\\
+\textbf{relation} & \hypl{T} tarentin\enspace \hypl{O} causally open\enspace \hypl{L} locally closed\enspace \hypl{E} without end point\\
+\textbf{curves} & \hypl{C} causally arc-connected\\
+\textbf{clocks} & \hypl{M} an admissible measure for each side of time (Definition \ref{def:admissible})
+\end{tabular}
+\end{center}
+They are local, or made from local data. In the figure, a line is one idea. The arrow at the beginning of a text compares it with the frame of the same line: it goes from a hypothesis to a conclusion, and it needs the properties whose letters follow it. So $\leftarrow$ goes from the frame to the text in the first column, which is on the left of the frames, and $\rightarrow$ does in the two others. Each frame implies the next one in the direction of the arrows, with the properties written on them.
 
 \begin{lecfigure}
-\begin{tikzpicture}[every node/.style={font=\small},box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,minimum width=4.4cm},>={Stealth},u/.style={right,align=left,font=\footnotesize}]
-\node[box] (gh) at (0,0) {globally hyperbolic};
-\node[box] (cl) at (0,-1.5) {$\leq$ closed, no time loop};
-\node[box] (st) at (0,-3) {stably causal};
-\node[box] (ck) at (0,-4.5) {a strict clock};
-\node[box] (sc) at (0,-6) {strongly causal};
-\node[box] (ca) at (0,-7.5) {no time loop};
-\draw[->] (gh)--node[u]{tarentin (Theorem \ref{thm:gh-consequences})}(cl);
-\draw[->] (cl)--node[u]{nothing}(st);
-\draw[->] (st)--node[u]{locally compact (Theorem \ref{thm:stable})}(ck);
-\draw[->] (ck)--node[u]{locally compact, curves, locally closed (Theorem \ref{thm:stable})}(sc);
-\draw[->] ([xshift=-14pt]ck.north)--node[left,font=\footnotesize,align=right]{the same\\ as below}([xshift=-14pt]st.south);
-\draw[->] (sc)--node[u]{nothing}(ca);
-\node[box,minimum width=2.6cm] (co) at (-5.2,-3) {complete};
-\draw[->] (gh.west) to[out=180,in=90] node[left,font=\footnotesize]{nothing} (co.north);
-\draw[->] (co.south) to[out=-90,in=180] node[left,font=\footnotesize]{nothing} (ca.west);
+\begin{tikzpicture}[every node/.style={font=\footnotesize},>={Stealth},
+  rel/.style={draw,thick,rounded corners=2pt,align=center,inner sep=4pt,text width=3.15cm,fill=white},
+  cell/.style={align=left,anchor=north west,inner sep=0pt,text width=#1},
+  idea/.style={font=\footnotesize\itshape,anchor=north west,inner sep=0pt,align=left,text width=3.15cm},
+  hyp/.style={font=\scriptsize\sffamily,text=red!65!black},
+  head/.style={font=\small\bfseries,anchor=west,inner sep=0pt}]
+\foreach \y/\z/\c in {0/-3.05/blue!7,-3.05/-5.05/blue!3,-5.05/-7.75/blue!7,-7.75/-9.65/blue!3,-9.65/-11.15/blue!7,-11.3/-13.35/orange!10}
+  \fill[\c] (-1.65,\y) rectangle (13.45,\z);
+\node[head] at (-1.5,0.3) {Topology}; \node[head,anchor=center] at (4.1,0.3) {The relation}; \node[head] at (6.15,0.3) {Curves}; \node[head] at (9.95,0.3) {Clocks};
+% line 1
+\node[idea] at (-1.5,-0.2) {Everything is compact};
+\node[cell=3.1cm] at (-1.5,-0.75) {$\leftarrow$ \hypl{T}\enspace $M$ is locally\\ compact};
+\node[rel] (gh) at (4.1,-1.5) {\mbox{\textbf{globally hyperbolic}:}\\ no time loop, and the intervals are compact};
+\node[cell=3.5cm] at (6.15,-0.2) {$\leftrightarrow$ \hypl{K T C}\enspace no time loop, and the space of the curves between two events is compact\\[3pt]
+ $\leftrightarrow$ \hypl{K T L C E M}\enspace no time loop, and there is a Cauchy surface};
+\node[cell=3.35cm] at (9.95,-0.2) {$\leftrightarrow$ \hypl{K T L C E M}\enspace there is a strict Cauchy time function};
+% line 2
+\node[idea] at (-1.5,-3.25) {A limit of signals is a signal};
+\node[rel] (cl) at (4.1,-4.05) {$\leq$ is closed,\\ and no time loop};
+\node[cell=3.5cm] at (6.15,-3.25) {$\rightarrow$ \hypl{K C}\enspace curves which stay in a compact set have a limit curve};
+\node[cell=3.35cm] at (9.95,-3.25) {$\rightarrow$ \hypl{M}\enspace the volumes of the past and of the future are continuous, and strictly monotone};
+% line 3
+\node[idea] at (-1.5,-5.25) {No loop, even if light is a little faster};
+\node[rel] (st) at (4.1,-6.4) {\textbf{stably causal}: no loop in the closed hull of $\leq$\\[3pt] $\uparrow$ \hypl{K C L}\\ there is a wider\\ causality without loop};
+\node[cell=3.35cm] at (9.95,-5.25) {$\rightarrow$ \hypl{K}\enspace $\leftarrow$ \hypl{K C L}\enspace there is a strict clock};
+% line 4
+\node[idea] at (-1.5,-7.95) {Nothing nearly comes back};
+\node[cell=3.25cm] at (-1.5,-8.8) {$\leftrightarrow$ \hypl{T}\enspace each event is in small intervals};
+\node[rel] (sc) at (4.1,-8.7) {\textbf{strongly causal}};
+\node[cell=3.5cm] at (6.15,-7.95) {$\leftrightarrow$ \hypl{C}\enspace a curve which has both ends near an event stays near it};
+% line 5
+\node[idea] at (-1.5,-9.85) {Nothing comes back};
+\node[cell=3.1cm] at (-1.5,-10.35) {$\leftarrow$ \hypl{T E}\enspace $M$ is not\\ compact};
+\node[rel] (ca) at (4.1,-10.4) {\textbf{no time loop}};
+\node[cell=3.5cm] at (6.15,-9.85) {$\leftrightarrow$ \hypl{C}\enspace a curve which ends where it begins is constant};
+% line 6
+\node[idea] at (-1.5,-11.5) {Nothing stops on the way};
+\node[rel] (co) at (4.1,-12.35) {\textbf{complete}: a bounded monotone sequence converges};
+\node[cell=3.5cm] at (6.15,-11.5) {$\leftrightarrow$ \hypl{C L E}\enspace no event is before a whole curve which is inextensible before its beginning; and the same after};
+\node[cell=3.35cm] at (9.95,-11.5) {$\leftarrow$ \hypl{C}\enspace there is a Cauchy time function};
+% arrows of the relation
+\draw[->] (gh)--node[right,hyp]{T}(cl); \draw[->] (cl)--(st); \draw[->] (st)--node[right,hyp]{K C}(sc); \draw[->] (sc)--(ca); \draw[->] (co)--(ca);
+\draw[->,rounded corners=3pt] ([yshift=4pt]gh.west)--(1.85,-1.36)--(1.85,-12.49)--([yshift=-4pt]co.west);
+\draw[<-,rounded corners=3pt,dashed] ([yshift=-4pt]gh.west)--(2.1,-1.64)--node[right,hyp,pos=0.45,inner sep=1pt,align=left]{}(2.1,-12.21)--([yshift=4pt]co.west);
+\node[hyp,anchor=east,inner sep=1pt] at (1.8,-13.05) {\textcolor{black}{dashed:} K T C O L};
 \end{tikzpicture}
 \end{lecfigure}
 
-\noindent In the other direction, a complete spacetime is globally hyperbolic if it is locally compact, with the local properties of Theorem \ref{thm:hopf-rinow}; and, with local hypotheses, \enquote{globally hyperbolic} will be equivalent to the existence of a clock of a better kind, which goes from $-\infty$ to $+\infty$ along each inextensible curve (Chapter~\ref{ch:geroch}).
+\noindent\emph{Where each arrow is proved.} In the column of the relation: Theorem \ref{thm:gh-consequences}; the remark which follows Theorem \ref{thm:stable}; Theorem \ref{thm:wider}; Proposition \ref{prop:translations} (4), from stably causal to strongly causal; the remarks which follow Definitions \ref{def:convex} and \ref{def:complete}, for the two arrows which arrive at \enquote{no time loop}; and Theorem \ref{thm:hopf-rinow} for the two long arrows. The topology, and the curves of the fourth and fifth lines: Proposition \ref{prop:translations}. The other curves: Theorems \ref{thm:curve-space}, \ref{thm:curve-limits} and \ref{thm:escape}. The clocks: Theorem \ref{thm:stable} for the third line, Theorem \ref{thm:volume} for the volumes, and Theorem \ref{thm:geroch} (2), whose proof uses the curves only, for the last line. The equivalences with a Cauchy surface and with a strict Cauchy time function are Corollary \ref{cor:three-forms}.
 
 \medskip
-\noindent\textbf{Two hierarchies, and not one.} For a smooth metric, these arrows are written without their right-hand side, because a smooth metric has all the local properties. One more step is then usual, \emph{distinguishing}: two different events have different chronological pasts, and different chronological futures. It is implied by strongly causal \emph{for a strongly tarentin and causally open spacetime} (Proposition \ref{prop:distinguishing}), and not in general: the spacetime of Example \ref{ex:edge} is globally hyperbolic and tarentin, hence strongly causal (Theorem \ref{thm:gh-consequences}), and the past of every event of the edge has an empty interior. So the order of the steps depends on the local properties. Some arrows need none; the others hold only for spacetimes which have the properties written on their right.
-
+\noindent\textbf{What the figure says.}
+\begin{itemize}
+\item \emph{Two ideas, and not one.} Nothing comes back, in the first five lines; nothing stops on the way, in the last one. Neither implies the other. The half-plane of Example \ref{ex:halfplane} is on the second line, and it is not complete. A complete spacetime has no time loop; but it may fail to be strongly causal (Example \ref{ex:fan}), and its relation may fail to be closed, even if it is locally compact, tarentin, causally open and causally arc-connected (Example \ref{ex:chrono}). Globally hyperbolic implies both ideas. Conversely, a complete spacetime is globally hyperbolic if it has the properties K, T, C, O and L.
+\item \emph{Clocks begin on the third line.} With the properties K, C and L, there is a strict clock if and only if $M$ is stably causal. Strongly causal is not enough: the fork of Exercise \ref{ex:comb}, which is not locally compact, is strongly causal, since its small discs are causally convex, and it has no strict clock. The better the clock, the higher the line: a strict clock; then volumes; then a strict clock which goes from $-\infty$ to $+\infty$. Its regularity is another question, which has a meaning on a manifold only: for a hyperbolic cone field without empty cone, there is a smooth one (Theorem \ref{thm:smooth-clock}).
+\item \emph{The topology of $M$ is an effect, as much as a hypothesis.} A tarentin spacetime which is globally hyperbolic is locally compact; without end point, it is not compact; and if it is causally arc-connected, with a Cauchy surface $S$ and a causal flow, it is homeomorphic to $S\times\R$ (Theorem \ref{thm:splitting}).
+\item \emph{For a smooth metric} the seven properties hold, and the letters disappear. Complete and globally hyperbolic are then the same, and the frames are steps of the usual hierarchy \cite{MS}, in which the second one is called \emph{causally simple}. Two more steps are then usual. One is \emph{causally continuous}, between the second line and the third one. The other one is \emph{distinguishing}: two different events have different chronological pasts, and different chronological futures. It is implied by strongly causal \emph{for a strongly tarentin and causally open spacetime} (Proposition \ref{prop:distinguishing}), and not in general: the spacetime of Example \ref{ex:edge} is globally hyperbolic and tarentin, hence strongly causal, and the past of every event of the edge has an empty interior. So the order of the steps depends on the local properties.
+\end{itemize}
 Here are examples which separate these steps, and which show that the local properties cannot be forgotten.
 
 \begin{illustration}[Minkowski space without the light]{Complete, and $\leq$ is not closed.}\label{ex:chrono}\lean{Causal.staticWithoutLight_example}
@@ -392,7 +544,8 @@ is the circle, and not $S$.
 
 \begin{forauthor} This page is not part of the notes.
 \begin{itemize}
-\item \emph{What is new, on your remark that the hierarchy is both global and local.} The figure of Section \ref{sec:global-hierarchy} writes the ladder of Penrose, Minguzzi and Sánchez with the local property which each arrow needs. Definition \ref{def:stable} is not in your paper: it is the relation of Sorkin and Woolgar, which uses the topology only. Theorem \ref{thm:stable} is in Lean, with the examples which show that its hypotheses \enquote{locally compact} and \enquote{locally closed} are needed. Two steps of the classical ladder are missing: \enquote{causally continuous}, which is about the chronological futures, and \enquote{distinguishing}, for the reason given there. Do you want them, in the usual case?
+\item \emph{Four hierarchies (your remark of 2027-01-02).} Section \ref{sec:global-hierarchy} has one column for each of the four kinds of properties which you gave, and each line is one idea. The letters are the local hypotheses of each arrow. Two steps were missing, and are now theorems: the limits of curves with the compactness of the space of the curves between two events, and stability in the space of causalities. Your fourth column begins where clocks exist; the regularity of the clocks has no line, because it has a meaning on a manifold only.
+\item \emph{On your earlier remark that the hierarchy is both global and local.} Definition \ref{def:stable} is not in your paper: it is the relation of Sorkin and Woolgar, which uses the topology only. Theorem \ref{thm:stable} is in Lean, with the examples which show that its hypotheses \enquote{locally compact} and \enquote{locally closed} are needed. Two steps of the classical ladder are missing: \enquote{causally continuous}, which is about the chronological futures, and \enquote{distinguishing}, for the reason given there. Do you want them, in the usual case?
 \item \emph{A remark of the paper on its own text} says that the proof that $\leq$ is closed uses neither curves nor $I^\pm$: it is so in the proof of Theorem \ref{thm:gh-consequences}, which applies to the edge of Example \ref{ex:edge}. No theorem can say that a proof does not use something. May it be counted as a comment? (\question{OQ-201})
 \item \emph{Two words for two notions.} The paper has \enquote{causally complete}: every maximal totally ordered set of events is complete in the sense of Dedekind, as you ruled. \enquote{Complete} is here the definition by sequences which you chose for these notes. They agree on the spacetimes of the last remark of Section \ref{sec:compact}, and not in general: yours allows time loops, and a supremum which is not a limit. The two words are kept apart, and nothing is changed in the paper.
 \item \emph{For information.} Theorem \ref{thm:extend} and Corollary \ref{cor:escape} are used, and not stated, in the paper.
