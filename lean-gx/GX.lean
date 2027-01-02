@@ -585,6 +585,10 @@ import GX.BBS.ScatterGlue
 import GX.BBS.ScatterTwist
 import GX.BBS.ScatterTwistRigid
 import GX.BBS.ScatterTwoTwo
+import GX.BBS.ScatterProduct
+import GX.BBS.ScatterPairCut
+import GX.BBS.ScatterPairLeast
+import GX.BBS.ScatterPairDouble
 import GX.Topology.ThreeArcs
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

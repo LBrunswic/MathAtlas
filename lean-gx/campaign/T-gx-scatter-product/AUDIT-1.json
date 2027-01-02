@@ -1,0 +1,79 @@
+{
+ "target": "T-gx-scatter-product",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The four files, renamed by the graduation rules, compiled in order (ScatterProduct, ScatterPairCut, ScatterPairLeast, ScatterPairDouble) with lean -o in a directory of my own, -DwarningAsError=true, cores 20-23, 8, 9: exit 0, no message, before and after the edits. #print axioms on the 9 main theorems: propext, Classical.choice, Quot.sound. A file which imports GX and the four modules compiles: no name clash. causal_import_gate: ok. Headers end before character 8000. No public name starts with not_. The sha256 of the two reports were right."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "Only docstrings change, and the edited files were compiled.",
+ "summary": "Right, for every number of particles. The formula is an existence statement: there are an order and centres; it does not name the loops. The docstring said it in SCOPE only; the theorem says it now. The title must say « whose circle has no fixed point ».",
+ "checks": {
+  "by_hand": "At a photon take the chart and the largest free horodisc. If it is everything, the disc is ℍ² and f = δ: f is over the identity because the chart is injective, so f = δ^m, and the circle is run once, so m = 1. If not, there is a first particle x, at X, of angle θ. Insert a sector of angle 2π − θ. On one turn of the circle one more arc is met: the new holonomy is f′ = ρf, ρ = R̃_X(2π − θ) = δ P̃⁻¹, P̃ = R̃_X(θ). So f = δ⁻¹P̃f′. After a steps f = δ^{−a}P̃₁⋯P̃_a δ. The angles may be 2π (a marked regular point), not more: else the sector would be removed.",
+  "what_it_says": "« In some order of the particles »: ∃ a list l without repetition, whose elements are exactly the singular points of H, and for each x a lifted turn P x of the right real angle around some point p x of ℍ². Neither l nor p x is related to a loop in the statement. In the proof, l is the order of the cuts, and p x the position in the chart after the cuts before. By hand: a loop from the base photon around x which does not cross the sectors inserted before keeps its holonomy, so P x is the lifted holonomy of such a loop, and these loops, in this order, are the ones of the text of Chapters 7 and 8 (one after the other, from a point of the circle). Every order occurs, since P̃Q̃ = (P̃Q̃P̃⁻¹)P̃. So the star of prop:parts, about a given curve c, stays.",
+  "isSlow_of_lt": "x < f x is asked; f x < δ x comes from the formula, as each P̃ moves by less than one turn, if a ≥ 1 and the angles are less than 2π. It settles S2 of the dossier: δ^k g, k ≥ 1, does not occur. For a = 0, f = δ: the hypothesis « at least one particle » is needed.",
+  "hypotheses": "IsLightDisc (finitely many singular points, by compactness); HasParticle; x < f x. For spheres x < f x is a theorem: GX.ScatterPair.lt_of_regular.",
+  "non_vacuity": "GX.ScatterGlue.exists_pair_disc, a = 2, every total angle; and both discs of every causally regular sphere with massive particles.",
+  "duplicates": "None. The steps repeat in part GX.HypDegreeZero, which has the induction without the holonomy. Scaffold: GX.types_of_pair has the consequence, not the formula."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title",
+   "what": "The circle without fixed point, the angles at most 2π, and « in some order, around some points » are not said.",
+   "fix": "title in T-gx-scatter-pair-double/AUDIT-1.json"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterProduct.lean, holonomy_eq_total, SCOPE (b)",
+   "what": "The theorem can be read as « the product of the holonomies of the particles around given loops ». It gives existence.",
+   "fix": "lean_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterProduct.lean",
+   "old": "`f = δ^{1−a} P̃_{x₁} ⋯ P̃_{x_a}`. -/",
+   "new": "`f = δ^{1−a} P̃_{x₁} ⋯ P̃_{x_a}`. The order and the points exist; the statement does not say which they are, nor that `P̃_x` is the holonomy of a loop around `x`: SCOPE (b). -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterProduct.lean",
+   "old": "* **(b) The order and the centres.** The order is the one in which the particles are met by the re-cuts, and the centre of `P̃_i` is the position of `x_i` after the cuts at the particles before it. That the `P̃_i` are the\n  holonomies of given loops is by hand.",
+   "new": "* **(b) The order and the centres exist, and the statement does not give them.** In the proof the order is the one in which the particles are met by the re-cuts, and the centre of `P̃_i` is the position of `x_i` after the\n  cuts at the particles before it. That the `P̃_i` are the holonomies of given loops is by hand: a loop around `x_i` which does not cross the sectors inserted before is not changed by them."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-product/REPORT.json",
+   "old": "GX.ScatterGlue.exists_pair_disc gives discs with a = 2 and all the hypotheses, for every γ > 0, β1 + β2 > π + γ.",
+   "new": "GX.ScatterGlue.exists_pair_disc gives discs with a = 2 and all the hypotheses, for every γ > 0, β1 + β2 > π + γ. By lt_of_regular (ScatterPairDouble) both discs of every causally regular sphere with massive particles have them, for every a."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-product/REPORT.json",
+   "old": "Should the title say it, or is the hyperbolic case wanted as a target of its own?",
+   "new": "Should the title say it, or is the hyperbolic case wanted as a target of its own? Answer (AUDIT-1): the title says it."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-product/REPORT.json",
+   "old": "53a19177ce27316e343971a57b12f22e90f0940d933e1263b22696b25883c8f6",
+   "new": "c160cebc27b335b3800da64d6c9f960e0e88068c66a2af733e1f466388bd769f"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterProduct.lean": {
+   "before": "53a19177ce27316e343971a57b12f22e90f0940d933e1263b22696b25883c8f6",
+   "after": "c160cebc27b335b3800da64d6c9f960e0e88068c66a2af733e1f466388bd769f"
+  },
+  "lean-gx/campaign/T-gx-scatter-product/REPORT.json": {
+   "before": "b1b07cba3a0aa556cfd777a48dc7ddd9d46d4ab797e99ad0372a7097c416d8e4",
+   "after": "b9cd107664e4355b7fa37e47c48f86c5440e727982329597c34bfa5ff3980a18"
+  }
+ },
+ "edits_note": "Docstrings only.",
+ "master_text": "in lean-gx/campaign/T-gx-scatter-pair-double/AUDIT-1.json, for the two targets"
+}

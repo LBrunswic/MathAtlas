@@ -1,0 +1,360 @@
+{
+ "target": "T-gx-scatter-pair-double",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The four files, renamed by the graduation rules, compiled in order (ScatterProduct, ScatterPairCut, ScatterPairLeast, ScatterPairDouble) with lean -o in a directory of my own, -DwarningAsError=true, cores 20-23, 8, 9: exit 0, no message, before and after the edits. #print axioms on the 9 main theorems: propext, Classical.choice, Quot.sound. A file which imports GX and the four modules compiles: no name clash. causal_import_gate: ok. Headers end before character 8000. No public name starts with not_. The sha256 of the two reports were right."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "Only docstrings change, and the edited files were compiled.",
+ "summary": "Right. Every disc of two particles of elliptic circle is the one of a triangle; the three angles determine it, with the names; two into one is one collision; two into two is exactly the set of the pairs (Θ, s). The proof by the smallest free horodisc is correct and new with respect to the dossier. Only docstrings are changed. I add three complements in Lean (follow_up), and the pairs for the chapters, tested with the gate and LaTeX on a copy.",
+ "checks": {
+  "by_hand": "Frame: f = R̃(Θ), centre c. For a photon z let g(z) be the gauge of the first particle X(z): the free horodisc at z is {gauge < g(z)}. For z′ near z the free horodisc at z′ does not contain X(z), so gauge_{z′}(X(z)) ≥ g(z′). The gauge of X at the photon of direction ζ from X is (1 − ρ cos ζ)²/(1 − ρ²), ρ the radius in the disc of Klein. By f = δ⁻¹P̃_X P̃_Y, cosh(cX) = (−cos β′ − cos β cos(Θ/2))/(sin β sin(Θ/2)): two values at most, so the X(z) are in a compact set; with the first inequality g has a minimum, at z₀ (g is lower semi-continuous). Then gauge_{z′}(X(z₀)) ≥ g(z′) ≥ g(z₀) = gauge_{z₀}(X(z₀)): a local minimum in z′, so ζ = 0. Checked with the golden pair: cosh(cX) = 1.3764, the number of the dossier.",
+  "canonical": "The point z₀ need not be unique, and the theorem does not say so. What is used: for at least one of the two particles the ray from c reaches it and goes on to the photon behind it, at a known distance (exists_seenOutward). In the disc of a triangle it is true for both, along the edges (triangle_data). So whichever particle is found in the given disc, the triangle can be cut at the one of the same name. Equal minima do no harm.",
+  "same_of_two": "Same ray, same angle: same cut, same new holonomy ρf. One particle is left, at the centre of ρf, which is known because its angle is less than 2π (this is where θ′ < 2π is used). Second cut: ℍ² with f = δ on both sides. The isomorphism goes down through the two cuts, and through the collar.",
+  "exists_triangle": "All past discs, with any surface around. Θ/2 + π < β + β′ is a conclusion: so there is no disc slower than light if β + β′ ≤ π (the last sentence of prop:pair-disc). The triangle has the angles Θ/2, β, β′; by GX.HSTri.HSTriangle.cos_angle_zero its two past vertices are at the distance η with cos(Θ/2) = Δ.",
+  "two_into_one_unique": "Names kept, angles in ]0, 2π[, no hypothesis on the circles; the inequality γ + π < β₀ + β₁ is a conclusion, so the space is empty if it fails. With exists_angles_iff and interaction: one point or nothing.",
+  "two_into_two_classification": "Is the whole space {(Θ, s)}? Yes, for named particles and isomorphisms which keep the orientation. To a sphere B: one Θ (the last clause excludes the others) and, a family D_Θ being chosen for each Θ, one s. Injective: two spheres with the same (Θ, s) are isomorphic to the same D_Θ.S s, with the names. Onto: each D_Θ.S s is such a sphere, and D_Θ exists for 0 < Θ < 2 min − 2π (nonempty_twoTwo). Another choice of D_Θ adds a constant to s. So the set is known, not a topology on it.",
+  "hypotheses": "IsRegularSphere is the scattering of the chapter with massive particles. Universe of S free.",
+  "non_vacuity": "exists_pair_disc; HSTriangle.exists_angles_iff; nonempty_twoTwo. 270°, 270° into 252°, 288° is one of them.",
+  "duplicates": "GX.ScatterPair.rfold_smul is GX.ScatterGlue.rfold_smul, which is strict; harmless. exists_isConeRecut_widen and exists_pair_recut repeat two strict proofs with the widening given; said in the header; they stay, by decision.",
+  "questions_of_the_closer": "The form with the double of a triangle is the one for the chapter. The repeated proofs stay."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairDouble.lean, two_into_two_classification",
+   "what": "« So the collisions are the pairs (Θ, s) » needs the existence of a family for each Θ, and a choice; not said at the theorem.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairDouble.lean, header, exists_triangle",
+   "what": "The relative rapidity, which the chapter asks, is not named; it is one strict theorem away.",
+   "fix": "lean_edits; follow_up, exists_disc_of_rapidity"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairDouble.lean, rfold_smul",
+   "what": "Duplicate of GX.ScatterGlue.rfold_smul.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/particles/08-scattering.tex, prop:pair-disc, proof of (3)",
+   "what": "The idea given there (two half-lines which do not meet) is not the proof of Lean, and is not proved.",
+   "fix": "lecture pairs: the proof by the smallest horodisc"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairDouble.lean",
+   "old": "the past disc of the double of `T`, which keeps the names of the particles.\n",
+   "new": "the past disc of the double of `T`, which keeps the names of the particles. By `GX.HSTri.HSTriangle.cos_angle_zero`, `cos (Θ/2) = Δ`\n  for the distance `η` of the two past vertices of `T`, the relative rapidity; `GX.Scatter.existsUnique_rapidity`: one `η` for each `Θ`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairDouble.lean",
+   "old": "`B` is isomorphic to the collision of twist `s`, with the names of the four particles; and for no other `Θ'` is `B` isomorphic to a collision of such a family. So the collisions are the pairs `(Θ, s)`. -/",
+   "new": "`B` is isomorphic to the collision of twist `s`, with the names of the four particles; and for no other `Θ'` is `B` isomorphic to a collision of such a family. There is a family for each `Θ` with these inequalities\n(`GX.ScatterGlue.nonempty_twoTwo`). So, one family being chosen for each `Θ`, the collisions of named particles up to isomorphism are the pairs `(Θ, s)`; the isomorphisms keep the orientation. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairDouble.lean",
+   "old": "That another family changes `s` by a constant is by hand.",
+   "new": "That another family changes `s` by a constant is by hand: by `exists_isDiscMap_two` its discs are the same, and an\n  angle on a circle is unique up to an origin."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-pair-double/REPORT.json",
+   "old": "Is this the form for the chapter?",
+   "new": "Is this the form for the chapter? Answer (AUDIT-1): yes."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-pair-double/REPORT.json",
+   "old": "Should the strict theorems be restated in this form, so that the proofs exist once?",
+   "new": "Should the strict theorems be restated in this form, so that the proofs exist once? Answer (AUDIT-1): no, the two proofs stay."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-scatter-pair-double/REPORT.json",
+   "old": "e68571e75c5ebd639048e73a07ff3f872087f034de78dc39cafaf03d1afd4545",
+   "new": "96e0c39c0fd2c368f53ad26bfc46371ae607cc05951cbd18116a4bdb2f4f3317"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterPairCut.lean": {
+   "before": "bb30efb5ffaec1deb6031d16fc8466e3a40ee2e857945722d691eac8bfbbe20d",
+   "after": "bb30efb5ffaec1deb6031d16fc8466e3a40ee2e857945722d691eac8bfbbe20d"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterPairLeast.lean": {
+   "before": "a7e754f62af03d76e257eac2dffebcf9481dbe037077bf0a3afdc56f7099e42e",
+   "after": "a7e754f62af03d76e257eac2dffebcf9481dbe037077bf0a3afdc56f7099e42e"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterPairDouble.lean": {
+   "before": "e68571e75c5ebd639048e73a07ff3f872087f034de78dc39cafaf03d1afd4545",
+   "after": "96e0c39c0fd2c368f53ad26bfc46371ae607cc05951cbd18116a4bdb2f4f3317"
+  },
+  "lean-gx/campaign/T-gx-scatter-pair-double/REPORT.json": {
+   "before": "d2ba0eadcaba9ebbdb7343efd4b99cfc73a645ee4747cae3829c1876e15c07fd",
+   "after": "8eae374e4ebbcf5909153703292b7534ed43b9a0d96d1d9980475128553cd868"
+  }
+ },
+ "edits_note": "Docstrings only; ScatterPairCut and ScatterPairLeast are unchanged.",
+ "master_text": {
+  "note": "For the two targets T-gx-scatter-product and T-gx-scatter-pair-double, four files.",
+  "1_dec": "none",
+  "2_curation": "none",
+  "install": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ScatterTwoTwo\n",
+    "new": "import GX.BBS.ScatterTwoTwo\nimport GX.BBS.ScatterProduct\nimport GX.BBS.ScatterPairCut\nimport GX.BBS.ScatterPairLeast\nimport GX.BBS.ScatterPairDouble\n"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "The lifted holonomy of a disc with a massive particles is δ^{1−a} times the product of the lifted turns of the particles",
+    "new": "The lifted holonomy f of a disc with a massive particles of angles at most 2π, whose circle has no fixed point (x < f x for every x), is δ^{1−a} times a product of lifted turns of the angles of the particles, in some order and around some points of ℍ²; and if a ≥ 1 and the angles are less than 2π, f is elliptic of real angle in ]0, 2π["
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Every disc with its circle of light, of elliptic type, and exactly two massive particles of angles less than 2π is half of the double of a triangle, and is determined by the two angles and the total angle; hence, when two particles make one, the three angles determine the collision",
+    "new": "Every past disc with its circle of light, of elliptic type, and exactly two massive particles of angles less than 2π is the past disc of the double of a triangle; such a disc, past or future, is determined by the two angles and the total angle; hence, when two particles make one, the three angles determine the collision, and when two make two, the collisions of named particles of given angles are the pairs (Θ, s), s in ℝ/Θℤ"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Chapters 7 and 8. By hand in papers/bbs/NOTES-3+1.md N9, relation (N), and audit/dossier-5-scattering.md, S3 and § 10, F8.",
+    "new": "Chapters 7 and 8. By hand in papers/bbs/NOTES-3+1.md N9, relation (N), and audit/dossier-5-scattering.md, S3 and § 10, F8. RESULT (AUDIT-1, 2027-01-02): GX/BBS/ScatterProduct.lean, 0 sorry, standard axioms, no label. GX.ScatterProduct.holonomy_eq_total (every a, a = 0 included: f = δ), holonomy_eq_total_of_elliptic, isSlow_of_lt. On every causally regular sphere with massive particles the hypothesis holds (GX.ScatterPair.lt_of_regular). The order and the centres exist, and are those of the successive cuts; that the turns are the holonomies of given loops is by hand. Not proved: the circles with a fixed point (a black hole behind the circle)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Chapter 8 and the introduction. By hand in audit/dossier-5-scattering.md, § 4.1 and § 10, F7.",
+    "new": "Chapter 8 and the introduction. By hand in audit/dossier-5-scattering.md, § 4.1 and § 10, F7. RESULT (AUDIT-1, 2027-01-02): GX/BBS/ScatterPairCut.lean, ScatterPairLeast.lean, ScatterPairDouble.lean, 0 sorry, standard axioms, no label. GX.ScatterPair.exists_triangle, exists_isDiscMap_two (with the names, both signs), exists_isDiscMap_one, two_into_one_unique, two_into_two_classification (with GX.ScatterGlue.nonempty_twoTwo: the scattering space of two into two is the set of the pairs (Θ, s), 0 < Θ < 2 min(β₁ + β₂, β′₁ + β′₂) − 2π), lt_of_regular. New proof: cut at the particle on the smallest free horodisc; no metric is compared. Not proved: the hyperbolic and the parabolic circle; a topology on the collisions; discs of three particles."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Not proved: that another pair of discs with the same angles and the same Θ does not exist (F7, T-gx-scatter-pair-double).",
+    "new": "That another pair of discs with the same angles and the same Θ does not exist: GX.ScatterPair.exists_isDiscMap_two, two_into_two_classification (T-gx-scatter-pair-double)."
+   },
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "By hand: the same momenta only if s′ − s ∈ 2πℤ + Θℤ. Without a target: the momentum of a disc is the product of the momenta of its particles (F8), every disc with two particles is a double (F7), from the momenta to the collisions (§ 3, step 2) |",
+    "new": "The disc of two particles is the one of a triangle, so two into one is one collision and two into two is the set of the pairs (Θ, s) (T-gx-scatter-pair-double: `GX.ScatterPair.exists_triangle`, `GX.ScatterPair.two_into_one_unique`, `GX.ScatterPair.two_into_two_classification`); the momentum of a disc is a product of turns of the angles of its particles, in some order (T-gx-scatter-product: `GX.ScatterProduct.holonomy_eq_total`, `GX.ScatterProduct.isSlow_of_lt`). By hand: the same momenta only if s′ − s ∈ 2πℤ + Θℤ; that these turns are those of given loops; a disc of three particles or more has no isometry which fixes them. Without a target: from the momenta to the collisions (§ 3, step 2) |"
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "No sign is asked. That `Θ < 2π` uses positive masses: [S] `GX.TheoremGData.of_future`, `GX.types_of_pair`.",
+    "new": "No sign is asked. That the holonomies have no fixed point: [L] `GX.ScatterPair.lt_of_regular`. That `Θ < 2π` uses positive masses: [L] `GX.ScatterProduct.isSlow_of_lt` (before, [S] `GX.TheoremGData.of_future`, `GX.types_of_pair`)."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "*Status:* [H], by the Umlaufsatz. In the scaffold it is a hypothesis.",
+    "new": "*Status:* [H] in general, by the Umlaufsatz. [L] `GX.ScatterProduct.holonomy_eq_total` if `f` has no fixed point, for some order and some centres `p_i`, those of the successive cuts; that the `P̃_i` are then the lifted holonomies of loops which do not cross the cuts is [H]. In the older files of the scaffold it is a hypothesis."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "That a loop in `D` is such a block, and (N), stay [H].",
+    "new": "(N) for the whole disc: [L] `GX.ScatterProduct.holonomy_eq_total`. That a given loop in `D` is such a block stays [H]."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "**Every disc with two particles is a double [H]**:",
+    "new": "**Every disc with two particles is a double**, [L] in the elliptic case, as the past disc of the double of a triangle of `HS²`: `GX.ScatterPair.exists_triangle`, `exists_isDiscMap_two`, by another proof (cut at the particle which is on the smallest free horodisc). In the form which follows, and for the other circles, [H]:"
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "This answers the reservation at the end of S10 in dossier 3. In Lean: not done.",
+    "new": "This answers the reservation at the end of S10 in dossier 3."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "`exists_angles_iff`, `isRegularSphere`. Uniqueness [H], by 4.1 and S5.",
+    "new": "`exists_angles_iff`, `isRegularSphere`. Uniqueness, with the names: [L] `GX.ScatterPair.two_into_one_unique`."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "That these are all the collisions with the four angles and this `Θ`: [H], by F7.",
+    "new": "That these are all the collisions with the four angles, `Θ` included: [L] `GX.ScatterPair.two_into_two_classification`. As a set; that it is an annulus for a topology on the collisions is not said."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "collisions with the same momenta: `ScatterTwoTwo`.\n**Nowhere:** `𝒮` and `𝒟(θ)` as spaces, the count for the spheres, (N), that every disc with two particles is a double (F7), any form or measure.",
+    "new": "collisions with the same momenta: `ScatterTwoTwo`. (N) when the circle has no fixed point: `ScatterProduct`. The disc of two particles, two into one, two into two: `ScatterPairCut`, `ScatterPairLeast`, `ScatterPairDouble`.\n**Nowhere:** `𝒮` and `𝒟(θ)` as spaces, the count for the spheres, (N) when the circle has a fixed point, discs of three particles or more, any form or measure."
+   }
+  ],
+  "install_note": "Each old string occurs once in the files as they are after the commit 4490aa24; applied in order on copies; roadmap.toml is read after it. The imports go after ScatterTwoTwo. Both targets can be set done.",
+  "graduation": "git mv of the four files. Imports to rename: GXScaffold.BBS.ScatterProduct in ScatterPairCut, GXScaffold.BBS.ScatterPairCut in ScatterPairLeast, GXScaffold.BBS.ScatterPairLeast in ScatterPairDouble.",
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.ScatterTwoTwo` |",
+    "new": "| `GX.BBS.ScatterProduct`, `GX.BBS.ScatterPairCut`, `GX.BBS.ScatterPairLeast`, `GX.BBS.ScatterPairDouble` | none marked: the discs of massive particles, for the introduction and Chapters 7 and 8 of lectures/particles | the lifted holonomy of a disc whose circle has no fixed point is δ^{1−a} times a product of lifted turns of the angles of its a particles, in some order and around some points; with angles less than 2π it is slower than light; a disc of two particles of elliptic circle is the past disc of the double of a triangle, and is determined by the three angles; two into one: the three angles determine the collision; two into two: for named particles the collisions are the pairs (Θ, s), 0 < Θ < 2 min(β₁ + β₂, β′₁ + β′₂) − 2π, s in ℝ/Θℤ. A set, no topology. The circles with a fixed point, and discs of three particles, are not treated |"
+   }
+  ],
+  "4_strict_docstrings": {
+   "when": "with the next change of ScatterGlue or ScatterTwistRigid, they cost their rebuild",
+   "edits": [
+    {
+     "file": "lean-gx/GX/BBS/ScatterGlue.lean",
+     "old": "By S2 of the dossier a disc whose particles have angles less than `2π` has no such circle.",
+     "new": "A disc whose particles have angles less than `2π` has no such circle: `GX.ScatterProduct.isSlow_of_lt`."
+    },
+    {
+     "file": "lean-gx/GX/BBS/ScatterTwistRigid.lean",
+     "old": "By hand every disc with two particles and an elliptic circle is one of these",
+     "new": "Every disc with two particles and an elliptic circle is one of these, `GX.ScatterPair.exists_triangle`"
+    }
+   ]
+  },
+  "5_kb": {
+   "new": [
+    {
+     "title": "To prove that two surfaces with cone points are isomorphic, cut both in the same way until no cone point is left (GX.ScatterPair.exists_cuts, IsSame.up)",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterPairCut.lean. IsSame: a map of the closed discs, isomorphism inside, which matches the photons by their development. Cut along the same ray, with the same angle and the same widening (exists_isConeRecut_widen, where the widening is given), the two developments change by the same function; after the last cut both are ℍ² with holonomy δ (same_of_regular). No metric and no uniformisation."
+    },
+    {
+     "title": "A canonical ray in a disc with cone points: the photon whose free horodisc is the smallest (GX.ScatterPair.exists_outward)",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterPairLeast.lean. eventually_first: the first particle seen from a photon is not in the free horodisc of a near photon. So at the minimum the gauge of this particle has a local minimum in the photon, and the particle is on the ray from the centre. The minimum exists if the positions stay in a compact set: for two particles their distance to the centre is given by the angles (fst_of_pair). For more particles one needs another bound."
+    },
+    {
+     "title": "To compute a holonomy of a disc with cone points, cut at the first cone point and use GX.ScatterProduct.holonomy_eq_delta at the end; no fundamental group",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterProduct.lean. Each cut gives f = δ⁻¹P̃f′ (eq_of_recut). The result has the order and the centres of the cuts, not those of chosen loops: say « in some order »."
+    },
+    {
+     "title": "In GX.HS 2 a point of ℍ²_b has first coordinate ±1, so its space part is its point in the disc of Klein (GX.ScatterPair.fst_of_hyp); horodiscs are explicit (gaugeSq_eq)",
+     "kind": "pattern",
+     "body": "GX/BBS/ScatterPairLeast.lean: gauge of σ at the photon over y = (1 − comp)²/(1 − rad), comp the component of σ in the direction of the photon, rad the square of its distance to the centre."
+    }
+   ]
+  },
+  "lecture_pairs": {
+   "when": "with the four files strict",
+   "pairs": [
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "\\lean{GX.ScatterGlue.exists_pair_disc, GX.Scatter.pair_angle, GX.Scatter.pair_elliptic, GX.Scatter.pair_angle_lt, GX.Scatter.existsUnique_rapidity, GX.Scatter.pair_negative, GX.ScatterGlue.isRigid_triangle}\\admitted{\\assertion{3} is being proved in Lean. In \\assertion{1}, Lean has a disc for each $\\Theta$, and the formula for the product of the two rotations; that this product is the holonomy of the circle is being proved}",
+     "new": "\\lean{GX.ScatterGlue.exists_pair_disc, GX.ScatterPair.exists_triangle, GX.HSTri.HSTriangle.cos_angle_zero, GX.Scatter.existsUnique_rapidity, GX.ScatterPair.exists_isDiscMap_two, GX.ScatterGlue.isRigid_triangle}"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "(3) \\emph{Idea.} From each particle one draws the half-line which makes the same angle on its two sides with the segment between them. These half-lines do not meet, they go to $C$, and they cut the disc into two equal halves.\n",
+     "new": "(3) Choose the chart such that the lifted holonomy of $C$ is $t\\mapsto t+\\frac\\Theta{2\\pi}$, and let $c=(-1,0,0)$ be its centre. For $z\\in C$, let $u_z$ be the light-like vector in the direction of $z$, with first coordinate $-1$. The unit vectors $v$ of $\\mathcal S_-$ with $\\abs{B(u_z,v)}<r$ form a region which touches the circle of light at $[u_z]$ only. Let $r(z)$ be the largest $r$ for which the chart at $z$ continues to this region without meeting a particle. There is then a particle $p$ on its boundary, at a place $v_p$, and $\\abs{B(u_z,v_p)}=r(z)$.\n\nBy the formula which follows Theorem \\ref{thm:momentum}, the rotation of angle $\\Theta$ around $c$ is, in $G_0$, the product of two rotations of the angles of the particles, the first one around $v_p$. This is a relation in a triangle with the vertices $c$ and $v_p$: it gives the distance of $c$ and $v_p$ when $\\Theta$, $\\beta_1$, $\\beta_2$ are known, and when one knows which particle is $p$. So the places $v_p$ stay in a compact set. If $z_n$ tends to $z$ and the places for $z_n$ tend to $v$, then $r(z)\\leq\\abs{B(u_z,v)}$, which is the limit of $r(z_n)$: so $r$ has a minimum, at some $z$. For $z'$ near $z$ we have $\\abs{B(u_{z'},v_p)}\\geq r(z')\\geq r(z)=\\abs{B(u_z,v_p)}$. But $\\abs{B(u_{z'},v_p)}$ is the smallest when $u_{z'}$ is in the direction of $v_p$ seen from $c$. \\emph{So $p$ is on the half-line from $c$ to $z$}, at a distance which is known.\n\nInsert at $p$, along this half-line, the sector which is missing, as in the proof of Theorem \\ref{thm:turn}~(3). One particle is left. The new holonomy is known, it is a rotation, and the particle is at its centre. Insert the second sector: we find the whole of $\\mathcal S_-$. All this was done with known numbers. So two discs with the same three angles are the same, if the particle $p$ is the same in both. In the disc of \\assertion{1}, for each of the two particles, the half-line from $c$ to this particle goes on to $C$ without meeting the other one: we can cut at the one or at the other. So every disc can be compared with this one.\n"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "Suppose now that $\\beta_1+\\beta_2\\leq\\pi$. By the formula quoted after Theorem \\ref{thm:momentum},",
+     "new": "Suppose now that $\\beta_1+\\beta_2\\leq\\pi$. By the formula which follows Theorem \\ref{thm:momentum},"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "\\lean{GX.EndsProjective.projective_isomorphism, GX.EndsProjective.same_invariants}\\admitted{That the discs are slower than light is proved in the text only, by the proof of Theorem \\ref{thm:momentum}~(2). The equality of the angles is in Lean}",
+     "new": "\\lean{GX.EndsProjective.projective_isomorphism, GX.EndsProjective.same_invariants, GX.ScatterPair.lt_of_regular, GX.ScatterProduct.isSlow_of_lt}"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "\\lean{GX.Scatter.isSlow_part, GX.Scatter.angle_lt_of_part}\\admitted{In Lean: for the products of lifts of rotations. That a loop in the disc gives such a product is in the text only}",
+     "new": "\\lean{GX.Scatter.isSlow_part, GX.Scatter.angle_lt_of_part, GX.ScatterProduct.holonomy_eq_total}\\admitted{In Lean: for the products of lifts of rotations, and that the lifted holonomy of the whole disc is such a product, for some order of the particles. That the one of $c$ is a part of this product is in the text only}"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "The formula quoted after Theorem \\ref{thm:momentum} gives",
+     "new": "The formula which follows Theorem \\ref{thm:momentum} gives"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "GX.ScatterGlue.TwoTwo.named_iso_iff, GX.ScatterGlue.incoming_not_enough}\\admitted{Being proved in Lean: that there is no other scattering, in \\assertion{1} and in \\assertion{2}; it rests on Proposition \\ref{prop:pair-disc}~(3)}",
+     "new": "GX.ScatterGlue.TwoTwo.named_iso_iff, GX.ScatterGlue.incoming_not_enough, GX.ScatterPair.two_into_one_unique, GX.ScatterPair.two_into_two_classification, GX.Scatter.existsUnique_rapidity}"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "\\item \\emph{Two into two.} $\\mathcal S(2\\beta_1,2\\beta_2;2\\beta'_1,2\\beta'_2)$ is the set of the pairs $(\\Theta,s)$ with",
+     "new": "\\item \\emph{Two into two.} $\\mathcal S(2\\beta_1,2\\beta_2;2\\beta'_1,2\\beta'_2)$ is in bijection with the set of the pairs $(\\Theta,s)$ with"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "It is an open annulus, or it is empty. The number $\\Theta$ gives",
+     "new": "This set of pairs is an open annulus, or it is empty. The number $\\Theta$ gives"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "and $\\Theta$ and $\\eta$ determine each other, by Proposition \\ref{prop:pair-disc}. The same holds for the outgoing disc.",
+     "new": "and $\\Theta$ and $\\eta$ determine each other, by Proposition \\ref{prop:pair-disc}. The same holds for the outgoing disc. For each $\\Theta$ we choose an angle on the two circles; another choice adds a constant to $s$."
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "The two discs and the twist, the circle of two into two, the same momenta, the submersion and the manifold of the momenta, the formula for two particles, the parts of a system.",
+     "new": "The law of conservation; the two discs and the twist; the disc of two particles; two into one and two into two, completely (Theorem \\ref{thm:two-two} has no star: for named particles the collisions are the pairs $(\\Theta,s)$); the same momenta; the submersion and the manifold of the momenta; the formula $f=T^{1-k}\\widetilde F_1\\cdots\\widetilde F_k$, for some order of the particles."
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "\\item \\emph{What is being proved.} That a disc with two particles is half of a double; the formula $f=T^{1-k}\\widetilde F_1\\cdots\\widetilde F_k$. With them the stars of Proposition \\ref{prop:pair-disc} and of Theorem \\ref{thm:two-two} go away. The star of Theorem \\ref{thm:conservation} does not need the formula.\n",
+     "new": "\\item \\emph{How a disc of two particles is recognised.} You would expect the uniqueness of a hyperbolic metric with two conical points, or two half-lines which do not meet. The proof does not compare metrics: it finds a point of the circle which depends only on the disc, the one where the largest free horodisc is the smallest, and cuts there. It is the proof of the Lean library.\n"
+    },
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "\\item \\emph{What is by hand.} That a disc with more than two particles",
+     "new": "\\item \\emph{What is by hand.} In Proposition \\ref{prop:parts}, that a loop around some particles gives a part of the product. That a disc with more than two particles"
+    },
+    {
+     "file": "lectures/particles/07-outcomes.tex",
+     "old": "This is the theorem of the turning tangent, applied to a curve around the particles. We quote it, and only Chapter 8 uses it.",
+     "new": "If $C$ makes a full turn, this is in the proof of \\assertion{2}. One step changes $f$ into $Rf$, with $R=T\\widetilde F^{-1}$, where $\\widetilde F$ is the lift of the rotation of the angle of the particle around its place in the chart. So $f=T^{-1}\\widetilde F\\,(Rf)$, and after $k$ steps one has $T$. The order is the one in which the particles are met, and $\\widetilde F_i$ is found along a path which does not cross the sectors inserted before. In Lean it is \\texttt{GX.\\allowbreak ScatterProduct.\\allowbreak holonomy\\_\\allowbreak eq\\_\\allowbreak total}, which says that there are such an order and such centres. In general the formula is the theorem of the turning tangent, applied to a curve around the particles, and we quote it. Chapter \\ref{ch:scattering} uses it."
+    },
+    {
+     "file": "lectures/particles/07-outcomes.tex",
+     "old": "The formula for $f$ is in your notes, and only quoted.",
+     "new": "The formula for $f$ is in your notes; it is proved, here and in Lean, if the circle makes a full turn, and quoted if not."
+    },
+    {
+     "file": "lectures/particles/00-introduction.tex",
+     "old": "The equality of the angles is in the Lean library; the product formula is not yet.",
+     "new": "The equality of the angles is in the Lean library. The product formula is there too, in this form: there are turns of the right angles, around some points and in some order, whose product is the same for what comes in and for what goes out. That each of them is what one finds along a given path around the particle is in the text only."
+    },
+    {
+     "file": "lectures/particles/00-introduction.tex",
+     "old": "If two particles make one, the three angles determine the collision. If two particles make two, there are two parameters: the relative rapidity of the first two, and the direction in which the others go out.",
+     "new": "If two particles make one, the three angles determine the collision. If two particles make two, there are two parameters: the relative rapidity of the first two, and the direction in which the others go out. For these two cases the list of the collisions is complete in Lean."
+    }
+   ],
+   "tested": "on a copy of lectures, papers, tools, registers and GX after the commit 4490aa24, with the four files put in GX/BBS: tools/lecture.py check: 14 chapters, 122 statements, 391 names, all found and strict; make notes.pdf: no error, no undefined reference, the same single overfull box as now.",
+   "effect": "Stars removed: prop:pair-disc, thm:conservation, thm:two-two. Star reduced: prop:parts. prop:pair-disc (3): a proof in the place of an idea. prop:pair-disc (1) rests on the composition of exists_pair_disc, exists_triangle, cos_angle_zero and existsUnique_rapidity. thm:two-two (2): « is in bijection with », and « this set of pairs is an open annulus », since no topology is put on the collisions. 07: the product formula is proved if the circle makes a full turn, and quoted if not. 00: the product formula, and « complete in Lean » for two into one and two into two."
+  },
+  "lecture_pairs_after_follow_up": {
+   "when": "after lecture_pairs, and with the follow-up strict",
+   "pairs": [
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "\\lean{GX.ScatterGlue.exists_pair_disc, GX.ScatterPair.exists_triangle, GX.HSTri.HSTriangle.cos_angle_zero, GX.Scatter.existsUnique_rapidity, GX.ScatterPair.exists_isDiscMap_two, GX.ScatterGlue.isRigid_triangle}",
+     "new": "\\lean{GX.ScatterPair.exists_disc_of_rapidity, GX.ScatterPair.exists_triangle, GX.Scatter.existsUnique_rapidity, GX.ScatterPair.exists_isDiscMap_two, GX.ScatterPair.isRigid_two}"
+    },
+    {
+     "file": "lectures/particles/07-outcomes.tex",
+     "old": "\\lean{GX.HoleHolonomy.hole_btz, GX.HoleHolonomy.hole_extreme, GX.BlackHole.whole_surface, GX.Thierry.thierry}\\admitted{In Lean: \\assertion{1}, in the form \\enquote{if there is a hole, $F$ is a boost or a $P_\\varphi$}, and \\assertion{2} if $f_H$ has a fixed point. That it has one, and that $F\\neq1$, are proved in the text only}",
+     "new": "\\lean{GX.HoleHolonomy.hole_btz, GX.HoleHolonomy.hole_extreme, GX.ScatterPair.isSlow_or_fixed, GX.BlackHole.fixed_iff_not_surjective, GX.BlackHole.whole_surface, GX.Thierry.thierry}\\admitted{In Lean, \\assertion{1} is in the form \\enquote{if there is a hole, $F$ is a boost or a $P_\\varphi$}}"
+    },
+    {
+     "file": "lectures/particles/07-outcomes.tex",
+     "old": "In Theorem \\ref{thm:momentum}, that the circle does not make a full turn if $F$ is a boost or a $P_\\varphi$. The same proof is ready in the Lean scaffold (\\texttt{GX.types\\_of\\_pair}), which waits for your reading. The formula for $f$",
+     "new": "The formula for $f$"
+    }
+   ],
+   "tested": "the same copy, with ScatterPairMore in GX/BBS: gate and LaTeX as above",
+   "effect": "prop:pair-disc quotes direct theorems; the star of thm:momentum keeps only the form of (1)"
+  },
+  "stars_which_stay": "prop:parts (a given curve); thm:twist (3) for discs of three particles or more; thm:same-momenta for more than two into two; the numbers of the examples.",
+  "follow_up": {
+   "what": "isSlow_or_fixed, isRigid_two, exists_disc_of_rapidity. New Lean by this auditor: it needs another reader. It does not hold up the four files.",
+   "target_block": "[[target]]\nid = \"T-gx-scatter-disc-complements\"\ntitle = \"A disc with at least one massive particle, of angles less than 2π, has a circle which is slower than light or has a fixed point, and its total momentum is not 1; a past disc of two particles slower than light has no isometry which fixes them but the identity; for β₁ + β₂ > π and Δ < 1 there is a disc of two particles of relative rapidity η, with cos(Θ/2) = Δ\"\nstream = \"gx\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"ready\"\nowner = \"closer\"\npriority = 2\nevidence = \"Added 2027-01-02 (auditor of T-gx-scatter-pair-double) for Chapters 7 and 8 of lectures/particles. The file is written and compiles: lean-gx/campaign/T-gx-scatter-pair-double/AUDIT-1.json, master_text.follow_up.file. What is left: put it in the scaffold, and a second reader. It removes half of the star of Theorem thm:momentum.\"\nadded = \"2027-01-02\"\nproposed_by = \"auditor\"\n",
+   "file_path": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairMore.lean",
+   "file_sha256": "ac82fd43c4e079f74b85a30e87c58522b2754b3cea4a95f275b4d079911571f8",
+   "file": "import GXScaffold.BBS.ScatterPairDouble\nimport GX.BBS.PairTable\n\n/-!\n# Three complements on the discs of massive particles\n\nWritten by the auditor of `T-gx-scatter-pair-double` (`lean-gx/campaign/T-gx-scatter-pair-double/AUDIT-1.json`), for Chapters 7 and 8 of `lectures/particles`. No ledger label is claimed. 0 `sorry`.\n\n* `isSlow_or_fixed`: for a disc with at least one particle, all of angles in `]0, 2π[`, the lifted holonomy of the circle is elliptic of real angle in `]0, 2π[`, or it has a fixed point, and then it is over a boost or a null turn.\n  So, if the total momentum is not a rotation, the circle does not make a full turn (`GX.BlackHole.fixed_iff_not_surjective`), and the total momentum is never `1`.\n* `isRigid_two`: a past disc of two particles, of elliptic circle, is rigid.\n* `exists_disc_of_rapidity`: the disc of two particles of given relative rapidity `η`, with `cos (Θ/2) = Δ`.\n\n## Hypothesis checklist\n\n| chapter | here |\n|---|---|\n| Theorem « The total momentum decides », (2) and « `F ≠ 1` » | ✓ the disc and its circle: `isSlow_or_fixed`. What is behind the circle: `GX.BlackHole.whole_surface` |\n| Proposition « The disc of two particles », (1) | ✓ `exists_disc_of_rapidity`: `η` is the distance of the two past vertices of the triangle |\n| « An isometry of this disc which fixes the two particles is the identity » | ✓ `isRigid_two`, for every past disc; future by `GX.ScatterGlue.IsRigid.neg` |\n\n## SCOPE (disclosed)\n\n* **(a)** `isSlow_or_fixed` asks that no particle is a photon on the circle (`IsLightDisc`).\n* **(b)** Discs with more than two particles are not shown to be rigid.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnoncomputable section\n\nopen Set Filter Topology\n\nnamespace GX.ScatterPair\n\nopen GX.ScatterGlue (HasParticle IsLightDisc IsDiscMap IsRigid isRigid_triangle lightDiscs)\nopen GX.EndsProjective (HasHolonomy)\nopen GX.HSTri\nopen Causal.Flat (minkB)\n\nuniverse u\n\nvariable {M : Type u} [TopologicalSpace M] {A : SingularHSStructure M} {H Z : Set M} {b : Bool} {f : GTilde} {x x' : M} {β β' η : ℝ}\n\n/-- **The circle of a disc of massive particles: slower than light, or with a fixed point.** `H` is a disc with its circle of light `Z`, with at least one particle, all of angles in `]0, 2π[`. Its lifted\nholonomy `f` is elliptic of real angle in `]0, 2π[`, or it has a fixed point; in the second case it is neither elliptic nor over the identity, so it is over a boost or a null turn. In both cases it is not over `1`. -/\ntheorem isSlow_or_fixed (h : IsLightDisc A H Z b) (hf : HasHolonomy A Z f) (hne : (H ∩ A.sing).Nonempty) {θ : M → ℝ}\n    (hθ : ∀ x ∈ H ∩ A.sing, HasParticle A x (θ x) ∧ 0 < θ x ∧ θ x < 2 * Real.pi) :\n    GX.Scatter.IsSlow f ∨ (∃ y, f y = y) ∧ ¬ GTilde.IsElliptic f ∧ GTilde.toPSL f ≠ 1 := by\n  obtain ⟨E, D, -, hm, hD⟩ := ScatterProduct.exists_pair h hf\n  have h0 : ∀ s, D s < f (D s) := fun s => by rw [← hD]; exact hm (by linarith)\n  by_cases hx : ∃ y, f y = y\n  · obtain ⟨y, hy⟩ := hx\n    refine Or.inr ⟨⟨y, hy⟩, fun he => he.apply_ne y hy, fun h1 => ?_⟩\n    have h2 := (GTilde.toPSL_eq_one_iff_of_fixed (g := f) ⟨y, hy⟩).1 h1\n    have h3 := h0 0\n    rw [h2] at h3\n    exact lt_irrefl _ h3\n  · push Not at hx\n    exact Or.inl (ScatterProduct.isSlow_of_lt h hf (GTilde.lt_apply_of_forall_ne hx (h0 0)) hne hθ)\n\n/-- **Every past disc of two particles is rigid**: if its circle is elliptic, an isometry which fixes the two particles is the identity. For a future disc, `GX.ScatterGlue.IsRigid.neg`. -/\ntheorem isRigid_two (l : IsLightDisc A H Z false) (hf : HasHolonomy A Z f) (he : GTilde.IsElliptic f) (hx : HasParticle A x (2 * β)) (hx' : HasParticle A x' (2 * β')) (hβ : β ∈ Ioo 0 Real.pi)\n    (hβ' : β' ∈ Ioo 0 Real.pi) (hne : x ≠ x') (h1 : H ∩ A.sing = {x, x'}) : IsRigid A H := by\n  obtain ⟨-, T, -, -, -, ⟨Z', d⟩, P, hP, p1, p2⟩ := exists_triangle l hf he hx hx' hβ hβ' hne h1\n  obtain ⟨Ud, Hm, Hp, Cm, Cp, hT⟩ := T.isRegularSphere.exists_picture\n  have hr : IsRigid T.double (T.double.hypPart false) := (ScatterGlue.IsReplaced.parts_old hT).1.symm ▸ isRigid_triangle T hT\n  intro u hu hfix\n  have hxH : x ∈ H := (h1 ▸ Or.inl rfl : x ∈ H ∩ A.sing).1\n  have hxH' : x' ∈ H := (h1 ▸ Or.inr rfl : x' ∈ H ∩ A.sing).1\n  have hw : IsDiscMap T.double T.double (T.double.hypPart false) (T.double.hypPart false) (P.symm.trans (u.trans P)) := (hP.symm l d).trans (hu.trans hP l l) d l\n  have h2 := hr _ hw fun z hz hzs => by\n    obtain ⟨y, hy, rfl⟩ := (hP.image ▸ hz : z ∈ P '' H)\n    have hys : y ∈ A.sing := (hP.iso.1 y (hP.source (subset_closure hy))).1 hzs\n    show P (u (P.symm (P y))) = P y\n    rw [P.left_inv (hP.source (subset_closure hy)), hfix y hy hys]\n  intro z hz\n  have hzs := hP.source hz\n  have h3 := h2 (P z) (hP.image_closure l d ▸ mem_image_of_mem P hz)\n  have h4 : P (u z) = P z := by\n    have : P (u (P.symm (P z))) = P z := h3\n    rwa [P.left_inv hzs] at this\n  exact P.injOn (hP.source (hu.image_closure l l ▸ mem_image_of_mem u hz)) hzs h4\n\n/-- **The disc of two particles of relative rapidity `η`**: for `β + β' > π`, `η > 0` and `Δ = cosh η sin β sin β' − cos β cos β' < 1` there is a triangle with the angles `β`, `β'` at its two past vertices, at the\ndistance `η`; the past disc of its double has these two particles, and an elliptic circle of real angle `Θ` in `]0, 2π[`, with `cos (Θ/2) = Δ`. -/\ntheorem exists_disc_of_rapidity (hβ : β ∈ Ioo 0 Real.pi) (hβ' : β' ∈ Ioo 0 Real.pi) (hη : 0 < η) (hs : Real.pi < β + β') (hΔ : GX.Scatter.Dl η β β' < 1) :\n    ∃ (T : HSTriangle) (Zd : Set Dbl) (g : GTilde), T.angle 1 = β ∧ T.angle 2 = β' ∧ minkB (T.v 1) (T.v 2) = -Real.cosh η ∧\n      IsLightDisc T.double (T.double.hypPart false) Zd false ∧ T.double.hypPart false ∩ T.double.sing = {vertex 1, vertex 2} ∧ HasParticle T.double (vertex 1) (2 * β) ∧ HasParticle T.double (vertex 2) (2 * β') ∧\n      HasHolonomy T.double Zd g ∧ GX.Scatter.IsSlow g ∧ GTilde.angle g = 2 * T.angle 0 ∧ Real.cos (GTilde.angle g / 2) = GX.Scatter.Dl η β β' := by\n  obtain ⟨T, t1, t2, t3⟩ := (HSTriangle.exists_iff hβ hβ' hη).2 ⟨hs, by rw [GX.Scatter.Dl] at hΔ; linarith⟩\n  obtain ⟨Ud, Hm, Hp, Cm, Cp, hP⟩ := T.isRegularSphere.exists_picture\n  obtain ⟨d₁, d₂⟩ := lightDiscs T.isRegularSphere hP\n  have o1 := (ScatterGlue.IsReplaced.parts_old hP).1\n  obtain ⟨y1, y2, -, -⟩ := T.isRegularSphere.annulus hP\n  obtain ⟨h₀, hh₀, -⟩ := EndsProjective.existsUnique_projectiveEnds y1 y2 (one_pow 2)\n  have hf := ((hh₀.isProjIso y1 y2 d₁.regular d₂.regular).invariants.1 _).2 (T.hasHolonomy hP)\n  have hs1 : Hm ∩ T.double.sing = {vertex 1, vertex 2} := by\n    ext z\n    constructor\n    · rintro ⟨hz, i, rfl⟩\n      fin_cases i\n      · exfalso\n        have h0 : vertex 0 ∈ T.double.hypPart true := Or.inr (by have := T.vertex_mem_singPiece 0; rwa [sgV, decide_eq_true rfl] at this)\n        have hz : vertex 0 ∈ Hm := hz\n        rw [← o1] at hz\n        exact Set.disjoint_left.1 T.double.disjoint_hypPart h0 hz\n      · exact Or.inl rfl\n      · exact Or.inr rfl\n    · have key : ∀ i : Fin 3, i ≠ 0 → vertex i ∈ Hm := fun i hi => o1 ▸ Or.inr (by\n        have := T.vertex_mem_singPiece i\n        rwa [sgV, decide_eq_false hi] at this)\n      rintro (rfl | rfl)\n      exacts [⟨key 1 (by decide), ⟨1, rfl⟩⟩, ⟨key 2 (by decide), ⟨2, rfl⟩⟩]\n  have hpa : ∀ i : Fin 3, HasParticle T.double (vertex i) (2 * T.angle i) := fun i => ⟨_, inferInstance, _, T.isApexLink i, minkQ_ellLink _ _, coneAngle_ellLink _ _⟩\n  have ha := T.angle_mem 0\n  have hang : GTilde.angle (GTilde.rot (2 * T.angle 0)) = 2 * T.angle 0 := GTilde.angle_rot _\n  refine ⟨T, Cm, _, t1, t2, t3, o1.symm ▸ d₁, o1.symm ▸ hs1, t1 ▸ hpa 1, t2 ▸ hpa 2, hf, ?_, hang, ?_⟩\n  · exact GX.Scatter.isSlow_iff.2 fun y => by\n      rw [GTilde.rot_apply]\n      have hδ : GTilde.delta y = y + 1 := by have := GTilde.delta_zpow_apply 1 y; simpa using this\n      have hπ := Real.pi_pos\n      rw [hδ]\n      have k1 : 0 < 2 * T.angle 0 / (2 * Real.pi) := div_pos (by linarith [ha.1]) (by positivity)\n      have k2 : 2 * T.angle 0 / (2 * Real.pi) < 1 := by rw [div_lt_one (by positivity)]; linarith [ha.2]\n      exact ⟨by linarith, by linarith⟩\n  · rw [hang, mul_div_cancel_left₀ _ (two_ne_zero' ℝ), T.cos_angle_zero, t1, t2, t3, GX.Scatter.Dl]; ring\n\nend GX.ScatterPair\n",
+   "compiled": "after the four files, -DwarningAsError=true, standard axioms, no clash with GX"
+  }
+ }
+}

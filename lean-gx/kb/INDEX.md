@@ -1510,3 +1510,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1505](entries/1505-to-follow-a-path-near-a-point-of-a-compa.md) | pattern | To follow a path near a point of a compact singular HS-surface, singular points included: GX.SphereOfCollision.exists_good |
 | [1506](entries/1506-a-change-of-local-model-at-an-interactio.md) | pattern | A change of local model at an interaction keeps p₀ only if the surface is compact |
 | [1507](entries/1507-a-curve-through-an-interaction-of-any-m.md) | pattern | A curve through an interaction of any M: pass to e(Σ) with GX.mem_futInSurf_iff |
+| [1508](entries/1508-to-prove-that-two-surfaces-with-cone-poi.md) | pattern | To prove that two surfaces with cone points are isomorphic, cut both in the same way until no cone point is left (GX.ScatterPair.exists_cuts, IsSame.up) |
+| [1509](entries/1509-a-canonical-ray-in-a-disc-with-cone-poin.md) | pattern | A canonical ray in a disc with cone points: the photon whose free horodisc is the smallest (GX.ScatterPair.exists_outward) |
+| [1510](entries/1510-to-compute-a-holonomy-of-a-disc-with-con.md) | pattern | To compute a holonomy of a disc with cone points, cut at the first cone point and use GX.ScatterProduct.holonomy_eq_delta at the end; no fundamental group |
+| [1511](entries/1511-in-gx-hs-2-a-point-of-b-has-first-coordi.md) | pattern | In GX.HS 2 a point of ℍ²_b has first coordinate ±1, so its space part is its point in the disc of Klein (GX.ScatterPair.fst_of_hyp); horodiscs are explicit (gaugeSq_eq) |

@@ -1,0 +1,69 @@
+{
+ "package": "T-gx-scatter-product",
+ "target": "T-gx-scatter-product",
+ "files": [
+  "scaffold/GXScaffold/BBS/ScatterProduct.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ScatterProduct.lean": "c160cebc27b335b3800da64d6c9f960e0e88068c66a2af733e1f466388bd769f"
+ },
+ "builds": "`lake build GXScaffold.BBS.ScatterPairDouble` succeeded; it builds the four files.",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (read on the three main theorems).",
+ "checks": "Clean under -DwarningAsError=true. Copies renamed by the graduation rules compile in order under the same flag. causal_import_gate: ok, no Causal module is imported. Import order: ScatterProduct, ScatterPairCut, ScatterPairLeast, ScatterPairDouble.",
+ "labels": [],
+ "labels_note": "No ledger row is claimed.",
+ "verdict": "Proved for every number of particles, when the lifted holonomy f satisfies x < f x for every x (an elliptic circle, or a power of δ). The hyperbolic and the parabolic circles are left out. It was done first because the other target rests on it.",
+ "declarations": {
+  "main": [
+   "GX.ScatterProduct.holonomy_eq_total",
+   "GX.ScatterProduct.holonomy_eq_total_of_elliptic",
+   "GX.ScatterProduct.isSlow_of_lt"
+  ],
+  "steps": [
+   "GX.ScatterProduct.product_aux",
+   "GX.ScatterProduct.holonomy_eq_delta",
+   "GX.ScatterProduct.recut_facts",
+   "GX.ScatterProduct.eq_of_recut",
+   "GX.ScatterProduct.total_cons",
+   "GX.ScatterProduct.isHypSidePair_of_cov",
+   "GX.ScatterProduct.exists_pair",
+   "GX.ScatterProduct.exists_zpow_of_lor_eq_one"
+  ]
+ },
+ "hypotheses": [
+  {
+   "source": "a disc with a massive particles",
+   "here": "carried",
+   "note": "GX.ScatterGlue.IsLightDisc; angles at most 2π"
+  },
+  {
+   "source": "the lifted holonomy",
+   "here": "strengthened hypothesis",
+   "note": "x < f x for every x. For a circle whose development is not onto the cuts do not end at ℍ²"
+  },
+  {
+   "source": "δ^{1-a} times the product of the lifted turns",
+   "here": "carried",
+   "note": "in some order of the particles, each turn lifted along the one-parameter group, with its real angle and a centre in ℍ²"
+  }
+ ],
+ "instances_note": "GX.ScatterGlue.exists_pair_disc gives discs with a = 2 and all the hypotheses, for every γ > 0, β1 + β2 > π + γ. By lt_of_regular (ScatterPairDouble) both discs of every causally regular sphere with massive particles have them, for every a. The suspensions of GX.HypDegreeZero.instance_cone have a = 1.",
+ "not_proved": [
+  "The hyperbolic and the parabolic circles.",
+  "That the turns are the holonomies of given loops around the particles: by hand, from the cuts.",
+  "The converse: that a system of turns with such a product comes from a disc."
+ ],
+ "consumers_need": [
+  "T-gx-scatter-pair-double uses the case of one particle and the step of the induction."
+ ],
+ "findings": [
+  "isSlow_of_lt proves S2 of dossier 5 for these discs: the holonomies δ^k g, k ≥ 1, g with a fixed point, do not occur if the angles are less than 2π and there is a particle. ScatterGlue, SCOPE (a), says it by hand."
+ ],
+ "questions": [
+  "The title says « the lifted holonomy of a disc ». It is proved for the discs whose circle has no fixed point. Should the title say it, or is the hyperbolic case wanted as a target of its own? Answer (AUDIT-1): the title says it."
+ ],
+ "kb_proposals": [
+  "To compute a holonomy of a disc with cone points: cut at the first cone point (HypFirstCone, ConeRecutCircle) and use GX.ScatterProduct.holonomy_eq_delta at the end; no fundamental group is needed."
+ ]
+}
