@@ -14,6 +14,8 @@ import GX.Branched.Basic
 import GX.Branched.Universality
 import GX.Singular.Quotient
 import GX.Singular.Suspension
+import GX.Singular.Compare
+import GX.Singular.CylinderRegular
 import GX.Branched.Paths
 import GX.Branched.Galois
 import GX.SingularII.Unloopable
@@ -198,6 +200,7 @@ import GX.BBS.VertexGermRigidityAll
 import GX.BBS.SingularLinesTypeOpen
 import GX.BBS.ParticleStructure
 import GX.BBS.FlatSheet
+import GX.BBS.FlatCones
 import GX.BBS.FutPastConverseAll
 import GX.BBS.StableCausality
 import GX.BBS.CauchySurface
@@ -359,6 +362,7 @@ import GX.BBS.LineChronal
 import GX.BBS.LineAtlas
 import GX.Lorentz.LineAtlasBridge
 import GX.BBS.ParticleComponents
+import GX.BBS.SingularCompare
 import GX.Topology.ComponentCount
 import GX.Topology.CompactOneManifold
 import GX.Topology.CollaredDisc

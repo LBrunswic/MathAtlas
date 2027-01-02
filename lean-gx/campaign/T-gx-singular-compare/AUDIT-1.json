@@ -1,0 +1,208 @@
+{
+ "target": "T-gx-singular-compare",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "Every statement says at least what its docstring says; no hidden hypothesis; the finding on the angle 4π is right, and every use of IsRegularInFact in the strict library is in the strong direction. Three sentences of docstrings are corrected (one is false, one uses « singular in fact » in the other sense, one omits the countable basis). No Lean statement or proof is changed.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "note": "Copies renamed by the graduation rules, lean -DwarningAsError=true, before and after lean_edits. Axioms collected for all 95 constants of the two modules: propext, Classical.choice, Quot.sound. With `import GX` and the two modules together: no name clash. No name starts with not_. Headers end before character 8000. causal_import_gate: ok. git status: the two files, the campaign directory and, since 08:09, Singular/CylinderRegular.lean (not_audited) (tools/lecture.py, lectures/particles and FlatCones are of others)."
+ },
+ "checks": {
+  "1_statements": "existsUnique_maximalAEAtlas_of_isSkeletal is the sentence of Chapter 1, after Definition def:singular (« Suppose that somebody gives a skeletal set S and a (G,X)-atlas of M∖S »): one and only one maximal a.e. atlas contains it, and x is regular for it iff a homeomorphism from a neighbourhood of x onto an open set of X differs by an element of G, near each common point, from each given chart. It asks less than the course: nothing on M. « x ∈ S » is not needed in the second part, since at a point outside S both sides hold. « Compatible » (IsCompatible): the chart changes between an element of A and one of B are in the groupoid, that is, near each point where both are defined they differ by an element of G. This is literally « the charts are compatible » of Definition def:atlas of the course, for the union of the two atlases; the marked sets may differ. It is an equivalence relation because the marks are skeletal (compatibleSetoid); equivQuotient and equivComplete are bijections, both inverses proved. Hypotheses inhabited: hs2_isRemovable, lineOfAngle_sing (every θ > 0, every κ), exists_hasNoRemovableMark.",
+  "2_skeletal": "IsSingularKSpacetime.isSkeletal_sing has one hypothesis, the definition of record, for every κ. The definition does not ask Σ to be connected, nor M to be connected or to have a countable basis, and neither does the theorem. At a vertex, Σ is connected because a small punctured neighbourhood in a 3-manifold is, and it projects onto Σ. 𝒮 is discrete in Σ (second clause of IsLiftedSingularHSSurface) and closed (support_eq). Off the vertex the point is on a line. The centred and the literal definitions imply the one used.",
+  "3_regular_in_fact": "Confirmed: on the line of angle 4π, every κ, every point is IsRegularInFact and none is IsRemovable. IsRemovable ⇒ IsRegularInFact, so « not regular in fact » ⇒ « not removable » ⇒ singular for the maximal atlas. Grep of the strict library: in AdSPhotonSingular, AdSMisnerSingular, AdSExtremeSingular, AdSTachyonSpacelikeWedge, AdSCutGlue, AdSGeneralLine, AdSPhotonCut, AdSWedgeInsert, each theorem on a line concludes ¬ IsRegularInFact, or uses it as a hypothesis for the uniqueness of the structure; the positive form is only in isRegularInFact_of_notMem (right) and in the transport IsIso.isRegularInFact_homeo (right). The sentence « That c is singular is not part of the choice: no point of it is regular in fact » of DEC-370, 371, 372, 373, 374, 375 is right, and is now a theorem for the maximal atlas: IsSingularKSpacetime.subset_sing with sing_toSingularGXStructure_subset gives Sing = the lines. AdSCutGlue SCOPE (c), « For γ = 1 the line is regular in fact », is true. Texts to change: the docstring of IsRegularInFact (to say that it is the weak notion) and kb 1459 (« Holonomy 1 decides nothing … is not in the file », answered here). No DEC row.",
+  "4_full_subcategory": "OBJECTS. With the two lemmas of lean_proposals (proved, standard axioms, not in the files) nothing is missing: T.toChartStructure is an IsSingularKSpacetime iff T is the structure of a singular κ-spacetime without removable marks, and the spacetime is determined up to compatible charts (IsCompatible.sing_eq, equivQuotient). What is left is a hypothesis, the countable basis, which SingGXCat and Definition def:singular of the course ask and IsTopologicalManifold does not. ISOMORPHISMS: full, IsSingularKSpacetime.isIso_iff. MORPHISMS: if they are the a.e. morphisms, the subcategory is full by definition. With the morphisms of bbs (SingularChartStructure.IsMorphism) it is NOT full: they are the a.e. morphisms with F⁻¹(𝒮′) = 𝒮 (lean_proposals, isMorphism_iff_isAEMorphism), and w ↦ w²/|w| from the line of angle 2π, without marks, to the line of angle π is an a.e. morphism which sends regular points to singular ones. True sentence for the course: « the singular spacetimes of Collisions in which no regular point is declared singular, with a countable basis, are the singular (G_κ,X_κ)-manifolds on 3-manifolds whose singular points have a neighbourhood isomorphic to an open set of a marked cone e(Σ); their isomorphisms are the same ». NOT PROVED, and needed only to put every spacetime of bbs there: that forgetting the removable marks gives an IsSingularKSpacetime. By hand: if the vertex is removable there is no mark near it; if not, unmark the points of 𝒮 whose link is regular, which asks for a lifted HS-chart of Σ at such a point.",
+  "5_prose": "The hand claims of the REPORT were checked: locPathConnectedSpace_kModel was in the library at κ = −1, dimension 2 only. IsMassiveParticleStructure asks the angle < 2π."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/Singular/Compare.lean:63",
+   "what": "SCOPE (a), « Without skeletal marks there is no manifold on the other side », is false: a plane of ℝ³ marked in the standard atlas is not skeletal, and ℝ³ is there. What fails is uniqueness: with G the affine group, z ≥ 0 ↦ identity, z < 0 ↦ (x+z, y, z) is a compatible chart too, and is not compatible with the identity.",
+   "fix": "lean_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/Singular/Compare.lean:96",
+   "what": "HasNoRemovableMark: « singular in fact » is read as the negation of IsRegularInFact, which is another property: at the angle 4π all the points would be both.",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/SingularCompare.lean:56",
+   "what": "The title says « is a singular (G_κ, X_κ)-manifold ». gx (SingGXCat) and the course ask a countable basis, which the definition of bbs does not give; and the morphisms that are not isomorphisms are not compared. Neither is disclosed.",
+   "fix": "lean_edits 3, report_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "GX/BBS/AdSPhotonSingular.lean:91 (strict)",
+   "what": "The docstring of IsRegularInFact does not say that it is weaker than the existence of a compatible chart.",
+   "fix": "master_text 4_strict_docstrings"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/FlatCones.lean, massive_two_pi (not of this target, in progress)",
+   "what": "At the angle 2π it says « every point of the declared line is regular in fact », with IsRegularInFact: true but weak, as it also holds at 4π. For its auditor: IsRemovable is the right conclusion (GX.GammaLinkCircle.DevData.isRemovable_of_isRegular); the first clause, Sing = ∅, already carries the meaning.",
+   "fix": "none here"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/Compare.lean",
+   "old": "/-- **No mark is removable**: every point of the declared singular set is singular in fact. -/",
+   "new": "/-- **No mark is removable**: no compatible chart reaches a marked point. When the marks are skeletal, they\nare then the singular points of the maximal atlas (`sing_toSingularGXStructure_eq_iff`). -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/Compare.lean",
+   "old": "* **(a)** Without skeletal marks there is no manifold on the other side: nothing is claimed for a marked set\n  with interior, or one which separates locally.",
+   "new": "* **(a)** Skeletal marks are asked wherever a manifold is made: nothing is claimed for a marked set with\n  interior, or one which separates locally. There two compatible charts need not be compatible with each\n  other, and several maximal structures may contain the same charts."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SingularCompare.lean",
+   "old": "  of `IsSingularKSpacetime` (its local models would be the cones `e(Σ)` with fewer marks).\n",
+   "new": "  of `IsSingularKSpacetime` (its local models would be the cones `e(Σ)` with fewer marks).\n* **(d)** `M` is a 3-manifold, so Hausdorff and locally connected, and *bbs* asks no more. *gx* also asks its\n  singular manifolds to have a countable basis (`GX.SingGXCat`); this is not used here, and has to be added\n  to `M` to make it an object of that category.\n* **(e)** Only isomorphisms are compared. The morphisms of *bbs* (`GX.SingularChartStructure.IsMorphism`) ask\n  `F⁻¹(𝒮′) = 𝒮`; an almost everywhere morphism may send a regular point to a singular one.\n"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-singular-compare/REPORT.json",
+   "old": "    \"No criterion on the surface Sigma for a collision point to be removable; there the criterion is IsRemovable itself.\"\n",
+   "new": "    \"No criterion on the surface Sigma for a collision point to be removable; there the criterion is IsRemovable itself.\",\n    \"Morphisms which are not isomorphisms: SingularChartStructure.IsMorphism asks that the marks be the inverse image of the marks, and a.e. morphisms do not.\",\n    \"That M has a countable basis: gx asks it of its singular manifolds (SingGXCat), bbs does not.\"\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-singular-compare/REPORT.json",
+   "old": "Reading taken: IsRemovable for the statement of (4), and both are compared.\"",
+   "new": "Reading taken: IsRemovable for the statement of (4), and both are compared. AUDIT-1: the course needs no new word, « regular » for the maximal atlas is « removable or not marked »; « regular in fact » stays a predicate of the library, whose negation is used.\""
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Singular/Compare.lean": {
+   "before": "e8dc9337188710d7fa44410f17685f20de8ed8ac8f422381b020ae2ad98a448c",
+   "after": "9067ba780a5c15d24c51e03c88c3f555fa3a00443a01842472daa5a50d135373"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/SingularCompare.lean": {
+   "before": "b00c20f947e5b7e18e9e2df25cab45dd930064101bba9f51e79c048c9f1ee298",
+   "after": "839e596aec3a409c4b9bee97b6daeb98dd139a8de9bff8324819c6c88aed28a4"
+  },
+  "lean-gx/campaign/T-gx-singular-compare/REPORT.json": {
+   "before": "3e8bbf9715e248ecc06802beaeabd9a110597123e8ccb7c8b24998bc85b6c0b0",
+   "after": "632612e3ec87392954dda9e1819f6d201737713c12fc550ecf9a1855444af08f"
+  },
+  "lean-gx/GX/BBS/AdSPhotonSingular.lean": {
+   "before": "f054ab6398c401b720da07c26846719cbaa3b1697de9faf90673c17554675c22",
+   "after": "edc2596ee0764525263045956270f6e6d987c62eec01105b3a60a587498277cc"
+  },
+  "lean-gx/GX/BBS/ParticleComponents.lean": {
+   "before": "6a0c16f49ebcc79b085b14f951c61783db4583589c73d73a64fac2331e3cc9ab",
+   "after": "561b773afbdcf7134743ff409e5653aecb4a929680d3e611417a6905dad19635"
+  }
+ },
+ "edits_note": "Apply in order. lean_edits change docstrings only, and the files compile after them. After graduation the REPORT's file list and sha256 are the master's.",
+ "lean_proposals": {
+  "status": "Optional. Written by the auditor, compiled against the two modules, standard axioms. They give item (4) for the objects and for the morphisms. If they are taken (in BBS/SingularCompare.lean, with import GX.BBS.ClassisingPrinted), another reader has to check the three statements, and SCOPE (e) has to say that the morphisms are compared.",
+  "lean": "import GX.BBS.SingularCompare\nimport GX.BBS.ClassisingPrinted\nopen Set Filter Topology NNReal\nnamespace GX\nsection Gen\nvariable {G : Type*} {X : Type*} [Group G] [TopologicalSpace X] [MulAction G X]\n  [ContinuousConstSMul G X] {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]\n  [LocallyConnectedSpace X] [T2Space X] [IsRigidAction G X]\n  {A : SingularChartStructure G X M} {B : SingularChartStructure G X N}\n\ntheorem SingularChartStructure.isMorphism_iff_isAEMorphism (hA : IsSkeletal A.sing) (hB : IsSkeletal B.sing)\n    (f : M → N) :\n    letI := A.toSingularGXStructure hA\n    letI := B.toSingularGXStructure hB\n    A.IsMorphism B f ↔ IsAEMorphism G X f ∧ ∀ x, f x ∈ B.sing ↔ x ∈ A.sing := by\n  letI := A.toSingularGXStructure hA\n  letI := B.toSingularGXStructure hB\n  constructor\n  · intro h\n    refine ⟨SingularChartStructure.isAEMorphism_of_eventually hA hB h.1\n      (fun x hx hs => hx ((h.2.1 x).1 hs)) fun x hx => ?_, h.2.1⟩\n    obtain ⟨e, he, hxe⟩ := A.exists_chart hx\n    obtain ⟨e', he', hxe'⟩ := B.exists_chart fun hs => hx ((h.2.1 x).1 hs)\n    exact ⟨e, he, e', he', hxe, hxe', h.2.2 x hx e he hxe e' he' hxe'⟩\n  · rintro ⟨h, hs⟩\n    have hS := GX.isMaximalAEAtlas_aeAtlas G X M\n    have hT := GX.isMaximalAEAtlas_aeAtlas G X N\n    refine ⟨((isAEMorphismOf_iff hT.1).1 h).1, hs, fun x _ e he hxe e' he' hxe' => ?_⟩\n    have he1 := (isAEAtlas hA).subset_maximalAEAtlas he\n    have he2 := (isAEAtlas hB).subset_maximalAEAtlas he'\n    have hx : x ∈ regLocusOf G (GX.aeAtlas G X M) (GX.aeAtlas G X N) f := by\n      rw [IsAEMorphismOf.regLocusOf_eq hS.1 hT.1 h]\n      exact ⟨mem_support.2 ⟨e, he1, hxe⟩, mem_support.2 ⟨e', he2, hxe'⟩⟩\n    exact (isRegularOn_regLocusOf (G := G) _ _ f).exists_smul_eq x hx e he1 e' he2 hxe hxe'\nend Gen\n\nvariable {κ : ℝ} {M : Type*} [TopologicalSpace M] {A A' : SingularKStructure κ M}\n\ntheorem IsSingularKSpacetime.of_isCompatible (h : IsSingularKSpacetime κ M A) (hc : A.IsCompatible A')\n    (hs : A.sing = A'.sing) : IsSingularKSpacetime κ M A' := by\n  refine ⟨h.1, fun x hx => ?_⟩\n  obtain ⟨S, i, B, hB, φ, hxφ, hφ⟩ := h.2 x (hs ▸ hx)\n  refine ⟨S, i, B, hB, (OpenPartialHomeomorph.refl M).symm.trans φ, ?_,\n    (SingularChartStructure.isIso_refl_iff.2 ⟨hc, hs⟩).symm.trans hφ⟩\n  rw [OpenPartialHomeomorph.trans_source]; exact ⟨trivial, hxφ⟩\n\ntheorem isSingularKSpacetime_toChartStructure_iff (T : SingularGXStructure (kGroup κ 2) (kModel κ 2) M) :\n    IsSingularKSpacetime κ M T.toChartStructure ↔\n      ∃ (A : SingularKStructure κ M) (h : IsSingularKSpacetime κ M A), A.HasNoRemovableMark ∧\n        h.toSingularGXStructure = T := by\n  constructor\n  · exact fun h => ⟨_, h, T.hasNoRemovableMark_toChartStructure,\n      T.toSingularGXStructure_toChartStructure⟩\n  · rintro ⟨A, h, hn, rfl⟩\n    exact h.of_isCompatible (SingularChartStructure.isCompatible_toChartStructure h.isSkeletal_sing)\n      ((SingularChartStructure.sing_toSingularGXStructure_eq_iff h.isSkeletal_sing).2 hn).symm\nend GX\n"
+ },
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Singular.Suspension\n",
+    "new": "import GX.Singular.Suspension\nimport GX.Singular.Compare\n"
+   },
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ParticleComponents\n",
+    "new": "import GX.BBS.ParticleComponents\nimport GX.BBS.SingularCompare\n"
+   }
+  ],
+  "4_strict_docstrings": {
+   "now": [
+    {
+     "file": "lean-gx/GX/BBS/AdSPhotonSingular.lean",
+     "old": "chart around `x` compatible with those of `A` gives such a `φ`; nothing is asked of `φ` on the singular set, not even\nthat it be continuous there.) -/",
+     "new": "chart around `x` compatible with those of `A` gives such a `φ`; nothing is asked of `φ` on the singular set, not even\nthat it be continuous there.)\n\nIt is weaker than « a chart around `x` is compatible with `A` » (`IsRemovable`, in `GX.Singular.Compare`), since `φ` need not\nbe injective. On a singular line it says that the holonomy is `1`, and `IsRemovable` that the link is the link of a regular\npoint (`isRegularInFact_iff`, `isRemovable_iff`, in `GX.BBS.SingularCompare`): on the line of angle `4π` every point is regular\nin fact, and is singular for the maximal atlas. So « not regular in fact » is the strong statement: such a marked point is\nsingular for the maximal atlas (`GX.IsSingularKSpacetime.subset_sing`). -/"
+    }
+   ],
+   "at_the_next_large_rebuild": [
+    {
+     "file": "lean-gx/GX/BBS/ParticleComponents.lean",
+     "old": "* **(d)** Local connectedness for κ ≠ −1 is proved only under `[LocallyConnectedSpace (kModel κ 2)]`,\n  which is not discharged here for κ ≠ −1.",
+     "new": "* **(d)** Local connectedness for κ ≠ −1 is stated under `[LocallyConnectedSpace (kModel κ 2)]`. This is not\n  discharged here; it holds for every κ (`GX.locPathConnectedSpace_kModel`, in `GX.BBS.SingularCompare`)."
+    }
+   ],
+   "note": "AdSPhotonSingular is imported by 7 modules, directly or not; ParticleComponents by 219, so its SCOPE line can wait. Both compile after the edit."
+  },
+  "5_kb": {
+   "new": [
+    {
+     "title": "The two notions of singular manifold: from a marked set with charts (SingularChartStructure, bbs) to the maximal atlas (SingularGXStructure, gx)",
+     "body": "GX/Singular/Compare.lean, (G,X) rigid, X locally connected and Hausdorff, M any space. If A.sing is skeletal, A.toSingularGXStructure; its singular set is the set of the marked points that are not A.IsRemovable (sing_toSingularGXStructure). Without structures: existsUnique_maximalAEAtlas_of_isSkeletal. To prove the marks skeletal: isSkeletal_sing_of_local, small neighbourhoods with a connected unmarked part, at the marked points only. For a singular κ-spacetime it is done, every κ: IsSingularKSpacetime.isSkeletal_sing, existsUnique_singularGXStructure. An IsIso is an a.e. isomorphism that respects the marks (isIso_iff_isAEMorphism)."
+    },
+    {
+     "title": "Is a declared singular point singular for the maximal atlas? IsRemovable, not IsRegularInFact; on a line read the link",
+     "body": "GX/BBS/SingularCompare.lean, every κ. IsRemovable: a chart at the point is compatible. IsRegularInFact: a map that reads in G_κ off the marks, perhaps not injective; it is weaker. At a point with a link L: IsSingLinePointVia.isRemovable_iff, removable iff L is the link of a regular point (time-like: the angle is 2π, mem_sing_iff_coneAngle); isRegularInFact_iff, iff the holonomy is 1. On the line of angle 4π every point is regular in fact and singular. To prove a point singular, ¬ IsRegularInFact is enough (subset_sing); to prove it regular, IsRegularInFact is not."
+    }
+   ],
+   "edit": [
+    {
+     "file": "lean-gx/kb/entries/1459-to-prove-that-a-declared-singular-point.md",
+     "old": "Holonomy 1 decides nothing: the degree may be other than 2, and that holonomy 1 with degree 2 gives a regular point is not in the file.",
+     "new": "Holonomy 1: the point is regular in fact (IsSingLinePointVia.isRegularInFact_iff), and it is still singular for the maximal atlas unless the link is that of a regular point (isRemovable_iff, both in GX/BBS/SingularCompare.lean; example: the angle 4π)."
+    }
+   ]
+  },
+  "6_roadmap": {
+   "title": "unchanged; the two files of REPORT.json meet it, so the target can be set done once CylinderRegular.lean has its own audit, or is given its own target",
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "evidence = \"Added 2027-01-02 (master), for the lecture notes lectures/particles (the author,",
+     "new": "evidence = \"RESULT (AUDIT-1, 2027-01-02): GX/Singular/Compare.lean and GX/BBS/SingularCompare.lean, 0 sorry, standard axioms, no label. (G,X) rigid, X locally connected and Hausdorff, M any space. existsUnique_maximalAEAtlas_of_isSkeletal: S skeletal and an atlas of M∖S determine one maximal a.e. atlas; a point is regular for it iff a compatible chart reaches it. So Sing is the set of the marked points that are not removable (sing_toSingularGXStructure). D1 → D2 → D1 is the identity; two presentations with skeletal marks define the same manifold iff their charts are compatible (toSingularGXStructure_eq_iff; equivQuotient, equivComplete). A homeomorphism is an IsIso iff it is an a.e. morphism and respects the marks; if no mark is removable, iff it is an a.e. morphism. (4) The marks of every IsSingularKSpacetime are skeletal, every κ, collisions included, no hypothesis added. At a point of a line: removable iff the link is regular, IsRegularInFact iff the holonomy is 1. So (4) is true with « removable » and false with IsRegularInFact: at the angle 4π every point of the line is regular in fact and none is removable. Not there: that the spacetime with its removable marks forgotten is again an IsSingularKSpacetime; the morphisms that are not isomorphisms. Added 2027-01-02 (master), for the lecture notes lectures/particles (the author,"
+    }
+   ],
+   "consumers": "T-gx-flat-cones: text unchanged. Its auditor: last finding above.",
+   "possible_target": "T-gx-forget-marks: a singular κ-spacetime whose removable marks are forgotten is again an IsSingularKSpacetime, every κ (the local model e(Σ) with the marks of regular link removed). Useful for the course only if a spacetime of bbs with removable marks is quoted."
+  },
+  "7_lecture": {
+   "note": "lectures/particles is the master's; proposals only.",
+   "pairs": [
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "The comparison of the two is being proved in Lean (T-gx-singular-compare).",
+     "new": "The two are compared in Lean: a declared set which is skeletal, with its charts, gives one singular manifold in the sense of the course, and its singular points are the declared points which no compatible chart reaches. In \\emph{Collisions}, the declared set is always skeletal. So a theorem of \\emph{Collisions} applies here as soon as no regular point is declared singular."
+    },
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "GX.IsMaximalAEAtlas.mem_of_compatible, GX.IsAEAtlas.subset_maximalAEAtlas}",
+     "new": "GX.IsMaximalAEAtlas.mem_of_compatible, GX.IsAEAtlas.subset_maximalAEAtlas, GX.existsUnique_maximalAEAtlas_of_isSkeletal}"
+    },
+    {
+     "file": "lectures/particles/PLAN.md",
+     "old": "In bbs the singular set is declared; the comparison is T-gx-singular-compare.",
+     "new": "In bbs the singular set is declared. The comparison is GX/Singular/Compare.lean and GX/BBS/SingularCompare.lean: the declared set is skeletal, and the singular points are the declared points which are not removable."
+    },
+    {
+     "file": "lectures/particles/PLAN.md",
+     "old": "T-gx-singular-compare, in progress",
+     "new": "T-gx-singular-compare, proved: GX.existsUnique_maximalAEAtlas_of_isSkeletal, GX.IsSingularKSpacetime.existsUnique_singularGXStructure"
+    }
+   ]
+  },
+  "9_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "suspensions; `prop:susp_portly`, `lem:connected_union` |\n",
+    "new": "suspensions; `prop:susp_portly`, `lem:connected_union` |\n| `GX.Singular.Compare`, `GX.BBS.SingularCompare` | none marked: the two notions of singular manifold compared | the maximal a.e. atlas of gx (`SingularGXStructure`) and the marked set with an atlas of its complement of bbs (`SingularChartStructure`): skeletal marks and an atlas of the complement determine one maximal a.e. atlas, whose singular points are the marked points that no compatible chart reaches; the first notion is the second up to compatible charts; the isomorphisms compared. The marks of a singular κ-spacetime are skeletal, every κ, collisions included; a point of a line is singular iff its link is not that of a regular point |\n"
+   }
+  ]
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are prose only and were compiled. A second reader is needed only if lean_proposals is taken, or if the hub's rule asks a clean last audit.",
+ "not_audited": "scaffold/GXScaffold/Singular/CylinderRegular.lean and REPORT-2.json (prop:cylinder of the course) appeared in the campaign at 08:09–08:10, during this audit, and are not in the dispatch. They are not read here and need their own reader. The file imports Compare.lean; lean_edits change only docstrings of Compare.lean, so it is not affected."
+}

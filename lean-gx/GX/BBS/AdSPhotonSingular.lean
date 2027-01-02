@@ -91,7 +91,13 @@ variable {κ : ℝ} {M : Type*} [TopologicalSpace M]
 /-- **`x` is regular in fact for the structure `A`**, whether `A` declares it singular or not: on a neighbourhood `V` of `x`
 there is a map `φ` to `X_κ` which reads, near every regular point of `V` and in every chart of `A`, as an element of `G_κ`. (Any
 chart around `x` compatible with those of `A` gives such a `φ`; nothing is asked of `φ` on the singular set, not even
-that it be continuous there.) -/
+that it be continuous there.)
+
+It is weaker than « a chart around `x` is compatible with `A` » (`IsRemovable`, in `GX.Singular.Compare`), since `φ` need not
+be injective. On a singular line it says that the holonomy is `1`, and `IsRemovable` that the link is the link of a regular
+point (`isRegularInFact_iff`, `isRemovable_iff`, in `GX.BBS.SingularCompare`): on the line of angle `4π` every point is regular
+in fact, and is singular for the maximal atlas. So « not regular in fact » is the strong statement: such a marked point is
+singular for the maximal atlas (`GX.IsSingularKSpacetime.subset_sing`). -/
 def SingularChartStructure.IsRegularInFact (A : SingularKStructure κ M) (x : M) : Prop :=
   ∃ V ∈ 𝓝 x, ∃ φ : M → kModel κ 2, ∀ y ∈ V, y ∉ A.sing → ∀ e ∈ A.atlas, y ∈ e.source →
     ∃ g : kGroup κ 2, ∀ᶠ z in 𝓝 y, φ z = g • e z

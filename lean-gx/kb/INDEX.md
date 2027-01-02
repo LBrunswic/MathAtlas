@@ -1474,3 +1474,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1469](entries/1469-from-c-to-every-space-like-geodesic-c-fo.md) | pattern | From c̃ to every space-like geodesic c, for a closed set of ũAdS₃ glued along a face: GX.GeneralLine.Carries and IsGluedStr; for half-planes, HalfPlanes.exists_normal |
 | [1470](entries/1470-a-light-like-geodesic-c-bounds-two-light.md) | pattern | A light-like geodesic c bounds two light-like half-planes, space-like to c; the cut along either: GX.PhotonCut.light_halfPlanes, cut_every |
 | [1471](entries/1471-inserting-a-wedge-in-ads-with-gx-cutglue.md) | pattern | Inserting a wedge in ũAdS₃ with GX.CutGlueAdS.IsConeGlue when s₁ < s₀ + 1: GX.WedgeInsert.IsInsertLine |
+| [1472](entries/1472-the-two-notions-of-singular-manifold-fro.md) | pattern | The two notions of singular manifold: from a marked set with charts (SingularChartStructure, bbs) to the maximal atlas (SingularGXStructure, gx) |
+| [1473](entries/1473-is-a-declared-singular-point-singular-fo.md) | pattern | Is a declared singular point singular for the maximal atlas? IsRemovable, not IsRegularInFact; on a line read the link |
+| [1474](entries/1474-a-structure-given-by-one-formula-d-and-o.md) | pattern | A structure given by one formula D and one element ρ on ℂ × Z: is the axis regular? GX.cylinder_regular_iff |
+| [1475](entries/1475-from-a-flat-singular-point-of-btz-or-gx.md) | pattern | From a flat singular point of btz or gx to a line of bbs: GX.FlatCones.hasType_zero_iff_hasLineType, hasType_iff_hasLineClass |

@@ -1,0 +1,249 @@
+{
+ "target": "T-gx-flat-cones",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The statements say what the report claims and the signs are right. Two things to change, both supplied and compiled: at the angle 2π « regular in fact » is replaced by « removable », and the hypothesis α ≠ 2π of hasType_iff_hasLineClass is removed because it is not needed. This is new Lean, so a second reader is needed before graduation.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "note": "lake env lean -DwarningAsError=true on a copy, before and after lean_edits: clean. #print axioms of the 15 head theorems before, and of the changed and new ones after: propext, Classical.choice, Quot.sound. The one occurrence of the word sorry is in the header. Header ends at character 6166 before, 6580 after. No GXScaffold and no « open GX » in the file, so the graduated copy is the file itself. causal_import_gate: ok. No other file uses the namespace GX.FlatCones. No public name starts with not_. lake build was not run (dispatch)."
+ },
+ "checks": {
+  "1_whole_to_whole": "Φ is a homeomorphism of all Susp (BiSusp L), vertex and both rays included, onto all MassModel α or BTZE0; IsIso matches the declared line with the axis; clause (2) gives s ↦ l s, l ≠ 0, so onto the whole axis. Developing data (GammaLinkCircle.DevData), linkType, coneAngle, IsSingLinePointVia, HasLineType, HasLineClass, BTZType.HasType are the library's; the new structures (markedStructure, aeStructure) only change the group through the sheet x₀ = 1, and no weaker notion replaces one of record.",
+  "2_signs": "By hand. p = (1,1,0), w(θ) = (θ²/2, θ²/2 − 1, θ), Q = −t² + x² + y². B(p,p) = 0, B(p,w) = −1, B(w,w) = 1, B(p,w') = B(w,w') = 0, B(w',w') = 1, so the metric is −2dτdr + dr² + r²dθ², the printed one, and it is the same for the printed −θ. Q(p + εw) = −2ε + ε² < 0: the directions enter ℍ²₊, which is iPlus at ∂ℍ²₊; degree 0, parabolic holonomy: .cuspidal true. At −p, Q(−p + εw) = +2ε + ε² > 0: they enter dS², which is iPlus at ∂ℍ²₋, less the tangent directions: .extremeBTZ false, « past » in the paper (l.889–891). toLine (.cuspidal true) = .extremeBTZ false. So the line of 𝔼₀ has a future and no past, in agreement with btz_line_past. Angle: the library's D has +θ at the cylinder angle θ, the printed one −θ (btzDevM_paper_coords); cusp_toBTZ is right, its docstring did not say which angle: lean_edits.",
+  "3_instances": "Typechecked in a scratch file, with lean_edits: massive_cone on coneApexDevData π and on its antipode (p past); btz_cone on cuspDevData and on its antipode, whose type is .extremeBTZ false; massive_two_pi on coneApexDevData (2π). btz_cone_iff: positive on cuspDevData; negative on coneApexDevData π and on a circle of type .cuspidal false at −(1,1,0). massive_cone_iff: positive on angle π; negative on angle π against 𝔼_{3π}, and on cuspDevData against 𝔼_π. hasType_zero_iff_hasLineType on a singular point of 𝔼₀, both sides true; mass_hasLineClass_iff on the axis of 𝔼_π, true for π and false for 3π.",
+  "4_two_pi": "massive_two_pi: restated. Sing = ∅ already had the meaning, but IsRegularInFact also holds at the angle 4π, where the line is singular. The clause is now IsRemovable written out, without importing Compare.lean; that the two agree definitionally was checked by the term (massive_two_pi …).2.1 z : IsRemovable z.",
+  "5_types": "hasType_zero_iff_hasLineType: hx is needed (a regular point embeds in 𝔼₀, and has no link there), nothing else is assumed. hasType_iff_hasLineClass: α > 0 and hx are needed; α ≠ 2π was used by the proof and is not needed by the statement: at 2π both sides are false. Proved (no_link_two_pi) and removed."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean:1331 (massive_two_pi)",
+   "what": "« Every point of the declared line is regular in fact » is true and too weak: it holds also at the angle 4π, where every point of the line is singular.",
+   "fix": "lean_edits: the clause is « removable », written out; new lemma exists_flatChart_of_two_pi."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean:1881 (hasType_iff_hasLineClass)",
+   "what": "The hypothesis α ≠ 2π is not needed: at 2π no singular point has type 2π and none has an elliptic link of angle 2π.",
+   "fix": "lean_edits: hypothesis removed; new theorem no_link_two_pi. SCOPE (d) and the header corrected."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean:1724 (cusp_toBTZ) and header",
+   "what": "The docstring says « angle θ of 𝔼₀ » without saying that it is the angle of the library, the opposite of the printed one; btz_cone did not say that the height is 2τ.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title of the target",
+   "what": "« BTZ-like link » is the space-like one of bbs. The closer's finding is right.",
+   "fix": "master_text 6_roadmap"
+  }
+ ],
+ "closer_findings": "The three findings of the report are right (the link of 𝔼₀, the orientation, the angle 2π).",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "* **The angle `2π`**, `massive_two_pi`: the second isomorphism holds and both sides are regular; the first holds only with the axis of `𝔼_{2π}`\n  marked: every point of the line is regular in fact. For `α ≠ 2π`",
+   "new": "* **The angle `2π`**, `massive_two_pi`: the second isomorphism holds and both sides are regular; the first holds only with the axis of `𝔼_{2π}`\n  marked: every mark is removable, that is, a compatible chart reaches it (`exists_flatChart_of_two_pi`). For `α ≠ 2π`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "  **`hasType_zero_iff_hasLineType`**, **`hasType_iff_hasLineClass`**: a singular point has type `0` iff its line is extreme BTZ-like past, and type\n  `α > 0`, `α ≠ 2π`, iff its line is time-like of cone angle `α`.",
+   "new": "  **`hasType_zero_iff_hasLineType`**, **`hasType_iff_hasLineClass`**: a singular point has type `0` iff its line is extreme BTZ-like past, and type\n  `α > 0` iff its line is time-like of cone angle `α` (at `α = 2π` no singular point has either property)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "  `τ = a`, `r = b`, angle `θ`.\n* **Two",
+   "new": "  `τ = a`, `r = b`, angle `θ` of the library, which is the opposite of the printed one.\n* **Two"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "* **(d) Not here**: that two links of one type are isomorphic as circles (`GX.GammaLinkCircle.IsIsoMoved`); `α = 2π` in\n  `hasType_iff_hasLineClass` (no singular point has type `2π`, `GX.BTZType.HasType.ne_two_pi`); collisions; `κ ≠ 0`; that the causal relations of the\n  two sides agree.",
+   "new": "* **(d) Not here**: that two links of one type are isomorphic as circles (`GX.GammaLinkCircle.IsIsoMoved`); collisions; `κ ≠ 0`; that the causal\n  relations of the two sides agree.\n* **(e) Regular in fact is not used.** `GX.SingularChartStructure.IsRegularInFact` is weaker than « removable »: it also holds on the line of\n  angle `4π`, which is singular. `massive_two_pi` says « removable », written out; the name of this property,\n  `SingularChartStructure.IsRemovable`, is in the files of target `T-gx-singular-compare`, which are not imported here."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "/-- **At the angle `2π` the line is made of marks only.** Let `L` be an elliptic link of cone angle `2π`. The\na.e. structure generated by the charts of `e(𝔢(L))` has no singular point, every point of the declared line is\nregular in fact, and no isomorphism",
+   "new": "/-- **At the angle `2π` each point of `e(𝔢(L))`, the line included, has a flat chart**: a homeomorphism `ψ` from a\nneighbourhood onto an open set of `ℝ^{1,2}` which, followed by `v ↦ (1, v)`, differs by an element of `G₀` from each chart\nof `e(𝔢(L))`, near each common point. -/\ntheorem exists_flatChart_of_two_pi (Δ : C.DevData) (hp : Causal.Flat.minkQ ((C.pt : HS 2) : 𝕄) < 0)\n    (h2 : C.coneAngle = 2 * π) (z : Susp (BiSusp L)) :\n    ∃ ψ : OpenPartialHomeomorph (Susp (BiSusp L)) 𝕄, z ∈ ψ.source ∧\n      ∀ e ∈ (Δ.liftedSusp.kSuspStructure 0).atlas, ∀ w ∈ ψ.source ∩ e.source,\n        ∃ g : kGroup 0 2, ∀ᶠ w' in 𝓝 w, e w' = g • sheetChart (ψ w') := by\n  have h0 : 0 < 2 * π := Real.two_pi_pos\n  obtain ⟨R⟩ := nonempty_massReading Δ hp\n  rw [h2] at R\n  letI : SingularGXStructure 𝐈 𝕄 (Orbits (GammaA (2 * π)) (DInfty × ℝ)) := BTZType.coneStructure h0\n  have hπ := BTZType.isMassStructure_coneStructure h0\n  have hsing : Sing 𝐈 𝕄 (Orbits (GammaA (2 * π)) (DInfty × ℝ)) = ∅ :=\n    @mass_two_pi_sing_eq_empty (BTZType.coneStructure h0) hπ\n  have hreg : R.homeo h0.ne' z ∈ Reg 𝐈 𝕄 (Orbits (GammaA (2 * π)) (DInfty × ℝ)) := by\n    by_contra h\n    have h' : R.homeo h0.ne' z ∈ Sing 𝐈 𝕄 (Orbits (GammaA (2 * π)) (DInfty × ℝ)) := h\n    rw [hsing] at h'\n    exact h'\n  obtain ⟨c, hc, hzc⟩ := mem_support.1 hreg\n  refine ⟨(R.homeo h0.ne').toOpenPartialHomeomorph.trans c, ⟨trivial, hzc⟩, fun e he w hw => ?_⟩\n  have hws : w ∉ (Δ.liftedSusp.kSuspStructure 0).sing := by\n    have : w ∈ support (Δ.liftedSusp.kSuspStructure 0).atlas := mem_support.2 ⟨e, he, hw.2⟩\n    rwa [(Δ.liftedSusp.kSuspStructure 0).support_eq] at this\n  obtain ⟨y, hy, rfl⟩ := R.exists_pos_of_notMem h0.ne' hws\n  obtain ⟨g, hg⟩ := R.exists_chart_homeo h0.ne' isLocalHomeomorphOn_massDevM hπ hy hc hw.1.2 he hw.2\n  refine ⟨(kIso g)⁻¹, ?_⟩\n  filter_upwards [hg] with w' ⟨v, h1, h3⟩\n  show e w' = (kIso g)⁻¹ • sheetChart (c (R.homeo h0.ne' w'))\n  rw [h1, h3, ← kIso_smul, inv_smul_smul]\n\n/-- **At the angle `2π` the line is made of marks only.** Let `L` be an elliptic link of cone angle `2π`. The\na.e. structure generated by the charts of `e(𝔢(L))` has no singular point; every point of the declared line is\n*removable*: a homeomorphism `ψ` from a neighbourhood onto an open set of `X₀` is compatible with the charts of `e(𝔢(L))`\n(this is the property `IsRemovable` of target `T-gx-singular-compare`, written out; the weaker\n`SingularChartStructure.IsRegularInFact` would not do, as it also holds at the angle `4π`, where the line is singular); and no isomorphism"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "    (∀ z, (Δ.liftedSusp.kSuspStructure 0).IsRegularInFact z) ∧\n",
+   "new": "    (∀ z, ∃ ψ : OpenPartialHomeomorph (Susp (BiSusp L)) (kModel 0 2), z ∈ ψ.source ∧\n      ∀ e ∈ (Δ.liftedSusp.kSuspStructure 0).atlas, ∀ w ∈ ψ.source ∩ e.source,\n        ∃ g : kGroup 0 2, ∀ᶠ w' in 𝓝 w, e w' = g • ψ w') ∧\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "  · have hreg : R.homeo h0.ne' z ∈ Reg 𝐈 𝕄 (Orbits (GammaA (2 * π)) (DInfty × ℝ)) := by\n      by_contra h\n      have h' : R.homeo h0.ne' z ∈ Sing 𝐈 𝕄 (Orbits (GammaA (2 * π)) (DInfty × ℝ)) := h\n      rw [hsing] at h'\n      exact h'\n    obtain ⟨c, hc, hzc⟩ := mem_support.1 hreg\n    refine ⟨R.homeo h0.ne' ⁻¹' c.source, (c.open_source.preimage\n      (R.homeo h0.ne').continuous).mem_nhds hzc, fun w => sheetChart (c (R.homeo h0.ne' w)),\n      fun w hw hws e he hwe => ?_⟩\n    obtain ⟨y, hy, rfl⟩ := R.exists_pos_of_notMem h0.ne' hws\n    obtain ⟨g, hg⟩ := R.exists_chart_homeo h0.ne' isLocalHomeomorphOn_massDevM hπ hy hc hw he hwe\n    refine ⟨kIso g, ?_⟩\n    filter_upwards [hg] with z ⟨v, h1, h2⟩\n    rw [h1, h2, kIso_smul]\n",
+   "new": "  · obtain ⟨ψ, hz, hψ⟩ := exists_flatChart_of_two_pi Δ hp h2 z\n    exact ⟨ψ.trans sheetChart, ⟨hz, trivial⟩, fun e he w hw => hψ e he w ⟨hw.1.1, hw.2⟩⟩\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "coordinates `τ = a`, `r = b`, angle `θ`\n(height `2τ`) of `𝔼₀`; the point `s` of the line to `τ = s`, `r = 0`. -/",
+   "new": "coordinates `τ = a`, `r = b`, angle `θ`\n(height `2τ`) of `𝔼₀`; the point `s` of the line to `τ = s`, `r = 0`. The angle is that of the library (`btzDevM_paper_coords`): in\nthe printed coordinates of btz, where `D = τ (1, 1, 0) + r (θ²/2, θ²/2 − 1, −θ)`, it is `−θ`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "`l ≠ 0`, (3) reads, in the developing map of `𝔼₀`, as one isometry `G`, (4) with its inverse, is an a.e. morphism for the a.e. structure that the charts of `e(𝔢(L))`\ngenerate, whose singular set is the line. -/",
+   "new": "`l ≠ 0` (the height is `2τ`), (3) reads, in the developing map of `𝔼₀`, as one isometry `G`, (4) with its inverse, is an a.e. morphism\nfor the a.e. structure that the charts of `e(𝔢(L))` generate, whose singular set is the line. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "/-- **The points of type `α`, `α > 0`, `α ≠ 2π`, of a flat singular manifold are those of its time-like lines of\ncone angle `α`**: btz's",
+   "new": "/-- **No singular point of a flat singular manifold has an elliptic link of cone angle `2π`**: the flat chart of the\ncone at the vertex, read on `M`, would be in the maximal atlas. -/\ntheorem no_link_two_pi (hx : x ∈ Sing 𝐈 𝕄 M) {L : Type} [TopologicalSpace L] {C : GammaLinkCircle L} (Δ : C.DevData)\n    (hp : Causal.Flat.minkQ ((C.pt : HS 2) : 𝕄) < 0) (h2 : C.coneAngle = 2 * π) :\n    ¬ (kStructure M).IsSingLinePointVia x Δ := by\n  rintro ⟨φ, hxφ, -, hφ⟩\n  obtain ⟨ψ, hψx, hψ⟩ := exists_flatChart_of_two_pi Δ hp h2 (φ x)\n  refine hx (mem_support.2 ⟨φ.trans ψ, (isMaximalAEAtlas_aeAtlas 𝐈 𝕄 M).mem_of_compatible\n    fun c hc y hy => ?_, ⟨hxφ, hψx⟩⟩)\n  obtain ⟨⟨hyφ, hyψ⟩, hyc⟩ := hy\n  have hys : y ∉ (kStructure M).sing := fun h => h (mem_support.2 ⟨c, hc, hyc⟩)\n  obtain ⟨e, he, hye⟩ := (Δ.liftedSusp.kSuspStructure 0).exists_chart fun h => hys ((hφ.1 y hyφ).1 h)\n  obtain ⟨g, hg⟩ := hφ.2 y hyφ hys _ (trans_mem_atlas hc) ⟨hyc, trivial⟩ e he hye\n  obtain ⟨g', hg'⟩ := hψ e he (φ y) ⟨hyψ, hye⟩\n  have h : ∀ᶠ z in 𝓝 y, sheetChart (c z) = (g⁻¹ * g') • sheetChart (ψ (φ z)) := by\n    filter_upwards [hg, (φ.continuousAt hyφ).eventually hg'] with z h1 h3\n    have h4 : g • sheetChart (c z) = g' • sheetChart (ψ (φ z)) := h1.symm.trans h3\n    rw [mul_smul, ← h4, inv_smul_smul]\n  obtain ⟨i, hi⟩ := exists_kIso_eq h.self_of_nhds\n  rw [hi] at h\n  refine ⟨i, ?_⟩\n  filter_upwards [h] with z hz\n  rw [kIso_smul] at hz\n  exact flatPt_injective hz\n\n/-- **The points of type `α`, `α > 0`, of a flat singular manifold are those of its time-like lines of\ncone angle `α`** (at `α = 2π` both sides are false: `𝔼_{2π}` has no singular point, and `no_link_two_pi`): btz's"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "theorem hasType_iff_hasLineClass {α : ℝ} (hα : 0 < α) (h2 : α ≠ 2 * π) (hx : x ∈ Sing 𝐈 𝕄 M) :\n    BTZType.HasType α x ↔\n      (kStructure M).HasLineClass x {.timelike true α, .timelike false α} := by\n",
+   "new": "theorem hasType_iff_hasLineClass {α : ℝ} (hα : 0 < α) (hx : x ∈ Sing 𝐈 𝕄 M) :\n    BTZType.HasType α x ↔\n      (kStructure M).HasLineClass x {.timelike true α, .timelike false α} := by\n  have hlink : ∀ {L : Type} [TopologicalSpace L] {C : GammaLinkCircle L},\n      C.linkType.antiClass = {.timelike true α, .timelike false α} →\n        Causal.Flat.minkQ ((C.pt : HS 2) : 𝕄) < 0 ∧ C.coneAngle = α := fun {L _ C} h => by\n    have h3 : C.linkType ∈ ({.timelike true α, .timelike false α} : Set LinkType) :=\n      h ▸ C.linkType.mem_antiClass_self\n    rcases h3 with h3 | h3 <;>\n      exact ⟨(GammaLinkCircle.coneAngle_eq_of_linkType h3).2,\n        (GammaLinkCircle.coneAngle_eq_of_linkType h3).1⟩\n  by_cases h2 : α = 2 * π\n  · refine iff_of_false ?_ ?_\n    · rintro (⟨h, -⟩ | ⟨h, U, hxU, f, hf, hfa⟩)\n      · exact hα.ne' h\n      · subst h2\n        letI := BTZType.coneStructure h\n        have h3 := BTZType.mem_sing_of_isOpenEmbedding hf hfa hxU hx\n        rw [mass_two_pi_sing_eq_empty (BTZType.isMassStructure_coneStructure h)] at h3\n        exact h3\n    rintro ⟨L, _, C, Δ, hv, h⟩\n    exact no_link_two_pi hx Δ (hlink h).1 ((hlink h).2.trans h2) hv\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean",
+   "old": "    have h3 : C.linkType ∈ ({.timelike true α, .timelike false α} : Set LinkType) :=\n      h ▸ C.linkType.mem_antiClass_self\n    have h4 : Causal.Flat.minkQ ((C.pt : HS 2) : 𝕄) < 0 ∧ C.coneAngle = α := by\n      rcases h3 with h3 | h3 <;>\n        exact ⟨(GammaLinkCircle.coneAngle_eq_of_linkType h3).2,\n          (GammaLinkCircle.coneAngle_eq_of_linkType h3).1⟩\n    obtain ⟨R⟩ := nonempty_massReading Δ h4.1",
+   "new": "    have h4 := hlink h\n    obtain ⟨R⟩ := nonempty_massReading Δ h4.1"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-flat-cones/REPORT.json",
+   "old": "95af7653885cd2a69bebf105d809cfccc2d11e03f9cdb1529c48d8257e96a4c4",
+   "new": "b7cae704739b9f14f0a525168b3d0b983144be22876c43ebb85fa2e7c4215520"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-flat-cones/REPORT.json",
+   "old": "the a.e. structure of the cone has no singular point, every point is regular in fact, and no",
+   "new": "the a.e. structure of the cone has no singular point, every point is removable (a compatible chart to X_0 reaches it; this is IsRemovable of T-gx-singular-compare, written out), and no"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-flat-cones/REPORT.json",
+   "old": "\"says\": \"HasType alpha (alpha > 0, alpha != 2 pi) iff",
+   "new": "\"says\": \"at a singular point, for every alpha > 0: HasType alpha iff"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-flat-cones/REPORT.json",
+   "old": "alpha, .timelike false alpha}.\"\n   }\n  ],\n  \"tools\": [",
+   "new": "alpha, .timelike false alpha}. At alpha = 2 pi both sides are false.\"\n   },\n   {\n    \"decl\": \"GX.FlatCones.exists_flatChart_of_two_pi\",\n    \"says\": \"at the angle 2 pi a homeomorphism from a neighbourhood of each point of the cone onto an open set of R^{1,2} is compatible with its charts (added by AUDIT-1).\"\n   },\n   {\n    \"decl\": \"GX.FlatCones.no_link_two_pi\",\n    \"says\": \"no singular point of a flat singular manifold has a time-like link of cone angle 2 pi (added by AUDIT-1).\"\n   }\n  ],\n  \"tools\": ["
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-flat-cones/REPORT.json",
+   "old": "no hypothesis on the manifold beyond its structure (alpha != 2 pi)",
+   "new": "no hypothesis on the manifold beyond its structure, every alpha > 0"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-flat-cones/REPORT.json",
+   "old": "hasType_iff_hasLineClass: M = E_alpha, alpha != 2 pi, both sides true",
+   "new": "hasType_iff_hasLineClass: M = E_alpha, alpha != 2 pi (for a singular point to exist), both sides true"
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-flat-cones/REPORT.json",
+   "old": "  \"hasType_iff_hasLineClass at alpha = 2 pi (no singular point has type 2 pi: GX.BTZType.HasType.ne_two_pi)\",\n",
+   "new": ""
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-flat-cones/REPORT.json",
+   "old": "\"module_docstring_end\": 6166",
+   "new": "\"module_docstring_end\": 6580"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/FlatCones.lean": {
+   "before": "95af7653885cd2a69bebf105d809cfccc2d11e03f9cdb1529c48d8257e96a4c4",
+   "after": "b7cae704739b9f14f0a525168b3d0b983144be22876c43ebb85fa2e7c4215520"
+  },
+  "lean-gx/campaign/T-gx-flat-cones/REPORT.json": {
+   "before": "1d81c37e3d80034393c243e627f49843df4fc35028d0ad359434921db1054d41",
+   "after": "8c8cd7ac3940a14c462525034aafbf8606f816649d826bd3f218050fbfbe15cd"
+  }
+ },
+ "edits_note": "Apply in order. REPORT.json already receives the sha256 of the edited Lean file.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none (no row of bbs or btz speaks of these models as cones; nothing becomes false)",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.FlatSheet\n",
+    "new": "import GX.BBS.FlatSheet\nimport GX.BBS.FlatCones\n"
+   }
+  ],
+  "3_order": "FlatCones.lean imports strict files only and does not use Compare.lean. It can graduate before, after or without T-gx-singular-compare.",
+  "4_strict_docstrings": {
+   "now": "none",
+   "once T-gx-singular-compare is strict (optional)": [
+    {
+     "file": "lean-gx/GX/BBS/FlatCones.lean",
+     "old": "  `SingularChartStructure.IsRemovable`, is in the files of target `T-gx-singular-compare`, which are not imported here.",
+     "new": "  `SingularChartStructure.IsRemovable`, is in `GX.Singular.Compare`, which is not imported here."
+    }
+   ]
+  },
+  "5_kb": {
+   "new": [
+    {
+     "title": "From a flat singular point of btz or gx to a line of bbs: GX.FlatCones.hasType_zero_iff_hasLineType, hasType_iff_hasLineClass",
+     "body": "GX/BBS/FlatCones.lean. 𝔼_α (MassModel α) is the whole cone e(𝔢(L)), κ = 0, for every L at a time-like p of cone angle α (massive_cone); 𝔼₀ (BTZE0) is the cone for every L with linkType.toLine = .extremeBTZ false (btz_cone), that is L future cuspidal at p, or extreme BTZ-like past at −p; btz's line has a future and no past. The links called BTZ-like in bbs (.btzPast, .btzFuture) are others: p space-like, holonomy hyperbolic. For a singular (Isom₀, ℝ^{1,2})-manifold M, kStructure M is its singular κ = 0 structure, isIsoChart_iff_isIso compares the isomorphisms, and the types of btz are the line types of bbs, at each singular point. An explicit 𝔼₀ link: cuspCircle, cuspDevData; the angle of the library is the opposite of the printed one. To identify another cone with a developed cylinder, build a FlatCones.Reading. Not there: the causal relations of the two sides."
+    }
+   ]
+  },
+  "6_roadmap": {
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "is the flat model of a massive particle, 𝔼_α, and over a BTZ-like link, the model 𝔼₀, along their lines",
+     "new": "is the flat model of a massive particle, 𝔼_α, and over a future cuspidal link (a line of type extreme BTZ-like past), the model 𝔼₀, along their lines"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "evidence = \"Added 2027-01-02 (master), for the lecture notes lectures/particles. No theorem identifies MassModel",
+     "new": "evidence = \"RESULT (AUDIT-1, 2027-01-02): GX/BBS/FlatCones.lean, 0 sorry, standard axioms, no label. κ = 0, every circle L of the stated type, every developing data: the whole e(𝔢(L)), both rays and the vertex, is isomorphic to the whole 𝔼_α if L is at a time-like p with cone angle α (massive_cone), and to the whole 𝔼₀ if L is future cuspidal, or extreme BTZ-like past (btz_cone); the line goes onto the axis, as singular chart structures and as singular (G,X)-manifolds. The converses: massive_cone_iff, btz_cone_iff. At a singular point of any flat singular manifold, type 0 is the line type .extremeBTZ false and type α > 0 the class time-like of angle α. At α = 2π the isomorphism of chart structures needs the axis marked, and every mark is removable. Explicit maps: coneApex_toMass_pagePt, cusp_toBTZ. Not there: the comparison of the causal relations; κ ≠ 0. Added 2027-01-02 (master), for the lecture notes lectures/particles. No theorem identifies MassModel"
+    }
+   ],
+   "consumers": "no other target quotes this one"
+  },
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.E0Class` | none marked, a tool",
+    "new": "| `GX.BBS.FlatCones` | none marked: the flat models of btz are cones of bbs | κ = 0: the cone e(𝔢(L)) over an elliptic link of angle α is 𝔼_α, and over a future cuspidal (extreme BTZ-like past) link 𝔼₀, whole onto whole, and for no other link; at a singular point of a flat singular manifold the types of btz are the line types of bbs |\n| `GX.BTZ.E0Class` | none marked, a tool"
+   }
+  ],
+  "lecture_notes": {
+   "name_of_the_line": "« BTZ line ». It is the word of the first course (type 0) and of btz, and PLAN.md already keeps it for the light-like line. Say once, where it is defined: it is what Collisions calls an extreme BTZ-like past singular line (Lean .extremeBTZ false); « past » because it is in the past of its neighbours: it has a future and no past. Read in its future direction p, the link is a future cusp; read at −p it is extreme BTZ-like past: two names of one line, as for every line read in its two directions. « Cusp » should name the link only, not the line. The opposite line (.extremeBTZ true) is a « BTZ line with time reversed ». Do not write « BTZ-like » for 𝔼₀: in Collisions it is a space-like line with hyperbolic holonomy.",
+   "supported_ch4": [
+    "S3/S5, and the bridge to the first course: 𝔼_α and 𝔼₀ are the models e(𝔢(L)) at κ = 0 of the time-like lines of angle α and of the light-like lines of degree 0 without past: massive_cone, btz_cone, with both converses. The mark [by hand: no Lean bridge found] of dossier 2 § 5 can go.",
+    "A tag of btz or of the first bridge (EGeZeroBridge) on a point of type α or 0 proves a statement on a singular line of bbs at κ = 0: hasType_iff_hasLineClass, hasType_zero_iff_hasLineType.",
+    "S5, complete invariants, κ = 0 only: the angle is a complete invariant of a time-like line, and a BTZ line has no parameter. Two links of the same angle, or two of type .extremeBTZ false, have cones isomorphic to one model; compose the two maps of massive_cone / btz_cone (SingularChartStructure.IsIso.trans and .symm). This composition is not a named theorem. The « period brought to 2π » is in the proof of nonempty_btzReading_of_neg.",
+    "S7, one case: at the angle 2π every mark of the line is removable (massive_two_pi). For every link and every κ it is T-gx-singular-compare."
+   ],
+   "not_supported_ch4": [
+    "the invariants of space-like lines, of photons, and everything at κ ≠ 0; that two circles of the same type are isomorphic as circles",
+    "S6 (local future and past): btz_line_past is about the causality of 𝔼₀ of btz; that it is the one of the curves of bbs on e(𝔢(L)) is not proved. So no causal statement crosses the bridge",
+    "that .cuspidal false / .extremeBTZ true give 𝔼₀ with time reversed: by hand. That they do not give 𝔼₀: proved"
+   ],
+   "supported_ch5": [
+    "Only the local model: an end whose link is .extremeBTZ false is, at κ = 0, a neighbourhood of the line of 𝔼₀, so the BTZ-extensions of the first course add lines in the sense of Theorem 1 of dossier 2 § 8 at the level of one chart; and the edges of angle α of the polyhedra of the first course are elliptic lines of Collisions."
+   ],
+   "not_supported_ch5": [
+    "Theorem 1 (adjoining lines with any link), Theorem 2 (sectors), the table of the constructions, and S10: the extreme black hole is at κ = −1"
+   ],
+   "pairs": [
+    {
+     "file": "lectures/particles/PLAN.md",
+     "old": "T-gx-flat-cones, in progress",
+     "new": "T-gx-flat-cones, proved: GX.FlatCones.massive_cone, GX.FlatCones.btz_cone; for the types GX.FlatCones.hasType_iff_hasLineClass, GX.FlatCones.hasType_zero_iff_hasLineType. Not proved: that the causal relations agree"
+    },
+    {
+     "file": "lectures/particles/audit/dossier-2-lines.md",
+     "old": "**[by hand: no Lean bridge found]**",
+     "new": "(`GX.FlatCones.massive_cone`, `GX.FlatCones.btz_cone`)"
+    }
+   ]
+  }
+ },
+ "further_round_needed": true,
+ "further_round_reason": "New Lean written by the auditor: exists_flatChart_of_two_pi, no_link_two_pi, one clause of massive_two_pi and the statement of hasType_iff_hasLineClass. A short second reading of these four, and of the docstrings changed, is enough; the rest of the file is unchanged."
+}

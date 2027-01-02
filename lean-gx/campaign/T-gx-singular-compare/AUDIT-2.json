@@ -1,0 +1,231 @@
+{
+ "target": "T-gx-singular-compare",
+ "auditor_round": 2,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "scope": "scaffold/GXScaffold/Singular/CylinderRegular.lean and REPORT-2.json, against prop:cylinder (1), (2), prop:cone, ex:fourpi and lem:one of lectures/particles/01-singular.tex as committed (c0155e03). AUDIT-1 stands for the two other files: when this audit ended their sha256 were those that AUDIT-1 gives after its lean_edits.",
+ "summary": "The file proves prop:cylinder (1) and (2) as written, with less asked of Z, and every singular point of prop:cone. No statement or proof has to change. One docstring says « has one structure » where only existence is stated; one thing of prop:cone is in no Lean statement (at 2π the identity is a chart), which the lecture can leave to its proof.",
+ "labels": [
+  {
+   "label": "lectures: prop:cylinder (1)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "cylinder_existsUnique. ρ with D(r,θ+1,z) = ρ D(r,θ,z), D a local homeomorphism of ]0,+∞[ × ℝ × Z, as printed. cylCharts D is the set of the p(Ω) → D(Ω), p(y) ↦ D(y), for Ω open with p and D injective on it, with the source, the target and the values fixed; each Ω gives one (exists_mem_cylCharts). A chart is an OpenPartialHomeomorph, so cylCharts contains all its extensions by arbitrary values out of its domain: disclosed, and harmless, since a maximal atlas does not see these values. Z only locally connected."
+  },
+  {
+   "label": "lectures: prop:cylinder (2)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "cylinder_regular_iff, for the maximal atlas of (1). W is ψ.source, and the equation is asked for every y with p(y) ∈ W, as printed."
+  },
+  {
+   "label": "lectures: prop:cone",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "cylinder_cone_regular_iff with cylinder_existsUnique: for α ≠ 2π the singular points are exactly the axis; for α = 2π there is none. Only the rotation of the given α is asked in G. NOT in a statement: « the identity of ℂ × Z is a chart » at 2π. It is so in `conical` too. lecture_edits leaves it in the proof, where it is."
+  },
+  {
+   "label": "lectures: ex:fourpi",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "cylinder_cone_regular_iff at α = 4π; that R acts as the identity: conical_holonomy_eq_one_iff. Both together for the circle and Z a point: exists_cylinder_cone."
+  },
+  {
+   "label": "lectures: lem:one",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "exists_smul_eq_on_of_isLocalHomeomorphOn is the lemma as written (local homeomorphism on an open set that contains C). The second tag, for a chart, is a particular case and can go."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "note": "The three files renamed by the graduation rules, lean -DwarningAsError=true, before and after lean_edits. All 38 constants of CylinderRegular: propext, Classical.choice, Quot.sound. With `import GX` and the three modules together: no name clash; no name starts with not_. Header ends at character 3400 (before edits). causal_import_gate: ok. Only its file and REPORT-2.json were written."
+ },
+ "checks": {
+  "hypotheses_together": "exists_cylinder_cone: the circle on ℂ × {pt}, rigid, with the formula of angle α > 0, a maximal atlas that contains the charts; regular vertex at 2π, singular otherwise. So neither side of cylinder_regular_iff is empty.",
+  "corollary": "cylinder_smul_eq_of_regular is the sentence of the course after the proof (« ρ acts as the identity, since the action is rigid »).",
+  "two_constructions": "isAEMorphismOf_cylHomeomorph: a homeomorphism which is an a.e. morphism between the two maximal atlases, so an isomorphism. Its hypotheses are those that quotientBase_of_holonomy provides, period 1.",
+  "lecture_edits_tested": "On a copy of the hub with the three files strict and the edits applied: tools/lecture.py check passes (14 statements, 43 Lean names, all strict), notes.pdf builds, no star remains in Chapter 1."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/Singular/CylinderRegular.lean:564",
+   "what": "« For each α > 0 the cone of angle α has one structure »: the statement gives a maximal atlas, not its uniqueness, which is cylinder_existsUnique.",
+   "fix": "lean_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/Singular/CylinderRegular.lean, SCOPE",
+   "what": "That the identity is a chart at the angle 2π, which prop:cone says, is in REPORT-2 (not_proved) and not in the SCOPE.",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/particles/01-singular.tex, prop:cone",
+   "what": "The same clause is in a statement tagged as proved in Lean. Also so before this target.",
+   "fix": "lecture_edits: the clause leaves the statement and stays in the proof. If you prefer to keep it, add \\admitted{That the identity is a chart is in the text only.}"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT-2.json, findings 1",
+   "what": "lem:one has had the right tag since c0155e03.",
+   "fix": "report_edits 1"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/CylinderRegular.lean",
+   "old": "  contains each extension of `p(Ω) → D(Ω)`.\n",
+   "new": "  contains each extension of `p(Ω) → D(Ω)`.\n* **(c)** For the cone of angle `2π`, that the axis is regular is stated; that the identity of `ℂ × Z` is then a\n  chart is in the proof, and not in a statement.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Singular/CylinderRegular.lean",
+   "old": "`α > 0` the cone of angle `α` has one structure; its vertex is regular iff `α = 2π`.",
+   "new": "`α > 0` there is a maximal atlas which contains the charts of the cone of angle `α` (only one,\n`GX.cylinder_existsUnique`); its vertex is regular iff `α = 2π`."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-singular-compare/REPORT-2.json",
+   "old": "lectures/particles/01-singular.tex, lem:one: its tag GX.exists_smul_eq_on_of_isPreconnected asks that u be a chart, so injective.",
+   "new": "lectures/particles/01-singular.tex, lem:one: the tag GX.exists_smul_eq_on_of_isPreconnected asks that u be a chart, so injective (in the text committed on 2027-01-02, c0155e03, the other tag is there already)."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-singular-compare/REPORT-2.json",
+   "old": "is the geometry of C x Z itself is not stated, only that the axis is regular.\"",
+   "new": "is the geometry of C x Z itself (the identity is a chart) is not stated, only that the axis is regular.\""
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Singular/CylinderRegular.lean": {
+   "before": "d5594d74480c14bd8895d194bdb585f45e4e1e29032ea25360374cebafa23317",
+   "after": "81ce8244273625c49a77260f299969b47949c3979c8839bec4b4fd6dddd1fa0e"
+  },
+  "lean-gx/campaign/T-gx-singular-compare/REPORT-2.json": {
+   "before": "614998c50ef3846ad3f13d46f494370117663daa8f830137d5a8c3a31f24dd8c",
+   "after": "cebb5dee2c59781d40b327b33b6aaeb30b9ce05c154e5e52ff3a1f937cc3f534"
+  },
+  "lectures/particles/01-singular.tex": {
+   "before": "36fb95b579a9ede142be83682746df3963a8129f24db3387b8c7ae0142d40b43",
+   "after": "e2185a7bf234b85a4236940b2fd091bd3b8b15ff4f6885d62c1b7c06adf82e84"
+  },
+  "lectures/particles/PLAN.md": {
+   "before": "5ee6d8c1e8854c394e14da6821fc3e30a52c71cb50d4055b81ac7ffb445d26b7",
+   "after": "df8f8c714d8d535822900b6ee3a0aad2c2a54f627435951b897b1af5fa3cd51b"
+  }
+ },
+ "edits_note": "lean_edits change docstrings only. Graduation order: Singular/Compare, then Singular/CylinderRegular and BBS/SingularCompare. The lean_edits of AUDIT-1 were applied during this audit (sha256 as announced); its lean_proposals are not taken.",
+ "master_text": {
+  "note": "3_import, 6_roadmap, 9_readme and lecture_edits REPLACE those of AUDIT-1 (its 7_lecture included). 4_strict_docstrings and 5_kb of AUDIT-1 stand.",
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Singular.Suspension\n",
+    "new": "import GX.Singular.Suspension\nimport GX.Singular.Compare\nimport GX.Singular.CylinderRegular\n"
+   },
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ParticleComponents\n",
+    "new": "import GX.BBS.ParticleComponents\nimport GX.BBS.SingularCompare\n"
+   }
+  ],
+  "5_kb": {
+   "new": [
+    {
+     "title": "A structure given by one formula D and one element ρ on ℂ × Z: is the axis regular? GX.cylinder_regular_iff",
+     "body": "GX/Singular/CylinderRegular.lean. D a local homeomorphism of ]0,+∞[ × ℝ × Z, D(r,θ+1,z) = ρ D(r,θ,z), (G,X) rigid, X locally connected and Hausdorff, Z locally connected: cylinder_existsUnique gives the maximal atlas, cylinder_regular_iff says that (0,z₀) is regular iff a homeomorphism ψ near it satisfies ψ(p(y)) = D(y), p(r,θ,z) = (r e^{2iπθ}, z). ρ acting as the identity is necessary (cylinder_smul_eq_of_regular) and not sufficient (angle 4π). For quotientBase_of_holonomy, period 1: quotientBase_regular_iff. In such a proof D is not injective: use exists_smul_eq_on_of_isLocalHomeomorphOn, not exists_smul_eq_on_of_isPreconnected, which is for a chart."
+    }
+   ]
+  },
+  "6_roadmap": {
+   "title": "unchanged; with the three files the target can be set done",
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "evidence = \"Added 2027-01-02 (master), for the lecture notes lectures/particles (the author,",
+     "new": "evidence = \"RESULT (AUDIT-1 and AUDIT-2, 2027-01-02): GX/Singular/Compare.lean, GX/Singular/CylinderRegular.lean and GX/BBS/SingularCompare.lean, 0 sorry, standard axioms, no label. (G,X) rigid, X locally connected and Hausdorff, M any space. existsUnique_maximalAEAtlas_of_isSkeletal: S skeletal and an atlas of M∖S determine one maximal a.e. atlas; a point is regular for it iff a compatible chart reaches it. So Sing is the set of the marked points that are not removable (sing_toSingularGXStructure). D1 → D2 → D1 is the identity; two presentations with skeletal marks define the same manifold iff their charts are compatible (toSingularGXStructure_eq_iff; equivQuotient, equivComplete). A homeomorphism is an IsIso iff it is an a.e. morphism and respects the marks; if no mark is removable, iff it is an a.e. morphism. (4) The marks of every IsSingularKSpacetime are skeletal, every κ, collisions included, no hypothesis added. At a point of a line: removable iff the link is regular, IsRegularInFact iff the holonomy is 1. So (4) is true with « removable » and false with IsRegularInFact: at the angle 4π every point of the line is regular in fact and none is removable. Not there: that the spacetime with its removable marks forgotten is again an IsSingularKSpacetime; the morphisms that are not isomorphisms. More than asked, for Chapter 1 of lectures/particles (CylinderRegular.lean): the structure on ℂ × Z given by a local homeomorphism D(r,θ,z) and ρ ∈ G with D(r,θ+1,z) = ρ D(r,θ,z) exists and is unique (cylinder_existsUnique); a point (0,z₀) is regular iff a homeomorphism ψ near it satisfies ψ(p(y)) = D(y) (cylinder_regular_iff); ρ then acts as the identity, and the converse is false at the angle 4π (exists_cylinder_cone); a point of the axis of the cone of angle α is regular iff α = 2π (cylinder_cone_regular_iff). Same structure as quotientBase_of_holonomy, period 1 (isAEMorphismOf_cylHomeomorph). Added 2027-01-02 (master), for the lecture notes lectures/particles (the author,"
+    }
+   ]
+  },
+  "9_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "suspensions; `prop:susp_portly`, `lem:connected_union` |\n",
+    "new": "suspensions; `prop:susp_portly`, `lem:connected_union` |\n| `GX.Singular.Compare`, `GX.BBS.SingularCompare` | none marked: the two notions of singular manifold compared | the maximal a.e. atlas of gx (`SingularGXStructure`) and the marked set with an atlas of its complement of bbs (`SingularChartStructure`): skeletal marks and an atlas of the complement determine one maximal a.e. atlas, whose singular points are the marked points that no compatible chart reaches; the first notion is the second up to compatible charts; the isomorphisms compared. The marks of a singular κ-spacetime are skeletal, every κ, collisions included; a point of a line is singular iff its link is not that of a regular point |\n| `GX.Singular.CylinderRegular` | none marked: for `prop:cylinder` of lectures/particles | the structure on ℂ × Z given by one formula D on ]0,+∞[ × ℝ × Z and one element ρ of G; a point of the axis is regular iff D comes from a homeomorphism defined near it; the cone of angle α: iff α = 2π |\n"
+   }
+  ],
+  "lecture_edits": {
+   "when": "once the three files are strict",
+   "choice": "The corollary is better than the paragraph: it is used (by prop:cylinder (1), and by each later chapter that quotes Collisions), it is a theorem in Lean, and a paragraph cannot carry a tag. It is structural; the gate is satisfied by its use in the proof of prop:cylinder. The title sentence « the singular set is not a datum » stays, with one example.",
+   "pairs": [
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "The \\emph{singular points} are those which no chart reaches (Theorem \\ref{thm:maximal}, Definition \\ref{def:singular}).",
+     "new": "The \\emph{singular points} are those which no chart reaches (Theorem \\ref{thm:maximal}, Definition \\ref{def:singular}). To define them, it is enough to give charts outside a skeletal set (Corollary \\ref{cor:datum})."
+    },
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "\\lean{GX.exists_smul_eq_on_of_isLocalHomeomorphOn, GX.exists_smul_eq_on_of_isPreconnected}",
+     "new": "\\lean{GX.exists_smul_eq_on_of_isLocalHomeomorphOn}"
+    },
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "\\emph{The singular set is not a datum.} Suppose that somebody gives a skeletal set $S$ and a $(G,X)$-atlas of $M\\wo S$. By the theorem, there is one structure of singular manifold on $M$ which contains it. Its singular points are in $S$, but they may be fewer: a point of $S$ is regular as soon as one chart, compatible with the atlas, reaches it. To define a structure of singular manifold on $M$, it is thus enough to give charts, two by two compatible, whose domains have a portly union.",
+     "new": "\\begin{structural}\n\\begin{corollary}[Charts outside a skeletal set]\\label{cor:datum}\\lean{GX.existsUnique_maximalAEAtlas_of_isSkeletal}\nLet $M$ be a Hausdorff and locally connected space with a countable basis, and $S$ a skeletal set of $M$. Let $\\mathcal A$ be a set of charts of the topological space $M$, two by two compatible, the union of whose domains is $M\\wo S$.\n\\begin{assertions}\n\\item There is one and only one structure of singular $(G,X)$-manifold on $M$ whose atlas contains $\\mathcal A$.\n\\item For this structure, a point of $M$ is regular if and only if it is in the domain of a chart of the topological space $M$ which is compatible with every element of $\\mathcal A$.\n\\end{assertions}\n\\end{corollary}\n\\end{structural}\n\\begin{proof} The set $\\mathcal A$ is an almost everywhere atlas, since $M\\wo S$ is portly. By Theorem \\ref{thm:maximal}, the only maximal one which contains it is the set $\\widehat{\\mathcal A}$ of the charts compatible with every element of $\\mathcal A$.\n\\end{proof}\n\nSo $\\Sing(M)\\subset S$, but a point of $S$ can be regular: \\emph{the singular set is not a datum.} Let $S$ be the axis of $\\R^3$, and let the identity of $\\R^3\\wo S$ be the only chart given. The identity of $\\R^3$ is compatible with it, and no point is singular."
+    },
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "\\lean{GX.quotientBase_of_holonomy, GX.quotientBase_sing_subset, GX.quotientBase_chart_eq, GX.quotientBase_topology, GX.cylHomeomorph, GX.quotientBase_support_eq_univ}\\admitted{(2) is proved in the text only. In Lean: the case where $\\psi$ is a homeomorphism of $\\C\\times Z$ onto $X$.}",
+     "new": "\\lean{GX.cylinder_existsUnique, GX.exists_mem_cylCharts, GX.cylinder_regular_iff}"
+    },
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "the set $\\{0<\\abs w<\\varepsilon\\}\\times V$ is connected. We apply Theorem \\ref{thm:maximal}.",
+     "new": "the set $\\{0<\\abs w<\\varepsilon\\}\\times V$ is connected. We apply Corollary \\ref{cor:datum}, with $S=\\{0\\}\\times Z$."
+    },
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "\\label{prop:cone}\\lean{GX.conical, GX.conicalDev}",
+     "new": "\\label{prop:cone}\\lean{GX.cylinder_cone_regular_iff, GX.isLocalHomeomorph_coneFormula, GX.coneFormula_add_one, GX.cylinder_existsUnique}"
+    },
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "If $\\alpha=2\\pi$, it has no singular point, and the identity of $\\C\\times Z$ is a chart. If",
+     "new": "If $\\alpha=2\\pi$, it has no singular point. If"
+    },
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "\\label{ex:fourpi}\\lean{GX.conical_holonomy_eq_one_iff, GX.conical}",
+     "new": "\\label{ex:fourpi}\\lean{GX.cylinder_cone_regular_iff, GX.conical_holonomy_eq_one_iff, GX.exists_cylinder_cone}"
+    },
+    {
+     "file": "lectures/particles/01-singular.tex",
+     "old": "The comparison of the two is being proved in Lean (T-gx-singular-compare).",
+     "new": "The two are compared in Lean. For the spacetimes of \\emph{Collisions} the declared set is always skeletal, so Corollary \\ref{cor:datum} applies: the singular points, in the sense of the course, are the declared points which no compatible chart reaches. On a time-like line, the points are singular exactly when the angle is not $2\\pi$."
+    },
+    {
+     "file": "lectures/particles/PLAN.md",
+     "old": "In bbs the singular set is declared; the comparison is T-gx-singular-compare.",
+     "new": "In bbs the singular set is declared. The comparison is `cor:datum` (Chapter 1) and, for the spacetimes of bbs, GX/BBS/SingularCompare.lean: the declared set is skeletal, and the singular points are the declared points which are not removable."
+    },
+    {
+     "file": "lectures/particles/PLAN.md",
+     "old": "| T-gx-singular-compare, in progress |",
+     "new": "| proved: `GX.existsUnique_maximalAEAtlas_of_isSkeletal`, `GX.IsSingularKSpacetime.existsUnique_singularGXStructure`, `GX.IsSingularKSpacetime.isIso_iff` |"
+    },
+    {
+     "file": "lectures/particles/PLAN.md",
+     "old": "| the converse in `prop:cylinder` (2) | Chapter 1 | by hand, ten lines |",
+     "new": "| the converse in `prop:cylinder` (2) | Chapter 1 | proved: `GX.cylinder_regular_iff` |"
+    }
+   ]
+  }
+ },
+ "further_round_needed": false,
+ "further_round_reason": "Edits of prose only, compiled; no new Lean statement."
+}

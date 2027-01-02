@@ -1,0 +1,97 @@
+{
+  "package": "T-gx-singular-compare",
+  "target": "T-gx-singular-compare",
+  "files": [
+    "scaffold/GXScaffold/Singular/Compare.lean",
+    "scaffold/GXScaffold/BBS/SingularCompare.lean"
+  ],
+  "sha256": {
+    "scaffold/GXScaffold/Singular/Compare.lean": "e8dc9337188710d7fa44410f17685f20de8ed8ac8f422381b020ae2ad98a448c",
+    "scaffold/GXScaffold/BBS/SingularCompare.lean": "b00c20f947e5b7e18e9e2df25cab45dd930064101bba9f51e79c048c9f1ee298"
+  },
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": "propext, Classical.choice, Quot.sound (12 head theorems checked with #print axioms on the graduated copies)",
+  "labels": [],
+  "labels_note": "No ledger row is claimed.",
+  "declarations": {
+    "requested_by_coordinator": ["GX.existsUnique_maximalAEAtlas_of_isSkeletal"],
+    "item_1_presentation_to_manifold": [
+      "GX.SingularChartStructure.toSingularGXStructure",
+      "GX.SingularChartStructure.mem_maximalAEAtlas_iff",
+      "GX.SingularChartStructure.sing_toSingularGXStructure",
+      "GX.SingularChartStructure.sing_toSingularGXStructure_eq_iff"
+    ],
+    "item_2_manifold_to_presentation_and_composites": [
+      "GX.SingularGXStructure.toChartStructure",
+      "GX.SingularGXStructure.toSingularGXStructure_toChartStructure",
+      "GX.SingularChartStructure.toChartStructure_toSingularGXStructure",
+      "GX.SingularChartStructure.toChartStructure_toSingularGXStructure_eq_iff",
+      "GX.SingularChartStructure.toSingularGXStructure_eq_iff",
+      "GX.SingularChartStructure.IsCompatible.sing_eq",
+      "GX.SingularChartStructure.exists_isCompatible_hasNoRemovableMark",
+      "GX.SingularGXStructure.equivQuotient",
+      "GX.SingularGXStructure.equivComplete"
+    ],
+    "item_3_isomorphisms": [
+      "GX.SingularGXStructure.isIso_toChartStructure_iff",
+      "GX.SingularChartStructure.isIso_iff_isAEMorphism",
+      "GX.SingularChartStructure.isIso_iff_isAEMorphism_of_hasNoRemovableMark",
+      "GX.SingularChartStructure.isIso_iff_toChartStructure",
+      "GX.SingularChartStructure.isIso_refl_iff",
+      "GX.SingularChartStructure.isAEMorphism_of_eventually"
+    ],
+    "item_4_singular_spacetimes": [
+      "GX.IsSingularKSpacetime.isSkeletal_sing",
+      "GX.IsSingularKSpacetime.toSingularGXStructure",
+      "GX.IsSingularKSpacetime.existsUnique_singularGXStructure",
+      "GX.IsSingularKSpacetime.isIso_iff",
+      "GX.IsSingularKSpacetime.subset_sing",
+      "GX.IsSingularKSpacetime.sing_eq_of_hol",
+      "GX.IsSingularKSpacetime.sing_eq_of_massive",
+      "GX.SingularChartStructure.IsSingLinePointVia.isRemovable_iff",
+      "GX.SingularChartStructure.IsSingLinePointVia.isRegularInFact_iff",
+      "GX.IsSingularKSpacetime.mem_sing_iff_link",
+      "GX.IsSingularKSpacetime.mem_sing_iff_coneAngle"
+    ]
+  },
+  "hypothesis_checklist": [
+    {"target": "(G,X) rigid, X locally connected and Hausdorff", "here": "carried", "note": "IsRigidAction, LocallyConnectedSpace X, T2Space X, each where used; X connected and G faithful are not used"},
+    {"target": "M", "here": "weakened", "note": "any topological space in the general comparison"},
+    {"target": "M minus sing portly", "here": "carried in (1) to (3), proved in (4)", "note": "IsSkeletal A.sing; for IsSingularKSpacetime it is a theorem for every kappa, collisions included, with no added hypothesis"},
+    {"target": "two presentations define the same structure", "here": "carried", "note": "both marked sets skeletal; IsCompatible: chart changes in the (G,X)-groupoid"},
+    {"target": "isomorphisms", "here": "carried", "note": "homeomorphisms M to N, and OpenPartialHomeomorph in isIso_iff_toChartStructure"}
+  ],
+  "instances": [
+    {"decl": "GX.hs2_isRemovable", "meets": "IsSingularKSpacetime for every kappa, marked set not empty and skeletal; every mark removable; Sing empty; the identity to the unmarked cone is an isomorphism of manifolds and not of presentations"},
+    {"decl": "GX.exists_hasNoRemovableMark", "meets": "every kappa: IsSingularKSpacetime, IsMassiveParticleStructure, marked set not empty, no removable mark, Sing = marked set (line of angle pi)"},
+    {"decl": "GX.lineOfAngle_sing", "meets": "every theta > 0 and every kappa: no removable mark and Sing = the line if theta is not 2 pi; every mark removable and Sing empty if theta = 2 pi"},
+    {"decl": "GX.coneApex_isRegularInFact_and_hasNoRemovableMark", "meets": "theta = 4 pi, every kappa: the counterexample to the form of (4) with IsRegularInFact"}
+  ],
+  "findings": [
+    "Item (4) as dispatched (the singular set is the set of points of A.sing not regular in fact) is false for every kappa with the predicate of the library, SingularChartStructure.IsRegularInFact: on the line of angle 4 pi every point is regular in fact and no mark is removable, so the first set is empty and Sing is the whole line. True form, proved: Sing is the set of the marked points that are not removable (IsRemovable). One inclusion holds with IsRegularInFact: IsSingularKSpacetime.subset_sing.",
+    "No hypothesis is needed in (4): the marks of every IsSingularKSpacetime are skeletal, every kappa. At the vertex of a local model e(Sigma) the surface Sigma is not assumed connected by the definition; it follows from M being a 3-manifold, without invariance of domain.",
+    "At a point of a singular line, removable is equivalent to GammaLinkCircle.IsRegular and regular in fact to trivial holonomy, every link type and every kappa. This gives the converse of IsSingLinePointVia.no_regular_extension.",
+    "X_kappa is locally path connected for every kappa and every dimension d (GX.locPathConnectedSpace_kModel, an instance). The library had it only at kappa = -1 and dimension 2; ParticleComponents carries it as a hypothesis elsewhere."
+  ],
+  "not_proved": [
+    "That a singular kappa-spacetime whose removable marks are forgotten is again an IsSingularKSpacetime: its local models would be the cones e(Sigma) with fewer marks.",
+    "No criterion on the surface Sigma for a collision point to be removable; there the criterion is IsRemovable itself.",
+    "Morphisms which are not isomorphisms: SingularChartStructure.IsMorphism asks that the marks be the inverse image of the marks, and a.e. morphisms do not.",
+    "That M has a countable basis: gx asks it of its singular manifolds (SingGXCat), bbs does not."
+  ],
+  "consumers_still_need": [
+    "D3 and D5 of the dossier (IsXAManifold, the E0 class) are not compared with D4 here; the identification of the flat models is T-gx-flat-cones."
+  ],
+  "questions": [
+    "Which predicate should the course call regular in fact: IsRemovable (a compatible chart) or the library's IsRegularInFact (an extension of the developing map)? They differ on lines of trivial holonomy whose link is not regular. Reading taken: IsRemovable for the statement of (4), and both are compared. AUDIT-1: the course needs no new word, « regular » for the maximal atlas is « removable or not marked »; « regular in fact » stays a predicate of the library, whose negation is used.",
+    "Compatible presentations are read as having chart changes in G near the points that neither marks; the marked sets may differ. This is the reading under which the quotient is the set of maximal atlases."
+  ],
+  "kb_proposals": [
+    "To pass from a SingularChartStructure to the SingularGXStructure of gx, use GX.SingularChartStructure.toSingularGXStructure; the singular set is the marked points that are not IsRemovable (sing_toSingularGXStructure).",
+    "To prove that a marked set is skeletal, use GX.SingularChartStructure.isSkeletal_sing_of_local (small neighbourhoods with connected unmarked part, at the marked points only); for a singular kappa-spacetime it is GX.IsSingularKSpacetime.isSkeletal_sing.",
+    "IsRegularInFact is not « has a compatible chart »: the line of angle 4 pi is regular in fact and not removable. Use IsSingLinePointVia.isRemovable_iff (the link is regular) or isRegularInFact_iff (the holonomy is 1).",
+    "The cone over a compact Sigma with a global lift onto HS^2 is R^{1,2}, vertex included: GX.exists_homeomorph_coneMap."
+  ],
+  "notes": "Graduate Singular/Compare.lean first: BBS/SingularCompare.lean imports it. Copies renamed by the graduation rules compile under -DwarningAsError=true. Compare.lean imports GX.BBS.FutPastLine only for SingularChartStructure.IsIso.symm, and SingularCompare.lean imports GX.Lorentz.HypConeHSApex for the explicit line of angle theta (no direct Causal import; the import gate passes)."
+}
