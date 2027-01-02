@@ -36,15 +36,18 @@ If both discs are oriented by `Σ`, the formula is `hol(C₋) hol(C₊) = 1`. *S
 **Theorem [H].** Let `D` be a disc in the elliptic case, and `c` a simple loop in `D` which surrounds some of its particles, at least one. Then the lifted holonomy around `c` is elliptic, of angle in `]0, 2π[`.
 *Proof.* Let `g` be this lifted holonomy, and run through the other particles in order, so that `f = δ^{−k} P̃₁ ⋯ P̃_k g` after a choice of the base point, by (N). If `g(x) ≤ x` for one `x`, then, as `P̃(y) < δ(y) ` for every `y`, and the `P̃` are increasing, `f(x) < δ^{−k} δ^k x = x`. But `f(x) > x` for every `x`, as `f` is elliptic of positive angle. So `g(x) > x` for every `x`. By (F1), `g(x) < δx`. An element between `id` and `δ` without fixed point is elliptic, of angle in `]0, 2π[`. ∎
 It is the local form of a theorem of Carroll, Farhi, Guth and Olum, `references/cfgo1994`: a system with time-like total momentum has no space-like subsystem. It uses no estimate. *On it rests* § 4.4.
+*In Lean*, for a block of consecutive factors of the product `δ^{1−a} P̃₁ ⋯ P̃_a`: [L] `GX.Scatter.isSlow_part`; and a part is lighter than the whole, `GX.Scatter.angle_lt_of_part`. That a loop in `D` is such a block, and (N), stay [H].
 
 ### S5. The structure theorem: a collision is two discs and one angle
-**Theorem [H], with [L] pieces.** Assume that the two discs are elliptic with the same `Θ`. The scattering spheres with past disc `D₋` and future disc `D₊` are the gluings by a projective isomorphism `h : C₋ → C₊`, and two of them are isomorphic if and only if the `h` differ by an isometry of `D₋` and one of `D₊`. The set of the `h` is a circle of length `Θ`: it is a torsor under `ℝ/Θℤ`. So, as sets,
+**Theorem [L], with the exceptions named below.** `GX.ScatterGlue.exists_collision`, `iso_iff`, `exists_gluings`, `exists_circle`. *Still [H]:* that a disc with at least two particles has no isometry but the identity ([L] for the disc of a triangle, `GX.ScatterGlue.isRigid_triangle`); what is said of `𝒟^ell` as a space. A disc is there a region with a collar, `GX.ScatterGlue.IsLightDisc`.
+Assume that the two discs are elliptic with the same `Θ`. The scattering spheres with past disc `D₋` and future disc `D₊` are the gluings by a projective isomorphism `h : C₋ → C₊`, and two of them are isomorphic if and only if the `h` differ by an isometry of `D₋` and one of `D₊`. The set of the `h` is a circle of length `Θ`: it is a torsor under `ℝ/Θℤ`. So, as sets,
 `𝒮(θ; θ′) = { (D₋, D₊, h) : Θ(D₋) = Θ(D₊) } / isometries`.
 If `a, b ≥ 2`, the discs have no isometry except the identity, and `𝒮(θ; θ′) → 𝒟^ell(θ) ×_Θ 𝒟^ell(θ′)` has all its fibres equal to the circle `ℝ/Θℤ`, the **twist**. If `a = 1`, the disc is a cone, its rotations `ℝ/θ₁ℤ` act simply transitively on the twists, and `𝒮(θ₁; θ′) = {D₊ : Θ(D₊) = θ₁}`.
 *Proof.* (1) The annulus. `A` is the strip `{x − 1 < y < x}` modulo `(f, f)`, in units where `δ` is `x ↦ x + 1`: [L] `GX.AnnulusNormalForm.annulus_normal_form`. The leaves of the first family of light rays give an isomorphism `h : C₋ → C₊`; it is the only one they induce, [L] `projective_isomorphism`.
-(2) Given `h`, identify both circles with `ℝ/⟨f⟩` and glue the two discs to the strip: [L] for two annuli with conjugate `f`, `GX.AnnulusIso.exists_iso_of_conj`; the gluing of a disc is **not** in Lean. (3) The automorphisms of the strip act on the two circles by one element of the centraliser of `f` in `G̃`. This centraliser is `{R̃_c(s), s ∈ ℝ}`, and modulo `f = R̃_c(Θ)` it is `ℝ/Θℤ`.
+(2) Given `h`, identify both circles with `ℝ/⟨f⟩` and glue the two discs to the strip: [L] for two annuli with conjugate `f`, `GX.AnnulusIso.exists_iso_of_conj`; the gluing of a disc: [L] `GX.ScatterGlue.exists_collision`, for a collision with given `h`. (3) The automorphisms of the strip act on the two circles by one element of the centraliser of `f` in `G̃`. This centraliser is `{R̃_c(s), s ∈ ℝ}` ([L] `GX.ScatterGlue.eq_rot_of_commute`; for `Θ ∈ 2πℤ` it is all of `G̃`, and the gluings are not a circle), and modulo `f = R̃_c(Θ)` it is `ℝ/Θℤ`.
 (4) An isometry of a disc which preserves the orientation is a conformal automorphism of `𝔻`; if it fixes two cone points, it is the identity. ∎
-**The other family of light rays** gives `h` followed by the twist of `2π`. This is a picture for the number `2π` which appears in S6: in the strip the two families join `(x, x)` to `(x, x−1)` and to `(x+1, x)`.
+**The other family of light rays** gives `h` followed by the twist of `−2π` (from the family `1` to the family `−1`): [L] `GX.ScatterGlue.IsCollision.other_family`; the same map if and only if `2π ∈ Θℤ`, `GX.ScatterGlue.turn_eq_iff`.
+**Orientation.** An isomorphism here keeps the orientation. A disc of two particles is its own reflection; the reflection of a collision of two such discs changes `s` into `2π − s`, the angles being counted from a particle of each disc [H]. **Names.** Without them, if the two particles of a disc have the same angle, `s` and `s + Θ/2` are one collision [H]. This is a picture for the number `2π` which appears in S6: in the strip the two families join `(x, x)` to `(x, x−1)` and to `(x+1, x)`.
 *Not covered:* a tachyon in the annulus, a photon on a circle.
 
 ### S6. The holonomy does not see everything
@@ -76,14 +79,16 @@ Let `𝓜(θ; θ′) = {(P₁, …, P_N) ∈ ∏ 𝒞_i : P₁ ⋯ P_N = 1}/G` b
 **Step 1, the representations. Complete.** An element of `𝒞_i` is a turn of given angle, not 0 modulo `2π`, so it is its centre: `𝒞_i = ℍ²`. Let `μ : (ℍ²)^N → G`, `μ(p) = R_{p₁}(α₁) ⋯ R_{p_N}(α_N)`.
 *`μ` is a submersion at `p` if the `p_i` are not all equal.* Put `Q_i = P₁ ⋯ P_i`. Moving `P_i` in its class by `ξ ∈ 𝔤` changes `μ`, read at 1 from the left, by `Ad(Q_{i−1})(1 − Ad P_i)ξ`. Let `η ∈ 𝔤` be orthogonal, for the invariant form, to all these vectors.
 For `i = 1`, `η` is fixed by `Ad P₁`. If `η` is fixed by `P₁, …, P_{i−1}`, it is fixed by `Q_{i−1}`, and orthogonality for `i` says that `P_i` fixes it. So `η` is fixed by all the `P_i`. A vector fixed by a turn around `p_i` is a multiple of the axis `p_i`. Two centres are different, so `η = 0`. ∎
-So `μ⁻¹(1)`, without the points where all the `p_i` coincide, is a submanifold of dimension `2N − 3`. `G` acts on it freely, since an isometry which preserves the orientation and fixes two points of `ℍ²` is the identity; and properly, since it acts properly on `ℍ²`. So the quotient is a Hausdorff manifold of dimension `2N − 6`. ∎
-*(If all the centres coincide, the turns commute: one particle, in and out. This does not occur for `N ≥ 3`, since `a ≥ 2` distinct points of a disc with `Θ < Θ₀` do not have one centre.)*
+*In Lean:* [L] `GX.Scatter.mu_submersion_iff`, with the converse: if all the axes are on one line it is not a submersion.
+So `μ⁻¹(1)`, without the points where all the `p_i` coincide, is a submanifold of dimension `2N − 3`. `G` acts on it freely, since an isometry which preserves the orientation and fixes two points of `ℍ²` is the identity; and properly, since it acts properly on `ℍ²`. So the quotient is a Hausdorff manifold of dimension `2N − 6`. ∎ *In Lean:* [L] `GX.Scatter.mod_t2`, `GX.Scatter.mod_secondCountable`, `GX.Scatter.mod_chart`, as a topological manifold. That it is smooth stays [H].
+*(If all the centres coincide, the turns commute: one particle, in and out. This does not occur for `N ≥ 3`, since `a ≥ 2` or `b ≥ 2`, and distinct points of a disc with `Θ < Θ₀` do not have one centre. In `𝓜` of S6 these points occur when the sum of the angles is in `2πℤ`; they must be taken out: there the stabiliser is a circle.)*
 
 **Step 2, from the representations to the spheres.** `hol : 𝒮^m → 𝓜` is a local homeomorphism (S6, 1), so `𝒮^m` is a manifold of this dimension. The mapping classes act properly on `𝒮^m`, and freely if `a ≥ 2` or `b ≥ 2` (S5, point 4). So `𝒮` is one too. *What is quoted:* Lemma 3.5 of *Collisions II*. *What is missing:* one definition of the topology of `𝒮^m`, and « properly ».
 
 **A second count, by S5, which avoids the topology.** Two discs, `(2a − 3) + (2b − 3)`; one equation, `Θ(D₋) = Θ(D₊)`; one twist. Sum: `2N − 6`. The equation is regular: by Step 1 applied to the incoming points only, `p ↦ P₁ ⋯ P_a` is a submersion, and `Θ` is one on the elliptic elements. For `a = 1`, `b ≥ 2`: `(2b − 3) − 1 = 2b − 4 = 2N − 6`.
 
-**For each type of particle the class has dimension 2** (a time-like direction for a massive particle, a space-like one for a tachyon or a hole of given strength, a light-like vector up to sign for a photon), and Step 1 holds as soon as the axes are not all equal: the kernel of `1 − Ad P` is always the axis. So at the level of `𝓜` the count `2N − 6` holds for every list of singular points of given classes, a hole included.
+**For each type of particle the class has dimension 2** (a time-like direction for a massive particle, a space-like one for a tachyon or a hole of given strength, a light-like vector up to sign for a photon), and Step 1 holds as soon as the axes are not all equal: the kernel of `1 − Ad P` is always the axis. So at the level of `𝓜` the count `2N − 6` holds for every list of singular points of given classes, a hole included ([L] `GX.Scatter.count`).
+**But the quotient is then not Hausdorff in general.** Two boosts whose axes have an end at infinity in common: the group acts freely near them, not properly, and two different orbits are not separated ([L] `GX.Scatter.boost_orbits_not_separated`). With the elements `A, B, B⁻¹, A⁻¹` this happens in `𝓜`. For massive particles alone the action is proper ([L] `GX.Scatter.action_proper`), and the quotient, without the systems where all the centres coincide, is a Hausdorff manifold ([L] `GX.Scatter.mod_t2`, `GX.Scatter.mod_chart`).
 
 ---
 
@@ -95,6 +100,7 @@ Two particles of half-angles `β₁`, `β₂` and relative rapidity `η > 0`. Pu
 - If `β₁ + β₂ ≤ π`, there is a disc if and only if `Δ > 1`, and it is in `𝒟^hyp`.
 *If `β₁ + β₂ < π` and `Δ ≤ 1`*, the surface has no circle at infinity: it closes, with a third incoming particle (a Big Crunch), or with a cusp if `Δ = 1`.
 **Every disc with two particles is a double [H]**: of the convex region of `ℍ²` bounded by the segment `[p₁p₂]` of length `η` and two half-lines which make the angles `β₁`, `β₂` with it. By § 2 (uniqueness) it is enough that these doubles give every class of `𝒟(2β₁, 2β₂)`, which is an interval by § 2: the conformal type of the double is continuous in `η`, and goes to the two ends of this interval. This answers the reservation at the end of S10 in dossier 3. In Lean: not done.
+*In Lean, for the product of the two lifts, not for a disc:* [L] `GX.Scatter.pair_angle`; for `β₁ + β₂ < π` and `Δ < 1` the real angle is `−2 arccos Δ`, `GX.Scatter.pair_negative`.
 **Polar coordinates.** When `Δ < 1`, the two half-lines continued backwards meet at a point `c`, the centre of the total momentum. Outside the triangle `c p₁ p₂` the disc is the cone of angle `Θ` with vertex `c`. So *far from the collision one sees one particle of angle `Θ`*.
 
 ### 4.2 Two into one
@@ -108,7 +114,7 @@ The thresholds for this pair: a hole if `cosh η > 3` (relative speed `0.943`), 
 Let `β₁ + β₂ > π` and `β′₁ + β′₂ > π`. Then `𝒮(2β₁, 2β₂; 2β′₁, 2β′₂)` is an open annulus, with the coordinates
 `Θ ∈ ]0, 2 min(β₁ + β₂, β′₁ + β′₂) − 2π[` and the twist `s ∈ ℝ/Θℤ`.
 `Θ` gives both rapidities, by `cos(Θ/2) = Δ(η) = Δ′(η′)`. **So, the incoming pair and all the masses being given, the outcomes form a circle of length `Θ`**: the direction of the outgoing pair.
-*Status:* [H], complete given S5 and 4.1.
+*Status:* [H], complete given S5 and 4.1. That each `Θ` of this interval is given by one and only one `η`: [L] `GX.Scatter.existsUnique_rapidity`.
 **Example, continued.** With `cosh η = 1.6180` and outgoing angles 270°, 270°: `η′ = η`, and the outgoing pair leaves in the directions `s` and `s + 72°`, `s` in a circle of 144°. With outgoing angles 252° and 288° (masses `0.3`, `0.2`): `cosh η′ = 1.6498`. Masses `0.3` and `0.35` are not possible, since `0.65 > 3/5`.
 **The holonomy does not see it.** Twists by `s` and `s + 360°` have one holonomy. Here `360° = 2·144° + 72°`: so the collisions of twists `s` and `s + 72°` are different (the particles are named), and have the same momenta. For equal masses the second one is the first with the two outgoing names exchanged.
 The set of the outcomes for a given incoming pair, when nothing is fixed about what goes out, is the union over all `b` and all masses with `Σ m′_j < M`, or `b = 1`, `m′ = M`.
@@ -230,7 +236,9 @@ Twelve searches, and the texts named « read » were opened at the passages used
 | `FunnelGTilde` | (F1)–(F4) **from (N) as a hypothesis** | (N) |
 | `TheoremGEnds` | the types of `P_in` and the degrees, on `GX.TheoremGData`, with (N) as a field | (N) |
 | `TheoremGOutcome` | `GX.types_of_pair`, without (N); `outcome_of_pair`; `TheoremGData.outcome`, `of_future` | (N) for general angles; the holonomy of the hole, which is strict elsewhere |
-**Nowhere:** `𝒮`, `𝒟(θ)`, `𝓜`, the twist, the count, two into two, any form or measure, S4, the gluing of a disc to an annulus.
+**Since then:** S4, 4.1 and § 3 step 1, for products in `G̃` and `SO₀(1,2)`: `GX/BBS/ScatterSubsystem`, `ScatterPairAngle`, `ScatterSubmersion`; `𝓜` for massive particles, as a topological manifold: `ScatterQuotient`.
+The gluing of two discs, the twist, and a circle of collisions of two into two: `ScatterGlueDisc`, `ScatterGlue`, `ScatterTwist`, `ScatterTwistRigid`.
+**Nowhere:** `𝒮` and `𝒟(θ)` as spaces, the count for the spheres, (N), that every disc with two particles is a double (F7), that two collisions have the same momenta (S6), any form or measure.
 
 ---
 
