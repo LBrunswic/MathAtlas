@@ -1,0 +1,289 @@
+\section{Making spacetimes with particles}\label{ch:making}
+
+\begin{spine}{The models have one particle. How are the other spacetimes with particles made, and which particles appear?}
+\item A model is a sector of pages whose two ends are glued (Proposition \ref{prop:one-sector}).
+\item So one takes a closed set of a spacetime without particle, and glues its faces. Along the edges there are particles, and their type is read on the set (Definition \ref{def:faces}, Theorem \ref{thm:sector}).
+\item Or one makes the regular part first, and adds the sheets (Theorem \ref{thm:adjoin}).
+\item In anti-de Sitter space, the same gluing gives all the types of particles, often two at a time (Theorem \ref{thm:table}).
+\item One of them is the black hole without rotation: it has a beginning and an end (Theorems \ref{thm:btz} and \ref{thm:extreme}).
+\end{spine}
+
+\noindent We keep the notation of Chapter \ref{ch:particle}. Let $L$ be the link $L(f,J)$ around $P$ of Theorem \ref{thm:circle}, where $f$ lifts $A\in\Gamma_P$; we write \enquote{the page $t$} for a point $t$ of the line which covers $S(P)$. References: \cite{BBS1}, \cite{BTZ} and \cite{BHTZ} for the black hole.
+
+\subsection{One wedge, one particle}\label{sec:wedge}
+
+Take $\R^{1,2}$, and remove a wedge of angle $2\pi-\alpha$ around a time-like line. Glue the two sides of what is left by the rotation which sends one to the other. The result is the model of a massive particle of angle $\alpha$. This works for every link.
+
+\begin{lecfigure}[Seen along the sheet. On the left, a wedge is removed: the sector $F$ of the pages from $t_0$ to $f(t_0)$ is glued to itself by $A$. In the middle, the sector makes exactly one turn: one cuts, and glues again with a slip. On the right, the sector makes more than one turn.]
+\begin{tikzpicture}[scale=0.95,every node/.style={font=\small}]
+\fill[blue!14] (0,0)--(-50:1.35) arc(-50:230:1.35)--cycle; \draw[thick] (0,0)--(-50:1.5) node[right]{$t_0$} (0,0)--(230:1.5) node[left]{$f(t_0)$};
+\draw[-{Stealth},red!70!black] (-54:1) arc(-54:-126:1) node[midway,below]{$A$}; \fill (0,0) circle(1.7pt); \node at (0,0.7) {$F$};
+\begin{scope}[xshift=5.2cm]
+\fill[blue!14] (0,0) circle(1.35); \draw[thick] (0,0)--(-90:1.5) node[below]{$t_0$, $f(t_0)=t_0+1$}; \draw[-{Stealth},red!70!black] (0.12,-0.5)--(0.12,-1.1) node[midway,right]{$A$}; \fill (0,0) circle(1.7pt);
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+\fill[blue!14] (0,0) circle(1.35); \fill[blue!30] (0,0)--(-110:1.35) arc(-110:-60:1.35)--cycle;
+\draw[thick] (0,0)--(-110:1.5) node[below]{$t_0$} (0,0)--(-60:1.7) node[below right]{$f(t_0)$}; \draw[-{Stealth},black!60,domain=-110:300,samples=80,variable=\t] plot ({(0.45+0.0009*(\t+110))*cos(\t)},{(0.45+0.0009*(\t+110))*sin(\t)}); \fill (0,0) circle(1.7pt);
+\end{scope}
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{structural}
+\begin{proposition}[A model is a sector]\label{prop:one-sector}\lean{GX.Leaf.exists_one_sector}\admitted{In Lean: if $f(t_0)<t_0+1$, when the sector is a part of $\R^{1,n}$ which is glued to itself. The other sectors are treated in the text only}
+Let $L=L(f,J)$ be a link around $P$, and $t_0\in J$. For $t\in J$, let $v_t\in\R^{1,n}$ be a vector of direction $t$ modulo $P$, continuous in $t$, with $v_{f(t)}=Av_t$. Then $\mathbb E(P,L)$ is the quotient of $[0,+\infty[\times[t_0,f(t_0)]\times P$ by the identifications
+$$(r,t_0,z)\sim(r,f(t_0),z)\mean{and}(0,t,z)\sim(0,t',z),$$
+where the point $(r,t,z)$ is seen at $z+rv_t$ in $\R^{1,n}$. The two end pages are glued by $A$, since $A(z+rv_{t_0})=z+rv_{f(t_0)}$.
+\end{proposition}
+\end{structural}
+\begin{proof} Let $h:\R\to J$ be an increasing homeomorphism with $h(0)=t_0$ and $h(\theta+1)=f(h(\theta))$. In Definition \ref{def:model} we may take $u(\theta)=v_{h(\theta)}$. The map $(r,t,z)\mapsto(re^{2i\pi h^{-1}(t)},z)$ is continuous, closed and onto $\C\times P$; it makes exactly the identifications of the statement, and it is read by $D$ as $z+rv_t$.
+\end{proof}
+
+Any page $t_0$ of $J$ can be chosen. So the three pictures are not three kinds of particles. If $f(t_0)<t_0+1$, the sector is a subset of $\R^{1,n}$, and the other pages have been removed. If $f(t_0)>t_0+1$, pages have been inserted. An attracting tachyon appears in the three pictures (Example \ref{ex:cut}).
+
+\subsection{Gluing the faces of a closed set}\label{sec:faces}
+
+With one wedge we only find the models. With several wedges, we find new spacetimes. Let us say which sets can be glued, for any group and model as in Part I. In the first picture, $F$ is the sector, the edge $\Lambda$ is the sheet, and there is one face, the page $t_0$ without the sheet, which $\sigma=A$ sends to the other side.
+
+\begin{structural}
+\begin{definition}[Closed set with faces]\label{def:faces}
+Let $X$ be locally compact. A \defn{closed set with faces} of $X$ is the data of a closed set $F$ of $X$, a closed set $\Lambda\subset F$, whose points are the \emph{edge points}, and finitely many pairs $(P_a,\sigma_a)_{a\in A}$, with $P_a\subset F$, $\sigma_a\in G$ and $\sigma_aP_a\subset F$, such that
+\begin{assertions}
+\item the sets $\Lambda$, $P_a$ and $\sigma_aP_a$, $a\in A$, are two by two disjoint; $\overline{P_a}\subset P_a\cup\Lambda$; and $\sigma_ax=x$ for every $x\in\overline{P_a}\wo P_a$;
+\item every $x\in P_a$ has a neighbourhood $O$ in $X$ with $O\subset F\cup\sigma_a^{-1}F$ and $O\cap F\cap\sigma_a^{-1}F\subset P_a$;
+\item every point of $F$ which is in none of the sets of \assertion{1} is interior to $F$.
+\end{assertions}
+The \defn{glued space} $F^\sharp$ is the quotient of $F$ by the smallest equivalence relation with $x\sim\sigma_ax$ for all $a\in A$ and $x\in P_a$. The image of $x$ is denoted by $[x]$.
+\end{definition}
+\begin{theorem}[Sectors]\label{thm:sector}\lean{GX.SectorData.t2Space, GX.Leaf.sector_gluing}
+Let $F$ be a closed set with faces of $\R^{1,n}$. Suppose that, for every $x\in\Lambda$, there are a subspace $P$ of codimension two, a link $L=L(f,J)$ around $P$, a page $t_0\in J$ with $f(t_0)<t_0+1$, an index $a\in A$ and a neighbourhood $O$ of $x$, such that, in $O$,
+\begin{itemize}
+\item $\Lambda$ is $x+P$, $F$ is the union of the pages of $[t_0,f(t_0)]$ carried to $x$, and $P_a$ is the page $t_0$ without $x+P$;
+\item there is no point of $P_b$ or $\sigma_bP_b$ for $b\neq a$; and $\sigma_a(x+v)=x+Av$ for all $v\in\R^{1,n}$, where $A\in\Gamma_P$ is lifted by $f$.
+\end{itemize}
+Then
+\begin{assertions}
+\item $F^\sharp$ is Hausdorff, and it has one and only one structure of flat manifold with the following charts: $[y]\mapsto y$ near each point $[x]$ with $x$ interior to $F$; and near $[x]$ with $x\in P_a$, the map which sends $[y]$ to $y$ for $y\in F$, and $[\sigma_ay]$ to $y$ for $y\in\sigma_a^{-1}F$;
+\item $F^\sharp$ is a flat spacetime with particles. Its singular set is the image of $\Lambda$, and for $x\in\Lambda$, the point $[x]$ is on a sheet of link $L$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} \emph{The space.} By \assertion{1}, a class has one or two elements. Let $C$ be closed in $F$. The union of the classes which meet $C$ is the union of $C$ and of the $\sigma_a(C\cap P_a)$ and $\sigma_a^{-1}(C\cap\sigma_aP_a)$. It is closed: a limit of points of $\sigma_a(C\cap P_a)$ is $\sigma_ax$ with $x\in C\cap\overline{P_a}$, so either $x\in P_a$, or $\sigma_ax=x\in C$; and the same holds for the other sets. So the projection $F\to F^\sharp$ is closed, with finite fibres. Hence $F^\sharp$ is Hausdorff, locally compact, and it has a countable basis.
+
+\emph{The faces.} Let $x\in P_a$, and let $O$ be open as in \assertion{2}. We may take it so small that $O$ and $\sigma_aO$ are disjoint, and that, among the sets of \assertion{1}, $O$ meets only $P_a$ and $\sigma_aO$ meets only $\sigma_aP_a$. Let $K:O\to F^\sharp$ be defined by $K(y)=[y]$ if $y\in F$ and $K(y)=[\sigma_ay]$ if $\sigma_ay\in F$. If both are true, $y\in P_a$, and the two values are equal. The map $K$ is injective. For $O'\subset O$ open, the points of $F$ whose class is in $K(O')$ are those of $F\cap O'$ and $F\cap\sigma_aO'$, so $K(O')$ is open. The inverse of $K$ is the chart of the statement. On the two sides of the face it is the identity and $\sigma_a^{-1}$, so it is compatible with the others.
+
+\emph{The edges.} Let $x\in\Lambda$, and let $u$ be as in the proof of Proposition \ref{prop:one-sector}: $u(\theta)=v_{h(\theta)}$, and $\theta=0$ is the page $t_0$. For $(r,z)$ near $(0,0)$ and $\theta\in[0,1]$, let
+$$\Psi(re^{2i\pi\theta},z)=[x+z+ru(\theta)].$$
+It is well defined for $\theta=0$ and $\theta=1$, since $u(1)=Au(0)$ and $\sigma_a(x+v)=x+Av$. It is injective, because the pages of $[t_0,f(t_0)]$ are different. As $\theta$ stays in a compact set, $x+z+ru(\theta)$ tends to $x+z_0$ if and only if $r\to0$ and $z\to z_0$. So $\Psi$ is a homeomorphism from a neighbourhood of $(0,0)$ in $\mathbb E(P,L)$ onto a neighbourhood of $[x]$, and outside the sheet it is an isomorphism for the charts above.
+
+\emph{End.} By Theorem \ref{thm:glue}, applied to these charts and to the inverses of the maps $\Psi$, there is one and only one structure for which the maps $\Psi$ are isomorphisms; the points of the image of $\Lambda$ are the limits of the others, and this image is skeletal, so the charts of \assertion{1} are enough to determine the structure. The link $L$ is not regular, because $f(t_0)\neq t_0+1$. By Theorem \ref{thm:type}~(1), $[x]$ is singular.
+\end{proof}
+
+\begin{illustration}[Two particles, two strings]{With two disjoint wedges one makes a spacetime with two particles, at rest or not one with respect to the other.}\label{ex:two}\lean{GX.Leaf.exists_two_particles, GX.Leaf.exists_two_lines}\admitted{The sentence on the two travellers is in the text only}
+Let $y$ be the last coordinate of $\R^{1,n}$, and $\ell>0$. Let $\Lambda_1\subset\{y=0\}$ and $\Lambda_2\subset\{y=\ell\}$ be time-like affine subspaces of codimension two: for $n=2$, two lines, and for $n=3$, two straight strings. They can have any directions, and any relative speed. This is the general case, for every $n$: two time-like affine subspaces of codimension two which do not meet are always in two parallel hyperplanes $\{y=0\}$ and $\{y=\ell\}$, in good coordinates. Indeed, a vector which goes from the one to the other is not in the sum of their directions. This sum contains a time-like vector, so the component of the first vector orthogonal to it is space-like, and gives $\partial_y$. Let $\alpha_1,\alpha_2\in[\pi,2\pi[$. The half-space $\{y\leq0\}$ contains the wedge $W_1$ of angle $2\pi-\alpha_1\leq\pi$ around $\Lambda_1$, symmetric with respect to the page of the direction $-\partial_y$. In the same way $\{y\geq\ell\}$ contains a wedge $W_2$ around $\Lambda_2$. We take for $F$ the complement of the interiors of $W_1$ and $W_2$; for faces, one side of each wedge, with the rotation of angle $\alpha_i$ which sends it to the other side through $F$; and $\Lambda=\Lambda_1\cup\Lambda_2$.
+
+Theorem \ref{thm:sector} gives a flat spacetime with exactly two particles, massive and attracting, of angles $\alpha_1$ and $\alpha_2$. Two travellers with parallel velocities who pass on the two sides of a particle have no longer parallel velocities when they meet: this is the only effect of the particles, because everything is flat.
+\end{illustration}
+
+\begin{lecfigure}[Two particles, seen at one time. The sides of each white wedge are glued by a rotation.]
+\begin{tikzpicture}[scale=0.8,every node/.style={font=\small}]
+\fill[blue!12] (-4.2,-1.5) rectangle (6.4,1.5);
+\fill[white] (0,0)--(-4.25,1.3)--(-4.25,-1.3)--cycle; \fill[white] (2.2,0)--(6.45,1.0)--(6.45,-1.0)--cycle;
+\draw[thick] (-4.2,1.285)--(0,0)--(-4.2,-1.285) (6.4,0.988)--(2.2,0)--(6.4,-0.988);
+\fill (0,0) circle(1.8pt) node[below=3pt]{$\Lambda_1$} (2.2,0) circle(1.8pt) node[below=3pt]{$\Lambda_2$};
+\draw[-{Stealth},red!70!black] (-2.6,0.7) to[bend right=25] node[midway,left]{$\sigma_1$} (-2.6,-0.7); \draw[-{Stealth},red!70!black] (4.9,-0.55) to[bend right=25] node[midway,right]{$\sigma_2$} (4.9,0.55);
+\node at (1.1,1.1) {$F$}; \draw[black!45,dashed] (0,-1.5)--(0,1.5) (2.2,-1.5)--(2.2,1.5); \node[above] at (0,1.5) {$y=0$}; \node[above] at (2.2,1.5) {$y=\ell$};
+\end{tikzpicture}
+\end{lecfigure}
+
+Theorem \ref{thm:sector} is also true for infinitely many faces, with the same proof, if the families of the $P_a$ and of the $\sigma_aP_a$ are locally finite. In it, each edge meets one face and its image. In the first course, polyhedra are glued, and several of them can be around one edge (Theorem \Iref{thm:polyhedra}); the proof is the same. Here the faces can be curved, and every type with a sector of less than one turn is allowed, in every dimension.
+
+\subsection{Adding the sheets to the regular part}\label{sec:adjoin}
+
+Often the regular part is known first, for instance as a quotient. To add a particle to it, one needs a place where it can go: an open set which is isomorphic to a model without its sheet, near the sheet.
+
+\begin{structural}
+\begin{theorem}[Adding sheets]\label{thm:adjoin}\lean{GX.Adjoin.t2Space_iff, GX.Adjoin.existsUnique_gx_of_regular}
+Let $N$ be a $(G,X)$-manifold, without singular point, and $(E_i)_{i\in I}$ a countable family of singular $(G,X)$-manifolds. For each $i$, let $j_i$ be an isomorphism from $\Reg(E_i)$ onto an open set of $N$. Let $M$ be the quotient of the disjoint union of $N$ and of the $E_i$ by the identifications $x\sim j_i(x)$, $x\in\Reg(E_i)$.
+\begin{assertions}
+\item $M$ is Hausdorff if and only if the two following conditions are true.
+\begin{itemize}
+\item For $i\in I$ and $x\in\Sing(E_i)$, no net of $\Reg(E_i)$ which tends to $x$ has an image by $j_i$ which converges in $N$.
+\item For $i\neq k$, $x\in\Sing(E_i)$ and $y\in\Sing(E_k)$, there are neighbourhoods $U$ of $x$ and $V$ of $y$ for which $j_i(U\cap\Reg(E_i))$ and $j_k(V\cap\Reg(E_k))$ are disjoint.
+\end{itemize}
+\item If $M$ is Hausdorff, it has one and only one structure of singular $(G,X)$-manifold for which $N$ and the $E_i$ are isomorphic to their images in $M$, which are open. Then $\Reg(M)$ is the image of $N$, and $\Sing(M)$ is the disjoint union of the images of the $\Sing(E_i)$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} The space $M$ is obtained by gluing homeomorphic open sets, so $N$ and the $E_i$ are homeomorphic to their images, which are open. Hence $M$ is locally connected, with a countable basis.
+
+(1) Two different points of $M$ which are in the image of $N$, or in the image of one $E_i$, have disjoint neighbourhoods. The other pairs are formed of a singular point of $E_i$ and a point of $N$, or of singular points of $E_i$ and $E_k$ with $i\neq k$: these are the two conditions.
+
+(2) We apply Theorem \ref{thm:glue} to the inverses of the maps $N\to M$ and $E_i\to M$. Their changes are the $j_i$, their inverses, and the $j_k^{-1}j_i$, which are isomorphisms. By the same theorem, a point of $M$ is singular if and only if it is the image of a singular point.
+\end{proof}
+
+If each $E_i$ is an open set of a model, $M$ is a spacetime with particles, and the particles which have been added have the types of the models. The two conditions are on the topology only. They can be false.
+
+\begin{illustration}[One has to choose]{A beginning, or the other side of a light-like plane.}\label{ex:choose}\admitted{proved in the text only}
+Let $(a,b,y)$ be coordinates of $\R^{1,2}$ with $Q=-ab+y^2$, and $\gamma(a,b,y)=(e^\zeta a,e^{-\zeta}b,y)$, $\zeta>0$. The quotient $N$ of $\{a>0\}$ by the powers of $\gamma$ is a flat manifold without singular point, because $\gamma$ adds $\zeta$ to $\log a$. Its open set $\{a>0,b>0\}/\gamma$ is the regular part of the model $\mathbb E$ of a space-like beginning, whose sheet is $\{a=b=0\}$. But one cannot add this sheet to $N$: the images of the points $(1,\frac1k,0)$ tend in $\mathbb E$ to a point of the sheet, since $ab=\frac1k$ tends to $0$, and they tend in $N$ to the image of $(1,0,0)$. The first condition is false. The regular part of $\mathbb E$ can be continued through the light-like plane $\{b=0\}$, or ended by a beginning, and not both.
+\end{illustration}
+
+\subsection{In anti-de Sitter space}\label{sec:ads}
+
+Let $n=2$ and $\kappa=-1$. As in Section \ref{sec:curvature}, $X_{-1}$ is the set of the $(s,t,x,y)\in\R^4$ with $s^2+t^2-x^2-y^2=1$, with the metric $-ds^2-dt^2+dx^2+dy^2$. In $X_{-1}$ there are closed time-like curves, such as $(\cos\psi,\sin\psi,0,0)$. So we work in its universal covering $\widetilde X$, which has none.
+
+All the time-like geodesics which start from a point of $X_{-1}$ meet again at the opposite point, after a proper time $\pi$. For $w\in\widetilde X$, let $w_+$ be the first point after $w$ where those which start from $w$ meet again. For a complete geodesic $c$ of $\widetilde X$, let $c_+=\{w_+:w\in c\}$: it is another geodesic, and \emph{an isometry of $\widetilde X$ which preserves the future and fixes the points of $c$ fixes those of $c_+$}. This is why particles often come in pairs.
+
+Let $c$ be space-like or light-like, and $E=I^+(c)\cap I^-(c_+)$. A \emph{half-plane} bounded by $c$ is a connected component of $\Pi\wo c$, where $\Pi$ is a totally geodesic surface which contains $c$. If $\Pi$ is time-like, $\Pi\cap E$ is a \emph{strip} between $c$ and $c_+$: a future page of $c$, and a past page of $c_+$.
+
+\begin{structural}
+\begin{theorem}[The constructions]\label{thm:table}\lean{GX.SurgeryKey.isSingularAdSSpacetime_particle, GX.SurgeryKey.isSingLinePointVia_particle, GX.GeneralLine.tachyon_printed, GX.AdSBTZData.space_singular, GX.GeneralLine.HalfPlanes.cut_singular, GX.WedgeInsert.IsInsertLine.insert_singular, GX.GeneralLine.HalfPlanes.misner_singular, GX.CutGlueAdS.IsCutLine.cut_singular, GX.adsPhotonSpace_singular, GX.ExtremeWedge.extremeWedge_singular, GX.PhotonCut.cut_every}\admitted{In Lean, \assertion{1}, \assertion{5} and \assertion{7} are for one geodesic $c$; the other geodesics of the same kind follow, since the isometries of $\widetilde X$ which preserve the future are transitive on them}
+Let $c$ be a complete geodesic of $\widetilde X$, and $\gamma\neq\mathrm{id}$ an isometry of $\widetilde X$ which fixes the points of $c$ and is in the identity component. The following gluings by $\gamma$ give spacetimes with particles of curvature $-1$, whose singular set is the image of the lines of the last column.
+\begin{center}\small
+\begin{tabular}{@{}lp{6.1cm}p{5.9cm}@{}}
+& what is glued & particles\\[2pt]\hline\\[-8pt]
+\multicolumn{3}{@{}l}{\emph{$c$ time-like}}\\
+\assertion{1} & a sector of angle $\alpha>0$, $\alpha\neq2\pi$, around $c$ & $c$: massive, of angle $\alpha$\\[3pt]
+\multicolumn{3}{@{}l}{\emph{$c$ space-like}}\\
+\assertion{2} & $\widetilde X\wo W$, where $W$ is the part of $E$ between two strips $S$ and $\gamma S$ & $c$ and $c_+$: tachyons which attract\\
+\assertion{3} & $\overline W$ & $c$: a beginning; $c_+$: an end\\
+\assertion{4} & $\widetilde X\wo V$, where $V=I^+(S)\cap I^-(\gamma S)$, for two space-like half-planes $S$ and $\gamma S$ bounded by $c$, $\gamma S$ in the future of $S$ & $c$: a tachyon which repels\\
+\assertion{5} & $\widetilde X$ cut along $S$, with $\overline V$ inserted & $c$: a tachyon which attracts\\
+\assertion{6} & $\overline V$ & $c$: Misner\\
+\assertion{7} & $\widetilde X$ cut along a light-like half-plane $S$ bounded by $c$, in the causal future of $c$; a curve which arrives at $x\in S$ from the past goes on from $\gamma x$ & $c$: a tachyon; it attracts if $\gamma x$ is in the causal past of $x$ for all $x\in S$, and repels if not\\[3pt]
+\multicolumn{3}{@{}l}{\emph{$c$ light-like}}\\
+\assertion{8} & $\widetilde X\wo W$, as in \assertion{2} & $c$ and $c_+$: photons which attract\\
+\assertion{9} & $\overline W$ & $c$: a BTZ line; $c_+$: a light-like end\\
+\assertion{10} & $\widetilde X$ cut along one of the two light-like half-planes $S$ bounded by $c$, and glued as in \assertion{7} & $c$: a photon, with the same rule
+\end{tabular}
+\end{center}
+All the tachyons and photons of this table have one turn.
+\end{theorem}
+\end{structural}
+\begin{proof} We say how the table is read; the details are in Lean. The space is that of Theorem \ref{thm:sector}, with $\widetilde X$ in place of $\R^{1,n}$, or is made from $\widetilde X$ cut along $S$; the topology is checked as there, because $\gamma$ fixes the points of $c$ and of $c_+$. Near a point of $c$ or of $c_+$, the exponential map reads the half-planes as the pages around a line $\R q$ of $\R^{1,2}$, as in Section \ref{sec:curvature}. So we have a sector $[t_0,f(t_0)]$ glued by $f$, and we look at $t_0$.
+
+In \assertion{1}, $f(t)=t+\frac\alpha{2\pi}$. In \assertion{2} and \assertion{8}, the pages which are removed are future pages for $c$, and past pages for $c_+$. So $t_0$ contains time-like vectors, and $f(t_0)<t_0+1$: the line attracts. In \assertion{4}, $t_0$ is a page without time-like vector, with $f(t_0)<t_0+1$. By Proposition \ref{prop:pages}~(2), the future pages move in the other sense: $f(t)>t+1$ for them, and the line repels. In \assertion{5}, $f(t_0)>t_0+1$, and the line attracts. In \assertion{3}, \assertion{6} and \assertion{9}, the sector is contained in one arc between two fixed pages, so $J$ is this arc: the future pages for $c$ and the past ones for $c_+$ in \assertion{3} and \assertion{9}, an arc of pages without time-like vector in \assertion{6}.
+
+In \assertion{7} and \assertion{10}, $t_0$ is a fixed page, and $f=Tg$, where $g$ lifts $\gamma$ or its inverse. To know which one, we follow a future curve $\beta$ which crosses $S$, in the sense in which the pages increase. It arrives at $x$, and goes on from $\gamma x$: so, after $S$, a point seen at $w$ is developed at $\gamma^{-1}w$, and $g$ lifts $\gamma^{-1}$. Just after $t_0$ there are future pages. If $\gamma$ moves the points of $S$ towards the past, $\gamma^{-1}$ moves these future pages towards $t_0$, hence backwards, and the line attracts.
+\end{proof}
+
+\begin{lecfigure}[Around a space-like geodesic $c$, in the plane orthogonal to it. Each half-plane bounded by $c$ is a half-line. Left: \assertion{2} and \assertion{3}; right: \assertion{4}, \assertion{5} and \assertion{6}.]
+\begin{tikzpicture}[scale=1,every node/.style={font=\small}]
+\begin{scope}
+\draw[black!40,dashed] (-1.3,-1.3)--(1.3,1.3) (-1.3,1.3)--(1.3,-1.3); \fill[blue!22] (0,0)--(70:1.7) arc(70:112:1.7)--cycle;
+\draw[thick] (0,0)--(70:1.75) node[above right]{$S$} (0,0)--(112:1.75) node[above left]{$\gamma S$}; \node at (91:1.2) {$W$}; \fill (0,0) circle(1.8pt) node[below=3pt]{$c$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\draw[black!40,dashed] (-1.3,-1.3)--(1.3,1.3) (-1.3,1.3)--(1.3,-1.3); \fill[black!10] (0,0)--(-18:1.7) arc(-18:22:1.7)--cycle;
+\draw[thick] (0,0)--(-18:1.75) node[right]{$S$} (0,0)--(22:1.75) node[right]{$\gamma S$}; \node at (2:1.2) {$V$}; \fill (0,0) circle(1.8pt) node[below=3pt]{$c$};
+\end{scope}
+\end{tikzpicture}
+\end{lecfigure}
+
+In Minkowski space there is no $c_+$: the sector around $c$ goes to infinity, and by Proposition \ref{prop:one-sector} the result is a model, with one particle.
+
+\subsection{The black hole without rotation}\label{sec:btz}
+
+We look more closely at \assertion{3}. Let $c$ be the geodesic $\{t=x=0,\ s>0\}$, and $\gamma$ the boost
+$$\gamma(s,t,x,y)=(s,\;t\cosh\zeta+x\sinh\zeta,\;t\sinh\zeta+x\cosh\zeta,\;y),\qquad\zeta>0.$$
+The projection $\widetilde X\to X_{-1}$ identifies $E$ with $\{(s,t,x,y)\in X_{-1}:t>\abs x\}$. It has the coordinates $\psi\in{]0,\pi[}$, $\varphi\in\R$ and $y\in\R$, with
+\begin{equation}\label{eq:btz}
+s=\sqrt{1+y^2}\cos\psi,\quad t=\sqrt{1+y^2}\sin\psi\cosh\varphi,\quad x=\sqrt{1+y^2}\sin\psi\sinh\varphi .
+\end{equation}
+Here $\varphi$ is the page, $\gamma$ adds $\zeta$ to it, $c$ is at $\psi=0$ and $c_+$ at $\psi=\pi$. Let $\mathcal B$ be the product of $\R$ and of the sphere $\mathbb S^2$ with the coordinates $\psi\in[0,\pi]$ and $\varphi$ modulo $\zeta$. So $E/\gamma$ is an open set of $\mathcal B$, and we add the lines $c=\{\psi=0\}$ and $c_+=\{\psi=\pi\}$.
+
+\begin{structural}
+\begin{theorem}[The black hole]\label{thm:btz}\lean{GX.AdSBTZData.btzMetric_printed, GX.AdSBTZData.regular_isometric, GX.AdSBTZData.space_printed, GX.AdSBTZData.space_singular}\admitted{In \assertion{2}, that the structure is the only one is proved in the text only}
+\begin{assertions}
+\item The quotient $E/\gamma$ is a spacetime of curvature $-1$ without singular point. Let $M=\bigl(\frac\zeta{2\pi}\bigr)^2$ and $r=\sqrt M\sqrt{t^2-x^2}$. On the set $\{r\neq\sqrt M\}$, which is dense, there are coordinates $(\tau,r,\phi)$, $\phi$ modulo $2\pi$, where the metric is
+$$-(r^2-M)\,d\tau^2+\frac{dr^2}{r^2-M}+r^2d\phi^2 .$$
+\item There is one and only one structure on $\mathcal B$ of spacetime with particles of curvature $-1$ whose regular part is $E/\gamma$. Its particles are $c$, which is a beginning, and $c_+$, which is an end.
+\item In $\mathcal B$, $I^+(c)=\mathcal B\wo c$ and $I^-(c_+)=\mathcal B\wo c_+$, and $I^-(c)=I^+(c_+)=\varnothing$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) From \eqref{eq:btz}, with $y=\tan\eta$, $\eta\in{]{-\frac\pi2},\frac\pi2[}$, the metric of $E$ is
+\begin{equation}\label{eq:conf}
+(1+y^2)\,\bigl(-d\psi^2+d\eta^2+\sin^2\psi\,d\varphi^2\bigr).
+\end{equation}
+The map $\gamma$ is the translation of $\varphi$ by $\zeta$, so $E/\gamma$ has the structure given by the charts of $E$. Let $\rho=\sqrt{t^2-x^2}$. Then $y^2-s^2=\rho^2-1$. Where $\rho>1$, we put $y=\pm\sqrt{\rho^2-1}\cosh T$ and $s=\sqrt{\rho^2-1}\sinh T$, and we find
+$$-ds^2+dy^2-d\rho^2+\rho^2d\varphi^2=-(\rho^2-1)dT^2+\frac{d\rho^2}{\rho^2-1}+\rho^2d\varphi^2.$$
+Where $\rho<1$, we exchange $\cosh T$ and $\sinh T$, with $\sqrt{1-\rho^2}$, and we find the same formula. With $r=\sqrt M\rho$, $T=\sqrt M\tau$ and $\varphi=\sqrt M\phi$, this is the formula of the statement, and $\varphi$ modulo $\zeta$ is $\phi$ modulo $2\pi$.
+
+(2) We use Theorem \ref{thm:adjoin} with $N=E/\gamma$. The exponential map at $(1,0,0,0)$ is a diffeomorphism from $\{Q>-\pi^2\}$ onto $\{s>-1\}$. It sends the line $\R q$, $q=\partial_y$, to $c$, and the future page of rapidity $\varphi$ of this line to the page $\varphi$ of \eqref{eq:btz}. So $\{s>-1\}$ in $E/\gamma$ is the regular part of an open set $E_1$ of the model of curvature $-1$ whose link is $L(f,J)$, where $J$ is the arc of the future pages and $f$ adds $\zeta$: a beginning. Its points tend to a point of $c$ when $\psi$ tends to $0$ and $y$ has a limit, $\varphi$ being taken modulo $\zeta$. The isometry $-\mathrm{id}$ exchanges $c$ and $c_+$, and preserves the future. It sends the pages of $E$ to past pages of $c$. So $\{s<1\}$ is the regular part of an open set $E_2$ of a model whose link is an end. The two conditions of Theorem \ref{thm:adjoin} are true, because $\psi$ tends to $0$ near $c$ and to $\pi$ near $c_+$. The space which we obtain is $\mathcal B$.
+
+(3) By \eqref{eq:conf}, $\psi$ increases along the future curves. So no future curve arrives at $c$, and none starts from $c_+$. A point with $\psi>0$ is the end of the curve along which $\psi$ increases from $0$, $\varphi$ and $y$ being constant; this curve starts on $c$. By symmetry the same holds for $c_+$.
+\end{proof}
+
+The number $M$ is the \emph{mass} of the black hole \cite{BTZ}. The metric has no singularity at $r=\sqrt M$: only the coordinates $(\tau,r,\phi)$ stop there. The next statement says what this place is.
+
+\begin{proposition}[The horizon]\label{prop:horizon}\admitted{proved in the text only}
+Let $H$ be the set of the points of $\mathcal B\wo c_+$ with $\psi>\frac\pi2+\abs\eta$, where $y=\tan\eta$. It is the part of $\{r<\sqrt M\}$ where $s<0$, and the part of its boundary which is not on $c_+$ is the \defn{horizon} $\{\psi=\frac\pi2+\abs\eta\}$, where $r=\sqrt M$.
+\begin{assertions}
+\item A future curve which enters $H$ does not leave it before $c_+$, and its proper time in $H$ is at most $\frac\pi2$. A future curve which starts on the horizon enters $H$ at once.
+\item From each other point of $\mathcal B\wo c_+$, there are future curves along which $y$ tends to $+\infty$ or to $-\infty$.
+\end{assertions}
+\end{proposition}
+\begin{proof} We have $s<-\abs y$ if and only if $\cos\psi<-\abs{\sin\eta}$, that is $\psi>\frac\pi2+\abs\eta$; and $\rho<1$ if and only if $\abs y<\abs s$. By \eqref{eq:conf}, $\abs{d\eta}<d\psi$ along a future curve, so $\psi-\abs\eta$ increases, and the curve stays in $H$. In $H$, with $T$ and $\rho$ as above, the metric is $(1-\rho^2)dT^2-\frac{d\rho^2}{1-\rho^2}+\rho^2d\varphi^2$, and $\rho$ decreases along the future curves. So the proper time is at most $\int_0^1\frac{d\rho}{\sqrt{1-\rho^2}}=\frac\pi2$. If $\psi<\frac\pi2+\abs\eta$, for instance with $\eta\geq0$, the curve with $\varphi$ constant along which $\eta$ increases to $\frac\pi2$ and $d\psi=k\,d\eta$, with $k>1$ near $1$, reaches $\eta=\frac\pi2$ before $\psi=\pi$.
+\end{proof}
+
+\begin{lecfigure}[The black hole, in the coordinates $\eta$ and $\psi$: each point is a circle, and light goes at $45$ degrees when $\phi$ is constant. At the bottom the beginning $c$, at the top the end $c_+$; on the sides $y=\pm\infty$. What enters $H$ ends on $c_+$.]
+\begin{tikzpicture}[scale=1.25,every node/.style={font=\footnotesize}]
+\fill[black!18] (0,0)--(2,2)--(-2,2)--cycle; \fill[blue!12] (0,0)--(2,-2)--(-2,-2)--cycle;
+\draw[very thick,red!75!black] (-2,-2)--(2,-2) node[midway,below]{$c$, $\psi=0$} (-2,2)--(2,2) node[midway,above]{$c_+$, $\psi=\pi$};
+\draw (-2,-2)--(-2,2) (2,-2)--(2,2); \draw[dashed] (-2,-2)--(2,2) (-2,2)--(2,-2);
+\node at (0,1.35) {$H$}; \node at (1.35,0) {$r>\sqrt M$}; \node at (-1.35,0) {$r>\sqrt M$}; \node at (-0.35,-1.4) {$r<\sqrt M$};
+\node[right] at (2.1,0) {$\eta=\frac\pi2$}; \node[left] at (-2.1,0) {$\eta=-\frac\pi2$};
+\draw[-{Stealth},thick] (0.35,-2)..controls(0.8,-1.1)and(0.9,-0.2)..(0.35,1.95);
+\end{tikzpicture}
+\end{lecfigure}
+
+There are two exteriors, $y>0$ and $y<0$, and no future curve goes from one to the other. The particle $c_+$ is called \emph{the singularity} of the black hole. But the metric has curvature $-1$ everywhere else: what one meets at $c_+$ is the end of time, and not a strong gravitation.
+
+When $\zeta$ tends to $0$, $M$ tends to $0$. At the limit the boost is replaced by a $P_\varphi$, and the space-like geodesics by light-like ones. Let $(a,b)=(t+x,t-x)$, so that $X_{-1}$ is $\{s^2+ab-y^2=1\}$.
+
+\begin{structural}
+\begin{theorem}[Mass zero]\label{thm:extreme}\lean{GX.WedgeGlue.photon_glue_printed, GX.WedgeGlue.line_printed, GX.ExtremeWedge.extremeWedge_singular}
+Let $E_0=\{b>0\}\subset X_{-1}$, and $\gamma_0(s,a,b,y)=(s,\,a-4\pi y+4\pi^2b,\,b,\,y-2\pi b)$.
+\begin{assertions}
+\item The quotient $E_0/\gamma_0$ is a spacetime of curvature $-1$ without singular point. With $r=b$, $\phi=-\frac yb$ modulo $2\pi$ and $\tau=-\frac sb$, its metric is, at all its points,
+$$-r^2d\tau^2+\frac{dr^2}{r^2}+r^2d\phi^2 .$$
+\item It is the regular part of a spacetime with two particles: the light-like geodesics $c=\{s=1,\,b=y=0\}$, which is a BTZ line, and $c_+=\{s=-1,\,b=y=0\}$, which is a light-like end.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) On $E_0$ we have $a=\frac{1+y^2-s^2}b$, so $(s,b,y)$ are coordinates. The metric is $-ds^2-da\,db+dy^2$. With $s=-r\tau$, $y=-r\phi$ and $a=\frac1r+r\phi^2-r\tau^2$, we find the formula. And $\gamma_0$ adds $2\pi$ to $\phi$.
+
+(2) This is \assertion{9} of Theorem \ref{thm:table}. As in Theorem \ref{thm:btz}, the exponential map sends the future pages around the line $\R q$, $q$ light-like, to the surfaces where $\phi$ is constant. So $c$ is a light-like beginning, and we use $-\mathrm{id}$ for $c_+$.
+\end{proof}
+
+There is no horizon any more, and for each $r>0$ there is a circle of length $2\pi r$ which shrinks when one goes to $c$. We shall find these BTZ lines again in Part III, where a flat spacetime can have several of them.
+
+\subsection*{Exercises}
+
+\begin{exercise}[A turn around two particles]\label{ex:total}
+In Example \ref{ex:two} with $n=2$, let $\alpha_i=2\beta_i$, and let $\eta$ be the relative rapidity of the two lines: if $q_1$ and $q_2$ are their future unit vectors, their product for the polar form of $Q$ is $-\cosh\eta$. Let $C\in\mathrm{SO}_0(1,2)$ be the linear part of what one finds after one turn around both particles, and
+$$\Delta=\cosh\eta\sin\beta_1\sin\beta_2-\cos\beta_1\cos\beta_2.$$
+Show that $C$ is a rotation if $\Delta<1$, and a boost if $\Delta>1$. What happens if $\eta=0$?
+\end{exercise}
+\begin{exercise}[The same place twice]\label{ex:twice}
+In Theorem \ref{thm:adjoin}, let $N=\Reg(E)$ and $E_1=E_2=E$, where $E$ is a model with a singular sheet, and let $j_1$ and $j_2$ be the identity. Which condition is false? Describe $M$.
+\end{exercise}
+
+\solution{ex:total} The group $\mathrm{SL}_2(\R)$ acts on the symmetric matrices $S$ by $S\mapsto gSg^{\mathsf T}$ and preserves $-\det$, which is a form of signature $(1,2)$; the image is $\mathrm{SO}_0(1,2)$, and the kernel is $\{\pm1\}$. The matrix $k(\beta)=\begin{pmatrix}\cos\beta&-\sin\beta\\\sin\beta&\cos\beta\end{pmatrix}$ gives the rotation of angle $2\beta$ around the identity matrix, and $h=\operatorname{diag}(e^{\eta/2},e^{-\eta/2})$ sends the identity matrix to $\operatorname{diag}(e^\eta,e^{-\eta})$, with the product $-\cosh\eta$. So $C$ is given, up to conjugation, by $g=k(\beta_1)\,h\,k(\beta_2)\,h^{-1}$, and
+$$\tfrac12\operatorname{tr}g=\cos\beta_1\cos\beta_2-\cosh\eta\sin\beta_1\sin\beta_2=-\Delta .$$
+An element $g\neq\pm1$ gives a rotation if $\abs{\operatorname{tr}g}<2$, and a boost if $\abs{\operatorname{tr}g}>2$. Here $\Delta\geq-\cos(\beta_1+\beta_2)\geq-1$. If $\Delta=-1$, then $\eta=0$ and $\beta_1+\beta_2\in2\pi\Z$, which is excluded, since $\pi\leq\beta_1+\beta_2<2\pi$. If $\eta=0$, $C$ is the rotation of angle $\alpha_1+\alpha_2$, or $\alpha_1+\alpha_2-2\pi=2\pi(1-m_1-m_2)$, where $m_i=1-\frac{\alpha_i}{2\pi}$: from far away, two particles at rest are seen as one, whose mass is the sum of the masses. The number $\Delta$ is that of the general introduction.
+
+\solution{ex:twice} The first condition is true, since $E$ is Hausdorff. The second one is false for $x=y$ on the sheet: the two images are the same. The space $M$ is $E$ with its sheet doubled, and it is not Hausdorff.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:making}}
+
+\begin{forauthor} This page is not part of the notes. The chapter is Section 3.7 of \emph{Collisions}, in the order \enquote{one sector, several sectors, the table}.
+\begin{itemize}
+\item \emph{What is new.} Theorem \ref{thm:sector} in every dimension, for strings, with any number of faces; in \emph{Collisions} each construction is made alone. Theorem \ref{thm:adjoin} gives the two conditions which are needed to add lines to a spacetime; your proof of the black hole theorem adds them without a word on the Hausdorff property, and Example \ref{ex:choose} shows that there is something to check.
+\item \emph{The signs of the table} are those of \emph{Collisions}, with \enquote{positive} read as attracting (DEC-388).
+\item \emph{What differs.} For $c$ light-like there are two light-like half-planes bounded by $c$, and none is in the causal future of $c$: so \assertion{10} is for each of them (\texttt{GX.PhotonCut.\allowbreak light\_halfPlanes}). In \assertion{7} the half-plane is in the causal future of $c$, as you write. The half-plane $S$ of \assertion{5} must be bounded by $c$.
+\item \emph{Your Section 7.3.} The spacetime $\hat M_0(\gamma_1,\gamma_2)$, before the general construction, is the part $H\cup c_+$ of $\mathcal B$: your $l_2$ is the geodesic $\{s=y=0\}$, whose image is the closed curve where the two halves of the horizon meet, and the time-like segments from $l_2$ to $l_1=c_+$ fill the inside of the black hole. So it has the end, and not the beginning.
+\item \emph{What is by hand.} Proposition \ref{prop:one-sector} for a sector of one turn or more, Example \ref{ex:choose} and the horizon (Proposition \ref{prop:horizon}). Theorems \ref{thm:sector} and \ref{thm:adjoin} and the two particles of Example \ref{ex:two} are proved in Lean, in every dimension.
+\item \emph{What is not treated.} Gluings which move the points of $c$ along $c$; the black holes with rotation; sheets in curved spaces of dimension at least $3+1$; constructions in de Sitter space; the wedge which turns several times (degree $2m$ in \emph{Collisions}), which is Proposition \ref{prop:one-sector} here.
+\end{itemize}
+\end{forauthor}

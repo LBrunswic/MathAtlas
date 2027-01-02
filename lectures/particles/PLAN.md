@@ -30,10 +30,10 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | ch. | structural points | material |
 |---|---|---|
 | 4. What is a particle? (`04-particle`) | `def:cone`, `thm:two`, `def:model`, `def:particles`, `thm:reduction`, `thm:circle`, `def:types`, `thm:list`, `thm:type`, `thm:future` | the lemma above; dossier 2, S1 to S8; T-gx-leaf-reduction |
-| 5. Making spacetimes with particles | two theorems: adjoining lines, sectors; the table of the constructions; the black holes without rotation | dossier 2, S9, S10 and § 8 |
-| 6. The sphere of a collision | singular HS-surfaces and their suspension; the future of a collision; closed causal curves; causal and attracting; doubles of triangles, and the number Δ | dossier 3, S1 to S4, T7 |
-| 7. What can come out? | regions and circles of light; two ends; the full turn; the four cases; black holes | dossier 3, S5 to S10 |
-| 8. The scattering space | the momentum of a particle, and its conservation as a real number; the space of the collisions with given particles, its map to the incoming data; the count 2N − 6; two into one, two into two; the symplectic form, and the author's question: does this space carry the law of what comes out? | dossier 5 (and papers/bbs/NOTES-3+1.md N3 to N5, N11) |
+| 5. Making spacetimes with particles (`05-making`) | `prop:one-sector`, `def:faces`, `thm:sector`, `thm:adjoin`, `thm:table`, `thm:btz`, `thm:extreme` | dossier 2, S9, S10 and § 8; T-gx-sector-gluing |
+| 6. The sphere of a collision (`06-sphere`) | `def:surface`, `thm:suspension`, `def:collision`, `thm:vertex`, `def:good`, `thm:double`, `thm:pair-table` | dossier 3, S1 to S4, T7 |
+| 7. What can come out? (`07-outcomes`) | `def:regions`, `thm:regions`, `thm:rays`, `def:turn`, `thm:turn`, `thm:outcomes`, `thm:black-hole`, `thm:momentum` | dossier 3, S5 to S10 |
+| 8. The scattering space (`08-scattering`) | `def:scattering`, `thm:conservation`, `thm:twist`, `thm:two-two`, `thm:count`, `thm:same-momenta` | dossier 5 (and papers/bbs/NOTES-3+1.md N3 to N5, N11) |
 
 ### Part III. The whole spacetime
 | ch. | structural points | material |
@@ -55,14 +55,14 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 |---|---|---|
 | the two notions of singular manifold compared | every chapter which quotes bbs | proved: `GX.existsUnique_maximalAEAtlas_of_isSkeletal`, `GX.IsSingularKSpacetime.existsUnique_singularGXStructure`, `GX.IsSingularKSpacetime.isIso_iff` |
 | the flat cones are the flat models | Chapter 4, and the bridge to the first course | T-gx-flat-cones, proved: GX.FlatCones.massive_cone, GX.FlatCones.btz_cone; for the types GX.FlatCones.hasType_iff_hasLineClass, GX.FlatCones.hasType_zero_iff_hasLineType. Not proved: that the causal relations agree |
-| adjoining lines with any link (Theorem 1 of dossier 2 § 8); sectors (Theorem 2) | Chapter 5 | the gluing is general (`GX.Adjoin`); the whole for BTZ-like lines only |
+| adjoining lines with any link (Theorem 1 of dossier 2 § 8); sectors (Theorem 2) | Chapter 5 | proved. Adjoining, any (G, X): `GX.Adjoin.t2Space_iff`, `GX.Adjoin.existsUnique_gx_of_regular` (T-gx-adjoin-sheets). Sectors, flat, every dimension: `GX.SectorData.t2Space`, `GX.Leaf.sector_gluing`, `GX.Leaf.exists_one_sector`, `GX.Leaf.exists_two_particles` (T-gx-sector-gluing). By hand: sectors of one turn or more; several sectors around one edge |
 | a sheet of codimension 2 of ℝ^{1,n}, and a space-like junction of codimension 3, are 2+1 models times a Euclidean space | Chapter 4, introduction | proved for the sheets: `GX.Leaf.codim_two`, `GX.Leaf.leaf_model`, `GX.Leaf.sheetClass_eq`; of a junction, the linear algebra (`GX.Leaf.exists_link_of_codim_three`) and the products N × ℝᵐ (`GX.Leaf.flat_prod`) |
-| the type of a sheet at a point | Chapter 4 | proved: `GX.Leaf.HasSheetType.unique`, `GX.Leaf.HasSheetType.eventually`, for n = 2 `GX.Leaf.hasSheetType_iff_hasLineClass`. When the sheet is regular, and one circle along a whole particle: T-gx-sheet-point |
+| the type of a sheet at a point | Chapter 4 | proved: `GX.Leaf.HasSheetType.unique`, `GX.Leaf.HasSheetType.eventually`, for n = 2 `GX.Leaf.hasSheetType_iff_hasLineClass`. When the sheet is regular, `GX.Leaf.SheetDev.regular_iff`; one circle and one type along a whole particle, `GX.Leaf.onSheet_of_isPreconnected`, `GX.Leaf.HasSheetType.of_isPreconnected` (T-gx-sheet-point) |
 | a sheet of codimension ≥ 3 along which the space is a cone is regular; an isolated singular point in dimension ≥ 3 | Chapter 4, introduction; Chapter 3 | T-gx-leaf-codim-three, proved: `GX.mem_support_of_cone_charts`, `GX.mem_support_of_leaf`; `GX.exists_dev_not_tendsto_of_isolated` |
 | the scattering space: the momenta | Chapter 8, introduction | proved: the count (T-gx-scatter-submersion: `GX.Scatter.turn_submersion`, `GX.Scatter.slice_chart`, `GX.Scatter.action_proper`), the total angle of two particles (T-gx-scatter-pair-angle: `GX.Scatter.pair_angle`), a part of a system slower than light (T-gx-scatter-subsystem: `GX.Scatter.isSlow_part`). The quotient is a topological manifold of dimension 2N − 6 (T-gx-scatter-quotient: `GX.Scatter.mod_chart`, `GX.Scatter.mod_t2`, `GX.Scatter.mod_secondCountable`) |
-| the scattering space: the collisions | Chapter 8, introduction | proved: two discs and a projective `h` make a collision (T-gx-scatter-glue: `GX.ScatterGlue.exists_collision`, `GX.ScatterGlue.isProj_of_leaves`); isomorphic if and only if the `h` differ by isometries of the discs, and a circle of length Θ (T-gx-scatter-twist: `GX.ScatterGlue.iso_iff`, `GX.ScatterGlue.exists_circle`, `GX.ScatterGlue.isRigid_triangle`). To write: two into two in one statement, and the momenta of s and s + 2π (T-gx-scatter-two-two). Without a target: the momentum of a disc is the product of the momenta of its particles (F8), every disc with two particles is a double (F7), from the momenta to the collisions (§ 3, step 2) |
-| the complete invariants of a line, or of a sheet | Chapter 4 | proved: the neighbourhoods are isomorphic iff the circles are (`GX.Leaf.SheetDev.nonempty_iso_of_germ`, `GX.Leaf.exists_isIso_of_isSheetIso`). By hand: which numbers decide it |
-| the table of Δ: the case Δ = 1, and the table as one statement | Chapter 6 | by hand |
+| the scattering space: the collisions | Chapter 8, introduction | proved: two discs and a projective `h` make a collision (T-gx-scatter-glue: `GX.ScatterGlue.exists_collision`, `GX.ScatterGlue.isProj_of_leaves`); isomorphic if and only if the `h` differ by isometries of the discs, and a circle of length Θ (T-gx-scatter-twist: `GX.ScatterGlue.iso_iff`, `GX.ScatterGlue.exists_circle`, `GX.ScatterGlue.isRigid_triangle`). Two into two, and the collisions s and s + 2π with the same momenta (T-gx-scatter-two-two: `GX.ScatterGlue.incoming_not_enough`, `GX.ScatterGlue.TwoTwo.named_iso_iff`, `GX.ScatterGlue.TwoTwo.sameMomenta`, `GX.ScatterGlue.TwoTwo.turn_not_iso`). By hand: the same momenta only if s′ − s ∈ 2πℤ + Θℤ. Without a target: the momentum of a disc is the product of the momenta of its particles (F8), every disc with two particles is a double (F7), from the momenta to the collisions (§ 3, step 2) |
+| the complete invariants of a line, or of a sheet | Chapter 4 | proved: the neighbourhoods are isomorphic iff the circles are (`GX.Leaf.exists_isIso_iff`). By hand: which numbers decide it |
+| the table of Δ | Chapter 6 | proved: `GX.PairTable.IsPairTriangle.table`, `GX.PairTable.pair_table`; by hand: that the light-like vertex is an end if Δ = 1 |
 | the converse in `prop:cylinder` (2) | Chapter 1 | proved: `GX.cylinder_regular_iff` |
 | from the total momentum to the lifted holonomy (Theorem G) | Chapter 7 | scaffold |
 
@@ -72,4 +72,8 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | introduction, 1 | written 2027-01-02 | `audit/01.json` |
 | 2 | written 2027-01-02 | `audit/02.json`, `audit/02-second.json` |
 | 3 | written 2027-01-02 | `audit/03.json`, `audit/03-second.json` |
-| 4 | written 2027-01-02 | not yet |
+| 4 | written 2027-01-02 | `audit/04.json`, `audit/04-second.json` |
+| 5 | written 2027-01-02 | not yet |
+| 6 | written 2027-01-02 | not yet |
+| 7 | written 2027-01-02 | not yet |
+| 8 | written 2027-01-02 | not yet |

@@ -1,0 +1,442 @@
+{
+ "chapter": "07-outcomes.tex",
+ "date": "2027-01-02",
+ "reader": "independent reader; wrote neither the chapter nor its Lean",
+ "verdict": "The theorems thm:regions, thm:rays, thm:turn, thm:outcomes and thm:black-hole are true, and every sign is right. In thm:momentum the last sentence is false as written. Four sentences outside the theorems are false as written (an example, a caption, a caution, a solution), one inequality in the paragraph on tachyons is not justified, and the word cusp was not defined. Theorem thm:momentum (2) has a complete proof without the quoted formula. An open point of the notes for the author is answered by an example. All is in the edits.",
+ "summary": "All the proofs were redone by hand before the Lean was opened, in the order of the dispatch; then the signs blind; then the declarations named, and Collisions § 5. The new example was checked by hand and by numbers. Tested on a copy made from the chapters as they are now (05 and 06 after their audits) and the real strict library, with the edits: the gate passes (82 statements, 267 names), the document builds without undefined reference, and the nine pages of the chapter (66 to 74) were looked at. In this copy one file was a stub (the sectors of Chapter 5) and GX.PairTable was read in the scaffold: both are for Chapters 5 and 6, not for this one.",
+ "truth": {
+  "def:regions": "Right. « Cusp » was used and not defined. Edit.",
+  "thm:regions": "Right, for compact and connected; the sphere is not used. At a photon with one turn, 2B(q,u)+rQ(u)=0 is an arc near the two light-like pages, where Q(u)>0. (3): the union is closed because the closures are locally finite. Edit.",
+  "the strip": "Right: x and y are the limits of the two rays in C_+, the first family has x constant and y increasing, the second y constant and x decreasing. The figure agrees. The caption said that the universal covering of a Lorentzian region between two circles is the strip: false with tachyons. Edit.",
+  "lem:trapped": "Right, both cases; if the ray is periodic the first case applies. It has no hypothesis on causality.",
+  "thm:rays": "Right, for compact and connected. Near a black hole: on a past page Q(q+ru)=1-r^2, and B(q,.) decreases to 1 along a ray, so r tends to 0: every ray near it arrives. At a light-like hole r tends to 0 in the same way.",
+  "thm:rays, tachyons": "The conclusion is right, one step was not. At p=1 (or m=1) the return can be forward at second order, and there is no closed curve. What is true: no closed curve gives p>=1>=m, hence p/m>=1, and one attracting tachyon at least gives p/m<1. « The rays come nearer » has no sense on a light ray (no length). Blind: with a sector of future pages missing, slopes k1 to k2, k2/k1=mu^2>1, the ray on the past side keeps its distance and the one on the future side has it divided by mu. Edit.",
+  "thm:turn (1)": "Right. J contains ]x-1,x+1[ with each x. With tachyons the text gives the idea only, and says so.",
+  "thm:turn (2)": "Right, blind: on H the pages xi1<xi<xi0 are missing, a chart which comes from the side of xi0 reads w'+(xi0-xi1) after the photon, and this is forward for the sense in which one goes to +infinity. Several photons: the maps compose.",
+  "thm:turn (3)": "Right. Seen from H a photon is a regular boundary point, so the closure is as said. The insertion at a conical point adds one arc for each turn, and moves the rest forward.",
+  "thm:outcomes": "Right, for compact and connected; Sigma is a sphere in (1) and (4), proved; in (2) if and only if H is planar. (3) occurs on other surfaces.",
+  "thm:black-hole": "Right. f_H is not the identity since f(t)>t on the image.",
+  "thm:momentum": "(1) and (2) right. « One of them holds » is false: F a rotation with a tachyon in T is in neither. Edit. New proof of (2): inserting the k sectors turns f into t+1 and each insertion moves forward, so a full turn gives t<f(t)<t+1, and F is a rotation. No formula is needed, nor that H is a disc.",
+  "the condition on the tachyons": "It is needed: new example ex:one-tachyon. One massive particle of angle 2 beta and one attracting tachyon give one black hole; F is a rotation.",
+  "ex:four": "The white hole with a black hole: « a triangle whose three vertices are space-like » is not enough. If tau meets S_+ in a region with three sides, the double has one future region and three white holes, case (2). « Contained in S_0 » is right. Edit, and this triangle is now the example of case (2) with several holes.",
+  "ex:torus-needed": "Right, except that lem:trapped does not fail: thm:rays fails. Edit.",
+  "ex:repelling-needed": "Right. The photons are on the two circles of the past (read in the proof of the Lean file), the massive particles attract. Edit.",
+  "the caution": "False for a light-like black hole: by thm:vertex (1) there is a causal curve from o along its line. The line is not in I^+(o). Edit; « after » is now said to be I^+.",
+  "exercises": "ex:alone and ex:bang right. ex:futures: with « before » and « after » read as I^- and I^+, the lines of the cusps in case (3) contradict the answer. Edit: « no causal curve ».",
+  "compact and connected, not a sphere": "Right for each statement. thm:vertex is for a sphere: so the sentences on what is after the collision are outside the statements. thm:momentum (2) had one inside. Edit."
+ },
+ "blind_signs": [
+  {
+   "object": "light-like hole on C_+",
+   "derived": "pages past, near +q: an end, black, future end of T",
+   "lean": "extremeBTZ (!b) beside a region of sign b",
+   "collisions": "future extreme BTZ-like, l.2048-2052, 2184-2185"
+  },
+  {
+   "object": "space-like end in Sigma_0",
+   "derived": "all the near rays arrive: black, future end",
+   "lean": "btzFuture, IsBTZOfSign true",
+   "collisions": "omega-limit = future BTZ-like, corollary on the leaves"
+  },
+  {
+   "object": "beside a past region",
+   "derived": "the circle is in C_-, past end of T, the hole is the future end, black",
+   "lean": "HolePicture A b T H Z, hole of sign !b",
+   "collisions": "« interaction of black holes »"
+  },
+  {
+   "object": "photon which attracts",
+   "derived": "delta_H >= delta_T after it",
+   "lean": "holonomy_le, with IsPositiveGlueAt; the inverse for IsPositiveAt",
+   "collisions": "positive = attracting, DEC-388"
+  },
+  {
+   "object": "tachyon which attracts",
+   "derived": "p/m < 1, p on the future side",
+   "lean": "noClosedExtLeafIn_surface, IsPositiveGlueAt and HasHolonomyAt",
+   "collisions": "deviation in the past direction, l.2142-2150"
+  },
+  {
+   "object": "third vertex of a triangle in S_0",
+   "derived": "less than a half-turn, so f(t0)<t0+1 on a future page: attracts",
+   "lean": "double_thierryWhiteBlack: IsPositiveGlue, not IsPositive",
+   "collisions": "« a tachyon of positive mass »"
+  }
+ ],
+ "rulings": "DEC-388 is the one which bears on the chapter, and it is followed. DEC-389 to DEC-394 are on other sections (slices, btz) and nothing here is against them. The statement about trivial tachyons is DEC-323, rightly quoted.",
+ "lean_check": {
+  "thm:regions": "At least. photonPart_global with compactOneManifoldInput (1); component_sides (2); region_mem_of_closed_under_component_sides is the connectedness of the graph, as « a family closed by adjacency is everything ».",
+  "lem:trapped": "The same; Lean asks neither Hausdorff nor compact for the space.",
+  "thm:rays": "At least. leaves_limitSets (limit set = one point, in the sense of the text), dsRegions_shapes, ends_of_region. « No trivial tachyon » (hh) is in our definition of a singular point.",
+  "thm:turn": "At least. turn_tachyon for both circles; surjective_of_positiveGlue; isOpenDisk_of_surjective (open disc, frontier = C, no cusp).",
+  "thm:outcomes": "At least. thierry (at most one region of each sign, exactly one case), situations_described (the four pictures, sphere in (4)).",
+  "thm:black-hole": "At least. black_hole, whole_surface, for both signs; table for (2), from the side of H, no singular point on C nor tachyon in T.",
+  "thm:momentum": "Star right for (1) and (2); « F != 1 » was not in the star. Edit. GX.types_of_pair (scaffold, no sorry) is the new proof, and is not named in the star.",
+  "ex:four": "example_hs2 was missing. Edit.",
+  "ex:torus-needed": "hsTorusQuotient_regions_annuli was missing. That the surface is a torus is in no declaration. Star added.",
+  "ex:repelling-needed": "IsLiteralSphere does not say on which circles the photons are. Star added.",
+  "scaffold": "Nothing of GXScaffold/Interaction is named as proved."
+ },
+ "pedagogy": {
+  "the story": "Good: three steps, a ray is not trapped, the strip, the disc. The remark that « attracting » is used three times is the best sentence of the chapter.",
+  "seen before used": "The strip was inside a proof, and the four graphs came after the theorem. Edits: the strip has its paragraph and its figure at the beginning of Section 7.2; the graph is shown on the sphere S and on one double just after thm:regions; the four pictures come before thm:outcomes with two sentences which say why there are four.",
+  "the four examples": "At once after the theorem, one line for each. Good.",
+  "definition": "The full turn is structural, used by three theorems and by Chapter 8: it has now its numbered definition, def:turn.",
+  "language": "Plain.",
+  "introduction": "The four cases of the general introduction agree with the theorem, hypotheses included. Its « nothing is after the collision » has the sense of I^+."
+ },
+ "use": {
+  "chapter 8": "Uses thm:outcomes (1), the strip, the lifted holonomy (now def:turn) and the formula for f. With the new proof, t<f(t)<t+1 does not need the formula, so one star of Chapter 8 becomes « text only ». The formula stays after thm:momentum, quoted, for the parts of a system.",
+  "part III": "Chapter 13 (surgery) uses thm:outcomes (1) only. Nothing is missing.",
+  "not used": "Nothing useless among the structural points."
+ },
+ "major": [
+  "« Cusp » was used in Theorem thm:regions and thm:outcomes (3) and defined nowhere.",
+  "The graph is seen on two known spheres before it is used.",
+  "The strip was described only inside the proof of thm:turn. It is now seen with its figure before it is used.",
+  "The figure goes before the lemma: see the next edit.",
+  "The strip and the trapped ray are seen before they are used. And the caption was false as written: with tachyons in a region, its universal covering is not the strip, and without them it was the conclusion of a later proof.",
+  "At p = 1 or m = 1 no closed causal curve is obtained: the strict inequalities were not justified. And « the rays come nearer to each other » has no sense on a light ray, which has no length: the reason is the missing sector.",
+  "« A disc with one hole » is an annulus in usual language; and a light-like hole is not in T.",
+  "A structural notion, used by three theorems and by Chapter 8, was in the prose: first rule of STYLE.md. The value at a photon had no reason.",
+  "The figure goes before the theorem: see the next edit.",
+  "The pictures before the formal statement (STYLE.md, rule 9), with the reason in two sentences.",
+  "« After » has to be I^+: with a light-like black hole there is a causal curve from o along its line.",
+  "False as written: three space-like vertices are not enough. If the three sides cut out a region of S_+ in the middle, the double has a future region and three white holes: it is in case (2).",
+  "Lemma lem:trapped does not fail (it has no hypothesis « causal »; its conclusion is true here). Zeta was not used. The annuli have a Lean name; the torus has none.",
+  "The new proof quotes no formula.",
+  "« One of them holds » is false: if F is a rotation and there is a tachyon in T, neither (1) nor (2) applies. And the statement is on the surface.",
+  "The fixed point was proved from a quoted formula, with an argument by example for it. It is not needed: the cut of thm:turn (3), read on f, gives the inequality. The proof is now complete in the text. It is the proof of GX.types_of_pair in the Lean scaffold.",
+  "The formula stays, as a remark, because Chapter 8 uses it.",
+  "Answers the open point of the notes for the author (« I do not know if a hole can occur when F is a rotation »): it can. Checked by hand and by numbers. And the caution was false for a light-like hole, whose line is in the causal future of o.",
+  "With « before » and « after » read as I^-, I^+, the answer was false for the lines of the cusps in case (3).",
+  "The same."
+ ],
+ "minor": [
+  "English.",
+  "Where a light-like hole is matters later, in « without its holes, T is an annulus ».",
+  "The reason of « closed ».",
+  "The reason was missing.",
+  "« A period of the pages »: the rays are not pages, they cross them.",
+  "Uniqueness needs that one family reaches every end.",
+  "Moved to Section sec:rays.",
+  "The statement which allows it is named.",
+  "Which is which was not said.",
+  "Clearer.",
+  "The second half of the case.",
+  "The sentence on the sphere S itself had no name; and a star for the sentence added below.",
+  "The triangle excluded by the edit above is the example, which was missing, of case (2) with several Lorentzian regions (the caption of the figure speaks of it).",
+  "The place of the photons is in the proof of the Lean file, not in a statement.",
+  "Only one hypothesis fails; and the last sentence of the example needs the photons on the circles of the past.",
+  "Link with the new example.",
+  "Brought up to date.",
+  "Causality is enough: GX.DSShapesRegular.ends_of_region asks nothing of the signs."
+ ],
+ "edits_note": "Apply to 07-outcomes.tex in this order; each old is once in the file as it is now.",
+ "edits": [
+  {
+   "file": "07-outcomes.tex",
+   "old": "All is on the surface, so the curvature plays no role.",
+   "new": "Everything is on the surface, so the curvature plays no role.",
+   "why": "English.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\item A \\defn{hole} of $\\Sigma$ is a singular point $p$ whose type is a beginning or an end and which is in $\\Sigma_0$, or is light-like and has a neighbourhood $V$ with $V\\wo\\{p\\}\\subset\\Sigma_0$. It is a \\defn{black hole} if its type is an end, and a \\defn{white hole} if it is a beginning.",
+   "new": "\\item Let $p$ be a singular point whose type is a beginning or an end. It is a \\defn{cusp} if it is light-like and has a neighbourhood $V$ with $V\\wo\\{p\\}\\subset\\Sigma_+\\cup\\Sigma_-$. It is a \\defn{hole} if it is in $\\Sigma_0$, or if it is light-like and has a neighbourhood $V$ with $V\\wo\\{p\\}\\subset\\Sigma_0$. A hole is a \\defn{black hole} if its type is an end, and a \\defn{white hole} if it is a beginning.",
+   "why": "« Cusp » was used in Theorem thm:regions and thm:outcomes (3) and defined nowhere.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "A light-like beginning or end is also, by its other end, a cusp of a hyperbolic region (Example \\ref{ex:two-ends}); a cusp is not a hole.",
+   "new": "A line which is a light-like beginning or end gives a hole at one of its two ends, and a cusp at the other one (Example \\ref{ex:two-ends}). A light-like hole is on $C_+$ or on $C_-$, so it is not in a Lorentzian region: it is in the closure of one.",
+   "why": "Where a light-like hole is matters later, in « without its holes, T is an annulus ».",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "Their union is closed. It is open:",
+   "new": "Their union is closed, because each point has a neighbourhood which meets at most two regions. It is open:",
+   "why": "The reason of « closed ».",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "So the question becomes: \\emph{which graphs are possible?}",
+   "new": "For the sphere $\\mathcal S$ there are three regions and two circles, and the graph is a segment: past, Lorentzian, future. For the double of Theorem \\ref{thm:pair-table}~(3) there are one past region and one Lorentzian region, which contains the end $[v_0]$, and the graph has one edge. So the question becomes: \\emph{which graphs are possible?}",
+   "why": "The graph is seen on two known spheres before it is used.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "In $\\mathcal S_0$ a ray goes from $\\mathcal C_-$ to $\\mathcal C_+$, in one half-turn. What does it do in $\\Sigma_0$?",
+   "new": "\n\n\\emph{The strip.} In $\\mathcal S_0$ a ray goes from $\\mathcal C_-$ to $\\mathcal C_+$, and a point is known by the limits $x$ and $y$ in $\\mathcal C_+$ of its two rays. So the universal covering of $\\mathcal S_0$ is the strip $\\{(x,y)\\in\\R^2:x-1<y<x\\}$, where the turn is $(x,y)\\mapsto(x+1,y+1)$. On a ray of the first family $x$ is constant and $y$ increases to the future; on a ray of the second one $y$ is constant and $x$ decreases. The line $y=x$ is the side of $\\mathcal C_+$, and $y=x-1$ that of $\\mathcal C_-$ (see the figure below, on the right). What do the rays do in $\\Sigma_0$?",
+   "why": "The strip was described only inside the proof of thm:turn. It is now seen with its figure before it is used.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\begin{lecfigure}[Left: a ray of the first family comes back to the small ray $I$ of the second family, and a piece of $I$ closes the curve, always to the future. Right: the universal covering of a Lorentzian region between two circles is the strip $x-1<y<x$. A point $(x,y)$ is where the ray $x$ of the first family meets the ray $y$ of the second one.]\n\\begin{tikzpicture}[scale=1,every node/.style={font=\\small}]\n\\begin{scope}[yshift=0.3cm]\n\\draw[thick,blue!70!black] (-0.9,0.1)--(0.9,1.9) node[above]{$I$}; \\fill (0.1,1.1) circle(1.6pt) node[right=2pt]{$z'$}; \\fill (-0.45,0.55) circle(1.6pt) node[left=2pt]{$w$}; \\fill (0.6,0.6) circle(1.6pt) node[right=1pt]{$z$};\n\\draw[thick,red!75!black,-{Stealth}] (0.6,0.6)--(-0.35,1.55); \\draw[thick,red!75!black] (-0.35,1.55) ..controls(-1.9,3.1)and(2.9,3.2)..(2.5,1.2)..controls(2.2,-0.9)and(0.8,-0.7)..(-0.45,0.55); \\draw[very thick,blue!70!black,-{Stealth}] (-0.45,0.55)--(0.02,1.02);\n\\end{scope}\n\\begin{scope}[xshift=5.2cm,scale=0.95]\n\\fill[blue!7] (0,-0.6)--(3.6,3)--(5,3)--(5,2.6)--(1.4,-1)--(0,-1)--cycle;\n\\draw[thick,orange!85!black] (0,-0.6)--(3.6,3) node[above]{$y=x$: $C_+$}; \\draw[thick,orange!85!black] (1.4,-1)--(5,2.6) node[right]{$y=x-1$: $C_-$};\n\\draw[thick,red!75!black,-{Stealth}] (2.6,0.2)--(2.6,2.0); \\node[red!75!black] at (2.95,1.0) {$x$};\n\\draw[thick,blue!70!black,-{Stealth}] (3.6,1.2)--(1.8,1.2); \\draw[dashed,black!50] (1.8,1.2)--(1.8,-0.95) node[below]{$y$} (3.6,1.2)--(3.6,-0.95) node[below]{$y+1$}; \\draw[->] (0,-0.95)--(5.2,-0.95) node[right]{$x$}; \\draw[dashed,black!50] (2.6,0.2)--(2.6,-0.95);\n\\end{scope}\n\\end{tikzpicture}\n\\end{lecfigure}\n\n",
+   "new": "",
+   "why": "The figure goes before the lemma: see the next edit.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\begin{lemma}[A ray is not trapped]",
+   "new": "\\begin{lecfigure}[Left, for Lemma \\ref{lem:trapped}: a ray of the first family comes back to the small ray $I$ of the second family, and a piece of $I$ closes the curve, always to the future. Right: the strip $x-1<y<x$. The point $(x,y)$ is where the ray $x$ of the first family, in red, meets the ray $y$ of the second one, in blue.]\n\\begin{tikzpicture}[scale=1,every node/.style={font=\\small}]\n\\begin{scope}[yshift=0.3cm]\n\\draw[thick,blue!70!black] (-0.9,0.1)--(0.9,1.9) node[above]{$I$}; \\fill (0.1,1.1) circle(1.6pt) node[right=2pt]{$z'$}; \\fill (-0.45,0.55) circle(1.6pt) node[left=2pt]{$w$}; \\fill (0.6,0.6) circle(1.6pt) node[right=1pt]{$z$};\n\\draw[thick,red!75!black,-{Stealth}] (0.6,0.6)--(-0.35,1.55); \\draw[thick,red!75!black] (-0.35,1.55) ..controls(-1.9,3.1)and(2.9,3.2)..(2.5,1.2)..controls(2.2,-0.9)and(0.8,-0.7)..(-0.45,0.55); \\draw[very thick,blue!70!black,-{Stealth}] (-0.45,0.55)--(0.02,1.02);\n\\end{scope}\n\\begin{scope}[xshift=5.2cm,scale=0.95]\n\\fill[blue!7] (0,-0.6)--(3.6,3)--(5,3)--(5,2.6)--(1.4,-1)--(0,-1)--cycle;\n\\draw[thick,orange!85!black] (0,-0.6)--(3.6,3) node[above]{$y=x$: $C_+$}; \\draw[thick,orange!85!black] (1.4,-1)--(5,2.6) node[right]{$y=x-1$: $C_-$};\n\\draw[thick,red!75!black,-{Stealth}] (2.6,0.2)--(2.6,2.0); \\node[red!75!black] at (2.95,1.0) {$x$};\n\\draw[thick,blue!70!black,-{Stealth}] (3.6,1.2)--(1.8,1.2); \\draw[dashed,black!50] (1.8,1.2)--(1.8,-0.95) node[below]{$y$} (3.6,1.2)--(3.6,-0.95) node[below]{$y+1$}; \\draw[->] (0,-0.95)--(5.2,-0.95) node[right]{$x$}; \\draw[dashed,black!50] (2.6,0.2)--(2.6,-0.95);\n\\end{scope}\n\\end{tikzpicture}\n\\end{lecfigure}\n\n\\begin{lemma}[A ray is not trapped]",
+   "why": "The strip and the trapped ray are seen before they are used. And the caption was false as written: with tachyons in a region, its universal covering is not the strip, and without them it was the conclusion of a later proof.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "It cannot accumulate at a point of $C_-$ or at a white hole.",
+   "new": "It cannot accumulate at a point of $C_-$ or at a white hole: the rays near such a point come from it, and do not come back.",
+   "why": "The reason was missing.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "The rays which arrive at a circle are in bijection with its points; those which arrive at a black hole are in bijection with the points of a circle too, a period of the pages. So $T$ without its holes is a product of this circle and of $\\R$.",
+   "new": "The rays which arrive at a circle are in bijection with its points; those which arrive at a black hole meet a small circle around it, each of them once. So $T$ without its holes is a product of a circle and of $\\R$.",
+   "why": "« A period of the pages »: the rays are not pages, they cross them.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "The same holds for the second family, and a circle or a hole in the closure of $T$ is reached by some ray.",
+   "new": "The same holds for the second family. And each circle and each hole in the closure of $T$ is reached by rays of both families: so there is no other one.",
+   "why": "Uniqueness needs that one family reaches every end.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "After one turn, their distances to the closed ray are multiplied by numbers $p$ and $m$. If $p\\leq1$ or $m\\geq1$, one of them comes back where it started, or before, on a small ray $I$ of the second family, and we have a closed causal curve as in Lemma \\ref{lem:trapped}. So $p>1>m$. But without tachyon on the closed ray we would have $p=m$, and each attracting tachyon multiplies $\\frac pm$ by a number less than $1$, because the rays on its two sides come nearer to each other. This is a contradiction.",
+   "new": "After one turn, their distances to the closed ray, measured on a small ray $I$ of the second family, are multiplied by numbers $p$ and $m$, in the limit. If $p<1$ or $m>1$, one of them comes back on $I$ before the point where it started, and we have a closed causal curve as in Lemma \\ref{lem:trapped}. So $p\\geq1\\geq m$, and $\\frac pm\\geq1$. There is a tachyon on the closed ray, or it would be itself a closed causal curve. Without tachyon we would have $p=m$. And each attracting tachyon multiplies $\\frac pm$ by a number less than $1$: by Proposition \\ref{prop:one-sector} we may say that a sector of its future pages is missing; the near ray on the past side does not meet this sector, and the one on the future side jumps over it, and comes out nearer. So $\\frac pm<1$, a contradiction.",
+   "why": "At p = 1 or m = 1 no closed causal curve is obtained: the strict inequalities were not justified. And « the rays come nearer to each other » has no sense on a light ray, which has no length: the reason is the missing sector.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "So in the graph $\\mathcal G(\\Sigma)$ a Lorentzian region has at most two edges. It is an annulus between two circles, or a disc with one hole, or a sphere with two holes.",
+   "new": "So in the graph $\\mathcal G(\\Sigma)$ a Lorentzian region has at most two edges. With its holes added, it is an annulus between two circles and contains no hole, or it is a disc and contains one, or it is the whole of $\\Sigma$, a sphere, and contains two.",
+   "why": "« A disc with one hole » is an annulus in usual language; and a light-like hole is not in T.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "Let $C$ be a circle of light, and let $X$ be one of the two regions beside it. Let $U\\subset X$ be an annulus with $C$ in its boundary, which contains no singular point. A developing map of the universal covering of $U$ to $\\mathcal S$ extends to the boundary, and sends the universal covering $\\R$ of $C$ to the universal covering of $\\mathcal C_+$ or $\\mathcal C_-$, which we identify with $\\R$, such that the turn is $t\\mapsto t+1$. We obtain an increasing map $\\delta_X:\\R\\to\\R$, and $f_X$ which lifts an element of $G_0$, with\n$$\\delta_X(\\theta+1)=f_X(\\delta_X(\\theta)).$$\nIt is \\emph{the developing map of $C$ seen from $X$}. If there is no photon on $C$, it does not depend on the side. We say that $C$ \\emph{makes a full turn} seen from $X$ if $\\delta_X$ is onto. As for links (Theorem \\ref{thm:circle}), this means that $f_X$ has no fixed point.",
+   "new": "Let $C$ be a circle of light, and let $X$ be one of the two regions beside it. Let $U\\subset X$ be an annulus with $C$ in its boundary, which contains no singular point. A developing map of the universal covering of $U$ to $\\mathcal S$ extends continuously to the universal covering of $C$, with values in $\\mathcal C_+$ or $\\mathcal C_-$; at a photon too, because on one side of $C$ one sees half a turn of pages around it, from one light-like page to the other. We identify with $\\R$ the universal covering of $C$, where the turn is $\\theta\\mapsto\\theta+1$, and that of $\\mathcal C_\\pm$, where the turn is $t\\mapsto t+1$.\n\n\\begin{structural}\n\\begin{definition}[Full turn]\\label{def:turn}\n\\begin{assertions}\n\\item The \\emph{developing map of $C$ seen from $X$} is the lift $\\delta_X:\\R\\to\\R$ of this map. We choose the sense on $C$ such that it is increasing.\n\\item The \\emph{lifted holonomy of $C$ seen from $X$} is the lift $f_X:\\R\\to\\R$ of an element of $G_0$ such that $\\delta_X(\\theta+1)=f_X(\\delta_X(\\theta))$ for all $\\theta$.\n\\item $C$ makes a \\defn{full turn} seen from $X$ if $\\delta_X$ is onto.\n\\end{assertions}\n\\end{definition}\n\\end{structural}\n\nIf there is no photon on $C$, all this does not depend on the side. We have $f_X(t)>t$ for the values $t$ of $\\delta_X$. So, as for links (Theorem \\ref{thm:circle}), $C$ makes a full turn if and only if $f_X$ has no fixed point.",
+   "why": "A structural notion, used by three theorems and by Chapter 8, was in the prose: first rule of STYLE.md. The value at a photon had no reason.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "A point of $\\mathcal S_0$ is known by the limits in $\\mathcal C_+$ of its two rays. So the universal covering of $\\mathcal S_0$ is the strip $\\{(x,y)\\in\\R^2:x-1<y<x\\}$, with the future rays $x$ constant, $y$ increasing, and $y$ constant, $x$ decreasing. The boundary $y=x$ is the side of $\\mathcal C_+$, and $y=x-1$ that of $\\mathcal C_-$.\n\nThe universal covering of $T$ is developed in this strip.",
+   "new": "The universal covering of $T$ is developed in the strip $x-1<y<x$ of Section \\ref{sec:rays}.",
+   "why": "Moved to Section sec:rays.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "The photon attracts: so it can be obtained by removing the pages with $\\xi_1<\\xi<\\xi_0$, and gluing $\\xi_1$ to $\\xi_0$, and nothing is removed on the side of $T$.",
+   "new": "The photon attracts: so, by Proposition \\ref{prop:one-sector}, we may say that the pages with $\\xi_1<\\xi<\\xi_0$ are missing, that $\\xi_1$ is glued to $\\xi_0$, and that nothing is missing on the side of $T$.",
+   "why": "The statement which allows it is named.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\begin{lecfigure}[The four cases, with their graphs. Blue: future regions; grey: past regions; white: Lorentzian regions. Red: the holes. In the second case there can be several Lorentzian regions, each with its hole.]\n\\begin{tikzpicture}[scale=0.95,every node/.style={font=\\small}]\n\\def\\cA{(-1.08,0.5) arc[start angle=180,end angle=360,x radius=1.08,y radius=0.2]}\n\\def\\cB{(-1.08,-0.5) arc[start angle=180,end angle=360,x radius=1.08,y radius=0.2]}\n\\def\\topcap{\\begin{scope}\\clip (0,0) circle(1.2); \\fill[blue!18] \\cA -- (1.3,0.5) -- (1.3,1.3) -- (-1.3,1.3) -- (-1.3,0.5) -- cycle;\\end{scope}\\draw[thick,orange!85!black] \\cA;}\n\\def\\botcap{\\begin{scope}\\clip (0,0) circle(1.2); \\fill[black!22] \\cB -- (1.3,-0.5) -- (1.3,-1.3) -- (-1.3,-1.3) -- (-1.3,-0.5) -- cycle;\\end{scope}\\draw[thick,orange!85!black] \\cB;}\n\\begin{scope}\\topcap\\botcap\\draw (0,0) circle(1.2); \\node at (0,-1.6) {\\textbf{1}}; \\fill[black!45] (1.75,-0.75) circle(3pt); \\fill[blue!50] (1.75,0.75) circle(3pt); \\draw (1.75,-0.64)--(1.75,-0.11) (1.75,0.11)--(1.75,0.64); \\draw[fill=white] (1.75,0) circle(3pt);\\end{scope}\n\\begin{scope}[xshift=3.9cm]\\botcap\\draw (0,0) circle(1.2); \\fill[red!80!black] (0.1,0.55) circle(2pt); \\node at (0,-1.6) {\\textbf{2}}; \\fill[black!45] (1.75,-0.4) circle(3pt); \\draw (1.75,-0.29)--(1.75,0.29); \\draw[fill=white] (1.75,0.4) circle(3pt);\\end{scope}\n\\begin{scope}[xshift=7.8cm]\\fill[blue!18] (0,0) circle(1.2); \\draw (0,0) circle(1.2); \\node at (0,-1.6) {\\textbf{3}}; \\fill[blue!50] (1.75,0) circle(3pt);\\end{scope}\n\\begin{scope}[xshift=11.7cm]\\draw (0,0) circle(1.2); \\fill[red!80!black] (0.1,0.75) circle(2pt) (-0.1,-0.75) circle(2pt); \\node at (0,-1.6) {\\textbf{4}}; \\draw[fill=white] (1.75,0) circle(3pt);\\end{scope}\n\\end{tikzpicture}\n\\end{lecfigure}\n\n",
+   "new": "",
+   "why": "The figure goes before the theorem: see the next edit.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\subsection{The four outcomes}\\label{sec:outcomes}\n",
+   "new": "\\subsection{The four outcomes}\\label{sec:outcomes}\n\nIf a Lorentzian region has two circles, both its neighbours are discs, and the graph stops there. If each one has at most one circle, the graph is a star, or one point. This leaves four pictures.\n\n\\begin{lecfigure}[The four cases of Theorem \\ref{thm:outcomes}, with their graphs. Blue: future regions; grey: past regions; white: Lorentzian regions. Red: the holes. In the second case there can be several Lorentzian regions, each with its hole.]\n\\begin{tikzpicture}[scale=0.95,every node/.style={font=\\small}]\n\\def\\cA{(-1.08,0.5) arc[start angle=180,end angle=360,x radius=1.08,y radius=0.2]}\n\\def\\cB{(-1.08,-0.5) arc[start angle=180,end angle=360,x radius=1.08,y radius=0.2]}\n\\def\\topcap{\\begin{scope}\\clip (0,0) circle(1.2); \\fill[blue!18] \\cA -- (1.3,0.5) -- (1.3,1.3) -- (-1.3,1.3) -- (-1.3,0.5) -- cycle;\\end{scope}\\draw[thick,orange!85!black] \\cA;}\n\\def\\botcap{\\begin{scope}\\clip (0,0) circle(1.2); \\fill[black!22] \\cB -- (1.3,-0.5) -- (1.3,-1.3) -- (-1.3,-1.3) -- (-1.3,-0.5) -- cycle;\\end{scope}\\draw[thick,orange!85!black] \\cB;}\n\\begin{scope}\\topcap\\botcap\\draw (0,0) circle(1.2); \\node at (0,-1.6) {\\textbf{1}}; \\fill[black!45] (1.75,-0.75) circle(3pt); \\fill[blue!50] (1.75,0.75) circle(3pt); \\draw (1.75,-0.64)--(1.75,-0.11) (1.75,0.11)--(1.75,0.64); \\draw[fill=white] (1.75,0) circle(3pt);\\end{scope}\n\\begin{scope}[xshift=3.9cm]\\botcap\\draw (0,0) circle(1.2); \\fill[red!80!black] (0.1,0.55) circle(2pt); \\node at (0,-1.6) {\\textbf{2}}; \\fill[black!45] (1.75,-0.4) circle(3pt); \\draw (1.75,-0.29)--(1.75,0.29); \\draw[fill=white] (1.75,0.4) circle(3pt);\\end{scope}\n\\begin{scope}[xshift=7.8cm]\\fill[blue!18] (0,0) circle(1.2); \\draw (0,0) circle(1.2); \\node at (0,-1.6) {\\textbf{3}}; \\fill[blue!50] (1.75,0) circle(3pt);\\end{scope}\n\\begin{scope}[xshift=11.7cm]\\draw (0,0) circle(1.2); \\fill[red!80!black] (0.1,0.75) circle(2pt) (-0.1,-0.75) circle(2pt); \\node at (0,-1.6) {\\textbf{4}}; \\draw[fill=white] (1.75,0) circle(3pt);\\end{scope}\n\\end{tikzpicture}\n\\end{lecfigure}\n",
+   "why": "The pictures before the formal statement (STYLE.md, rule 9), with the reason in two sentences.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\item \\emph{A Big Bang, or a Big Crunch.} There is no Lorentzian region. There is one hyperbolic region, and the other points of $\\Sigma$ are its cusps.",
+   "new": "\\item \\emph{A Big Bang, or a Big Crunch.} There is no Lorentzian region. There is one hyperbolic region, future for a Big Bang and past for a Big Crunch, and the other points of $\\Sigma$ are cusps.",
+   "why": "Which is which was not said.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "All the holes are black if $H$ is past, and white if $H$ is future.",
+   "new": "There is no other hole. They are all black if $H$ is past, and all white if $H$ is future.",
+   "why": "Clearer.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "it is black. This is \\assertion{2}.",
+   "new": "it is black. If $H$ is future, we reverse time. This is \\assertion{2}.",
+   "why": "The second half of the case.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\emph{For the collision} this says, with Theorem \\ref{thm:vertex}: if something is before and something is after, then what is after is connected, and there is no hole. A collision does not send its products into two separate futures. In case \\assertion{2} with $H$ past, nothing is after.",
+   "new": "\\emph{For the collision} $o$, a point is \\enquote{after} if it is in $I^+(o)$, and \\enquote{before} if it is in $I^-(o)$. By Theorem \\ref{thm:vertex}, if something is before and something is after, then what is after is connected, and there is no hole. A collision does not send its products into two separate futures. In case \\assertion{2} with $H$ past, nothing is after.",
+   "why": "« After » has to be I^+: with a light-like black hole there is a causal curve from o along its line.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "GX.DSTriangle.double_thierryWhiteBlack, GX.RegionShapes.not_whiteBlack}\nWe take",
+   "new": "GX.DSTriangle.double_thierryWhiteBlack, GX.RegionShapes.not_whiteBlack, GX.Thierry.example_hs2}\\admitted{The sphere with three white holes is in the text only}\nWe take",
+   "why": "The sentence on the sphere S itself had no name; and a star for the sentence added below.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "the double of a triangle whose three vertices are space-like. One vertex is a beginning,",
+   "new": "the double of a triangle which is contained in $\\mathcal S_0$. One vertex is a beginning,",
+   "why": "False as written: three space-like vertices are not enough. If the three sides cut out a region of S_+ in the middle, the double has a future region and three white holes: it is in case (2).",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "This tachyon is necessary: in case \\assertion{4} there is always one.\n\\end{itemize}",
+   "new": "This tachyon is necessary: in case \\assertion{4} there is always one.\n\\end{itemize}\nIn the second case there can be several holes: if the vertices of $\\tau$ are space-like and $\\tau$ meets $\\mathcal S_+$ in a region with three sides, $2\\tau$ has one future region and three white holes.",
+   "why": "The triangle excluded by the edit above is the example, which was missing, of case (2) with several Lorentzian regions (the caption of the figure speaks of it).",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\lean{GX.hsTorusQuotient_spec, GX.BlackHole.causal_needed}\nLet $\\zeta>0$. There is a torus $\\Sigma$ without singular point, so it is attracting, which has one past region and one future region, both of them annuli, and two Lorentzian regions, each between two circles of light. It is in none of the four cases. Its graph is a cycle. It is not causal: in each Lorentzian region there are light rays which are closed. In the proof, it is Lemma \\ref{lem:trapped} which fails, and then the strip: the rays of a region do not all go from one circle to the other.",
+   "new": "\\lean{GX.hsTorusQuotient_spec, GX.hsTorusQuotient_regions_annuli, GX.BlackHole.causal_needed}\\admitted{In Lean it is a compact and connected surface without singular point, made of these four annuli; that it is a torus is in the text only}\nThere is a torus $\\Sigma$ without singular point, so it is attracting, which has one past region and one future region, both of them annuli, and two Lorentzian regions, each between two circles of light. It is in none of the four cases. Its graph is a cycle. It is not causal: in each Lorentzian region there are light rays which are closed. In the proof, it is Theorem \\ref{thm:rays} which fails: some rays do not go from one circle to the other, and the strip is not filled.",
+   "why": "Lemma lem:trapped does not fail (it has no hypothesis « causal »; its conclusion is true here). Zeta was not used. The annuli have a Lean name; the torus has none.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\lean{GX.LiteralSphere.exists_isLiteralSphere_angle, GX.LiteralSphere.literal_reading_fails}",
+   "new": "\\lean{GX.LiteralSphere.exists_isLiteralSphere_angle, GX.LiteralSphere.literal_reading_fails}\\admitted{In Lean: everything except on which circles the photons are}",
+   "why": "The place of the photons is in the proof of the Lean file, not in a statement.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "On the circles there are photons which repel.",
+   "new": "The massive particles attract. On each of the two circles of the past there is a photon, and it repels.",
+   "why": "Only one hypothesis fails; and the last sentence of the example needs the photons on the circles of the past.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\assertion{1}, in the form \\enquote{if there is a hole, $F$ is a boost or a $P_\\varphi$}, and \\assertion{2} if $f_H$ has a fixed point. That it has one is proved in the text, from a formula which we quote}",
+   "new": "\\assertion{1}, in the form \\enquote{if there is a hole, $F$ is a boost or a $P_\\varphi$}, and \\assertion{2} if $f_H$ has a fixed point. That it has one, and that $F\\neq1$, are proved in the text only}",
+   "why": "The new proof quotes no formula.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\item If $F$ is a boost, or a $P_\\varphi$, then $\\Sigma$ has black holes, and nothing is after the collision.\n\\end{assertions}\nOne of them holds: $F\\neq1$.",
+   "new": "\\item If $F$ is a boost, or a $P_\\varphi$, then $\\Sigma$ has black holes, and no future region.\n\\end{assertions}\nAnd $F\\neq1$.",
+   "why": "« One of them holds » is false: if F is a rotation and there is a tachyon in T, neither (1) nor (2) applies. And the statement is on the surface.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "(2) Let $\\widetilde F_i$ be the lift of $F_i$ to $\\R$ which is obtained by turning from $0$ to the angle $\\alpha_i$ of $p_i$. As $\\alpha_i<2\\pi$, we have $\\widetilde F_i(t)<t+1$ for all $t$. The lift $f=f_H$ is\n$$f=T^{1-k}\\,\\widetilde F_1\\cdots\\widetilde F_k,\\qquad T(t)=t+1.$$\nThis is the formula which we quote: it is the theorem of the turning tangent, applied to a curve around the particles; for $k=1$ it is clear, and for particles of angles near $2\\pi$ it says that $f$ is near $T$. So $f(t)<T^{1-k}T^k(t)=t+1$ for all $t$. Suppose that $F$ is a boost or a $P_\\varphi$. Then it fixes a point of the circle, and $f(t_0)=t_0+m$ for some $t_0$ and some $m\\in\\Z$, with $m\\leq0$. But $f(t)>t$ for the values $t$ of $\\delta_H$, so $f$ has a fixed point, and $C$ does not make a full turn. We apply Theorem \\ref{thm:black-hole}. If $F=1$, $f=T^m$ with $m<1$ and $f(t)>t$ for some $t$, which is impossible.\n",
+   "new": "(2) Let $f=f_H$. \\emph{If $C$ makes a full turn seen from $H$, then}\n$$t<f(t)<t+1\\mean{for all}t\\in\\R .$$\nThe first inequality is Definition \\ref{def:turn}. For the second one, take the proof of Theorem \\ref{thm:turn}~(3). Each time that we insert a sector at a particle, one turn along $C$ meets one more arc, and $f$ becomes $Rf$, where $R$ lifts a rotation and moves all the points forward. After $k$ steps the region is $\\mathcal S_-$, and $f$ has become $t\\mapsto t+1$. As $k\\geq1$, we had $f(t)<t+1$.\n\nSo, if $C$ makes a full turn, $f(t)-t$ is never an integer: $F$ fixes no point of the circle $\\mathcal C_-$, and it is a rotation. If $F$ is a boost or a $P_\\varphi$, $C$ does not make a full turn, and we apply Theorem \\ref{thm:black-hole}~(1). If $F=1$, $C$ would not make a full turn either, which is impossible by the proof of Theorem \\ref{thm:black-hole}~(2).\n",
+   "why": "The fixed point was proved from a quoted formula, with an argument by example for it. It is not needed: the cut of thm:turn (3), read on f, gives the inequality. The proof is now complete in the text. It is the proof of GX.types_of_pair in the Lean scaffold.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "For two massive particles of angles $2\\beta_1$ and $2\\beta_2$ and of relative rapidity $\\eta$,",
+   "new": "One can also compute $f$. Let $\\widetilde F_i$ be the lift of $F_i$ obtained by turning from $0$ to the angle of $p_i$, and let $T(t)=t+1$. Then\n$$f=T^{1-k}\\,\\widetilde F_1\\cdots\\widetilde F_k .$$\nThis is the theorem of the turning tangent, applied to a curve around the particles. We quote it, and only Chapter 8 uses it.\n\nFor two massive particles of angles $2\\beta_1$ and $2\\beta_2$ and of relative rapidity $\\eta$,",
+   "why": "The formula stays, as a remark, because Chapter 8 uses it.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\begin{caution}\nThree things which the words could suggest are false. The black hole is not in the future of the collision: its line is space-like, or light-like, and it starts at the collision (Theorem \\ref{thm:vertex}). No horizon",
+   "new": "In \\assertion{1}, the condition on the tachyons is needed.\n\n\\begin{illustration}[One particle and a tachyon]{A black hole with a total momentum which is a rotation.}\\label{ex:one-tachyon}\\lean{GX.HSTri.SideTriangle.double, GX.HSTri.SideTriangle.isApexLink_vertex, GX.GottHole.no_ccc_double}\\admitted{In Lean: the double of every triangle, its massive vertices, and that it is causal. The types of the two other vertices are in the text only}\nLet $0<\\beta<\\frac\\pi2$ and $a>0$ with $\\cosh a\\cos\\beta>1$, and let $\\tau$ be the triangle with the vertices\n$$v_1=(-1,0,0),\\qquad v_2=(0,1,0),\\qquad v_0=(\\sinh a,\\ \\cosh a\\cos\\beta,\\ \\cosh a\\sin\\beta).$$\nIn $2\\tau$ one massive particle arrives, of angle $2\\beta$. As $B(v_0,v_2)>1$, $v_0$ is in the future of $v_2$ in $\\mathcal S_0$. So the two sides which meet at $[v_0]$ are in past pages, and $[v_0]$ is an end: a black hole. At $[v_2]$ one side is in a past page and the other one in a future page, with less than a half-turn of $\\tau$ between them: $[v_2]$ is a tachyon with one turn, which attracts. The past region is a cone, $F$ is the rotation of angle $2\\beta$, and nothing is after the collision. Here too the circle of the past makes a full turn.\n\\end{illustration}\n\n\\begin{caution}\nThree things which the words could suggest are false. The black hole is not in $I^+(o)$: its line is space-like, or it is one light ray which starts at the collision (Theorem \\ref{thm:vertex}). No horizon",
+   "why": "Answers the open point of the notes for the author (« I do not know if a hole can occur when F is a rotation »): it can. Checked by hand and by numbers. And the caution was false for a light-like hole, whose line is in the causal future of o.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "For which cases is there a point near $o$ which is neither before nor after $o$?",
+   "new": "For which cases is there a point near $o$ which no causal curve joins to $o$?",
+   "why": "With « before » and « after » read as I^-, I^+, the answer was false for the lines of the cusps in case (3).",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "The points which are neither before nor after $o$ are those over $\\Sigma_0$:",
+   "new": "The points which no causal curve joins to $o$ are those over $\\Sigma_0$:",
+   "why": "The same.",
+   "gravity": "major"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "So Theorem \\ref{thm:momentum}~(1) applies: $\\Sigma$ is a scattering. Yes:",
+   "new": "So Theorem \\ref{thm:momentum}~(1) applies: $\\Sigma$ is a scattering. With a tachyon it can be false (Example \\ref{ex:one-tachyon}). To the question, the answer is yes:",
+   "why": "Link with the new example.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "\\item \\emph{What is by hand.} In Theorem \\ref{thm:momentum}, the formula for $f$: it is in your notes, and not in Lean. The form without this formula is ready in the Lean scaffold (\\texttt{GX.types\\_of\\_pair}). With a tachyon in the Lorentzian region, I do not know if a hole can occur when $F$ is a rotation. The proofs",
+   "new": "\\item \\emph{What is by hand.} In Theorem \\ref{thm:momentum}, that the circle does not make a full turn if $F$ is a boost or a $P_\\varphi$. The same proof is ready in the Lean scaffold (\\texttt{GX.types\\_of\\_pair}), which waits for your reading. The formula for $f$ is in your notes, and only quoted. Example \\ref{ex:one-tachyon} is by hand. The proofs",
+   "why": "Brought up to date.",
+   "gravity": "minor"
+  },
+  {
+   "file": "07-outcomes.tex",
+   "old": "there is exactly one hole of each kind: with attraction, \\enquote{one} and \\enquote{at least one} are the same.",
+   "new": "there is exactly one hole of each kind: on a causal surface, \\enquote{one} and \\enquote{at least one} are the same.",
+   "why": "Causality is enough: GX.DSShapesRegular.ends_of_region asks nothing of the signs.",
+   "gravity": "minor"
+  }
+ ],
+ "edits_other_files": [
+  {
+   "file": "PLAN.md",
+   "when": "after /tmp/lec7_edits.py",
+   "old": "`def:regions`, `thm:regions`, `thm:rays`, `thm:turn`,",
+   "new": "`def:regions`, `thm:regions`, `thm:rays`, `def:turn`, `thm:turn`,",
+   "why": "New structural definition."
+  },
+  {
+   "file": "08-scattering.tex",
+   "when": "draft, still changing; not tested in a build",
+   "old": "\\admitted{That the discs are slower than light uses the formula for $f$ quoted in Theorem \\ref{thm:momentum}, which is being proved in Lean. The equality of the angles is in Lean}",
+   "new": "\\admitted{That the discs are slower than light is proved in the text only, by the proof of Theorem \\ref{thm:momentum}~(2). The equality of the angles is in Lean}",
+   "why": "The formula is not needed there."
+  },
+  {
+   "file": "08-scattering.tex",
+   "when": "the same",
+   "old": "By the formula in the proof of Theorem \\ref{thm:momentum}, $f(t)<t+1$ for all $t$.",
+   "new": "By the proof of Theorem \\ref{thm:momentum}~(2), $f(t)<t+1$ for all $t$.",
+   "why": "The same."
+  },
+  {
+   "file": "08-scattering.tex",
+   "when": "the same",
+   "old": "The formula in the proof of Theorem \\ref{thm:momentum} gives $f=",
+   "new": "The formula quoted after Theorem \\ref{thm:momentum} gives $f=",
+   "why": "It has moved."
+  }
+ ],
+ "cuts": [],
+ "cuts_note": "Nothing to cut in the chapter. Exercise ex:bang contains Exercise ex:crunch of Chapter 6 (three particles, no cusp): if one page is wanted, cut ex:crunch with its solution.",
+ "questions": [
+  "GX.types_of_pair (scaffold, Interaction/TheoremGOutcome.lean, without sorry) is the missing half of Theorem thm:momentum (2). Will you read it, so that it can go into the strict library and the star can go?",
+  "With a tachyon, one massive particle can make a black hole although its momentum is a rotation (Example ex:one-tachyon). Do you want this example in the course, or only the hypothesis?"
+ ],
+ "further_round_needed": true,
+ "further_round_reason": "Short, and for two passages only: the new proof of thm:momentum (2), and the new example ex:one-tachyon with the three white holes of ex:four. Both are by hand."
+}

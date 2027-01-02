@@ -1,0 +1,172 @@
+{
+ "chapter": "06-sphere.tex",
+ "date": "2027-01-02",
+ "reader": "independent reader; wrote neither the chapter nor its Lean. Wrote prop:sphere-known in the edits: somebody else must read it.",
+ "verdict": "Minor corrections. All the theorems are true, and every sign and every case is right. One proof has a gap of one line (the fold), one case of the table does not say what happens (Delta = 1), and the question which the notes leave open (does the collision determine the sphere?) has a short answer which covers the collisions of the chapter.",
+ "summary": "By hand first: thm:vertex (2), the fold, thm:pair-table with its algebra, the table of the two ends, thm:suspension, the two examples, the solutions. Then the Lean, hypothesis by hypothesis, and the four statements. With the 13 edits the gate passes (71 statements, 232 names), the document builds (72 pages, as before), and the pages of the chapter were looked at. The chapter has 10 pages and a half, notes included.",
+ "truth": {
+  "Sigma, S(q,L)": "Right. G_0 acts rigidly, the five parts are preserved, and a change of u changes only the germ of the coordinate.",
+  "ex:two-ends, table, blind": "The same as the text. With q = (1,0,0), B(q,v) = -b/2, so future pages have B(q,u) < 0. Beginning, near q future: Q(q+ru) = 2rB + .. < 0, future: a cusp of Sigma_+; near -q: Q > 0, a point of C_- surrounded by Sigma_0. End, near q: B > 0, Q > 0, a point of C_+ surrounded by Sigma_0; near -q: Q < 0, past: a cusp of Sigma_-. Photon: both kinds of pages, so on C_+ and on C_-. Same as iPlus, cuspidal and extremeBTZ in Lean.",
+  "thm:suspension": "Right. The factor c between two lifts has a limit at a singular point because one can take theta in [0,1]. Finitely many rays: compactness.",
+  "thm:vertex (1)": "Right, for kappa = 0.",
+  "thm:vertex (2)": "Right. In K, equality of Q forces v = 0, or D = 0 and v light-like, or v light-like proportional to D. Over Sigma_0 the two steps (B >= 1, and not past) are right; the identity (rho''-rho')w' = (rho''w''-rho'w') + rho''(w'-w'') is right.",
+  "thm:double (1)": "True; the proof has a GAP. From B(w'',s_i w) <= B(w'',w) one gets Q(w''-w) <= 0, not that w''-w is future. One line: if w''-w were past, w - s_i w = (w''-s_i w) + (w-w'') would be future, and it is a multiple of n_i. Edit.",
+  "thm:double (2)": "Right. Each vertex is singular because s1 s2 is not the identity.",
+  "thm:pair-table": "Right. a, Q(v0) sinh^2 eta = Delta^2 - 1, the two normals and their product - Delta were computed again. Sign of a: a -> sin(beta_1+beta_2)/eta, and a = 0 would make v0 space-like. Case (4) did not say that the collision has no future: the cone on v0, v1, v2 contains no future time-like vector, and its only future direction is [v0]. Edit.",
+  "ex:equal": "Right: beta = 3pi/4, Delta = (cosh eta - 1)/2, threshold cosh eta = 3, mass from 1/2 to 1.",
+  "ex:photons": "Right. At v1 past, the page towards v2 has B < 0 and is past, the page towards v0 has B > 0 and is future: so the double crosses each light-like page once, one turn. Half of the hyperbolic plane on each copy, bounded by the geodesic v1 v2: the double is the whole plane.",
+  "ex:misner-sphere, other solutions": "Right.",
+  "open question of the notes": "Answered in part: if the holonomy of Reg(Sigma) fixes no vector except 0, a germ of isomorphism at the vertices is linear, and gives an isomorphism of the surfaces. True for every double of a triangle, and for all the spheres where two of the turns have different axes. Left: all the turns fix one vector."
+ },
+ "lean_check": {
+  "thm:suspension": "Every kappa, for a paracompact surface. (1) exists_lifted, exists_isSingularKSpacetime, existsUnique_singularGXStructure, suspHomeoR3. (2) isSingLinePointVia_ray: name added. (3) regular if there is no singular point: two names added; three points: isInteraction_vertex_of_three. Star right.",
+  "thm:vertex": "ownChronFuture_vertex and ownCausalFuture_vertex: kappa = -1, as the star says. The inclusions (..._subset) are for every kappa: names and star completed. exists_isClosedOwnCurve_iff: every kappa. bbslem_CTC: kappa = -1, and more (curves as short as one wants).",
+  "def:good": "IsCausal: no degree >= 4 and no closed causal curve off the singular points: the same. IsPositiveGlue counts a trivial holonomy as positive; with one turn it is regular, so there is no difference here.",
+  "ex:hs-pillow": "At least, and attracting, without regular point declared singular.",
+  "thm:double": "SideTriangle has the same data (normals inwards, B(n_i,v_i) > 0). no_ccc_double for every triangle. isApexLink_vertex for the time-like vertices. Star right.",
+  "thm:pair-table (3)": "GottHole.exists_iff: the same hypotheses and the same Delta. collision: every kappa for the types, kappa = -1 for the futures. At least.",
+  "thm:pair-table (1), (2)": "exists_angles_iff, exists_hypTriangle_iff, interaction, example_hypDouble (drawn in the future: a Big Bang; the text has its reverse). Star right.",
+  "ex:photons": "sphere, whole_plane, collision: at least."
+ },
+ "four_statements": {
+  "file": "lean-gx/campaign/T-gx-two-particle-table/statements.lean",
+  "true": "Yes, the four. cos_angle_zero is the product of the two normals, - B(n1,n2) = cosh eta sin sin - cos cos, computed by hand; the two exists_iff are cases (1) and (2).",
+  "elaborated": "Yes, only the four sorry.",
+  "enough": "No, not to remove the star. What would stay by hand: case (4); that there is one triangle up to isometry; and -1 < Delta. With the four statements the star becomes: \\admitted{In Lean: cases \\assertion{1}, \\assertion{2} and \\assertion{3}. That the triangle is unique, and case \\assertion{4}, are proved in the text only}.",
+  "better": "The two statements below replace the four, and give existence, uniqueness, and the three signs at once; the proof is that of the text, with e and f. Then only « light-like end » in case (4) stays by hand. They were elaborated with lake env lean, with sorry.",
+  "text": "import GX.BBS.GottBlackHole\nimport GX.Lorentz.HSTriangle\nnoncomputable section\nopen Real Set\nopen Causal.Flat (minkB)\nnamespace GX\n/-- Two incoming particles of angles `2β₁`, `2β₂` and relative rapidity `η`, on the triangle `t`. -/\ndef HSTri.SideTriangle.IsPair (t : HSTri.SideTriangle) (β₁ β₂ η : ℝ) : Prop :=\n  Causal.Flat.minkQ (t.v 1) = -1 ∧ Causal.Flat.minkQ (t.v 2) = -1 ∧ (t.v 1).1 < 0 ∧ (t.v 2).1 < 0 ∧ t.angle 1 = β₁ ∧ t.angle 2 = β₂ ∧\n    minkB (t.v 1) (t.v 2) = -cosh η\n/-- **The table in one statement**: existence, the sign of the third vertex, its angle. -/\ntheorem HSTri.SideTriangle.exists_isPair {β₁ β₂ η : ℝ} (h1 : β₁ ∈ Ioo 0 π) (h2 : β₂ ∈ Ioo 0 π) (hη : 0 < η) :\n    (∃ t : HSTri.SideTriangle, t.IsPair β₁ β₂ η) ∧ ∀ t : HSTri.SideTriangle, t.IsPair β₁ β₂ η →\n      -minkB (t.n 1) (t.n 2) = cosh η * (sin β₁ * sin β₂) - cos β₁ * cos β₂ ∧\n      (∃ c : ℝ, 0 < c ∧ Causal.Flat.minkQ (t.v 0) = c * ((cosh η * (sin β₁ * sin β₂) - cos β₁ * cos β₂) ^ 2 - 1)) ∧\n      -1 < cosh η * (sin β₁ * sin β₂) - cos β₁ * cos β₂ ∧\n      (cosh η * (sin β₁ * sin β₂) - cos β₁ * cos β₂ ≤ 1 →\n        (β₁ + β₂ < π ∧ (t.v 0).1 < 0) ∨ (π < β₁ + β₂ ∧ 0 < (t.v 0).1)) := by\n  sorry\n/-- **One triangle**, up to an isometry which keeps the future. -/\ntheorem HSTri.SideTriangle.IsPair.unique {β₁ β₂ η : ℝ} (hη : 0 < η) {t t' : HSTri.SideTriangle} (h : t.IsPair β₁ β₂ η) (h' : t'.IsPair β₁ β₂ η) :\n    ∃ T : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2, (∀ v, Causal.Flat.minkQ (T v) = Causal.Flat.minkQ v) ∧\n      (∀ v, Causal.Flat.IsFutureCausal v → Causal.Flat.IsFutureCausal (T v)) ∧ ∀ i, t'.n i = T (t.n i) := by\n  sorry\nend GX\n"
+ },
+ "major": [
+  "The proof of the fold: one line is missing. Edit.",
+  "Case (4) says nothing of the future. Edit.",
+  "New proposition prop:sphere-known, with its proof: the chapter says that the sphere is the whole collision, and Chapter 8 needs that a space of spheres is a space of collisions. Edit; a second reader is needed.",
+  "The two collisions in time were shown three pages after the first sentence on two particles. The figure is moved to the beginning of the section. Edit."
+ ],
+ "minor": [
+  "Names of Lean added in thm:suspension and thm:vertex.",
+  "The letters v1, v2 were on the edge of the spheres in the figure."
+ ],
+ "pedagogy": {
+  "sphere before the definition": "Yes: the half-lines, then the figure, then the definition.",
+  "collision in time": "Now yes, at the beginning of Section 6.4, then the algebra, then the spheres, then the example with numbers.",
+  "repetitions": "None to cut. B is defined again, rightly, since Chapter 4 does not name it any more. The future curves are an extension of Section 4.8 and refer to it. The turn around two particles refers to the exercise of Chapter 5.",
+  "what can be removed": "Nothing is useless. If a page must go: Exercise « Three particles and no future » with its solution, which is the angle sum of a hyperbolic triangle."
+ },
+ "use": {
+  "chapter 7": "Found: def:surface, the two ends of a light-like end and beginning, thm:vertex, def:good, def:collision, the table. It has to define there: the regions, and the completion of a cusp.",
+  "chapter 8": "Found: Delta, the pair table, and now that the collision determines the sphere. The marking, the order of the particles and the lifted product are to be defined there; GX.Scatter.pair_angle then says more than the table: the real angle of the lifted turn."
+ },
+ "edits_note": "Apply to 06-sphere.tex in any order, after /tmp/lec5_edits.py and /tmp/lec6_edits.py, to which nothing is to be added (PLAN.md: the line on Delta can say what four_statements says). Tested with the corrected Chapter 5.",
+ "edits": [
+  {
+   "file": "06-sphere.tex",
+   "old": "and every such sphere gives a collision (Theorem \\ref{thm:suspension}, Definition \\ref{def:collision}).",
+   "new": "every such sphere gives a collision, and in general the collision determines the sphere (Theorem \\ref{thm:suspension}, Definition \\ref{def:collision}, Proposition \\ref{prop:sphere-known}).",
+   "why": "With the new proposition.",
+   "gravity": "minor"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "\\lean{GX.IsSingularHSSurface.exists_lifted, GX.IsSingularHSSurface.exists_isSingularKSpacetime, GX.IsSingularKSpacetime.existsUnique_singularGXStructure, GX.suspHomeoR3, GX.SurgeryExample",
+   "new": "\\lean{GX.IsSingularHSSurface.exists_lifted, GX.IsSingularHSSurface.exists_isSingularKSpacetime, GX.IsSingularKSpacetime.existsUnique_singularGXStructure, GX.suspHomeoR3, GX.LiftedSingularHSStructure.isSingLinePointVia_ray, GX.exists_homeomorph_isGXMorphism, GX.mem_support_of_cone_charts_oblique, GX.SurgeryExample",
+   "why": "Assertion (2), and the regular case of (3), had no name.",
+   "gravity": "minor"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "\\emph{In dimension $n+1$.} A space-like",
+   "new": "Does the spacetime near $x$ determine the sphere? For a point of a particle this is Theorem \\ref{thm:type}. For a collision it is true, unless all the turns around the particles fix one same vector.\n\n\\begin{proposition}[The sphere is known]\\label{prop:sphere-known}\\admitted{proved in the text only}\nLet $\\Sigma$ and $\\Sigma'$ be surfaces of directions homeomorphic to the sphere. Suppose that no vector of $\\R^{1,2}$ other than $0$ is fixed by the whole holonomy of $\\Reg(\\Sigma)$. If a neighbourhood of the vertex of $e(\\Sigma)$ is isomorphic to a neighbourhood of the vertex of $e(\\Sigma')$, by an isomorphism which sends vertex to vertex, then $\\Sigma$ and $\\Sigma'$ are isomorphic.\n\\end{proposition}\n\\begin{proof} Let $\\Psi$ be this isomorphism, defined on $\\{r<\\varepsilon\\}$. The lifts $V_i$ give one map $V$ from the universal covering of $\\Reg(\\Sigma)$ to $\\R^{1,2}$, whose holonomy $\\rho$ has its values in $G_0$, and $D(\\widetilde\\sigma,r)=rV(\\widetilde\\sigma)$ is a developing map of $e(\\Sigma)$ outside its singular set; let $V'$, $\\rho'$ and $D'$ be those of $\\Sigma'$. By Theorem \\ref{thm:develop}, $D'\\circ\\widetilde\\Psi=gD$ with $g\\in G$, and $g\\rho(\\gamma)g^{-1}$ is an element of the image of $\\rho'$ for every loop $\\gamma$. So it is linear, it fixes $0$, and $\\rho(\\gamma)$ fixes $g^{-1}(0)$. By hypothesis $g^{-1}(0)=0$: $g$ is linear.\n\nLet $\\widetilde\\Psi(\\widetilde\\sigma,r)=(\\widetilde\\sigma',r')$. Then $r'V'(\\widetilde\\sigma')=rgV(\\widetilde\\sigma)$, so the direction of $V'(\\widetilde\\sigma')$ does not depend on $r$. As $[V']$ is a local homeomorphism, $\\widetilde\\sigma'$ does not depend on $r$ either. So $\\Psi([\\sigma,r])=[F(\\sigma),r']$ with a map $F:\\Reg(\\Sigma)\\to\\Reg(\\Sigma')$ which is $g$ in the charts. The map $\\Psi^{-1}$ gives the inverse of $F$. And $F$ extends to the singular points, because $\\Psi$ sends the rays over them to singular rays.\n\\end{proof}\n\nThe hypothesis is true for the spheres of Section \\ref{sec:triangles}: if $s_1s_2$ and $s_0s_1$ fix $v$, then $s_0v=s_1v=s_2v$, so $v$ is orthogonal to $n_0$, $n_1$ and $n_2$, and $v=0$.\n\n\\emph{In dimension $n+1$.} A space-like",
+   "why": "The title « One collision for one surface » and the spine say that the sphere is the whole collision; the notes for the author say that this is open. It is true, with a short proof, when the holonomy fixes no vector, which covers all the collisions of this chapter. Chapter 8 needs it: its space of spheres is then a space of collisions. TO BE READ BY SOMEBODY ELSE.",
+   "gravity": "major"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "\\lean{GX.LiftedSingularHSStructure.ownChronFuture_vertex,",
+   "new": "\\lean{GX.LiftedSingularHSStructure.ownChronFuture_subset, GX.LiftedSingularHSStructure.ownCausalFuture_subset, GX.LiftedSingularHSStructure.ownChronFuture_vertex,",
+   "why": "The inclusion is in Lean for every curvature, so in the flat case too.",
+   "gravity": "minor"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "\\admitted{In Lean: \\assertion{1} and the second sentence of \\assertion{2} for $\\kappa=-1$; the first sentence of \\assertion{2} for every $\\kappa$. The case $\\kappa=0$ of the others is proved in the text only}",
+   "new": "\\admitted{In Lean, for every $\\kappa$: the first sentence of \\assertion{2}, and, in \\assertion{1}, that the future and the past are contained in the sets of the statement. The equality, and the second sentence of \\assertion{2}, are in Lean for $\\kappa=-1$; for $\\kappa=0$ they are proved in the text only}",
+   "why": "The same.",
+   "gravity": "minor"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "Two massive particles arrive at a point. We know their angles and their relative speed. This does not determine the surface.",
+   "new": "Two massive particles arrive at a point. We know their angles and their relative speed.\n\n\\needspace{15\\baselineskip}\n\\begin{lecfigure}[Two particles $v_1$ and $v_2$ arrive, in time. Left, a slow collision: one particle $v_0$ leaves. Right, a fast one: the line of $v_0$ is out of the light cone, and nothing is after the collision. We shall find the speed which separates the two cases.]\n\\begin{tikzpicture}[scale=0.9,every node/.style={font=\\small}]\n\\begin{scope}\n\\draw[black!40,dashed] (-1.5,-1.5)--(1.5,1.5) (-1.5,1.5)--(1.5,-1.5); \\draw[very thick] (-0.45,-1.5)--(0,0)--(0.45,-1.5) (0,0)--(0,1.5); \\fill (0,0) circle(2pt); \\node[right] at (0.05,1.3) {$v_0$}; \\node[below] at (-0.5,-1.5) {$v_1$}; \\node[below] at (0.5,-1.5) {$v_2$}; \\draw[->,black!60] (-2.2,-1.2)--(-2.2,1.2) node[left]{time};\n\\end{scope}\n\\begin{scope}[xshift=5.6cm]\n\\draw[black!40,dashed] (-1.5,-1.5)--(0,0)--(1.5,-1.5); \\draw[very thick] (-1.1,-1.5)--(0,0)--(1.1,-1.5); \\draw[very thick,red!75!black] (0,0)--(2.2,0.35) node[right]{$v_0$, an end}; \\fill (0,0) circle(2pt); \\node[below] at (-1.15,-1.5) {$v_1$}; \\node[below] at (1.15,-1.5) {$v_2$}; \\node at (0,0.75) {nothing};\n\\end{scope}\n\\end{tikzpicture}\n\\end{lecfigure}\n\nThese data do not determine the surface.",
+   "why": "The reader sees the two collisions in time before the algebra; the figure came three pages later.",
+   "gravity": "major"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "\\begin{lecfigure}[The same two particles in time. Left, a slow collision: one particle leaves. Right, a fast one: the line of $v_0$ goes out of the light cone, and nothing is after the collision.]\n\\begin{tikzpicture}[scale=0.9,every node/.style={font=\\small}]\n\\begin{scope}\n\\draw[black!40,dashed] (-1.5,-1.5)--(1.5,1.5) (-1.5,1.5)--(1.5,-1.5); \\draw[very thick] (-0.45,-1.5)--(0,0)--(0.45,-1.5) (0,0)--(0,1.5); \\fill (0,0) circle(2pt); \\node[right] at (0.05,1.3) {$v_0$}; \\node[below] at (-0.5,-1.5) {$v_1$}; \\node[below] at (0.5,-1.5) {$v_2$}; \\draw[->,black!60] (-2.2,-1.2)--(-2.2,1.2) node[left]{time};\n\\end{scope}\n\\begin{scope}[xshift=5.6cm]\n\\draw[black!40,dashed] (-1.5,-1.5)--(0,0)--(1.5,-1.5); \\draw[very thick] (-1.1,-1.5)--(0,0)--(1.1,-1.5); \\draw[very thick,red!75!black] (0,0)--(2.2,0.35) node[right]{$v_0$, an end}; \\fill (0,0) circle(2pt); \\node[below] at (-1.15,-1.5) {$v_1$}; \\node[below] at (1.15,-1.5) {$v_2$}; \\node at (0,0.75) {nothing};\n\\end{scope}\n\\end{tikzpicture}\n\\end{lecfigure}\n\n",
+   "new": "",
+   "why": "Moved to the beginning of the section.",
+   "gravity": "major"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "so if $w''-s_iw$ is zero or future, $w''-w$ is too, and the image",
+   "new": "so if $w''-s_iw$ is zero or future, $Q(w''-w)\\leq0$. And $w''-w$ is not past: if it were, $w-s_iw=(w''-s_iw)+(w-w'')$ would be future, but it is a multiple of $n_i$. So $w''-w$ is zero or future, and the image",
+   "why": "GAP in the proof: the inequality on B gives that the image is causal, not that it goes to the future. The missing line is this one.",
+   "gravity": "major"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "It is future if $\\beta_1+\\beta_2>\\pi$, and past if $\\beta_1+\\beta_2<\\pi$.",
+   "new": "The vector $v_0$ is future if $\\beta_1+\\beta_2>\\pi$, and past if $\\beta_1+\\beta_2<\\pi$. Here too $(2\\tau)_+=\\varnothing$.",
+   "why": "What happens for Delta = 1 was not said: I^+(o) is empty. « It » was not clear.",
+   "gravity": "major"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "If $\\Delta>1$ and if $v$ is future, then $x>0$ and $xv_0=v+(-p)$ is a sum of two future vectors, or $v$, so it is future, which is false. So $(2\\tau)_+=\\varnothing$ in case \\assertion{3}.",
+   "new": "If $v_0$ is not past and $v$ is future, then $x>0$ and $xv_0=v+(-p)$ is $v$, or a sum of two future vectors, so it is future. This is false if $\\Delta>1$. If $\\Delta=1$, a sum of two future vectors is light-like only if they are proportional, so $v$ is light-like. Hence $(2\\tau)_+=\\varnothing$ in cases \\assertion{3} and \\assertion{4}.",
+   "why": "The proof of the new sentence.",
+   "gravity": "minor"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "the line which starts from the collision is light-like, and it is an end. For $\\cosh\\eta>3$, it is space-like, and it is an end: the collision has no future.",
+   "new": "the line of $v_0$ is light-like, and it is an end. For $\\cosh\\eta>3$, it is a space-like end. In these two cases the collision has no future.",
+   "why": "The same.",
+   "gravity": "minor"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "node[below=-1pt]{$v_1$} (0.55,-1.02) circle(1.6pt) node[below=-1pt]{$v_2$}",
+   "new": "node[left=1pt]{$v_1$} (0.55,-1.02) circle(1.6pt) node[right=1pt]{$v_2$}",
+   "why": "The letters were on the edge of the sphere.",
+   "gravity": "minor"
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": "\\item \\emph{A question which stays open here.} Does the spacetime near a collision determine the surface $\\Sigma$, up to isomorphism? For a point of a particle this is Theorem \\ref{thm:type}. For a collision I have neither a proof nor a counter-example, and nothing in this chapter uses it. In Lean it is open too, in the form \\enquote{the curves do not depend on the model chosen at the vertex}.\n",
+   "new": "\\item \\emph{A question, answered in part.} Does the spacetime near a collision determine the surface $\\Sigma$? Yes if the holonomy of $\\Sigma$ fixes no vector (Proposition \\ref{prop:sphere-known}). If it fixes one, the particles turn things around one line only, and I have neither a proof nor a counter-example. In Lean it is open in general, in the form \\enquote{the curves do not depend on the model chosen at the vertex}.\n",
+   "why": "The same.",
+   "gravity": "minor"
+  }
+ ],
+ "edits_when_scatter_is_strict": [
+  {
+   "file": "06-sphere.tex",
+   "old": "with more particles which leave. Chapter 8 describes them all.",
+   "new": "with more particles which leave. Chapter 8 describes them all. There the turn is an element of the universal covering of $G_0$, and $\\Delta$ says more (\\texttt{GX.Scatter.\\allowbreak pair\\_angle}): if $\\beta_1+\\beta_2>\\pi$, the turn is slower than light, at the speed of light, or faster, as $\\Delta<1$, $\\Delta=1$ or $\\Delta>1$.",
+   "why": "When GX/BBS/ScatterPairAngle.lean is strict."
+  },
+  {
+   "file": "06-sphere.tex",
+   "old": " It is not in the strict library yet. Chapter 8 uses it.",
+   "new": " Chapter 8 uses it.",
+   "why": "The same."
+  }
+ ],
+ "edits_when_scatter_is_strict_note": "Tested too. For when GX/BBS/ScatterPairAngle.lean is built and committed.",
+ "cuts": [],
+ "questions": [],
+ "further_round_needed": true,
+ "further_round_reason": "One reading of prop:sphere-known only."
+}
