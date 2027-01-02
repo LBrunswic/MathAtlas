@@ -1,0 +1,99 @@
+{
+ "target": "T-gx-momentum-decides",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The two theorems say what thm:momentum says, for both signs, and are true. I derived them by hand first. Missing in the file: the checklist and the SCOPE, instances, and the small step from « a disc, no photon on its circle » to IsLightDisc. I add them by lean_edits. thm:momentum has then no star.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "After ScatterPairMore, on copies renamed by the graduation rules, lean -o in a directory of my own, -DwarningAsError=true, cores 20-23: exit 0, no message, before and after the edits. #print axioms on the 5 theorems: propext, Classical.choice, Quot.sound. A file which imports GX and the two modules compiles: no name clash. Imports: ScatterPairMore and the strict HSHoleHolonomy; nothing of GXScaffold/Interaction, directly or not. No Causal import."
+ },
+ "checks": {
+  "by_hand_1": "T has no tachyon, so the annulus between its two ends has no singular point, and the holonomy is the same at both ends up to conjugation and inverse. Around a space-like hole it is a boost, around a light-like one a P_φ; so if F is a rotation T ends at a circle. Then of the four cases of the classification: not (2), where every Lorentzian region ends in a hole; not (3), since T exists; not (4), since H exists. So (1). In Lean: hole_btz, hole_extreme, situations_described, thierry.",
+  "by_hand_2": "If f has no fixed point it moves every point forward, and by the product formula by less than one turn: F is a rotation. So if F is not a rotation f has a fixed point; then F ≠ 1, or f would be the identity, and D(s + 1) > D(s) forbids it. And the circle does not make a full turn from H: case (2), black holes only. Tachyons in T do not matter. In Lean: isSlow_or_fixed, fixed_iff_not_surjective, whole_surface.",
+  "F_is_not_1": "The text says it in all cases. In (1) F is a rotation, and IsElliptic excludes 1; in (2) it is a conclusion.",
+  "against_the_text": "Word by word in the checklist which I add. Used less than the text: that H is the only past region; in (1), the particles. Angles less than 2π: in the text from « attracting ». « Scattering » is case (1) of thm:outcomes, ThierryRegular, the first case of GX.Thierry.thierry. « Σ has black holes »: every Lorentzian region ends in one, and T is one.",
+  "instances": "Both compiled, all hypotheses at once. (1): the double of any HSTriangle, where f is a turn of angle twice the one at the future vertex. (2): the double of any HoleTriangle (they exist: GX.GottHole.exists_iff), where the circle has a lifted holonomy, which is not elliptic because (1) would give a future region; so the instance of (2) uses (1).",
+  "duplicates": "None. whole_surface is (2) from the hypothesis « not onto ». GX.types_of_pair and GX.outcome_of_pair of the scaffold are more general on the circle (photons) and are not used."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/MomentumDecides.lean, header",
+   "what": "No hypothesis checklist, no SCOPE section, no instance.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/MomentumDecides.lean",
+   "what": "The text says « a disc, no photon on its circle », the theorems ask IsLightDisc (compact closure, frontier equal to the circle). True, by a short argument which was in no file.",
+   "fix": "lean_edits: isLightDisc_of_adjacent"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/MomentumDecides.lean",
+   "old": "The case where the de Sitter region contains tachyons is not in (1): there the statement is false (by hand, one particle and a tachyon, in the same chapter).\n",
+   "new": "* `isLightDisc_of_adjacent`: a hyperbolic region which is a disc and touches `T` along a circle without singular point is a disc with its circle of light.\n* Instances, with all the hypotheses: `instance_scattering` (the double of a triangle, two particles into one), `instance_hole` (two particles which make a black hole).\n\n## Hypothesis checklist\n\n| `thm:momentum` | here |\n|---|---|\n| `Σ` compact, connected, causal, attracting | ✓ `IsClosedCausalHSSurface`, `IsPositiveGlue`. No tachyon is trivial: `HasHolonomyAt`, as in `GX.Thierry.thierry` |\n| `H` a past region, a disc, no photon on its circle `C` | ✓ `IsLightDisc`, by `isLightDisc_of_adjacent`. `b = false` is the past; both signs here. That `H` is the only past region is not used |\n| `k ≥ 1` singular points, massive | ✓ in (2), with angles in `]0, 2π[`, since `Σ` is attracting; not used in (1) |\n| `T` the Lorentzian region on the other side of `C` | ✓ `IsAdjacentAlong A T H Z` |\n| `F` the total momentum: a rotation; a boost or a `P_φ` | ✓ the image of `f`: `GTilde.IsElliptic f`, or its negation. In (2), `F ≠ 1` is a conclusion, so the negation is « a boost or a `P_φ` » |\n| « no tachyon in `T` » | ✓ `T ∩ sTwo A = ∅` |\n| « `Σ` is a scattering » | ✓ `A.ThierryRegular` |\n| « `Σ` has black holes, and no future region » | ✓ `HolePicture A b T' H C'` for every de Sitter region `T'`, and there is one, `T`; the hole has the sign `!b` |\n\n## SCOPE (disclosed)\n\n* **(a)** With tachyons in `T`, (1) is false: one particle and a tachyon, by hand, in the same chapter.\n* **(b)** A light-like singular point on the circle is not allowed.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/MomentumDecides.lean",
+   "old": "/-- **(1) A rotation gives a scattering**",
+   "new": "/-- **A region which is a disc is a disc with its circle of light**, if it touches another region along a circle without singular point. So the hypotheses of the chapter, « a disc », « no photon on its circle », give\n`GX.ScatterGlue.IsLightDisc`. -/\ntheorem isLightDisc_of_adjacent (hS : IsClosedCausalHSSurface A) (hH : H ∈ A.hypRegions b) (hD : IsOpenDisk H) (hadj : IsAdjacentAlong A T H Z) (hZ : ∀ z ∈ Z, z ∉ A.sing) : IsLightDisc A H Z b := by\n  haveI := hS.compactSpace\n  have hA := hS.isSingularHSSurface\n  have hR : GX.RegionFrontier.IsRegion A H := Or.inr ⟨b, hH⟩\n  obtain ⟨z, hz, hzZ⟩ := hadj.component\n  obtain ⟨-, x, -, -, hsub⟩ := GX.RegionFrontier.IsRegion.disk hA hR hD\n  have hZf : Z ⊆ frontier H := GX.RegionFrontier.IsRegion.subset_frontier hA hR (hzZ ▸ connectedComponentIn_subset _ _) fun y hy => (hadj.subset hy).2\n  have hfr : frontier H = Z := subset_antisymm (by\n    rw [hzZ, ← connectedComponentIn_eq (hsub (hZf (hzZ ▸ mem_connectedComponentIn hz)))]; exact hsub) hZf\n  exact ⟨hA, hH, hD, isClosed_closure.isCompact, hfr, hadj.circle, hZ⟩\n\n/-- **(1) A rotation gives a scattering**"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/MomentumDecides.lean",
+   "old": "fixed_iff_not_surjective hP hD).1 h1)⟩\n\nend GX.ScatterPair",
+   "new": "fixed_iff_not_surjective hP hD).1 h1)⟩\n\n/-! ## Instances -/\n\nsection Instances\n\nopen GX.HSTri (Dbl vertex HSTriangle)\n\n/-- A disc with its circle of light has a lifted holonomy. -/\ntheorem exists_hasHolonomy_of_disc (l : IsLightDisc A H Z b) : ∃ f, HasHolonomy A Z f := by\n  have hC := l.isPhotonCircle\n  letI := A.regChartedSpace\n  haveI := A.hasGroupoid_reg\n  obtain ⟨f, hf⟩ := hC.exists_hasLiftedHolonomy\n  exact ⟨f, hC, hf⟩\n\n/-- **Instance of (1)**: the double of a triangle with two past vertices and a future one. All the hypotheses of `momentum_scattering` hold, for its past disc. -/\ntheorem instance_scattering (T : HSTriangle) : ∃ (U H Z : Set Dbl) (f : GTilde), IsClosedCausalHSSurface T.double ∧ T.double.IsPositiveGlue ∧ (∀ x ∈ sTwo T.double, HasHolonomyAt T.double x) ∧\n    IsLightDisc T.double H Z false ∧ U ∈ T.double.dsRegions ∧ IsAdjacentAlong T.double U H Z ∧ U ∩ sTwo T.double = ∅ ∧ HasHolonomy T.double Z f ∧ GTilde.IsElliptic f ∧ (H ∩ T.double.sing).Nonempty := by\n  have hR := T.isRegularSphere\n  obtain ⟨U, Hm, Hp, Cm, Cp, hP⟩ := hR.exists_picture\n  obtain ⟨d₁, -⟩ := ScatterGlue.lightDiscs hR hP\n  obtain ⟨y1, y2, -, -⟩ := hR.annulus hP\n  have h2 : sTwo T.double = ∅ := GX.Thierry.sTwo_eq_empty fun x hx hd => by\n    obtain ⟨c, hc⟩ := hR.timelike x hx\n    exact (Set.disjoint_left.1 (T.double.disjoint_hypPart_dsPart c) (Or.inr hc) hd).elim\n  obtain ⟨h₀, hh₀, -⟩ := EndsProjective.existsUnique_projectiveEnds y1 y2 (one_pow 2)\n  have hf := ((hh₀.isProjIso y1 y2 d₁.regular (ScatterGlue.lightDiscs hR hP).2.regular).invariants.1 _).2 (T.hasHolonomy hP)\n  refine ⟨U, Hm, Cm, _, GX.Thierry.surface_of_sphere hR.surface hR.causal hR.sphere, T.isPositiveGlue, fun x hx => absurd (h2 ▸ hx) (notMem_empty x), d₁, by rw [hP.ds]; rfl, hP.adj_past, by rw [h2, inter_empty], hf, ?_,\n    vertex 1, ?_, ⟨1, rfl⟩⟩\n  · have ha := T.angle_mem 0\n    show PSL2.IsElliptic _\n    rw [GTilde.toPSL_rot, mul_div_cancel_left₀ _ (two_ne_zero' ℝ)]\n    exact PSL2.isElliptic_slRot ha.1 ha.2\n  · rw [← (ScatterGlue.IsReplaced.parts_old hP).1]\n    have := T.vertex_mem_singPiece 1\n    rw [GX.HSTri.sgV, decide_eq_false (by decide)] at this\n    exact Or.inr this\n\n/-- **Instance of (2)**: two past particles which make a black hole, the double of a triangle of `GX.GottHole.HoleTriangle`. All the hypotheses of `momentum_hole` hold; that the total momentum is not a rotation is here a consequence of (1). -/\ntheorem instance_hole (T : GX.GottHole.HoleTriangle) : ∃ (f : GTilde) (θ : Dbl → ℝ), IsClosedCausalHSSurface T.double ∧ T.double.IsPositiveGlue ∧ (∀ x ∈ sTwo T.double, HasHolonomyAt T.double x) ∧\n    IsLightDisc T.double T.H T.photons false ∧ T.D ∈ T.double.dsRegions ∧ IsAdjacentAlong T.double T.D T.H T.photons ∧ HasHolonomy T.double T.photons f ∧ (T.H ∩ T.double.sing).Nonempty ∧\n    (∀ x ∈ T.H ∩ T.double.sing, HasParticle T.double x (θ x) ∧ 0 < θ x ∧ θ x < 2 * Real.pi) ∧ ¬ GTilde.IsElliptic f := by\n  classical\n  obtain ⟨p1, p2, -, -⟩ := T.picture'\n  have hT : T.D ∈ T.double.dsRegions := by rw [p1]; rfl\n  have hH : T.H ∈ T.double.hypRegions false := by rw [T.hypRegions_eq.1]; rfl\n  have l : IsLightDisc T.double T.H T.photons false := isLightDisc_of_adjacent T.surface hH T.isOpenDisk_H p2.adj (by\n    rintro _ hz ⟨i, rfl⟩\n    exact T.notMem_photonPart (i := i) (by rw [T.photonPart_eq]; exact hz))\n  obtain ⟨f, hf⟩ := exists_hasHolonomy_of_disc l\n  have h2 := T.sTwo_eq\n  refine ⟨f, fun x => if x = vertex 1 then 2 * T.angle 1 else 2 * T.angle 2, T.surface, T.isPositiveGlue, T.holonomy, l, hT, p2.adj, hf, ⟨vertex 1, T.foldV_vertex_hyp (by decide), 1, rfl⟩, ?_, fun he => ?_⟩\n  · have key : ∀ i : Fin 3, i ≠ 0 → HasParticle T.double (vertex i) (2 * T.angle i) := fun i hi => by\n      haveI := T.fact hi\n      exact ⟨_, inferInstance, _, T.isApexLink hi (T.fact hi), GX.HSTri.minkQ_ellLink _ _, GX.HSTri.coneAngle_ellLink _ _⟩\n    have a1 := T.angle_mem (i := 1) (by decide)\n    have a2 := T.angle_mem (i := 2) (by decide)\n    rintro _ ⟨hx, i, rfl⟩\n    fin_cases i\n    · exfalso\n      have h0 : vertex 0 ∈ T.double.hypPart false := by rw [T.hypPart_false]; exact hx\n      exact Set.disjoint_left.1 (T.double.disjoint_hypPart_dsPart false) h0 (Or.inr T.vertex_zero_mem)\n    · show HasParticle _ (vertex 1) (if vertex 1 = vertex 1 then _ else _) ∧ 0 < (if vertex 1 = vertex 1 then _ else _) ∧ (if vertex 1 = vertex 1 then _ else _) < _\n      simp only [if_true]\n      exact ⟨key 1 (by decide), by linarith [a1.1], by linarith [a1.2]⟩\n    · have hne : (vertex 2 : Dbl) ≠ vertex 1 := GX.HSTri.vertex_injective.ne (by decide)\n      show HasParticle _ (vertex 2) (if vertex 2 = vertex 1 then _ else _) ∧ 0 < (if vertex 2 = vertex 1 then _ else _) ∧ (if vertex 2 = vertex 1 then _ else _) < _\n      simp only [if_neg hne]\n      exact ⟨key 2 (by decide), by linarith [a2.1], by linarith [a2.2]⟩\n  · obtain ⟨-, -, V, -, -, h3, -⟩ := momentum_scattering T.surface T.isPositiveGlue T.holonomy l hT p2.adj (by rw [h2, inter_empty]) hf he\n    rw [T.hypRegions_eq.2] at h3\n    exact absurd (mem_singleton V) (h3 ▸ notMem_empty V)\n\nend Instances\n\nend GX.ScatterPair"
+  }
+ ],
+ "report_edits": [],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/MomentumDecides.lean": {
+   "before": "f8331ee8e50ae570b7460496b3a85aefe5f5484527c84ae9c1ab1c5ae08fb467",
+   "after": "3ff3d66105f7117afef1c4ce4232a6fbf5138cfd093c0f0210f55081ea7a3930"
+  }
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The two theorems have an author and another reader, and are not changed. The four additions are by me: one lemma, the existence of a holonomy, two instances. Nothing else rests on them; who installs them should read their statements, or leave them out, and then take isLightDisc_of_adjacent out of the lecture pair.",
+ "master_text": {
+  "0_order": "After ScatterPairMore and the pairs of T-gx-scatter-pair-more/AUDIT-1.json. It replaces the follow_up there.",
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ScatterPairMore\n",
+    "new": "import GX.BBS.ScatterPairMore\nimport GX.BBS.MomentumDecides\n"
+   }
+  ],
+  "3_graduation": "import GXScaffold.BBS.ScatterPairMore becomes import GX.BBS.ScatterPairMore",
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.ScatterPairMore` |",
+    "new": "| `GX.BBS.MomentumDecides` | none marked: the total momentum decides, for Chapter 7 of lectures/particles | on a closed, connected, causal, positive surface, a disc whose circle has no singular point, and the de Sitter region on the other side; if the holonomy of the circle is a rotation and there is no tachyon in this region, the surface is a scattering; if the disc has massive particles of angles less than 2π and the holonomy is not a rotation, it is not 1, the disc is the only hyperbolic region, and every de Sitter region ends in a hole |"
+   }
+  ],
+  "4_strict_docstrings": "none",
+  "5_kb": "none: the entry of T-gx-scatter-pair-more says the method",
+  "6_roadmap": {
+   "block": "[[target]]\nid = \"T-gx-momentum-decides\"\ntitle = \"The total momentum of massive particles decides (Chapter 7, thm:momentum): on a closed, connected, causal, positive surface, a past disc of massive particles without singular point on its circle; if the total momentum is a rotation and there is no tachyon beyond the circle, the surface is a scattering; if it is not a rotation, it is not 1, and there are only black holes\"\nstream = \"gx\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"ready\"\nowner = \"closer\"\npriority = 2\ndepends = [\"T-gx-scatter-pair-more\"]\nevidence = \"RESULT (AUDIT-1, 2027-01-02): true as titled, GX/BBS/MomentumDecides.lean, 0 sorry, standard axioms, no label. Written by the auditor of T-gx-scatter-pair-more, read by another one. GX.ScatterPair.momentum_scattering, momentum_hole (tachyons allowed), for both signs; isLightDisc_of_adjacent: the hypotheses are those of the text; instance_scattering (two into one), instance_hole (two particles which make a black hole). Nothing of GXScaffold/Interaction is used. thm:momentum of Chapter 7 has no star.\"\nadded = \"2027-01-02\"\nproposed_by = \"auditor\"\n",
+   "note": "in the place of the block T-gx-momentum-decides of T-gx-scatter-pair-more/AUDIT-1.json; set done after the merge"
+  },
+  "7_lecture": {
+   "pairs": [
+    {
+     "file": "lectures/particles/07-outcomes.tex",
+     "old": "\\lean{GX.HoleHolonomy.hole_btz, GX.HoleHolonomy.hole_extreme, GX.ScatterPair.isSlow_or_fixed, GX.BlackHole.fixed_iff_not_surjective, GX.BlackHole.whole_surface, GX.Thierry.thierry}\\admitted{In Lean, \\assertion{1} is in the form \\enquote{if there is a hole, $F$ is a boost or a $P_\\varphi$}, and \\assertion{2} in two theorems which follow each other}",
+     "new": "\\lean{GX.ScatterPair.momentum_scattering, GX.ScatterPair.momentum_hole, GX.ScatterPair.isSlow_or_fixed, GX.ScatterPair.isLightDisc_of_adjacent}"
+    }
+   ],
+   "tested": "on a copy, after the pairs of T-gx-scatter-pair-more, with the two files in GX/BBS: the gate and LaTeX pass",
+   "effect": "no star on thm:momentum"
+  }
+ }
+}

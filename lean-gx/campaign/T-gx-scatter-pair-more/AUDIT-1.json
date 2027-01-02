@@ -1,0 +1,178 @@
+{
+ "target": "T-gx-scatter-pair-more",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The three theorems are right. isSlow_or_fixed is the missing half of « the total momentum decides »: with theorems which were already strict it gives (2) and F ≠ 1 completely, and I checked in Lean that (1) follows too. The scaffold theorem GX.types_of_pair is not used. Of the star only the form remains, since no single theorem states it; the two statements are written (follow_up). Only docstrings change.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The four files and ScatterPairMore after the lean_edits, renamed GXScaffold -> GX, compiled in order with -DwarningAsError=true in a temporary directory on the oleans of GX, then loaded with import GX: no name clash, standard axioms on the three theorems. causal_import_gate: ok; no Causal import."
+ },
+ "checks": {
+  "isSlow_or_fixed": "By hand: a turn along the circle gives D increasing with D(s + 1) = f(D s), so f(t) > t on the image of D. (i) If f has a fixed point, it is not elliptic; if it were over 1 it would be t ↦ t + m, so m = 0, against f(D 0) > D 0. So it is over a boost or a null turn. (ii) If not, f(t) − t has no zero, so f(t) > t for all t, and f = δ^{1−k}P̃₁⋯P̃_k with each P̃_i(t) < t + 1 (angles < 2π), so f(t) < t + 1 as k ≥ 1: f is elliptic of angle in ]0, 2π[. Every hypothesis is used: k ≥ 1 (without particle f = δ), angles < 2π (one point of angle 2π gives δ), no singular point on the circle (the definition of the lifted holonomy used here). For a past and for a future disc. Agrees with the Lean.",
+  "is_the_theorem_complete": "Yes. (2): F is a boost or a P_φ, so f is not elliptic, so it has a fixed point; then the circle does not make a full turn (GX.BlackHole.fixed_iff_not_surjective), and GX.BlackHole.whole_surface gives: H is the only hyperbolic region, and every Lorentzian region ends in a black hole. F ≠ 1 in both cases. (1): if T ended in a hole, hole_btz and hole_extreme would make f hyperbolic or parabolic; so GX.Thierry.thierry leaves only the scattering. I composed both in Lean, from strict theorems and the five new files: they compile. The hypotheses are those of the section: closed, connected, causal, attracting, no point declared singular with trivial holonomy.",
+  "types_of_pair": "Not used, directly or not: ScatterProduct imports strict modules only. It stays more general in one way, photons on the circle and angles equal to 2π, which Chapter 7 does not need. So it can wait for the author's reading, and the question to him in the notes goes.",
+  "what_remains_of_the_star": "After this file: only that Lean has (1) in the form « if there is a hole, F is a boost or a P_φ », and (2) in two theorems. After follow_up: nothing.",
+  "isRigid_two": "By hand: the disc is isometric to the past disc of a triangle, particles to vertices (exists_triangle); carry the isometry there, where it is the identity (isRigid_triangle), and come back. Right; the closed disc is included. Past discs only; for a future disc one goes through the mirror image, and the header said more.",
+  "exists_disc_of_rapidity": "By hand: for β + β′ > π, η > 0 and Δ < 1 there is a triangle with these two angles at the distance η (HSTriangle.exists_iff), and its third angle γ has cos γ = Δ; the circle of the past disc has the lifted holonomy of a turn of 2γ. So Θ = 2γ and cos(Θ/2) = Δ. Agrees. It is an existence theorem with its hypotheses met, for instance β = β′ = 3π/4 and η small.",
+  "duplicates": "exists_disc_of_rapidity and GX.ScatterGlue.exists_pair_disc build the same disc, the second from Θ: both are useful. No other.",
+  "scope": "The file is the one of the other audit, sha256 ac82fd43…, unchanged."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairMore.lean, checklist and docstring of isRigid_two",
+   "what": "« future by IsRigid.neg »: this lemma is about the mirror image A.neg of a past disc, not about a given future disc.",
+   "fix": "lean_edits 2 and 4."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairMore.lean, SCOPE (a)",
+   "what": "« no particle is a photon on the circle » : what is asked is that there is no singular point on the circle. The relation with GX.types_of_pair should be said.",
+   "fix": "lean_edits 3."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairMore.lean, header",
+   "what": "The target has a name now.",
+   "fix": "lean_edits 1."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairMore.lean",
+   "old": "Written by the auditor of `T-gx-scatter-pair-double` (`lean-gx/campaign/T-gx-scatter-pair-double/AUDIT-1.json`), for Chapters 7 and 8 of `lectures/particles`. No ledger label is claimed. 0 `sorry`.",
+   "new": "Target `T-gx-scatter-pair-more` (`roadmap/roadmap.toml`; research target). Written by the auditor of `T-gx-scatter-pair-double`, for Chapters 7 and 8 of `lectures/particles`. No ledger label is claimed. 0 `sorry`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairMore.lean",
+   "old": "| ✓ `isRigid_two`, for every past disc; future by `GX.ScatterGlue.IsRigid.neg` |",
+   "new": "| ✓ `isRigid_two`, for every past disc slower than light; `GX.ScatterGlue.IsRigid.neg` gives its mirror image, a future disc |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairMore.lean",
+   "old": "* **(a)** `isSlow_or_fixed` asks that no particle is a photon on the circle (`IsLightDisc`).",
+   "new": "* **(a)** `isSlow_or_fixed` asks that there is no singular point on the circle (`IsLightDisc`), and angles less than `2π`. The scaffold theorem `GX.types_of_pair` allows light-like points on the circle and the angle `2π`; it is not used here."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ScatterPairMore.lean",
+   "old": "is rigid**: if its circle is elliptic, an isometry which fixes the two particles is the identity. For a future disc, `GX.ScatterGlue.IsRigid.neg`. -/",
+   "new": "is rigid**: if its circle is elliptic, an isometry which fixes the two particles is the identity. For the mirror image, a future disc: `GX.ScatterGlue.IsRigid.neg`. -/"
+  }
+ ],
+ "report_edits": [],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ScatterPairMore.lean": {
+   "before": "ac82fd43c4e079f74b85a30e87c58522b2754b3cea4a95f275b4d079911571f8",
+   "after": "4789139b2837885ca7b526402afebc11b81a58dce6e5fd4e35177fafdc9ed160"
+  }
+ },
+ "edits_note": "Docstrings only. The file after the edits is the one which was compiled.",
+ "further_round_needed": false,
+ "further_round_reason": "For ScatterPairMore: none. For MomentumDecides.lean (follow_up), which I wrote: one reader.",
+ "master_text": {
+  "0_order": "After the merge of T-gx-scatter-product and T-gx-scatter-pair-double (four files and their lecture_pairs). It replaces master_text.follow_up and lecture_pairs_after_follow_up of T-gx-scatter-pair-double/AUDIT-1.json.",
+  "1_dec": "none",
+  "2_curation": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ScatterPairDouble\n",
+    "new": "import GX.BBS.ScatterPairDouble\nimport GX.BBS.ScatterPairMore\n",
+    "why": "The old line comes with the four files. PairTable, its other import, is before. In the file: GXScaffold.BBS.ScatterPairDouble -> GX.BBS.ScatterPairDouble."
+   }
+  ],
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.ScatterProduct`, `GX.BBS.ScatterPairCut`, `GX.BBS.ScatterPairLeast`, `GX.BBS.ScatterPairDouble` |",
+    "new": "| `GX.BBS.ScatterPairMore` | none marked: the discs of massive particles, for Chapters 7 and 8 of lectures/particles | a disc with at least one particle, all massive of angles less than 2π, without singular point on its circle: the lifted holonomy of the circle is elliptic of real angle in ]0, 2π[, or it has a fixed point and is over a boost or a null turn, never over 1; a past disc of two particles of elliptic circle is rigid; for β₁ + β₂ > π, η > 0 and Δ < 1 a disc of two particles at the distance η, with cos(Θ/2) = Δ |"
+   }
+  ],
+  "4_strict_docstrings": "none",
+  "5_kb": {
+   "new": [
+    {
+     "title": "The lifted holonomy of a circle seen from its disc: split on « it has a fixed point », not on the type of the element of PSL(2, ℝ)",
+     "kind": "pattern",
+     "body": "GX.ScatterPair.isSlow_or_fixed (GX/BBS/ScatterPairMore.lean). D is increasing and D(s + 1) = f(D s), so f moves one point forward. Either f has a fixed point: it is not elliptic, and not over 1 (GTilde.toPSL_eq_one_iff_of_fixed would give f = 1). Or f moves every point forward (GTilde.lt_apply_of_forall_ne), and the product formula applies (GX.ScatterProduct.isSlow_of_lt). The element δ^k g, g a boost, k ≥ 1, is excluded by the second case. Then GX.BlackHole.fixed_iff_not_surjective and whole_surface give the black holes."
+    }
+   ]
+  },
+  "6_roadmap": {
+   "block": "[[target]]\nid = \"T-gx-scatter-pair-more\"\ntitle = \"The circle of a disc with at least one particle, all massive, of angles less than 2π, without singular point on the circle, is slower than light or its lifted holonomy has a fixed point, and the total momentum is not 1; a past disc of two particles slower than light has no isometry which fixes them but the identity; for β₁ + β₂ > π, η > 0 and Δ < 1 there is a disc of two particles of relative rapidity η, with cos(Θ/2) = Δ\"\nstream = \"gx\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"done\"\nowner = \"closer\"\npriority = 2\nevidence = \"Added 2027-01-02 (master) for Chapters 7 and 8 of lectures/particles; written by the auditor of T-gx-scatter-pair-double, read by another (AUDIT-1 minor, docstrings). RESULT: GX/BBS/ScatterPairMore.lean, 0 sorry, standard axioms, no label: GX.ScatterPair.isSlow_or_fixed, isRigid_two, exists_disc_of_rapidity. Theorem thm:momentum of Chapter 7 follows from strict theorems, without the scaffold theorem GX.types_of_pair. Left: to write it as one statement, T-gx-momentum-decides.\"\nadded = \"2027-01-02\"\nproposed_by = \"atlas-team (master)\"\n\n[[target]]\nid = \"T-gx-momentum-decides\"\ntitle = \"The total momentum of massive particles decides (Chapter 7, thm:momentum): on a closed, connected, causal, positive surface, a past disc of massive particles without singular point on its circle; if the total momentum is a rotation and there is no tachyon beyond the circle, the surface is a scattering; if it is not a rotation, it is not 1, and there are only black holes\"\nstream = \"gx\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"ready\"\nowner = \"closer\"\npriority = 2\ndepends = [\"T-gx-scatter-pair-more\"]\nevidence = \"Added 2027-01-02 (auditor of T-gx-scatter-pair-more). The file is written and compiles: lean-gx/campaign/T-gx-scatter-pair-more/AUDIT-1.json, master_text.follow_up.file. It puts strict theorems together. What is left: to install it, one instance of each of the two theorems (the double of a triangle, GX.HSTri.HSTriangle.isRegularSphere; GX.GottHole.HoleTriangle.black_hole), and a second reader. It removes the star of thm:momentum.\"\nadded = \"2027-01-02\"\nproposed_by = \"auditor\"\n",
+   "why": "The block T-gx-scatter-disc-complements proposed by the other audit is not in the roadmap; this one replaces it. `done` after the merge."
+  },
+  "7_lecture": {
+   "pairs": [
+    {
+     "file": "lectures/particles/08-scattering.tex",
+     "old": "\\lean{GX.ScatterGlue.exists_pair_disc, GX.ScatterPair.exists_triangle, GX.HSTri.HSTriangle.cos_angle_zero, GX.Scatter.existsUnique_rapidity, GX.ScatterPair.exists_isDiscMap_two, GX.ScatterGlue.isRigid_triangle}",
+     "new": "\\lean{GX.ScatterPair.exists_disc_of_rapidity, GX.ScatterPair.exists_triangle, GX.Scatter.existsUnique_rapidity, GX.ScatterPair.exists_isDiscMap_two, GX.ScatterPair.isRigid_two}",
+     "why": "Direct theorems. This old string is there after the pairs of the four files (T-gx-scatter-pair-double, lecture_pairs); the two others are there now too."
+    },
+    {
+     "file": "lectures/particles/07-outcomes.tex",
+     "old": "\\lean{GX.HoleHolonomy.hole_btz, GX.HoleHolonomy.hole_extreme, GX.BlackHole.whole_surface, GX.Thierry.thierry}\\admitted{In Lean: \\assertion{1}, in the form \\enquote{if there is a hole, $F$ is a boost or a $P_\\varphi$}, and \\assertion{2} if $f_H$ has a fixed point. That it has one, and that $F\\neq1$, are proved in the text only}",
+     "new": "\\lean{GX.HoleHolonomy.hole_btz, GX.HoleHolonomy.hole_extreme, GX.ScatterPair.isSlow_or_fixed, GX.BlackHole.fixed_iff_not_surjective, GX.BlackHole.whole_surface, GX.Thierry.thierry}\\admitted{In Lean, \\assertion{1} is in the form \\enquote{if there is a hole, $F$ is a boost or a $P_\\varphi$}, and \\assertion{2} in two theorems which follow each other}",
+     "why": "The star keeps only the form of the statement."
+    },
+    {
+     "file": "lectures/particles/07-outcomes.tex",
+     "old": "In Theorem \\ref{thm:momentum}, that the circle does not make a full turn if $F$ is a boost or a $P_\\varphi$. The same proof is ready in the Lean scaffold (\\texttt{GX.types\\_of\\_pair}), which waits for your reading. The formula for $f$",
+     "new": "The formula for $f$",
+     "why": "That part is in the strict library now."
+    },
+    {
+     "file": "lectures/particles/07-outcomes.tex",
+     "old": "\\item \\emph{What is by hand.} The formula for $f$",
+     "new": "\\item \\emph{The total momentum.} That the circle does not make a full turn if $F$ is a boost or a $P_\\varphi$, and that $F\\neq1$, are in Lean (\\texttt{GX.ScatterPair.\\allowbreak isSlow\\_or\\_fixed}). Another theorem, \\texttt{GX.types\\_of\\_pair}, allows also photons on the circle; it waits for your reading, and nothing here uses it.\n\\item \\emph{What is by hand.} The formula for $f$",
+     "why": "What the author may want to know. To apply after the pair above."
+    }
+   ],
+   "when": "with ScatterPairMore strict, after the lecture_pairs of the four files, in this order",
+   "tested": "on a copy, after those pairs, with the five files in GX/BBS: the gate passes (128 statements, 407 names), LaTeX passes, no undefined reference"
+  },
+  "7_others": [
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "| from the total momentum to the lifted holonomy (Theorem G) | Chapter 7 | scaffold |",
+    "new": "| from the total momentum to the lifted holonomy (Theorem G) | Chapter 7 | proved for massive particles, of angles < 2π, without singular point on the circle: `GX.ScatterPair.isSlow_or_fixed`; scaffold: with photons on the circle, or angles equal to 2π (`GX.types_of_pair`) |",
+    "why": "The state."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-3-collisions.md",
+    "old": "`types_of_pair` uses only strict tools, and is worth moving: it is step 7 of S8 read on holonomies.",
+    "new": "`types_of_pair` uses only strict tools, and is worth moving: it is step 7 of S8 read on holonomies. **Strict since 2027-01-02**, for massive particles of angles `< 2π` and no singular point on the circle: `GX.ScatterPair.isSlow_or_fixed`, by the product formula; it is enough for Chapter 7.",
+    "why": "The state."
+   },
+   {
+    "file": "lectures/particles/audit/dossier-5-scattering.md",
+    "old": "*Status:* [S] `GX.types_of_pair`, where the last case allows points of angle exactly `2π`; that `a = 0` is (F1) of N9 [H].",
+    "new": "*Status:* [L] `GX.ScatterPair.isSlow_or_fixed` for `a ≥ 1` and angles `< 2π` (the two first cases, so the third one needs `a = 0`); [S] `GX.types_of_pair`, where the last case allows points of angle exactly `2π`.",
+    "why": "The state: with the product formula, f = δ needs a = 0."
+   }
+  ],
+  "follow_up": {
+   "what": "momentum_scattering and momentum_hole: thm:momentum in two statements. New Lean by this auditor: it needs another reader. It holds up nothing.",
+   "file_path": "lean-gx/scaffold/GXScaffold/BBS/MomentumDecides.lean",
+   "file_sha256": "f8331ee8e50ae570b7460496b3a85aefe5f5484527c84ae9c1ab1c5ae08fb467",
+   "compiled": "after ScatterPairMore, -DwarningAsError=true, standard axioms, no clash with GX",
+   "file": "import GXScaffold.BBS.ScatterPairMore\nimport GX.BBS.HSHoleHolonomy\n\n/-!\n# The total momentum of massive particles decides\n\nFor Theorem « The total momentum decides » of `lectures/particles`, Chapter 7. Written by the auditor of `T-gx-scatter-pair-more`; it puts together strict theorems. No ledger label is claimed. 0 `sorry`.\n\n`Σ` is a closed, connected, causal singular HS-surface, positive, whose points of degree 2 over `dS²` have a non-trivial holonomy. `H` is a hyperbolic region, a disc with its circle of light `Z`, without singular point on `Z`; `T` is the de Sitter\nregion on the other side of `Z`. `f` is the lifted holonomy of `Z`: the total momentum is its image `F`.\n\n* `momentum_scattering`, (1): if `F` is a rotation and if there is no tachyon in `T`, then `Σ` is a scattering. No condition on the singular points of `H`.\n* `momentum_hole`, (2): if `H` contains at least one particle, if its particles are massive of angles in `]0, 2π[`, and if `F` is not a rotation, then `F ≠ 1`, `H` is the only hyperbolic region of `Σ`, and every de Sitter region ends in a hole, black if\n  `H` is past. If `F` is a rotation it is not `1` either, by definition.\n\nThe case where the de Sitter region contains tachyons is not in (1): there the statement is false (by hand, one particle and a tachyon, in the same chapter).\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnoncomputable section\n\nopen Set\n\nnamespace GX.ScatterPair\n\nopen GX.ScatterGlue (HasParticle IsLightDisc)\nopen GX.EndsProjective (HasHolonomy)\nopen GX.LeafExtended (sTwo)\nopen GX.HyphypNonPositive (IsClosedCausalHSSurface)\nopen GX.PosposBothAssembly (IsAdjacentAlong)\nopen GX.CycleReturn (HasHolonomyAt)\nopen GX.Thierry (HolePicture)\nopen GX.HoleHolonomy (hyps_of_adjacent hole_btz hole_extreme)\n\nuniverse u\n\nvariable {M : Type u} [TopologicalSpace M] {A : SingularHSStructure M} {T H Z : Set M} {b : Bool} {f : GTilde}\n\n/-- **(1) A rotation gives a scattering**, if there is no tachyon beyond the circle: one past and one future region, two discs, and one de Sitter region, an annulus between them. -/\ntheorem momentum_scattering (hS : IsClosedCausalHSSurface A) (hp : A.IsPositiveGlue) (hh : ∀ x ∈ sTwo A, HasHolonomyAt A x) (l : IsLightDisc A H Z b) (hT : T ∈ A.dsRegions)\n    (hadj : IsAdjacentAlong A T H Z) (ht : T ∩ sTwo A = ∅) (hf : HasHolonomy A Z f) (hF : GTilde.IsElliptic f) : A.ThierryRegular := by\n  have hy := hyps_of_adjacent hS hT ht l.region hadj\n  have hs := (AnnulusIso.hasSideHolonomy_iff_hasHolonomy hy l.regular).2 hf\n  have noH : ∀ {K Y : Set M} {c : Bool}, HolePicture A c T K Y → False := fun {K Y c} P => by\n    rcases P.hole with ⟨-, -, ⟨x, ⟨hx, L, _, C, hC, hty⟩, -⟩, -⟩ | ⟨-, -, x, hxT, -, hfr, -, L, _, C, hC, hty⟩\n    · exact absurd hF (hole_btz hy hs hx hC hty.symm).2.not_isElliptic\n    · exact absurd hF (hole_extreme hy hs (hfr ▸ mem_insert _ _) hC hty).2.1.not_isElliptic\n  obtain ⟨-, d2, -, -⟩ := Thierry.situations_described hS hp hh\n  obtain ⟨-, i, hi, -⟩ := Thierry.thierry hS hp hh\n  fin_cases i\n  · exact hi\n  · obtain ⟨c, K, -, -, -, h⟩ := d2 hi\n    obtain ⟨Y, P⟩ := h T hT\n    exact (noH P).elim\n  · obtain ⟨c, h1, -⟩ := hi\n    exact absurd hT (h1 ▸ notMem_empty _)\n  · obtain ⟨h1, h2, -⟩ := hi\n    have := l.region\n    cases b\n    · exact absurd this (h2 ▸ notMem_empty _)\n    · exact absurd this (h1 ▸ notMem_empty _)\n\n/-- **(2) A total momentum which is not a rotation gives holes only**, and it is not `1`. Tachyons in `T` are allowed. -/\ntheorem momentum_hole (hS : IsClosedCausalHSSurface A) (hp : A.IsPositiveGlue) (hh : ∀ x ∈ sTwo A, HasHolonomyAt A x) (l : IsLightDisc A H Z b) (hT : T ∈ A.dsRegions)\n    (hadj : IsAdjacentAlong A T H Z) (hf : HasHolonomy A Z f) (hne : (H ∩ A.sing).Nonempty) {θ : M → ℝ} (hθ : ∀ x ∈ H ∩ A.sing, HasParticle A x (θ x) ∧ 0 < θ x ∧ θ x < 2 * Real.pi)\n    (hF : ¬ GTilde.IsElliptic f) : GTilde.toPSL f ≠ 1 ∧ A.hypRegions b = {H} ∧ A.hypRegions (!b) = ∅ ∧ ∀ T' ∈ A.dsRegions, ∃ C', HolePicture A b T' H C' := by\n  rcases isSlow_or_fixed l hf hne hθ with h | ⟨h1, -, h2⟩\n  · exact absurd h.1 hF\n  obtain ⟨E, D, hE, -, hD⟩ := ScatterProduct.exists_pair l hf\n  have hP := ScatterProduct.isHypSidePair_of_cov l hE\n  exact ⟨h2, GX.BlackHole.whole_surface hS hp hT hh l.region hadj hP ((GX.BlackHole.fixed_iff_not_surjective hP hD).1 h1)⟩\n\nend GX.ScatterPair\n",
+   "lecture_pairs_after_follow_up": {
+    "pairs": [
+     {
+      "file": "lectures/particles/07-outcomes.tex",
+      "old": "\\lean{GX.HoleHolonomy.hole_btz, GX.HoleHolonomy.hole_extreme, GX.ScatterPair.isSlow_or_fixed, GX.BlackHole.fixed_iff_not_surjective, GX.BlackHole.whole_surface, GX.Thierry.thierry}\\admitted{In Lean, \\assertion{1} is in the form \\enquote{if there is a hole, $F$ is a boost or a $P_\\varphi$}, and \\assertion{2} in two theorems which follow each other}",
+      "new": "\\lean{GX.ScatterPair.momentum_scattering, GX.ScatterPair.momentum_hole, GX.ScatterPair.isSlow_or_fixed}",
+      "why": "No star is left. After MomentumDecides.lean is strict."
+     }
+    ],
+    "tested": "the same copy with MomentumDecides.lean in GX/BBS: the gate and LaTeX pass"
+   }
+  }
+ }
+}

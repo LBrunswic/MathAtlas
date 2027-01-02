@@ -1,0 +1,124 @@
+{
+ "package": "lean-gx",
+ "target": "T-gx-flat-futures",
+ "files": [
+  "scaffold/GXScaffold/BBS/FlatFutureSheet.lean",
+  "scaffold/GXScaffold/BBS/FlatFutureVertex.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "where_kappa_minus_one_was_used": {
+  "vertex": "only in the radial curves (klt_radial, kle_radial); the inclusions and the trapping are for every kappa in the strict library. Generalised to every kappa.",
+  "closed curves": "only in the second clause, by a dilation of AdS (kle_dil); at kappa = 0 the homothety is linear. Done for kappa = 0, without length.",
+  "sheets": "more than the exponential map: the strict proofs are in BiSusp, n = 2, with the barrier lemma of AdS, and there is no notion of future curve for SingularGXStructure. New definition and direct proof, every n >= 2. The numbers of components come from hypPart_count, which does not see kappa."
+ },
+ "declarations": {
+  "(1) sheets, every dimension, kappa = 0": [
+   "GX.Leaf.SheetDev.Val",
+   "GX.Leaf.IsFlatCurve",
+   "GX.Leaf.FutIn",
+   "GX.Leaf.PastIn",
+   "GX.Leaf.exists_isom_val",
+   "GX.Leaf.futIn_eq",
+   "GX.Leaf.pastIn_eq'",
+   "GX.Leaf.local_future",
+   "GX.Leaf.HasSheetType.exists_nhds_count",
+   "GX.Leaf.futureCount_table",
+   "GX.Leaf.HasSheetType.exists_closed_of_misner",
+   "GX.Leaf.string_local_future",
+   "GX.Leaf.exists_misner_sheet"
+  ],
+  "(1) tools": [
+   "GX.Leaf.IsFutureCone",
+   "GX.Leaf.exists_reading_at",
+   "GX.Leaf.rel_of_curve",
+   "GX.Leaf.regClause_of_cyl",
+   "GX.Leaf.isFlatCurve_pageSeg",
+   "GX.Leaf.components_equiv_of_open",
+   "GX.Leaf.components_futSet",
+   "GX.Leaf.isConnected_futSet",
+   "GX.Leaf.count_futSet"
+  ],
+  "(2) vertex, every kappa": [
+   "GX.klt_kStraight_ray",
+   "GX.kle_kStraight_null",
+   "GX.LiftedSingularHSStructure.ownChronFuture_vertex_all",
+   "GX.LiftedSingularHSStructure.ownChronPast_vertex_all",
+   "GX.LiftedSingularHSStructure.ownCausalFuture_vertex_all",
+   "GX.LiftedSingularHSStructure.ownCausalPast_vertex_all",
+   "GX.futInSurf_ball_eq_all",
+   "GX.interaction_futures_all"
+  ],
+  "(2) closed curves, kappa = 0": [
+   "GX.LiftedSingularHSStructure.scale",
+   "GX.LiftedSingularHSStructure.IsOwnCurve.scale",
+   "GX.LiftedSingularHSStructure.IsClosedOwnCurve.exists_near_vertex_flat",
+   "GX.IsSingularHSSurface.bbslem_CTC_flat"
+  ],
+  "(2) instances": [
+   "GX.exists_hs2_flat",
+   "GX.exists_misner_flat"
+  ]
+ },
+ "hypotheses": [
+  {
+   "target": "thm:future, U sent onto {r < eps} x V, V a ball of P around z0",
+   "here": "weakened: V open and convex; for the two sets alone (futIn_eq), any W in the target of the model which contains the segments from (0, z0) to its points"
+  },
+  {
+   "target": "future curve (definition of the chapter)",
+   "here": "IsFlatCurve with R = IsFutureTimelike: continuous on [0, 1]; each parameter has a window with the clause of a regular point (a chart) or of a point of a sheet (some model). Proved also for causal curves, R = IsFutureCausal"
+  },
+  {
+   "target": "« the value of D is defined up to Gamma_P »",
+   "here": "SheetDev.Val, all the values; SheetDev.Val.rel_iff: the position with respect to a point of the sheet does not depend on the value"
+  },
+  {
+   "target": "numbers of components by type",
+   "here": "t.futureCount and t.pastCount for t in sheetClass; futureCount_table gives the table of the chapter, trivial holonomy included"
+  },
+  {
+   "target": "thm:vertex, Sigma homeomorphic to the sphere",
+   "here": "not asked; IsLiftedSingularHSSurface, as for kappa = -1; paracompact for the closed curves"
+  },
+  {
+   "target": "thm:vertex (1), (2), kappa = 0",
+   "here": "(1) every kappa, J^- also; (2) kappa = 0"
+  }
+ ],
+ "instances": [
+  "string_local_future: E_alpha x R^m, alpha different from 2 pi, every m: future and past connected and not empty",
+  "exists_misner_sheet: a sheet of Misner type in every dimension, with closed future curves near each point, no local future and no local past",
+  "exists_hs2_flat, exists_misner_flat; isInteraction_hs2_vertex (strict library) gives the hypotheses of interaction_futures_all for every kappa"
+ ],
+ "proved": [
+  "(1) the whole theorem thm:future, three assertions, every dimension n + 1, n >= 2",
+  "(2) the flat case of thm:vertex, both assertions; assertion (1) and the local future of an interaction for every kappa"
+ ],
+ "not_proved": [
+  "for n = 2, that the curves IsFlatCurve are the curves of record IsCurve (KLt 0) of GX.BBS.FutPast",
+  "the length of the closed curves near the vertex for kappa = 0 (the chapter does not speak of it)",
+  "the second clause of the closed curves for the other kappa, when they meet the singular rays",
+  "kappa different from 0 in dimension more than 2 + 1",
+  "that a closed causal curve of Sigma_0 through its singular points, in the sense of the chapter (unit vectors), is one in the sense of Lean, and conversely"
+ ],
+ "consumers": "thm:future: GX.Leaf.futIn_eq, GX.Leaf.local_future (assertions 1 and 2), GX.Leaf.futureCount_table (the table), GX.Leaf.HasSheetType.exists_closed_of_misner (assertion 3); the clause « admitted » can go. thm:vertex: GX.LiftedSingularHSStructure.ownChronFuture_vertex_all, ownChronPast_vertex_all, ownCausalFuture_vertex_all, GX.IsSingularHSSurface.bbslem_CTC_flat, GX.interaction_futures_all; the clause « for kappa = 0 they are proved in the text only » can go; the star then says what a causal curve of Sigma_0 through a singular point is in Lean.",
+ "findings": [
+  "no statement was found false",
+  "04-particle.tex, thm:future: V can be any open convex part of P which contains z0",
+  "04-particle.tex, thm:future, assertion 2: the column « P not time-like, m turns » is right also when the holonomy is trivial (f = T^m, m >= 2)",
+  "06-sphere.tex, thm:vertex (2): the chapter defines a causal curve of Sigma_0 with the unit vectors w, at the singular points too. In Lean (IsExtClosedCausalCurve, DEC-272 (c), the same as for kappa = -1) it is a curve sigma for which there is a radius r such that [sigma, r] is a causal curve of e(Sigma). For the curves which avoid the singular points the two agree, for existence (HasCCC). At the singular points the passage from one to the other is in the proof of the chapter, not in Lean"
+ ],
+ "questions": [],
+ "kb_proposals": [
+  "To compare the components of two spaces over a third one (pages over a circle), use GX.Leaf.components_equiv_of_open: open maps with the same image and each fibre in one component. No partition of the components is needed.",
+  "A theorem on curves proved at kappa = -1 often uses kappa only to build the radial curves; the inclusions are for every kappa. Look for (-1) in the statements of the lemmas, not in the theorem."
+ ],
+ "notes": "strict (-DwarningAsError=true) on both files: clean; a copy renamed GXScaffold -> GX compiles strict; lake build of the two modules: success; causal_import_gate: ok. The two files are independent and import the strict library only.",
+ "sha256": {
+  "scaffold/GXScaffold/BBS/FlatFutureSheet.lean": "c60cb05afa3d77c7895747d69ea831c5f8ee9491cf1721b86d3a770613353a4d",
+  "scaffold/GXScaffold/BBS/FlatFutureVertex.lean": "ea05d2b7a2744cb9fd85581e62fe8186489911369363197739bd0c4ff6b2ab1a"
+ }
+}

@@ -578,6 +578,8 @@ import GX.BBS.PairTable
 import GX.BBS.SphereOfCollision
 import GX.BBS.InteractionClauseCompact
 import GX.BBS.InteractionFutures
+import GX.BBS.FlatFutureVertex
+import GX.BBS.FlatFutureSheet
 import GX.BBS.ScatterSubmersion
 import GX.BBS.ScatterQuotient
 import GX.BBS.ScatterGlueDisc
@@ -589,6 +591,8 @@ import GX.BBS.ScatterProduct
 import GX.BBS.ScatterPairCut
 import GX.BBS.ScatterPairLeast
 import GX.BBS.ScatterPairDouble
+import GX.BBS.ScatterPairMore
+import GX.BBS.MomentumDecides
 import GX.Topology.ThreeArcs
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

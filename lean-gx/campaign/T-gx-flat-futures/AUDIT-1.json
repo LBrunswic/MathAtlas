@@ -1,0 +1,197 @@
+{
+ "target": "T-gx-flat-futures",
+ "auditor_round": 1,
+ "date": "2027-01-02",
+ "verdict": "minor",
+ "summary": "The two files prove what they say, and thm:future of Chapter 4 is now in Lean as it is in the text, in every dimension: its star goes. thm:vertex of Chapter 6 is in Lean for κ = 0, and its part (1) for every κ. One star must stay on its part (2), smaller than before: the closer's reservation is right, Lean defines a causal curve of Σ through a singular point by a radius, and the text by the unit vectors. One line of a checklist said ✓ there; it is corrected. (A): the four additions to MomentumDecides.lean are right.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The two files (FlatFutureVertex after the lean_edits), ScatterPairMore and MomentumDecides, renamed GXScaffold -> GX, compiled with -DwarningAsError=true in a temporary directory on the oleans of GX, then loaded together with import GX: no name clash, standard axioms on twenty declarations. causal_import_gate: ok; no Causal import. Module docstrings: 3866 and 3601 characters."
+ },
+ "checks": {
+  "future_curve": "The definition is the one of the chapter, clause by clause. Regular point: one chart near the parameter, all the pairs s′ < s″. Point of a sheet: some model which sends it to the sheet, the pairs with one end on the sheet, the values D. Lean asks it for all the values v₁, v₂ of the two points: the same, since one of them is on the sheet, which Γ_P fixes, and R is invariant (Val.unique, Val.rel_iff). « On the sheet » is « singular » in Lean, the same in such a model (sing_iff_of_isIso). Independence of the model: near a point of the sheet, two models differ by a germ of isomorphism, which on the developed values is one isometry g, along the pages and at the sheet (exists_isom_val, and the strict exists_isometry_of_germ); g keeps the differences in R up to its linear part. So « some model » is « every model ». Right.",
+  "local_future_by_hand": "R is kept by sums and positive multiples. From x on the sheet, D(c(s)) − z₀ ∈ R for s small, and if it holds at s it holds a little after and at the limit, by one more sum, on the sheet or not; the value does not matter, because z₀ is fixed by Γ_P. Conversely the segment from z₀ to D(y), in one page, is a curve, and it stays in {r < ε} × V because V is convex. Agrees: futIn_eq, pastIn_eq', for < and for ≤. For a given set W it is enough that W contains these segments.",
+  "components_by_hand": "In each page the future is convex, and not empty iff the page contains a future vector. P time-like: all these convex sets contain the future of z₀ in the sheet, one component. P not time-like: the future does not meet the sheet, and it has one component for each arc of future pages. In one turn of the circle of the directions there is one such arc and one past arc: m and m for m turns, trivial holonomy included (f = T^m). Zero turn: the circle is one arc between two fixed directions: future pages, a beginning, (1, 0); past pages, an end, (0, 1); space-like pages, Misner, (0, 0). Agrees with futureCount_table; a light-like circle of zero turn has two names in the library, its class contains both, and the numbers do not depend on the one which is chosen. Lean: through the bisuspension of the circle of the line times ℝᵐ.",
+  "misner_by_hand": "w(s) = (sinh s, cosh s, 0) up to the sense, unit vectors of P^⊥ in the pages, w(s + ζ) = A w(s). Q(w(s) − w(s′)) = 2 − 2 cosh(s − s′) < 0, so the differences are time-like, future in one sense. z₀ + η w(s), 0 ≤ s ≤ ζ, is closed in the model, regular, and tends to x when η → 0. Agrees; the curve is made of regular points, and the sheet has no local future and no local past, which is no contradiction: a local future starts at x.",
+  "vertex_by_hand": "Time-like ray t ↦ Ξ(t w), t₁t₂ ≥ 0. κ = 0: the difference is (t₂ − t₁)w. κ < 0: with c = κQ(w) > 0 the polar form P of the two points has P + 1 = 2(4 + c t₁t₂)²/((4 + c t₁²)(4 + c t₂²)) > 0 and 1 − P > 0: the second point is time-like from the first. κ > 0: with c = −κQ(w) > 0 and X_i = √(1 + c t_i²), P = X₁X₂ − c t₁t₂ > 1: time-like again, for all t. Light-like ray: P = 1, difference (0, (t₂ − t₁)w). So every point of e(ℍ²₊) is reached by its radial curve, for every κ; the inclusion ⊆ was there. Same for the past by w ↦ −w, and for J with {p₀}. interaction_futures_all: the proof of T-bbs-interaction-futures, read again, with these rays. Right.",
+  "closed_curves_by_hand": "At κ = 0 the own curves are those of the text: KLt 0 is « future and time-like » for the difference, KLe 0 « zero or future » (klt_kStraight_zero_iff, kle_kStraight_zero_iff). The homothety multiplies D by c > 0, and keeps R: a closed causal curve goes as near the vertex as one wants. Right at the vertex, on the singular rays and elsewhere.",
+  "reservation": "The closer is right. IsExtClosedCausalCurve is « there is a closed radius r such that [σ, r] is a causal curve of e(Σ) ». So for the curves through singular points the first clause of bbslem_CTC_flat is half in the definition; its content is that a closed causal curve of e(Σ) avoids the vertex and its two cones. The passage to the definition of the chapter is right by hand, in both senses: D = ρw with ρ > 0, and the two computations of the proof are made on pairs of values, so they hold also for the pairs with one end at a singular point, whose value is fixed; conversely r = ε/√Q(V(σ)), where Q(V) is defined on Σ₀ and continuous at the singular points, the lifts being continuous in the pages. So no statement is wrong, and the star must say it. The same remark was true for κ = −1 and was not in the old star.",
+  "hypotheses": "Nothing hidden. Sheets: n = 2 + m, P of codimension 2, x singular. Vertex: IsLiftedSingularHSSurface, compact in a spacetime, paracompact for the closed curves: weaker than a sphere.",
+  "instances": "string_local_future (every angle ≠ 2π, every m), exists_misner_sheet (every m), exists_hs2_flat, exists_misner_flat: all the hypotheses at once, the sets not empty where the type says so.",
+  "duplicates": "The *_all theorems contain the strict ones at κ = −1, which are marked elsewhere and stay. No other.",
+  "scope": "The closer wrote only the two files and its campaign directory."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/FlatFutureVertex.lean, checklist, and SCOPE",
+   "what": "« iff there is one in Σ₀ » has a ✓: for the curves which meet singular points the definition is not the one of the notes. The REPORT says it, the file did not.",
+   "fix": "lean_edits; the star in 7_lecture."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-gx-flat-futures/REPORT.json, consumers",
+   "what": "« the clause … can go »: the star of thm:vertex gets smaller, it does not go.",
+   "fix": "report_edits."
+  }
+ ],
+ "momentum_decides": {
+  "what": "(A) The additions of another auditor to scaffold/GXScaffold/BBS/MomentumDecides.lean, sha256 3ff3d661…: read, nothing to change.",
+  "isLightDisc_of_adjacent": "Right. By hand: a hyperbolic region which is a disc has a connected frontier, made of photons; the circle Z is a whole component of the photons and is in this frontier; so frontier H = Z. The closure is compact because Σ is. T serves only to say that Z is such a component. It is the step from the words of the chapter to IsLightDisc.",
+  "exists_hasHolonomy_of_disc": "Right: a circle of photons without singular point has a lifted holonomy.",
+  "instance_scattering": "Right: the double of a triangle, its past disc with two particles; f is a turn of angle twice the angle at the future vertex, between 0 and 2π. Every hypothesis of momentum_scattering, and one particle at least in H.",
+  "instance_hole": "Right, and not empty: HoleTriangle has elements (GX.BTZExtension.nonempty_holeTriangle). Every hypothesis of momentum_hole; that f is not elliptic comes from momentum_scattering, since this surface has no future region: no circle, momentum_hole is not used.",
+  "checklist": "True line by line. « Elliptic or not » is the alternative of the text because F ≠ 1 is a conclusion in (2)."
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatFutureVertex.lean",
+   "old": "| « a closed causal curve in `e(Σ)` iff there is one in `Σ₀` » | ✓ extended closed causal curves, singular points allowed (DEC-272 (c)); for the curves in `Σ₀ ∖ 𝒮` it is `HasCCC` |",
+   "new": "| « a closed causal curve in `e(Σ)` iff there is one in `Σ₀` » | ⚠ reading: extended closed causal curves, singular points allowed (DEC-272 (c)), SCOPE (c); for the curves in `Σ₀ ∖ 𝒮` it is `HasCCC` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatFutureVertex.lean",
+   "old": "  (`GX.IsSingularHSSurface.bbslem_CTC_if`).\n\nProvenance",
+   "new": "  (`GX.IsSingularHSSurface.bbslem_CTC_if`).\n* **(c)** An extended causal curve of `Σ` (`IsExtClosedCausalCurve`) is a curve `σ` with a radius `r` such that `[σ, r]` is a causal curve of `e(Σ)`. The notes define the causal curves of `Σ₀` by the unit\n  vectors, at the singular points too. That a curve of the one kind is of the other is not proved here; it is, by hand, in the proof of the theorem in the notes. For the curves which avoid the\n  singular points the last clause of `bbslem_CTC_flat` compares them.\n\nProvenance"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-flat-futures/REPORT.json",
+   "old": "3bfb91cc4abd3dde9bdcc5b125883574c005378ba7ffe94ac26ab5bff508f8a4",
+   "new": "ea05d2b7a2744cb9fd85581e62fe8186489911369363197739bd0c4ff6b2ab1a",
+   "why": "The sha256 after the lean_edits."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-flat-futures/REPORT.json",
+   "old": "the clause « for kappa = 0 they are proved in the text only » can go.",
+   "new": "the clause « for kappa = 0 they are proved in the text only » can go; the star then says what a causal curve of Sigma_0 through a singular point is in Lean.",
+   "why": "The reservation of the report itself asks for it."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/FlatFutureSheet.lean": {
+   "before": "c60cb05afa3d77c7895747d69ea831c5f8ee9491cf1721b86d3a770613353a4d",
+   "after": "unchanged"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/FlatFutureVertex.lean": {
+   "before": "3bfb91cc4abd3dde9bdcc5b125883574c005378ba7ffe94ac26ab5bff508f8a4",
+   "after": "ea05d2b7a2744cb9fd85581e62fe8186489911369363197739bd0c4ff6b2ab1a"
+  },
+  "lean-gx/campaign/T-gx-flat-futures/REPORT.json": {
+   "before": "64afd191f75a00abc226cc40dd07bf2eba00606542cad416a3c6d11309b0f839",
+   "after": "f2ee554f945e50da1cda236428e03ceb4a7f10047529b1081dff24bbe13fb9c4"
+  }
+ },
+ "edits_note": "Docstring only. The file after the edits is the one which was compiled.",
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean.",
+ "master_text": {
+  "1_dec": "none",
+  "2_curation": "none",
+  "4_strict_docstrings": "none",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.InteractionFutures\n",
+    "new": "import GX.BBS.InteractionFutures\nimport GX.BBS.FlatFutureVertex\nimport GX.BBS.FlatFutureSheet\n",
+    "why": "Their imports, SheetType, VertexOwnFutures, CTCOwn and InteractionFutures, are before. Nothing to rename inside: the two files import strict modules only."
+   }
+  ],
+  "3_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after_row": "| `GX.BBS.InteractionFutures` |",
+    "new": "| `GX.BBS.FlatFutureSheet`, `GX.BBS.FlatFutureVertex` | none marked: the futures in the flat case, for Chapters 4 and 6 of lectures/particles | κ = 0, every dimension n + 1, n ≥ 2: x a point of a sheet, U sent by a model onto {r < ε} × V, V open and convex: I⁺_U(x) is the set of the points whose developed values are in the future of x, I⁻_U(x) in its past; their numbers of components are those of the type (1 and 1 massive, m and m for m turns, 1 and 0 a beginning, 0 and 1 an end, 0 and 0 Misner); near a sheet of Misner type there are closed future curves. Every κ, dimension 2 + 1: I^± and J^± of the vertex of e(Σ), and the local future and past of every interaction of a singular κ-spacetime. κ = 0: e(Σ) has a closed causal curve iff dS²(Σ) has an extended one, and then in every neighbourhood of the vertex |"
+   }
+  ],
+  "5_kb": {
+   "new": [
+    {
+     "title": "Two spaces over a third one have the same components if the maps are open, with the same image, and each fibre is in one component (GX.Leaf.components_equiv_of_open)",
+     "kind": "pattern",
+     "body": "GX/BBS/FlatFutureSheet.lean § 6. Used to read the components of a local future, a union of convex parts of pages over an arc of pages, on ℍ^±(𝔢(L)), whose components are counted (GammaLinkCircle.DevData.hypPart_count). No partition into components is written."
+    },
+    {
+     "title": "A theorem on curves proved at κ = −1: look for (-1) in the lemmas it uses, not in its statement",
+     "kind": "pattern",
+     "body": "At the vertex of e(Σ) the inclusions ⊆ and the trapping were for every κ already; κ = −1 served only to build the radial curves. GX.klt_kStraight_ray and GX.kle_kStraight_null do it for every κ (GX/BBS/FlatFutureVertex.lean), and the four equalities are ownChronFuture_vertex_all, …; prefer these to the versions at κ = −1. At κ = 0 the homothety [σ, r] ↦ [σ, c r] keeps the own curves (IsOwnCurve.scale)."
+    },
+    {
+     "title": "A causal curve of Σ through its singular points is, in Lean, a curve with a radius (IsExtClosedCausalCurve, DEC-272 (c)), not a curve whose unit vectors are in causal relation",
+     "kind": "trap",
+     "body": "So « e(Σ) has a closed causal curve iff Σ has one » says less than it seems for the curves which meet the singular set: its content is that the curve does not meet the vertex nor its cones, and stays over dS²(Σ). For the curves which avoid the singular points the comparison with HasCCC is a theorem (exists_isExtClosedCausalCurve_reg_iff). In a text which defines the curves by the unit vectors, say it in the star."
+    }
+   ]
+  },
+  "6_roadmap": {
+   "block": "[[target]]\nid = \"T-gx-flat-futures\"\ntitle = \"The futures in the flat case: in dimension n+1, n ≥ 2, the local future and the local past of a point of a sheet are the points whose developed value is after, or before, this point, their numbers of components are given by the type of the sheet, and near a sheet of Misner type there are closed future curves (Chapter 4, thm:future); the future and the past of the vertex of e(Σ) and of every interaction, for every curvature, and the closed causal curves of the flat cone e(Σ) (Chapter 6, thm:vertex)\"\nstream = \"gx\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"done\"\nowner = \"closer\"\npriority = 2\nevidence = \"Added 2027-01-02 (master) for Chapters 4 and 6 of lectures/particles. RESULT (AUDIT-1 minor, one docstring): GX/BBS/FlatFutureSheet.lean and GX/BBS/FlatFutureVertex.lean, 0 sorry, standard axioms, no label. Sheets: GX.Leaf.IsFlatCurve (the curves of the chapter), local_future, futureCount_table, HasSheetType.exists_closed_of_misner; the reading does not depend on the model (exists_isom_val). Vertex, every κ: ownChronFuture_vertex_all and the three others, interaction_futures_all; κ = 0: IsSingularHSSurface.bbslem_CTC_flat. Not written: for n = 2 that IsFlatCurve is IsCurve (KLt 0) of GX.BBS.FutPast; that the causal curves of Σ₀ defined by the unit vectors are, at the singular points, those of DEC-272 (c); κ ≠ 0 in dimension more than 2+1.\"\nadded = \"2027-01-02\"\nproposed_by = \"atlas-team (master)\"\n",
+   "why": "The target is not in the roadmap. Its title is what is proved."
+  },
+  "7_lecture": {
+   "pairs": [
+    {
+     "file": "lectures/particles/04-particle.tex",
+     "old": "\\lean{GX.SingularChartStructure.futIn_ball_eq_all, GX.SingularChartStructure.chron_count_ball, GX.SingularChartStructure.IsSingularLine.bbsprop_classising_printed, GX.SingularChartStructure.IsSingLinePointVia.exists_closedCurve_of_misner}\\admitted{In Lean: for $n=2$ and $\\kappa=-1$; and for every $\\kappa$, the closed curves of \\assertion{3}. The flat case, for every $n$, is proved in the text only}",
+     "new": "\\lean{GX.Leaf.local_future, GX.Leaf.futureCount_table, GX.Leaf.HasSheetType.exists_closed_of_misner}",
+     "why": "thm:future, as it is in the text, every dimension. No star."
+    },
+    {
+     "file": "lectures/particles/04-particle.tex",
+     "old": "Theorems \\ref{thm:two} and \\ref{thm:reduction} are for $\\kappa=0$ only, in every dimension.",
+     "new": "Theorems \\ref{thm:two} and \\ref{thm:reduction} are for $\\kappa=0$ only, in every dimension. Theorem \\ref{thm:future} is stated for $\\kappa=0$; in dimension $2+1$ it is true for $\\kappa=-1$ too, and its \\assertion{3} for every $\\kappa$.",
+     "why": "The star said it; now the text does."
+    },
+    {
+     "file": "lectures/particles/04-particle.tex",
+     "old": "\\item \\emph{What is by hand.} The numbers in Proposition \\ref{prop:invariants}; Theorem \\ref{thm:future} for $\\kappa=0$: in Lean it is for $\\kappa=-1$ and $n=2$, and the inclusion of $I^+$ of the vertex for every $\\kappa$ (\\texttt{GX.LiftedSingularHSStructure.\\allowbreak ownChronFuture\\_subset}); that a cone",
+     "new": "\\item \\emph{The local future.} Theorem \\ref{thm:future} is in Lean as it is here, in every dimension, with the definition of a future curve of this chapter (\\texttt{GX.Leaf.\\allowbreak IsFlatCurve}). For $\\kappa=-1$ and $n=2$, with the curves of \\emph{Collisions}, it is \\texttt{GX.SingularChartStructure.\\allowbreak futIn\\_ball\\_eq\\_all} and \\texttt{GX.SingularChartStructure.\\allowbreak chron\\_count\\_ball}. That for $\\kappa=0$ and $n=2$ the two kinds of curves are the same is not written in Lean.\n\\item \\emph{What is by hand.} The numbers in Proposition \\ref{prop:invariants}; that a cone",
+     "why": "The state."
+    },
+    {
+     "file": "lectures/particles/06-sphere.tex",
+     "old": "\\lean{GX.LiftedSingularHSStructure.ownChronFuture_subset, GX.LiftedSingularHSStructure.ownCausalFuture_subset, GX.LiftedSingularHSStructure.ownChronFuture_vertex, GX.LiftedSingularHSStructure.ownChronPast_vertex, GX.LiftedSingularHSStructure.ownCausalFuture_vertex, GX.LiftedSingularHSStructure.ownCausalPast_vertex, GX.LiftedSingularHSStructure.exists_isClosedOwnCurve_iff, GX.IsSingularHSSurface.bbslem_CTC, GX.interaction_futures}\\admitted{In Lean, for every $\\kappa$: the first sentence of \\assertion{2}, and, in \\assertion{1}, that the future and the past are contained in the sets of the statement. The equality, and the second sentence of \\assertion{2}, are in Lean for $\\kappa=-1$; for $\\kappa=0$ they are proved in the text only}",
+     "new": "\\lean{GX.LiftedSingularHSStructure.ownChronFuture_vertex_all, GX.LiftedSingularHSStructure.ownChronPast_vertex_all, GX.LiftedSingularHSStructure.ownCausalFuture_vertex_all, GX.IsSingularHSSurface.bbslem_CTC_flat, GX.interaction_futures_all}\\admitted{\\assertion{2} only: in Lean, a causal curve of $\\Sigma_0$ which meets singular points is a curve $\\sigma$ for which $[\\sigma,r]$ is a causal curve of $e(\\Sigma)$, for some radius $r$. That these are the causal curves defined above is proved in the text only}",
+     "why": "The flat case is in Lean. The star which stays is honest: for the curves through singular points, Lean has another definition."
+    },
+    {
+     "file": "lectures/particles/06-sphere.tex",
+     "old": "Theorem \\ref{thm:suspension} is true for it, and so is Theorem \\ref{thm:vertex} for $\\kappa=-1$; its criterion for closed causal curves is true for every $\\kappa$.",
+     "new": "Theorem \\ref{thm:suspension} is true for it, and so is Theorem \\ref{thm:vertex}, with one exception: if $\\kappa$ is neither $0$ nor $-1$, we have the last sentence of \\assertion{2} only for the curves which avoid the singular points.",
+     "why": "GX.LiftedSingularHSStructure.exists_isClosedOwnCurve_iff (every κ), the *_all theorems, GX.IsSingularHSSurface.bbslem_CTC (κ = −1), bbslem_CTC_if (every κ, regular curves)."
+    },
+    {
+     "file": "lectures/particles/06-sphere.tex",
+     "old": "\\item \\emph{What is by hand.} The flat case of Theorem \\ref{thm:vertex}; that the cone does not depend on the lift;",
+     "new": "\\item \\emph{What is by hand.} In Theorem \\ref{thm:vertex}~(2), the passage between the two definitions of a causal curve of $\\Sigma_0$ at a singular point, by the unit vectors here, by a radius in Lean (DEC-272); that the cone does not depend on the lift;",
+     "why": "The state."
+    },
+    {
+     "file": "lectures/particles/06-sphere.tex",
+     "old": "and of Theorem \\ref{thm:vertex} what the table says; the equality in \\assertion{1} is there for $\\kappa=-1$ only.",
+     "new": "and so are Theorem \\ref{thm:vertex}~(1) and the criterion in \\assertion{2}.",
+     "why": "There is no table in this section, and the equality is for every κ now."
+    },
+    {
+     "file": "lectures/particles/06-sphere.tex",
+     "old": "in the balls around it: for $\\kappa=-1$ it is \\texttt{GX.interaction\\_futures}.",
+     "new": "in the balls around it, for every $\\kappa$: \\texttt{GX.interaction\\_futures\\_all}.",
+     "why": "The state."
+    }
+   ],
+   "on": "the chapters as they are after the commit fea6bb27 (the whole read in a row); each old is there once; any order",
+   "tested": "on a copy, with the two files in GX/BBS: the gate passes (128 statements, 402 names), LaTeX passes, no undefined reference"
+  },
+  "7_others": [
+   {
+    "file": "lectures/particles/PLAN.md",
+    "old": "| the local future of a collision, in any spacetime | Chapter 6 | proved, κ = −1: `GX.interaction_futures`; every κ, the curves do not depend on the cone: `GX.isCurveVSurf_iff_isOwnCurve` |",
+    "new": "| the local future of a collision, in any spacetime | Chapter 6 | proved, every κ: `GX.interaction_futures_all`; the curves do not depend on the cone: `GX.isCurveVSurf_iff_isOwnCurve` |\n| the local future of a point of a sheet, κ = 0, every dimension; Misner | Chapter 4 | T-gx-flat-futures, proved: `GX.Leaf.local_future`, `GX.Leaf.futureCount_table`, `GX.Leaf.HasSheetType.exists_closed_of_misner`. Not written: for n = 2, that these curves are those of `GX.BBS.FutPast` |\n| the vertex at κ = 0, the closed causal curves | Chapter 6 | T-gx-flat-futures, proved: `GX.LiftedSingularHSStructure.ownChronFuture_vertex_all` and the three others (every κ), `GX.IsSingularHSSurface.bbslem_CTC_flat`. By hand: at a singular point of Σ, that the causal curves defined by the unit vectors are those of Lean |",
+    "why": "The state."
+   }
+  ]
+ }
+}
