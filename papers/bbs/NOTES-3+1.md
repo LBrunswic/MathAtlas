@@ -13628,3 +13628,15 @@ N52 to N77 were written before. Where they say that the sign, « CCC », case (4
 Open, and not answered: OQ-212 (l.1394–1402, the report on [matschull]) and OQ-216 (the theorem l.1832).
 
 **Addition, 2027-01-01** (the author's answers on btz; registers/DECISIONS.md, DEC-390 to DEC-394). The earlier entries are not edited. The questions of § 8, and OQ-220 in N76, are answered: l.386, « `α ≠ 2π` » is added (OQ-220); l.539, « reg(c) » is `reg_{>0}(c)` (OQ-221); l.913, « that meet `Int(S)` » is added (OQ-222); l.291 and l.1648, « `s ≥ 1` » is added (OQ-223); the representation, the orientation of `Σ*` is fixed (OQ-224: A). Of the eight rows of § 3 that waited on the author, seven are certified, l.291, 385, 535, 913, 1172, 1250 and 1648, and l.1166 stays cited. btz: 52 of 53.
+
+---
+
+## N79 (2027-01-02) — corrections to N3, N4 and N5 found while preparing the lecture notes: the 2 → 3 law, the lifted product, the component of the character variety
+
+*From `lectures/particles/audit/dossier-5-scattering.md`, where the arguments and the literature read are given. By hand **[r]** unless marked.*
+
+- **N5, the 2 → 3 law.** The period Φ₄₅ of the twist s₄₅, and hence the law Φ₄₅ dΦ₄₅, are wrong on the whole interval: near its lower end the particle 3 is near the centre of the pair, and one comes back after 2π, not after Φ₄₅; moreover « the angle of the pair 4, 5 » is not a function on the space of the outcomes, because the loop around 4 and 5 is not determined. The interval itself is right. With Θ given and λ its length, the area found is λ(Θ + λ/2): **conjecture**, checked numerically on five examples. The correction factor « (1 − 4G M₄₅) » falls with it; dossier 5, § 6.4, gives another one, under the same conjecture.
+- **N4 (M1).** The lifted product needs the factor δ^{1−a} (N9 has it). **N4 (M3)**: hol(C₋) = hol(C₊) needs the two circles to be run in the same sense.
+- **N3 (b).** The space of the outgoing momenta with Θ given is not a Teichmüller-type component: it is one of the compact spaces of Deroin and Tholozan (arXiv:1604.00330). Mirzakhani's polynomials with imaginary lengths are right for small angles only.
+- **Settled:** the normalisation ω = dΦ ∧ ds (N4-3, N5-2), up to sign and a factor which depends on the scalar product (Goldman 1986, Theorem 4.5; Deroin–Tholozan § 3; Maret, arXiv:2110.13896).
+- **Already known:** that a collision does not determine what comes out is said by Barbot, Bonsante and Schlenker, *Collisions II*, arXiv:1202.5753, § 2.2.

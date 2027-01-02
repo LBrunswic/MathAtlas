@@ -2,11 +2,19 @@
 
 The author, 2027-01-02: « We need to proceed the same way as for topological spacetime: write lecture notes developing the theory built ».
 The theory built is that of gx, btz and bbs. The course rests on the first one (`lectures/ett`) for causality, quotes it (`\Iref{label}`), and does not repeat it.
-Style: `lectures/STYLE.md`. Material: `audit/dossier-{1,2,3,4}-*.md` (what is structural, shortest proofs, examples, what is wrong or missing, with the Lean names).
+Style: `lectures/STYLE.md`. Material: `audit/dossier-{1,2,3,4,5}-*.md` (what is structural, shortest proofs, examples, what is wrong or missing, with the Lean names).
 
-## The story (proposed; the author has not answered on it yet)
-Three questions: what can a singular line be; what can come out of a collision; how many spacetimes have given singular lines.
-Three ideas: (R) the singular set is what resists, never a datum; (T) one turns around it: around a line one sees a circle, around a collision a surface, around the whole a group; (O) order, connectedness and compactness replace estimates.
+## The story
+The author, 2027-01-02, on the first version: « The notion of particles is more general than a line. As stated, question 1 fails to include string/leaf particles that we want to consider in higher dimensions. The other two (2=scattering moduli space, 3=global deformation space) ».
+Read as: question 1 is about particles in any dimension; questions 2 and 3 are the two moduli spaces. So each question asks for a space.
+1. **What is a particle?** A leaf of codimension two; the space of the *types* (one circle).
+2. **The scattering space**: all the collisions which given incoming particles can make (one surface).
+3. **The deformation space**: all the spacetimes with given particles (one group).
+
+Three ideas: (R) the singular set is what resists, never a datum; (T) one turns around it: around a particle one sees a circle, around a collision a surface, around the whole a group; (O) order, connectedness and compactness replace estimates.
+
+**The lemma which carries dimension n+1.** Let P be a linear subspace of codimension 2 of ℝ^{1,n}. It contains a positive definite W of dimension n−2, and P = W ⊕ ℝp with p in W^⊥ ≅ ℝ^{1,2}. The isometries which fix P pointwise are those of W^⊥ which fix p, and the circle of directions S(V/P) is the one of p in W^⊥. So at κ = 0 a leaf is (a line of 2+1) × W. In the same way a space-like subspace of codimension 3 is a W: a collision along it is (a collision of 2+1) × W. A time-like subspace of codimension 3 has a spherical surface as link: strings in equilibrium, not a collision. Codimension 4 is open (papers/bbs/REVIEW.md § D).
+**Why two.** A leaf of codimension k ≥ 3 with no other singular point near it, along which the space is a cone, and whose directions form a sphere, is regular: S^{k−1} is compact and simply connected, so its developing map is a homeomorphism.
 
 ## The structure
 ### Part I. Singular geometric structures (raw: `[theory]` in `lecture.toml`: no spacetime, no particle)
@@ -19,19 +27,20 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 ### Part II. Around a point
 | ch. | structural points | material |
 |---|---|---|
-| 4. What can a singular line be? | the model of curvature κ, one sphere of directions; a circle is an interval of a line modulo one increasing homeomorphism; the model of a line; one link along a line; the list; its future; the sign | dossier 2, S1 to S8 |
-| 5. Making spacetimes with lines | two theorems: adjoining lines, sectors; the table of the constructions; the black holes without rotation | dossier 2, S9, S10 and § 8 |
+| 4. What is a particle? | leaves of codimension two in any dimension, and why two; one dimension is enough; a circle is an interval of a line modulo one increasing homeomorphism; the model of a leaf; one link along a leaf; the list; its future; the sign | the lemma above; dossier 2, S1 to S8 |
+| 5. Making spacetimes with particles | two theorems: adjoining lines, sectors; the table of the constructions; the black holes without rotation | dossier 2, S9, S10 and § 8 |
 | 6. The sphere of a collision | singular HS-surfaces and their suspension; the future of a collision; closed causal curves; causal and attracting; doubles of triangles, and the number Δ | dossier 3, S1 to S4, T7 |
 | 7. What can come out? | regions and circles of light; two ends; the full turn; the four cases; black holes | dossier 3, S5 to S10 |
+| 8. The scattering space | the momentum of a particle, and its conservation as a real number; the space of the collisions with given particles, its map to the incoming data; the count 2N − 6; two into one, two into two; the symplectic form, and the author's question: does this space carry the law of what comes out? | dossier 5 (and papers/bbs/NOTES-3+1.md N3 to N5, N11) |
 
 ### Part III. The whole spacetime
 | ch. | structural points | material |
 |---|---|---|
-| 8. Surfaces and spears | three global adjectives; spears; a disc or a cusp | dossier 4, P1 to P3 |
-| 9. Maximality | a compact initial surface leaves no room; the regular part determines the spacetime; completing destroys nothing | dossier 4, P4 to P6 |
-| 10. From a spacetime to a group | uniformization; markings, admissible representations; the holonomy is injective | dossier 4, P7, P8 |
-| 11. From a group to a spacetime | horoballs, counting triangles, the surface κx + f(x), filling; the main theorem | dossier 4, P9 |
-| 12. Particles in anti-de Sitter space | clock, one maximal extension; two when collisions are allowed; surgery | dossier 4, P10 |
+| 9. Surfaces and spears | three global adjectives; spears; a disc or a cusp | dossier 4, P1 to P3 |
+| 10. Maximality | a compact initial surface leaves no room; the regular part determines the spacetime; completing destroys nothing | dossier 4, P4 to P6 |
+| 11. From a spacetime to a group | uniformization; markings, admissible representations; the holonomy is injective | dossier 4, P7, P8 |
+| 12. From a group to a spacetime | horoballs, counting triangles, the surface κx + f(x), filling; the main theorem | dossier 4, P9 |
+| 13. Particles in anti-de Sitter space | clock, one maximal extension; two when collisions are allowed; surgery | dossier 4, P10 |
 
 ## Choices made, which the author can change
 * One course for the three papers. Benzécri is not in it. The 3+1 notes enter where their results are in the strict library, and are said to be theirs.
@@ -45,6 +54,9 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | the two notions of singular manifold compared | every chapter which quotes bbs | proved: `GX.existsUnique_maximalAEAtlas_of_isSkeletal`, `GX.IsSingularKSpacetime.existsUnique_singularGXStructure`, `GX.IsSingularKSpacetime.isIso_iff` |
 | the flat cones are the flat models | Chapter 4, and the bridge to the first course | T-gx-flat-cones, proved: GX.FlatCones.massive_cone, GX.FlatCones.btz_cone; for the types GX.FlatCones.hasType_iff_hasLineClass, GX.FlatCones.hasType_zero_iff_hasLineType. Not proved: that the causal relations agree |
 | adjoining lines with any link (Theorem 1 of dossier 2 § 8); sectors (Theorem 2) | Chapter 5 | the gluing is general (`GX.Adjoin`); the whole for BTZ-like lines only |
+| a leaf of codimension 2 of ℝ^{1,n}, and a space-like junction of codimension 3, are 2+1 models times a Euclidean space | Chapter 4, introduction | T-gx-leaf-reduction |
+| an isolated leaf of codimension ≥ 3 is regular | Chapter 4, introduction | T-gx-leaf-codim-three |
+| the scattering space | Chapter 8, introduction | dossier 5 § 10, nine targets in order of use: T-gx-scatter-submersion (the count), T-gx-scatter-pair-angle, T-gx-scatter-subsystem first; then the gluing of two discs, the twist, two into two |
 | the complete invariants of a line | Chapter 4 | by hand |
 | the table of Δ: the case Δ = 1, and the table as one statement | Chapter 6 | by hand |
 | the converse in `prop:cylinder` (2) | Chapter 1 | proved: `GX.cylinder_regular_iff` |
