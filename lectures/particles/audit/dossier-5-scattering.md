@@ -22,7 +22,7 @@ An *isomorphism* is an HS-isomorphism which sends `p_i` to `p_i`, `q_j` to `q_j`
 **Definition.** `𝒟(θ)` is the space of the *discs*: surfaces homeomorphic to an open disc, with a complete hyperbolic metric which has `a` named cone points of angles `θ_i`, no cusp, and a circle at infinity; up to isometries which preserve the orientation and the names.
 The *incoming data* of `Σ` is `in(Σ) = [D₋] ∈ 𝒟(θ)`, the *outgoing data* `out(Σ) = [D₊] ∈ 𝒟(θ′)`. They contain more than the relative velocities when `a ≥ 3`: a disc knows also in which order, and on which side, the particles are passed.
 **Lemma (the disc gives its circle).** The circle at infinity `C` of a disc carries a projective structure, with lifted holonomy `f ∈ G̃`. Then `f` is elliptic of angle `Θ ∈ ]0, 2π[`; or hyperbolic or parabolic, with a fixed point on `ℝ`; or `f = δ`, and then `a = 0`.
-*Status:* [S] `GX.types_of_pair`, where the last case allows points of angle exactly `2π`; that `a = 0` is (F1) of N9 [H]. We write `𝒟^ell(θ)` for the first case, and `Θ` for its *total angle*, `M = 1 − Θ/2π` for its *total mass*.
+*Status:* [L] `GX.ScatterPair.isSlow_or_fixed` for `a ≥ 1` and angles `< 2π` (the two first cases, so the third one needs `a = 0`); [S] `GX.types_of_pair`, where the last case allows points of angle exactly `2π`. We write `𝒟^ell(θ)` for the first case, and `Θ` for its *total angle*, `M = 1 − Θ/2π` for its *total mass*.
 
 ### S3. The law of conservation
 **Theorem.** Let `Σ` be a scattering sphere. Then `D₋` and `D₊` are in the elliptic case, **with the same total angle, as real numbers**: `Θ(D₋) = Θ(D₊) ∈ ]0, 2π[`. The two circles `C₋`, `C₊` are projectively isomorphic.

@@ -64,9 +64,11 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | the complete invariants of a line, or of a sheet | Chapter 4 | proved: the neighbourhoods are isomorphic iff the circles are (`GX.Leaf.exists_isIso_iff`). By hand: which numbers decide it |
 | the table of Δ | Chapter 6 | proved: `GX.PairTable.IsPairTriangle.table`, `GX.PairTable.pair_table`; by hand: that the light-like vertex is an end if Δ = 1 |
 | a collision determines its sphere | Chapters 6 and 8 | proved, every κ: `GX.SphereOfCollision.vertex_germ_eq_scaledSusp`, `GX.SphereOfCollision.exists_iso_of_charts` |
-| the local future of a collision, in any spacetime | Chapter 6 | proved, κ = −1: `GX.interaction_futures`; every κ, the curves do not depend on the cone: `GX.isCurveVSurf_iff_isOwnCurve` |
+| the local future of a collision, in any spacetime | Chapter 6 | proved, every κ: `GX.interaction_futures_all`; the curves do not depend on the cone: `GX.isCurveVSurf_iff_isOwnCurve` |
+| the local future of a point of a sheet, κ = 0, every dimension; Misner | Chapter 4 | T-gx-flat-futures, proved: `GX.Leaf.local_future`, `GX.Leaf.futureCount_table`, `GX.Leaf.HasSheetType.exists_closed_of_misner`. Not written: for n = 2, that these curves are those of `GX.BBS.FutPast` |
+| the vertex at κ = 0, the closed causal curves | Chapter 6 | T-gx-flat-futures, proved: `GX.LiftedSingularHSStructure.ownChronFuture_vertex_all` and the three others (every κ), `GX.IsSingularHSSurface.bbslem_CTC_flat`. By hand: at a singular point of Σ, that the causal curves defined by the unit vectors are those of Lean |
 | the converse in `prop:cylinder` (2) | Chapter 1 | proved: `GX.cylinder_regular_iff` |
-| from the total momentum to the lifted holonomy (Theorem G) | Chapter 7 | scaffold |
+| from the total momentum to the lifted holonomy (Theorem G) | Chapter 7 | proved for massive particles, of angles < 2π, without singular point on the circle: `GX.ScatterPair.isSlow_or_fixed`; scaffold: with photons on the circle, or angles equal to 2π (`GX.types_of_pair`) |
 
 ## State
 | ch. | text | audit |
