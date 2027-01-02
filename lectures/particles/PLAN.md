@@ -42,7 +42,7 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | 10. Maximality (`10-maximality`) | `def:absolute`, `thm:no-room`, `thm:star-maximal`, `thm:regular-part`, `thm:lines-free` | dossier 4, P4 to P6 |
 | 11. From a spacetime to a group (`11-to-a-group`) | `thm:uniform`, `def:marking`, `def:deformation`, `def:admissible`, `thm:holonomy-map`, `thm:hol-injective` | dossier 4, P7, P8 |
 | 12. From a group to a spacetime (`12-from-a-group`) | `thm:cusps`, `thm:kappa`, `thm:fill`, `thm:main`, `thm:teichmuller` | dossier 4, P9 |
-| 13. Particles in anti-de Sitter space | clock, one maximal extension; two when collisions are allowed; surgery | dossier 4, P10 |
+| 13. Particles in anti-de Sitter space (`13-anti-de-sitter`) | `def:ads`, `thm:ads-clock`, `thm:ads-max`, `thm:surgery`, `thm:two-futures`, `thm:freedom`; the last section says what is not known | dossier 4, P10 |
 
 ## Choices made, which the author can change
 * One course for the three papers. Benzécri is not in it. The 3+1 notes enter where their results are in the strict library, and are said to be theirs.
@@ -83,3 +83,4 @@ Three ideas: (R) the singular set is what resists, never a datum; (T) one turns 
 | 10 | written 2027-01-02 | `audit/10.json` |
 | 11 | written 2027-01-02 | `audit/11.json` |
 | 12 | written 2027-01-02 | `audit/12.json` |
+| 13 | written 2027-01-02 | `audit/13.json` |

@@ -1,0 +1,220 @@
+\section{Particles in anti-de Sitter space}\label{ch:ads}
+
+\begin{spine}{With massive particles in anti-de Sitter space, is a spacetime determined by what it is near its initial surface?}
+\item We say what an initial surface is, and what is allowed in an extension: particles only, or collisions too (Definition \ref{def:ads}).
+\item Without collision, a spacetime with an initial surface has a clock, and it is a product (Theorem \ref{thm:ads-clock}). It has one maximal extension, and only one (Theorem \ref{thm:ads-max}): the answer is yes.
+\item Seen from outside its cones of light, a collision of total angle $\Theta$ is one particle of angle $\Theta$. So one can put a collision in the place of a point of a particle (Theorem \ref{thm:surgery}).
+\item So, if collisions are allowed, there are two different maximal extensions: the answer is no (Theorem \ref{thm:two-futures}). What the initial surface does not know is a point of a scattering space (Theorem \ref{thm:freedom}).
+\end{spine}
+
+\noindent\textbf{In this chapter} the curvature is $-1$ and the dimension $2+1$, and all the particles are massive. Recall that $\widetilde X$ is the universal covering of anti-de Sitter space (Section \ref{sec:ads}). This is where questions 2 and 3 of the course meet. References: \cite{BBS1} and \cite{BBS2}.
+
+\subsection{A particle alone, and a finite universe}\label{sec:ads-examples}
+
+\emph{One particle.} For $\alpha>0$ let $\mathbb A_\alpha$ be the set of the $(t,\varrho,\phi)$ with $t\in\R$, $0\leq\varrho<\frac\pi2$ and $\phi\in\R/\alpha\Z$, where the points with $\varrho=0$ are only known by $t$. Outside the line $\{\varrho=0\}$ its metric is
+\begin{equation}\label{eq:ads-particle}
+\frac{-dt^2+d\varrho^2+\sin^2\!\varrho\,d\phi^2}{\cos^2\varrho}.
+\end{equation}
+For $\alpha=2\pi$ it is $\widetilde X$, and in general it is the model of a massive particle of angle $\alpha$ (Theorem \ref{thm:table}~(1)). A factor in front of a metric does not change the causal curves. So for light $\mathbb A_\alpha$ is a \emph{static} spacetime $\R\times\mathcal D_\alpha$ of the first course (Definition \Iref{def:static}), where $\mathcal D_\alpha$ is a cone made of sectors of a half-sphere. But $\mathcal D_\alpha$ is not complete: light arrives at $\varrho=\frac\pi2$ after the time $\frac\pi2$. So $\mathbb A_\alpha$ has no Cauchy surface (Proposition \Iref{prop:static-global}): signals can come from infinity, and no surface determines what follows.
+
+\emph{A finite universe.} Let $\Sigma_0$ be a closed surface with a hyperbolic metric $\mu$ which has conical points: for instance a sphere with three points of angle $\frac\pi2$, the double of a triangle. On ${]{-\frac\pi2},\frac\pi2[}\times\Sigma_0$ we take the metric
+\begin{equation}\label{eq:cone-universe}
+-dt^2+\cos^2t\,\mu .
+\end{equation}
+It has the curvature $-1$, and over a conical point of angle $\alpha$ there is a particle of angle $\alpha$. With $ds=\frac{dt}{\cos t}$ the metric is $\cos^2t\,(-ds^2+\mu)$, where $s$ takes all the values of $\R$. So for light this is the static spacetime $\R\times\Sigma_0$, over a compact space. Here all the levels of $t$ are Cauchy surfaces, and $t$ is a clock. The universe is born at $t=-\frac\pi2$, it is the largest at $t=0$, and it ends at $t=\frac\pi2$.
+
+\begin{illustration}[A universe of duration $\pi$]{It cannot be continued without collision.}\label{ex:cone-universe}\lean{GX.UnorientedHypConeStructure.spacetime_particle_printed, GX.HypConeStructure.isMaximalCauchy_level, GX.SmoothTimeFunction.exists_smoothTimeFunction_instance_compact}
+The spacetime \eqref{eq:cone-universe} is maximal among those without collision, for the initial surface $\{t=0\}$.
+\end{illustration}
+
+\begin{lecfigure}[Left: for light, $\mathbb A_\alpha$ is a cylinder over a half-sphere with a cone at its centre; light comes from the boundary in a finite time. Right: the universe \eqref{eq:cone-universe}. The particles, in red, are at rest, and the space between them grows and then shrinks.]
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\begin{scope}
+\fill[blue!8] (-1.3,-1.7) rectangle (1.3,1.7); \draw[dashed] (-1.3,-1.7)--(-1.3,1.7) (1.3,-1.7)--(1.3,1.7); \draw[line width=1.5pt,red!75!black] (0,-1.7)--(0,1.7) node[above]{$\varrho=0$}; \draw[black!70] (-1.3,0)--(1.3,0); \node[right] at (1.3,0) {$t=0$};
+\draw[orange!85!black,-{Stealth}] (1.3,0.1)--(0,1.4); \draw[orange!85!black,-{Stealth}] (-1.3,0.1)--(0,1.4); \node[right] at (1.3,-1.4) {$\varrho=\frac\pi2$};
+\end{scope}
+\begin{scope}[xshift=6.3cm]
+\fill[blue!8] plot[domain=-1.57:1.57,samples=40] ({1.9*cos(\x r)},{1.08*\x}) -- plot[domain=1.57:-1.57,samples=40] ({-1.9*cos(\x r)},{1.08*\x}) -- cycle;
+\draw plot[domain=-1.57:1.57,samples=40] ({1.9*cos(\x r)},{1.08*\x}); \draw plot[domain=-1.57:1.57,samples=40] ({-1.9*cos(\x r)},{1.08*\x});
+\foreach \c in {-0.95,0,0.95} \draw[line width=1.3pt,red!75!black] plot[domain=-1.55:1.55,samples=40] ({\c*cos(\x r)},{1.08*\x});
+\draw[black!70] (-1.9,0)--(1.9,0) node[right]{$t=0$}; \node[right] at (0.15,1.72) {$t=\frac\pi2$}; \node[right] at (0.15,-1.72) {$t=-\frac\pi2$};
+\end{scope}
+\end{tikzpicture}
+\end{lecfigure}
+
+\subsection{Without collision: one universe}\label{sec:ads-unique}
+
+\begin{structural}
+\begin{definition}[Initial surfaces, extensions]\label{def:ads}
+\begin{assertions}
+\item An \emph{AdS spacetime with collisions} is a spacetime with particles of curvature $-1$ and of dimension $2+1$, Hausdorff and with a countable basis, each singular point of which is on a massive particle or is a collision (Section \ref{sec:vertex-curved}). It is \emph{without collision} if each singular point is on a massive particle.
+\item A \emph{Cauchy surface} of such a spacetime is a space-like surface which every inextensible causal curve meets once and only once.
+\item Let $M$ be an AdS spacetime with collisions, and $S$ a Cauchy surface of $M$. A \emph{Cauchy extension} of $(M,S)$ is an AdS spacetime with collisions $N$, with an isometry $i$ from $M$ onto an open set of $N$, such that $i(S)$ is a Cauchy surface of $N$. It is \emph{maximal} if each Cauchy extension of $(N,i(S))$ is $N$ itself. If we write \enquote{without collision}, $M$ and all the extensions are without collision.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+\begin{structural}
+\begin{theorem}[A clock]\label{thm:ads-clock}\lean{GX.SingularChartStructure.IsParticleStructure.isGloballyHyperbolicFor_iff, GX.TimeSmoothLines.exists_isSmoothTimeFunctionOn_of_isGloballyHyperbolicFor, GX.SplittingSmooth.exists_splitting_diffeomorph}
+Let $M$ be an AdS spacetime without collision.
+\begin{assertions}
+\item $M$ has a Cauchy surface if and only if it has no closed causal curve and all its intervals are compact.
+\item If $M$ has a Cauchy surface, there is a smooth function $T:M\to\R$, also on the particles, which increases strictly along the causal curves, and whose levels are all Cauchy surfaces. There is a diffeomorphism from $M$ to $S\times\R$, where $S=T^{-1}(0)$ and $T$ is the second coordinate, for which each particle is a vertical line, and the other vertical lines are time-like curves.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} \emph{Idea.} By \eqref{eq:ads-particle}, near each of its points $M$ has the causality of a static spacetime over a cone. So it satisfies the local hypotheses of the theorem of Geroch of the first course (Theorem \Iref{thm:geroch}), as the flat spacetimes with particles do. The smooth clock is obtained as there, and one follows a causal vector field which is tangent to the particles. The proof in Lean is complete.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[One maximal extension]\label{thm:ads-max}\lean{GX.SingularChartStructure.exists_maximal_extension_unique, GX.SingularChartStructure.maximal_extension_unique, GX.SingularChartStructure.exists_maximal_cauchyEmbedding_causalTargets}
+Let $M$ be an AdS spacetime without collision, with a Cauchy surface $S$ (Definition \ref{def:ads}). Then $(M,S)$ has a maximal Cauchy extension without collision. If $N$ and $N'$ are two of them, there is an isometry from $N$ to $N'$ which is the identity on $M$.
+\end{theorem}
+\end{structural}
+\begin{proof} \emph{Idea.} The existence is by Zorn's lemma: the union of a chain of extensions is an extension. For the uniqueness, let $M'$ be the largest open set which $N$ and $N'$ have in common, and glue them along $M'$. If the result is Hausdorff, it is an extension of both, so $N=M'=N'$. If not, there are two points, one of $N$ and one of $N'$, which are limits of the same points of $M'$. One chooses them such that all that is before them, after $S$, is in $M'$. The structure of a neighbourhood of such a point is known from the points before it: it is regular, or on a particle, and nothing else is possible. So the two neighbourhoods are the same, and $M'$ was not the largest. The proof in Lean is complete.
+\end{proof}
+
+\emph{So without collision the answer is yes.} If two spacetimes are the same near their initial surfaces, they have the same maximal extension. In the last step of the proof, one sentence is false if collisions are allowed: that the past of a point says what the point is.
+
+\subsection{Seen from outside, a collision is a particle}\label{sec:surgery}
+
+Let $\Sigma$ be a scattering of massive particles of angles less than $2\pi$ (Definition \ref{def:scattering}), $\Theta\in{]0,2\pi[}$ its total angle, and $e(\Sigma)$ its cone of curvature $-1$, with the vertex $o$. Around $o$ there are the past cone $I^-(o)$, where particles arrive, and the future cone $I^+(o)$, where particles go out. Between the two there is nothing but space. What is this space? Let $p$ be a point of the line of $\mathbb A_\Theta$.
+
+\begin{structural}
+\begin{theorem}[A collision in the place of a particle]\label{thm:surgery}\lean{GX.SurgeryKey.surgery_key, GX.AcausalSlice.surgery_corollary_of_isAcausal, GX.SurgeryEvery.example_every}
+\begin{assertions}
+\item There is an isometry from $e(\Sigma)\wo(I^+(o)\cup I^-(o))$ onto $\mathbb A_\Theta\wo(I^+(p)\cup I^-(p))$ which sends $o$ to $p$.
+\item Let $M$ be an AdS spacetime without collision, with a Cauchy surface $S$, and let $p\in S$ be on a particle of angle $\Theta$. Every neighbourhood of $p$ contains an open ball $U\ni p$, and every neighbourhood of $o$ in $e(\Sigma)$ an open ball $C_0\ni o$, with an isometry from $C_0\wo(I^+(o)\cup I^-(o))$ onto $U\wo(I^+(p)\cup I^-(p))$ which sends $o$ to $p$. The boundary of $U$ meets $I^+(p)$ and $I^-(p)$ in two space-like discs, which are contained in two disjoint space-like surfaces homeomorphic to $S$; the same is true for $C_0$, with two surfaces homeomorphic to a plane.
+\item Conversely, let $\widehat M$ be an AdS spacetime with a collision whose surface of directions is $\Sigma$. Near the collision, $\widehat M$ is obtained from a spacetime without collision, with a particle of angle $\Theta$, by the exchange of two such balls.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) The point $p$ has a surface of directions too. It is the scattering $\Sigma^\Theta$ of one particle of angle $\Theta$ into the same particle: two cones, and an annulus between them. By the proof of Theorem \ref{thm:twist}~(1), the closed annulus between the two discs of a scattering is the strip $\{x-1\leq y\leq x\}$ modulo a turn of $\Theta$: it is the same for $\Sigma$ and for $\Sigma^\Theta$. The points of $e(\Sigma)$ which are not in the cones are the points $[w,r]$ where $w$ is in this closed annulus, and $o$. The charts of a cone use only the charts of its surface. So the two sets are isometric. And in $\mathbb A_\Theta$ every point which is not in the cones of $p$ is on one space-like or light-like geodesic which starts from $p$, by \eqref{eq:ads-particle}.
+
+(2) Near $p$, $M$ is $\mathbb A_\Theta$, and we take $U=\{\abs{t-t_0}<\delta,\ \varrho<R\}$ with $0<\delta<R$ small. The cones of $p$ are $\{\abs{t-t_0}>\varrho\}$, so they leave $U$ through its bottom and its top, and not through its side. For $C_0$ we take the image of $U\wo(I^+(p)\cup I^-(p))$ by the isometry of \assertion{1}, and we close it in the cones of $o$ by two space-like discs. That these discs are parts of space-like surfaces which avoid the rest of the cones, and \assertion{3}, are in Lean.
+\end{proof}
+
+\begin{lecfigure}[The same tube, with a particle of angle $\Theta$ and with a collision of total angle $\Theta$. The white parts are isometric: an observer who stays outside the two cones sees no difference. Only the grey parts are changed.]
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
+\foreach \k in {0,1} {\begin{scope}[xshift=\k*5.6cm]
+\fill[black!13] (0,0)--(0.9,0.9)--(-0.9,0.9)--cycle (0,0)--(0.9,-0.9)--(-0.9,-0.9)--cycle; \draw[dashed,orange!85!black] (-0.9,-0.9)--(0.9,0.9) (-0.9,0.9)--(0.9,-0.9); \draw[thick] (-1.7,-0.9) rectangle (1.7,0.9);
+\end{scope}}
+\draw[line width=1.4pt,red!75!black] (0,-0.9)--(0,0.9); \fill (0,0) circle(1.7pt) node[right=3pt]{$p$}; \node at (0,1.15) {angle $\Theta$}; \node at (-1.95,0.65) {$U$};
+\begin{scope}[xshift=5.6cm]
+\draw[line width=1.2pt,red!75!black] (-0.45,-0.9)--(0,0)--(0.35,-0.9) (0,0)--(-0.3,0.9) (0,0)--(0.5,0.9); \fill (0,0) circle(1.7pt) node[right=3pt]{$o$}; \node at (0,1.15) {$q_1\quad\ q_2$}; \node at (0,-1.15) {$p_1\quad\ p_2$}; \node at (1.95,0.65) {$C_0$};
+\end{scope}
+\draw[<->,thick,black!60] (2.1,0)--(3.5,0) node[midway,above]{exchange};
+\end{tikzpicture}
+\end{lecfigure}
+
+\emph{The exchange.} Take for $M'$ the part of $M$ between the two surfaces of \assertion{2}. We remove from it the parts which are in $I^+(p)$ and in $I^-(p)$, which are contained in $U$, and we glue $C_0$ along the isometry. We write $M_\Sigma$ for the result. \emph{A particle of angle $\Theta$ can be replaced, at any of its points, by any collision of total angle $\Theta$}: nothing outside the cones prevents it. The condition on the angle is the law of conservation of Chapter \ref{ch:scattering}, and it is the only condition.
+
+\subsection{With collisions: several universes}\label{sec:two-futures}
+
+Is a universe with a particle determined? At each instant the particle can continue, or break. To be exact, let us look at it in the other sense of time: does one know, after a certain time, what was before?
+
+\begin{structural}
+\begin{theorem}[Two maximal extensions]\label{thm:two-futures}\lean{GX.InteractionExists.exists_maximal_extension, GX.InteractionExists.exists_two_maximal_extensions, GX.InteractionExists.instance_two_maximal_extensions, GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy}
+\begin{assertions}
+\item Every AdS spacetime with collisions which has a Cauchy surface has a maximal Cauchy extension, when new collisions are allowed.
+\item Let $M$ be an AdS spacetime without collision which has a Cauchy surface, and $p$ a point of a particle of angle $\Theta<2\pi$. The spacetime $N_0=M\wo J^-(p)$ has a Cauchy surface $S$, which is also one of $M$. And $(N_0,S)$ has two maximal Cauchy extensions, new collisions being allowed: one contains $M$, and the other one contains a collision. There is no isometry between them which is the identity on $N_0$. No Hausdorff spacetime contains both, with the same $N_0$.
+\item Suppose that an AdS spacetime with collisions has a Cauchy surface before all its collisions and another one after all of them. If no new collision is allowed, it has one maximal Cauchy extension, and only one up to an isometry which is the identity on it.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) is proved by Zorn's lemma, as in Theorem \ref{thm:ads-max}; the details are in Lean.
+
+(2) The levels $S$ of a clock of $M$ which are after $p$ are in $N_0$, and are Cauchy surfaces of $M$ and of $N_0$. So the maximal extension of $(M,S)$ is one of $(N_0,S)$: this is the first one. For the second one, choose $\beta_1,\beta_2<\pi$ with $\beta_1+\beta_2>\pi+\frac\Theta2$. By Theorem \ref{thm:two-two}~(1) there is a scattering $\Sigma$ in which two particles of angles $2\beta_1$ and $2\beta_2$ make one particle of angle $\Theta$. Its future disc is a cone, the same as the one of $p$. So, as in Theorem \ref{thm:surgery}~(1), $e(\Sigma)\wo J^-(o)$ and $\mathbb A_\Theta\wo J^-(p)$ are isometric, and we can glue to $N_0$ a neighbourhood of $o$ in $e(\Sigma)$. We obtain a spacetime with one collision, for which $S$ is a Cauchy surface (in Lean), and we take a maximal extension of it. Suppose now that a Hausdorff spacetime contains both. A sequence of points of $N_0$ which tends to $p$ in the first one tends to $o$ in the second one. So $p=o$: but $p$ is on a particle and $o$ is a collision.
+
+(3) Before the first surface one continues towards the past, and after the last one towards the future, without collision; there Theorem \ref{thm:ads-max} gives the uniqueness.
+\end{proof}
+
+\emph{With the time reversed}: let $S$ be a Cauchy surface before $p$. The particle can go on after $p$, and it can also break at $p$ into two particles. Both are spacetimes with the same initial surface $S$. And $p$ is any point of the particle.
+
+\begin{lecfigure}[One initial surface $S$, and four spacetimes. The part which is not after $p$ is the same in all of them. The particle goes on, or it breaks; and the two products can leave in any direction of the circle.]
+\begin{tikzpicture}[scale=0.85,every node/.style={font=\small}]
+\foreach \k in {0,1,2,3} {\begin{scope}[xshift=\k*3.55cm]
+\draw[thick] (-1.35,-1.2)--(1.35,-1.2); \draw[line width=1.4pt,red!75!black] (0,-1.6)--(0,0); \fill[black!12] (0,0)--(1.2,1.2)--(-1.2,1.2)--cycle; \draw[dashed,orange!85!black] (0,0)--(1.2,1.2) (0,0)--(-1.2,1.2); \fill (0,0) circle(1.8pt);
+\end{scope}}
+\node[left] at (-1.35,-1.2) {$S$}; \node[right] at (0.05,-0.15) {$p$};
+\draw[line width=1.4pt,red!75!black] (0,0)--(0,1.3);
+\begin{scope}[xshift=3.55cm]\draw[line width=1.2pt,red!75!black] (0,0)--(-0.7,1.3) (0,0)--(0.7,1.3);\end{scope}
+\begin{scope}[xshift=7.1cm]\draw[line width=1.2pt,red!75!black] (0,0)--(-0.4,1.3) (0,0)--(0.4,1.1);\end{scope}
+\begin{scope}[xshift=10.65cm]\draw[line width=1.2pt,red!75!black] (0,0)--(0.06,1.35) (0,0)--(-0.06,1.05);\end{scope}
+\end{tikzpicture}
+\end{lecfigure}
+
+If one particle breaks into two particles of given angles, all the collisions are the same (Theorem \ref{thm:two-two}~(1), with the time reversed). But the universes are not: the directions of the two products are compared with what is around. We now count these universes, for any collision.
+
+\subsection{What the initial surface does not know}\label{sec:freedom}
+
+Let $M$ and $p$ be as in Theorem \ref{thm:surgery}~(2), with a particle of angle $\Theta<2\pi$, and let $D_-$ be a past disc slower than light, of total angle $\Theta$. To each scattering $\Sigma$ with the past disc $D_-$ corresponds a spacetime $M_\Sigma$, with one collision $o_\Sigma$: this is the exchange. It depends on the isometry of Theorem \ref{thm:surgery}~(1), which one can turn. But let $C_-$ be the circle of light around $D_-$, and $\Sigma_0$ the annulus between the two discs of $\Sigma$. The part $D_-\cup C_-\cup\Sigma_0$ is the same for all these $\Sigma$, and we choose the isometry once, on this part. So in all these spacetimes the same particles arrive, in the same way.
+
+\begin{structural}
+\begin{theorem}[The freedom at a collision]\label{thm:freedom}\admitted{In the text only. In Lean: Theorem \ref{thm:surgery}~(1) and (2) for each $\Sigma$, and Theorem \ref{thm:twist}. That the initial surface is a Cauchy surface of $M_\Sigma$ is in Lean for the spacetimes of Theorem \ref{thm:two-futures}~(2); in general the proof below gives the idea}
+Let $\Sigma$ and $\Sigma'$ be scatterings with the past disc $D_-$.
+\begin{assertions}
+\item $M_\Sigma$ and $M_{\Sigma'}$ have a common Cauchy surface before the collisions. More exactly, there is an isometry $\psi$ from $M_\Sigma\wo J^+(o_\Sigma)$ to $M_{\Sigma'}\wo J^+(o_{\Sigma'})$, which is the identity outside the tube and on $D_-$, and this open set of $M_\Sigma$ contains a Cauchy surface of $M_\Sigma$.
+\item If $\psi$ extends to an isometry from $M_\Sigma$ to $M_{\Sigma'}$, there is an isomorphism from $\Sigma$ to $\Sigma'$ which is the identity on $D_-$. This is also the case if there is a Hausdorff spacetime which contains both $M_\Sigma$ and $M_{\Sigma'}$, with the same points $x$ and $\psi(x)$.
+\end{assertions}
+So let $D_+$ be a future disc of the same total angle, with at least two particles. The scatterings $\Sigma_s$, $s\in\R/\Theta\Z$, of Theorem \ref{thm:twist} give a circle of spacetimes, which have the same initial surface, and no two of them are isometric by an isometry which extends $\psi$ and respects the names of the particles.
+\end{theorem}
+\end{structural}
+\begin{proof} (1) The points of $e(\Sigma)$ which are not in $J^+(o)$ are the $[w,r]$ with $w\in D_-\cup C_-\cup\Sigma_0$, $r>0$. By the proof of Theorem \ref{thm:twist}~(1), $D_-\cup C_-\cup\Sigma_0$ is obtained by gluing $D_-$ to the strip modulo the turn: neither $D_+$ nor the twist plays a role. So this part is the same for $\Sigma$ and $\Sigma'$, and we can choose the isometries of the exchange such that they agree on $\Sigma_0$. This gives $\psi$. For the surface, let $S_-$ be the lower one of the two surfaces of Theorem \ref{thm:surgery}~(2), moved a little to the future. We replace its disc in $I^-(p)$ by a space-like disc of $I^-(o)$ with the same boundary. A causal curve of $M_\Sigma$ which comes from the past of $o$ crosses this disc, and the other ones, followed to the past, are outside $I^-(o)$ and are causal curves of $M$.
+
+(2) Let $w\in\Sigma_0$. When $r$ tends to $0$, $[w,r]$ tends to $o_\Sigma$, and its image by $\psi$ tends to $o_{\Sigma'}$. So, in both cases, $o_\Sigma$ corresponds to $o_{\Sigma'}$, and a neighbourhood of the first one to a neighbourhood of the second one. By Proposition \ref{prop:sphere-known}, which is true in every curvature, this gives an isomorphism from $\Sigma$ to $\Sigma'$, and it is the identity on $D_-$.
+
+For the circle, we use Theorem \ref{thm:twist}~(2): an isomorphism from $\Sigma_s$ to $\Sigma_{s'}$ which is the identity on $D_-$ gives $s'=s+t_+$, where $x\mapsto x+t_+$ comes from an isometry of $D_+$. If it respects the names of the particles, it is the identity (proof of Theorem \ref{thm:twist}~(3)), and $s'=s$. If we do not give names, the finitely many isometries of $D_+$ which exchange particles identify some points of the circle.
+\end{proof}
+
+And if an isometry from $M_{\Sigma_s}$ to $M_{\Sigma_{s'}}$ does not extend $\psi$? It sends the only collision to the only collision. So $\Sigma_s$ and $\Sigma_{s'}$ are isomorphic, and $s'-s$ has finitely many possible values when each of the two discs has at least two particles (Theorem \ref{thm:twist}): the circle does not become a point. If only one particle arrives, all the $\Sigma_s$ are isomorphic. Then only what is around the particle tells the universes apart, and this is what $\psi$ keeps.
+
+\noindent\textbf{The answer to the question of the chapter.} \emph{Without collision}, an initial surface determines one maximal universe. \emph{With collisions}, it does not. First, a particle alone can break, at any of its points: one has to say if it does, and where. Then, for each collision, one has to say which scattering took place, among those with the past disc which arrives: this is a part of the scattering space of Chapter \ref{ch:scattering}. If two particles arrive and two particles of given angles go out, it is a circle of length $\Theta$. So the second question of the course was hidden in the third one: \emph{a deformation space of universes with collisions contains a scattering space for each collision.} Two restrictions are in this sentence. We have shown it for one collision, by an exchange in a small tube, and not for all the universes. And we have not given a topology to these spaces; near a given spacetime this is done in \cite{BBS2}, where the spacetimes with collisions are described locally by their holonomy, and where the authors say that one cannot predict what comes out.
+
+\needspace{10\baselineskip}
+\subsection{What is not known}\label{sec:open}
+
+We end with questions. None of them is a conjecture. For each one we say what is known to us; we have not made a complete search.
+
+\medskip\noindent\textbf{1. The deformation space with massive particles, in flat space.} In Chapters 11 and 12 the group says everything, and all the particles are BTZ lines. With massive particles the linear part of the group is not discrete in general, the developing map of the regular part is not injective, and different universes can have the same holonomy. Bonsante and Seppi \cite{BSe} give the answer for universes which have a uniformly convex Cauchy surface: the space is again the tangent bundle of a Teichm\"uller space, that of the surfaces with one point removed for each particle. They also show that there are universes without such a surface; they believe that there are none if all the angles are less than $\pi$, and leave this question open. If the holonomy is linear, which means that all the particles come from one point, massive particles and BTZ lines together are studied in \cite{Bru4}. \emph{What is the space of all the finite flat universes with massive particles of given angles? And with massive particles and BTZ lines together?}
+
+\medskip\noindent\textbf{2. Many collisions.} In anti-de Sitter space without collision, and for angles less than $\pi$, the universes are described by two hyperbolic metrics with conical points \cite{BS}. With collisions, \cite{BBS2} gives a local description, by a graph and by pairs of metrics, and asks if it is global. \emph{Which graphs of particles and collisions occur in a maximal universe? Can there be infinitely many collisions in the future of a compact initial surface?}
+
+\medskip\noindent\textbf{3. Collisions in dimension $3+1$.} In dimension $3+1$ a particle of Chapter \ref{ch:particle} is a string. Strings which meet along a space-like line make a collision of dimension $2+1$, times a line, and this is known (Section \ref{sec:suspension}). When they meet along a time-like line, this line is the history of a point to which strings are attached. 't Hooft studies a model made of straight strings in flat space, and says that its most violent interactions are not completely described \cite{tHo2}. \emph{What happens at a point where such lines meet, or where strings meet which have no common line? What are the directions around it, and is there a theorem on what can come out, like Theorem \ref{thm:outcomes}?}
+
+\medskip\noindent\textbf{4. The law of the outcomes.} The scattering space has a natural measure, when the number and the masses of the outgoing particles are given (Section \ref{sec:law}). \emph{Is there a reason, in geometry or in physics, to take it as a probability? How can one compare collisions which do not produce the same number of particles?} And for a universe with many collisions: \emph{is there a measure on the set of all its futures?}
+
+\medskip\noindent\textbf{5. Spin.} One can glue the two sides of a sector by a rotation followed by a translation along its axis: the time jumps after one turn. Then no point of the axis is fixed by what one finds after a turn. This is why such a line is not a particle in our sense: no point of it has a conical neighbourhood, and when one goes around it on a small circle one can come back before the departure. Barbot and Meusburger study these spacetimes \cite{BM}. In Chapter \ref{ch:from-a-group} the third condition of admissibility excludes the analogue for BTZ lines. \emph{What replaces the line, and the singular manifold, when there is a spin? Is there a scattering space for particles with spin?}
+
+\medskip\noindent\textbf{The three questions, at the end.} \emph{What is a particle?} A sheet of codimension two, and around it a circle of directions, with a short list of types. \emph{What can a collision do?} There are four cases; a scattering is two discs and one angle. \emph{Which universes have given particles?} For BTZ lines in flat space, the tangent bundle of a Teichm\"uller space. With collisions, what the initial surface leaves open is measured by the answer to the second question.
+
+\subsection*{Exercises}
+
+\begin{exercise}[A sphere with particles]\label{ex:sphere-particles}
+For which masses $m_1,\dots,m_k$ does the sphere have a hyperbolic metric with conical points of angles $2\pi(1-m_i)$, where $0<m_i<1$? Give the area. What is the smallest number of particles at rest in a universe \eqref{eq:cone-universe} whose surface is a sphere?
+\end{exercise}
+\begin{exercise}[How much freedom?]\label{ex:freedom}
+Let the past disc $D_-$ of a collision be given, with at least two particles, and the angles of $b$ outgoing particles. How many parameters has the set of the outcomes, for $b=1$, $b=2$, $b=3$?
+\end{exercise}
+\begin{exercise}[Light from infinity]\label{ex:infinity}
+In $\widetilde X=\mathbb A_{2\pi}$, describe the set of the points whose inextensible causal curves all meet $\{t=0\}$. Compare it with \eqref{eq:cone-universe}, for the hyperbolic plane in place of $\Sigma_0$.
+\end{exercise}
+
+\solution{ex:sphere-particles} By the formula of Gauss and Bonnet the area is $2\pi(\sum m_i-2)$, so one needs $\sum m_i>2$, and hence $k\geq3$. For $k=3$ the double of the triangle of angles $\pi(1-m_i)$ is such a sphere, since the sum of these angles is less than $\pi$. For $k>3$ the condition is also sufficient, by a theorem on metrics with conical points, which we quote. So the smallest number is three.
+
+\solution{ex:freedom} For $b=1$ the outgoing particle has the angle $\Theta$, and there is no parameter. For $b\geq2$ the future disc has $2b-3$ parameters, minus one since its total angle is given, and there is the twist: $2b-3$. So one parameter for $b=2$ and three for $b=3$, if there are outcomes at all. These numbers are by hand, as in Section \ref{sec:count}.
+
+\solution{ex:infinity} For light the spacetime is $\R\times\mathcal D_{2\pi}$, where $\mathcal D_{2\pi}$ is an open half-sphere, whose boundary is at the distance $\frac\pi2-\varrho$. A curve from $(t,\varrho,\phi)$ can avoid $\{t=0\}$ by going to the boundary if it arrives there before $t=0$. So the set is $\{\abs t<\frac\pi2-\varrho\}$. It is the set of the points which are on a time-like geodesic orthogonal to $\{t=0\}$, at a proper time less than $\frac\pi2$: this is the spacetime \eqref{eq:cone-universe} for the hyperbolic plane.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:ads}}
+
+\begin{forauthor} This page is not part of the notes. The chapter is made from Sections 6 and 7 of \emph{Collisions} I.
+\begin{itemize}
+\item \emph{What is in Lean.} The clock, smooth on the particles; the maximal extension without collision, for a compact initial surface and for the others; the lemma of the surgery; the existence of a maximal extension with collisions; the two maximal extensions; the uniqueness when no new collision is allowed.
+\item \emph{What is new, and only in the text.} Theorem \ref{thm:freedom}. Your remark says that the maximal extension is not unique with collisions. The theorem says what is free: for two particles into two, with names and given angles, a circle of length $\Theta$. It uses Chapter \ref{ch:scattering}. Before one writes that it is new, the same specialists should be asked; \cite{BBS2} says already that one cannot predict the outcome.
+\item \emph{A limit.} The spacetimes $M_\Sigma$ of Theorem \ref{thm:freedom} are parts of spacetimes between two surfaces. By Theorem \ref{thm:two-futures}~(1) each one has a maximal extension, and by \assertion{2} of Theorem \ref{thm:freedom} these are different for different outcomes.
+\item \emph{Angles.} In Lean, the results without collision are for all the angles, also greater than $2\pi$. For the surgery, the total angle can be any $\Theta>0$. Here we take the scatterings of Chapter \ref{ch:scattering}, so $\Theta<2\pi$.
+\item \emph{What is left out.} The lines with a boost for holonomy of your Section 7.3 (\texttt{GX.\allowbreak CompleteSurface\allowbreak Pair.\allowbreak exists\_\allowbreak spacetime}); the case of stable causality; the definition of a cylindrical neighbourhood, which is hidden in Theorem \ref{thm:surgery}~(2).
+\item \emph{The page on what is not known.} Each item is a question and says what we know of it. Do you agree with the five, and with their order?
+\end{itemize}
+\end{forauthor}
